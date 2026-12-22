@@ -421,23 +421,45 @@ static void CheckMachinesHaveRecipes(CheckCtx *c) {
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
     const MachineDef *rm = Machine_Find(r->machine);
-    if (rm == NULL || rm->recipeId == NULL || rm->recipeId[0] == '\0')
+    if (rm == NULL)
       continue;
-    shput(recipeIds, rm->recipeId, 1);
+    for (int k = 0; k < Machine_RecipeIdCount(rm); k++) {
+      const char *id = Machine_RecipeIdAt(rm, k);
+      if (id != NULL && id[0] != '\0')
+        shput(recipeIds, id, 1);
+    }
   }
   int mcount = Machine_Count();
   for (int mi = 0; mi < mcount; mi++) {
     const MachineDef *m = Machine_Get(mi);
-    if (m->recipeId == NULL || m->recipeId[0] == '\0')
-      continue;
     if (m->tickFn != NULL && m->slotCount == 0)
       continue;
-    ptrdiff_t state = shgeti(recipeIds, m->recipeId);
-    if (state >= 0 && recipeIds[state].value != 0)
+    bool hasId = false;
+    for (int k = 0; k < Machine_RecipeIdCount(m) && !hasId; k++) {
+      const char *id = Machine_RecipeIdAt(m, k);
+      if (id != NULL && id[0] != '\0')
+        hasId = true;
+    }
+    if (!hasId)
+      continue;
+    bool any = false;
+    for (int k = 0; k < Machine_RecipeIdCount(m) && !any; k++) {
+      const char *id = Machine_RecipeIdAt(m, k);
+      if (id == NULL || id[0] == '\0')
+        continue;
+      ptrdiff_t state = shgeti(recipeIds, id);
+      if (state >= 0 && recipeIds[state].value != 0)
+        any = true;
+    }
+    if (any)
       continue;
     Warn(c, "machine-no-recipes", "machine '%s' (recipeId '%s') has no recipes",
-         m->id, m->recipeId);
-    shput(recipeIds, m->recipeId, 2);
+         m->id, m->recipeId != NULL ? m->recipeId : "");
+    for (int k = 0; k < Machine_RecipeIdCount(m); k++) {
+      const char *id = Machine_RecipeIdAt(m, k);
+      if (id != NULL && id[0] != '\0')
+        shput(recipeIds, id, 2);
+    }
   }
   hmfree(recipeIds);
 }

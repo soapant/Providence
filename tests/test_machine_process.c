@@ -172,6 +172,21 @@ REGISTER_MACHINE(test_gen, "Test Generator",
                   .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
                   .drop = "Test Generator"));
 
+static void TestMultiRecipeTick(MachineContext *ctx) {
+  Machine_ProcessRecipe(ctx, -1, NULL, 4);
+}
+
+REGISTER_MACHINE(test_multi_recipe, "Test Multi Recipe Machine",
+                 (.id = "test_multi_recipe", .name = "Test Multi Recipe Machine",
+                  .slotCount = 2,
+                  .slots = MACHINE_SLOTS(MACHINE_SLOT_IN, MACHINE_SLOT_OUT),
+                  .recipeId = "test_multi_primary",
+                  .extraRecipeIds = {"test_eu_machine"},
+                  .extraRecipeIdCount = 1, .tickFn = TestMultiRecipeTick),
+                 (.name = "Test Multi Recipe Machine",
+                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+                  .drop = "Test Multi Recipe Machine"));
+
 int main(void) {
   InitGame();
   World_Init(&w, 0);
@@ -403,6 +418,23 @@ int main(void) {
     uint32_t cap = 0;
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
     assert(fs.id == 1 && fs.amount == 30 && cap == 1000);
+  }
+
+  {
+    ItemId glass = Item_FromName("Glass");
+    ItemId dirt = Item_FromName("Dirt");
+    assert(glass != ITEM_NONE && dirt != ITEM_NONE);
+    AddTestRecipe("test_eu_machine", (Ingredient[]){Ing(glass, 1)}, 1,
+                  (Ingredient[]){Ing(dirt, 1)}, 1, RECIPE_ENERGY_NONE, 0, 2);
+    Machine mc = Place(2, y, 6, "Test Multi Recipe Machine");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    *BlockState_Slot(mc.st, 0) = (ItemStack){glass, 1, {0, 0}};
+    *BlockState_Slot(mc.st, 1) = (ItemStack){0};
+    for (int i = 0; i < 50 && BlockState_Slot(mc.st, 1)->count == 0; i++)
+      Machine_ProcessRecipe(&ctx, -1, NULL, 4);
+    assert(BlockState_Slot(mc.st, 0)->count == 0);
+    assert(BlockState_Slot(mc.st, 1)->id == dirt &&
+           BlockState_Slot(mc.st, 1)->count == 1);
   }
 
   World_Unload(&w);

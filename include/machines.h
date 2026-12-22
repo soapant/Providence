@@ -37,6 +37,7 @@ typedef struct MachineSlot {
 } MachineSlot;
 
 #define MACHINE_MODE_MAX 64
+#define MACHINE_RECIPE_IDS_MAX 4
 
 #define MACHINE_SLOTS(...) ((MachineSlot[]){__VA_ARGS__})
 
@@ -117,10 +118,31 @@ typedef struct MachineDef {
   MachineGuiDrawFn drawOverride;
   const MultiblockSet *multiblock;
   const char *recipeId;
+  const char *extraRecipeIds[MACHINE_RECIPE_IDS_MAX];
+  int extraRecipeIdCount;
   uint32_t defaultTime;
   bool noRecipeOverlay;
   int parallelCapacity;
 } MachineDef;
+
+static inline int Machine_RecipeIdCount(const MachineDef *m) {
+  if (m == NULL)
+    return 0;
+  int extra = m->extraRecipeIdCount < MACHINE_RECIPE_IDS_MAX
+                  ? m->extraRecipeIdCount
+                  : MACHINE_RECIPE_IDS_MAX;
+  return extra + 1;
+}
+
+static inline const char *Machine_RecipeIdAt(const MachineDef *m, int index) {
+  if (m == NULL || index < 0)
+    return NULL;
+  if (index == 0)
+    return m->recipeId;
+  if (index - 1 >= m->extraRecipeIdCount || index > MACHINE_RECIPE_IDS_MAX)
+    return NULL;
+  return m->extraRecipeIds[index - 1];
+}
 
 typedef struct MachineContext {
   struct World *world;

@@ -128,6 +128,17 @@ static void DumpMachines(FILE *f) {
     JStr(f, m->recipeId);
     fputs(",\n", f);
     Indent(f, 3);
+    fputs("\"extraRecipeIds\": [", f);
+    int extraCount = m->extraRecipeIdCount < MACHINE_RECIPE_IDS_MAX
+                         ? m->extraRecipeIdCount
+                         : MACHINE_RECIPE_IDS_MAX;
+    for (int ri = 0; ri < extraCount; ri++) {
+      if (ri > 0)
+        fputs(", ", f);
+      JStr(f, m->extraRecipeIds[ri]);
+    }
+    fputs("],\n", f);
+    Indent(f, 3);
     fputs("\"defaultTime\": ", f);
     fprintf(f, "%u,\n", m->defaultTime);
     Indent(f, 3);

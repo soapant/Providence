@@ -1763,9 +1763,15 @@ static void DrawTargetInfo(GameState *game) {
       if (mbDef->fluidTanks[i].input)
         fluidBuf[fluidN++] =
             (FluidStack){st->fluids[i].id, st->fluids[i].amount};
-    const Recipe *r =
-        Recipes_MatchExtended(mbDef->recipeId ? mbDef->recipeId : mbDef->id,
-                              inBuf, inN, fluidBuf, fluidN);
+    const Recipe *r = NULL;
+    for (int ri = 0; ri < Machine_RecipeIdCount(mbDef) && r == NULL; ri++) {
+      const char *recipeMachine = Machine_RecipeIdAt(mbDef, ri);
+      if ((recipeMachine == NULL || recipeMachine[0] == '\0') && ri == 0)
+        recipeMachine = mbDef->id;
+      if (recipeMachine == NULL || recipeMachine[0] == '\0')
+        continue;
+      r = Recipes_MatchExtended(recipeMachine, inBuf, inN, fluidBuf, fluidN);
+    }
     if (r != NULL)
       recipeTime = r->time != 0 ? r->time : TICK_HZ;
   }

@@ -23,6 +23,8 @@ typedef struct SimpleMachineDef {
   const char *overlayTex;
   const char *casingBlock;
   const char *recipeId;
+  const char *extraRecipeIds[MACHINE_RECIPE_IDS_MAX];
+  int extraRecipeIdCount;
   VoltageTier minTier;
   MachineSlot *slots;
   MachineFluidTankDef fluidTanks[BLOCK_FLUID_TANKS_MAX];

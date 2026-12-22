@@ -262,6 +262,11 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.machine.energyStorages[0].input = !d->energyOutput;
   def.machine.energyStorages[0].output = d->energyOutput;
   def.machine.recipeId = d->recipeId;
+  def.machine.extraRecipeIdCount = d->extraRecipeIdCount < MACHINE_RECIPE_IDS_MAX
+                                      ? d->extraRecipeIdCount
+                                      : MACHINE_RECIPE_IDS_MAX;
+  for (int i = 0; i < def.machine.extraRecipeIdCount; i++)
+    def.machine.extraRecipeIds[i] = d->extraRecipeIds[i];
   def.machine.defaultTime = d->defaultTime;
   def.machine.tickFn = d->tickFn != NULL ? d->tickFn : SimpleMachineTick;
   def.machine.onDraw = d->onDraw;

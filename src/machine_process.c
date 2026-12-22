@@ -1061,8 +1061,8 @@ static const Recipe *MachineMatchRecipe(MachineContext *ctx,
                                         const FluidStack *fluids, int inTankN) {
   const MachineDef *m = ctx->def;
   uint8_t mode = (uint8_t)BlockState_GetInt(ctx->state, MACHINE_MODE_KEY, 0);
-  const char *recipeMachine = m->recipeId ? m->recipeId : m->id;
   const Recipe *r = NULL;
+  int recipeIdCount = Machine_RecipeIdCount(m);
   uint64_t sig = 1469598103934665603ULL;
   sig ^= (uint64_t)mode + 0x9e3779b97f4a7c15ULL + (sig << 6) + (sig >> 2);
   sig ^= (uint64_t)World_GetTechTier(ctx->world) + 0x9e3779b97f4a7c15ULL +
@@ -1090,9 +1090,16 @@ static const Recipe *MachineMatchRecipe(MachineContext *ctx,
   if (cacheHit && ctx->state->recipeCache >= 0)
     r = Recipes_Get(ctx->state->recipeCache);
   if (!cacheHit) {
-    r = Recipes_MatchExtendedModeGated(
-        recipeMachine, inputs, matchN, fluids, inTankN, mode,
-        World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
+    for (int ri = 0; ri < recipeIdCount && r == NULL; ri++) {
+      const char *recipeMachine = Machine_RecipeIdAt(m, ri);
+      if ((recipeMachine == NULL || recipeMachine[0] == '\0') && ri == 0)
+        recipeMachine = m->id;
+      if (recipeMachine == NULL || recipeMachine[0] == '\0')
+        continue;
+      r = Recipes_MatchExtendedModeGated(
+          recipeMachine, inputs, matchN, fluids, inTankN, mode,
+          World_GetTechTier(ctx->world), (uint8_t)Machine_EffectiveTier(ctx));
+    }
     ctx->state->recipeSig = sig;
     ctx->state->recipeCache = r != NULL ? (int)(r - Recipes_Get(0)) : -1;
     ctx->state->recipeCacheValid = true;
