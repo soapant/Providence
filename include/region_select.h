@@ -19,7 +19,7 @@ bool Region_Contains(BlockRegion r, int x, int y, int z);
 uint64_t Region_Volume(BlockRegion r);
 
 uint64_t Region_ForEachBlock(struct World *world, BlockRegion r,
-                            RegionBlockFn fn, void *user);
+                             RegionBlockFn fn, void *user);
 int Region_CollectBlocks(struct World *world, BlockRegion r, BlockId *out,
                          int max, bool skipAir);
 

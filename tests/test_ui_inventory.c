@@ -36,8 +36,8 @@ static void TestInfoDraw(GuiScreen *scr, GameState *g, void *user) {
   testInfoDrawUser = user;
 }
 
-static bool TestInfoProvider(GameState *g, ItemId item, FluidId fluid,
-                             int mode, RecipeInfoPage *out) {
+static bool TestInfoProvider(GameState *g, ItemId item, FluidId fluid, int mode,
+                             RecipeInfoPage *out) {
   (void)g;
   (void)fluid;
   if (item != testInfoItem)
@@ -495,8 +495,7 @@ int main(void) {
     ItemId drop = ITEM_NONE;
     assert(Block_MinerGatherable(Block_FromName("Stone"), &drop) == NULL);
     assert(Block_MinerGatherable(Block_FromName("Clay"), &drop) != NULL);
-    assert(Block_MinerGatherable(Block_FromName("Kaolin Clay"), &drop) !=
-           NULL);
+    assert(Block_MinerGatherable(Block_FromName("Kaolin Clay"), &drop) != NULL);
   }
 
   {

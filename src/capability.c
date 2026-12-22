@@ -752,11 +752,11 @@ U128 EnergyCap_Transfer(const EnergyCapability *src, int srcStorage,
 }
 
 static U128 EnergyTransferWithCtx(const CapCtx *srcCtx,
-                                  const EnergyCapability *src,
-                                  int srcStorage, const CapCtx *dstCtx,
-                                  const EnergyCapability *dst,
-                                  int dstStorage, U128 amount,
-                                  BlockDir srcSide, BlockDir dstSide) {
+                                  const EnergyCapability *src, int srcStorage,
+                                  const CapCtx *dstCtx,
+                                  const EnergyCapability *dst, int dstStorage,
+                                  U128 amount, BlockDir srcSide,
+                                  BlockDir dstSide) {
   if (!EnergyPortAllowsSide(srcCtx, srcStorage, srcSide) ||
       !EnergyPortAllowsSide(dstCtx, dstStorage, dstSide))
     return 0;
@@ -770,8 +770,7 @@ static U128 EnergyTransferWithCtx(const CapCtx *srcCtx,
 
 U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
                               const EnergyCapability *dst, int dstStorage,
-                              U128 amount, BlockDir srcSide,
-                              BlockDir dstSide) {
+                              U128 amount, BlockDir srcSide, BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world)
     return 0;
   if (amount == 0)

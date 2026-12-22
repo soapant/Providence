@@ -32,10 +32,10 @@ void DrawPullButton(Rectangle r, bool hot) {
   int cp = GetCodepointNext(icon, &cpSize);
   int gi = GetGlyphIndex(font, cp);
   Rectangle ink = GetGlyphAtlasRec(font, cp);
-  Vector2 pos = {
-      r.x + (r.width - ink.width * scale) / 2.0f - font.glyphs[gi].offsetX * scale,
-      r.y + (r.height - ink.height * scale) / 2.0f -
-          font.glyphs[gi].offsetY * scale};
+  Vector2 pos = {r.x + (r.width - ink.width * scale) / 2.0f -
+                     font.glyphs[gi].offsetX * scale,
+                 r.y + (r.height - ink.height * scale) / 2.0f -
+                     font.glyphs[gi].offsetY * scale};
   DrawTextEx(font, icon, pos, fs, 0, hot ? YELLOW : WHITE);
 }
 
@@ -100,7 +100,8 @@ static U128 InvRoomFor(const ItemStack *inv, int n, ItemId id) {
 
 static void PullGroupFromSources(GameState *game, const PullSource *src,
                                  int srcCount, PullGroup *g, bool uncapped) {
-  U128 want = uncapped ? (U128)UINT64_MAX : (g->have < g->need ? (U128)g->need - g->have : 0);
+  U128 want = uncapped ? (U128)UINT64_MAX
+                       : (g->have < g->need ? (U128)g->need - g->have : 0);
   for (int s = 0; s < srcCount && want > 0; s++) {
     BlockId id =
         (BlockId)World_GetBlock(&game->world, src[s].x, src[s].y, src[s].z);
@@ -110,8 +111,7 @@ static void PullGroupFromSources(GameState *game, const PullSource *src,
     const MachineDef *m = Block_GetMachineDef(id);
     int slots = PullBlockSlots(bt, m);
     for (int sl = 0; sl < slots && want > 0; sl++) {
-      if (!ItemSlotExtractable(&game->world, src[s].x, src[s].y, src[s].z,
-                               sl))
+      if (!ItemSlotExtractable(&game->world, src[s].x, src[s].y, src[s].z, sl))
         continue;
       ItemStack cur = {0};
       if (!World_BlockStateGetSlot(&game->world, src[s].x, src[s].y, src[s].z,
@@ -207,8 +207,7 @@ static void PullRawEntry(GameState *game, const PullSource *src, int srcCount,
     const MachineDef *m = Block_GetMachineDef(id);
     int slots = PullBlockSlots(bt, m);
     for (int sl = 0; sl < slots && want > 0; sl++) {
-      if (!ItemSlotExtractable(&game->world, src[s].x, src[s].y, src[s].z,
-                               sl))
+      if (!ItemSlotExtractable(&game->world, src[s].x, src[s].y, src[s].z, sl))
         continue;
       ItemStack cur = {0};
       if (!World_BlockStateGetSlot(&game->world, src[s].x, src[s].y, src[s].z,
@@ -334,9 +333,8 @@ void PullChainFromNearby(GameState *game, ItemId id, uint32_t amount) {
       PullRawEntry(game, sources, srcCount, &ing, raw[i].need, raw[i].tool);
       free(ing.tags);
     } else {
-      Ingredient ing = {.kind = INGREDIENT_ITEM,
-                        .item = raw[i].id,
-                        .amount = raw[i].need};
+      Ingredient ing = {
+          .kind = INGREDIENT_ITEM, .item = raw[i].id, .amount = raw[i].need};
       PullRawEntry(game, sources, srcCount, &ing, raw[i].need, raw[i].tool);
     }
   }
@@ -489,9 +487,8 @@ uint64_t PushItemToNearby(GameState *game, ItemId id, uint64_t amount) {
   uint64_t moved = 0;
   for (int priority = 0; priority < 3 && moved < amount; priority++) {
     for (int s = 0; s < srcCount && moved < amount; s++) {
-      BlockId bid =
-          (BlockId)World_GetBlock(&game->world, sources[s].x, sources[s].y,
-                                  sources[s].z);
+      BlockId bid = (BlockId)World_GetBlock(&game->world, sources[s].x,
+                                            sources[s].y, sources[s].z);
       if (bid == BLOCK_AIR)
         continue;
       BlockType *bt = Block_GetType(bid);
@@ -501,24 +498,23 @@ uint64_t PushItemToNearby(GameState *game, ItemId id, uint64_t amount) {
         if (PushSlotPriority(m, sl) != priority)
           continue;
         ItemStack cur = {0};
-        if (!World_BlockStateGetSlot(&game->world, sources[s].x,
-                                     sources[s].y, sources[s].z, sl, &cur))
+        if (!World_BlockStateGetSlot(&game->world, sources[s].x, sources[s].y,
+                                     sources[s].z, sl, &cur))
           continue;
         if (cur.count > 0 && cur.id != id)
           continue;
         if (m != NULL && !Machine_SlotAccept(m, sl, id, amount - moved))
           continue;
         uint64_t maxs = ItemMaxStack(id);
-        uint64_t room = cur.count == 0
-                            ? maxs
-                            : (cur.count < maxs ? maxs - cur.count : 0);
+        uint64_t room =
+            cur.count == 0 ? maxs : (cur.count < maxs ? maxs - cur.count : 0);
         if (room == 0)
           continue;
         uint64_t take = amount - moved < room ? amount - moved : room;
         cur.id = id;
         cur.count += take;
-        if (!World_BlockStateSetSlot(&game->world, sources[s].x,
-                                     sources[s].y, sources[s].z, sl, cur))
+        if (!World_BlockStateSetSlot(&game->world, sources[s].x, sources[s].y,
+                                     sources[s].z, sl, cur))
           continue;
         moved += take;
       }

@@ -80,7 +80,8 @@ static const char *const genericRelations[] = {
     "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
     "2 Tin Foil + 1 Resin -> 1 Capacitor",
     "2 Resin + 1 Molding Compound + 2 Copper 2x Wire -> 1 Transistor",
-    "1 Resin + 1 Molding Compound + 2 Steel Ingot  + 1 Copper 1x Wire -> 1 Diode",
+    "1 Resin + 1 Molding Compound + 2 Steel Ingot  + 1 Copper 1x Wire -> 1 "
+    "Diode",
     "8 Copper 1x Wire + 1 Steel Rod -> 1 Inductor",
     "4 Graphite Dust + 1 Resin -> 1 Graphite Anode",
     "2 Steel Plate + 1 Steel Rod -> 1 Steel Flotation Rotor",
@@ -291,8 +292,8 @@ static void ShapedRelationRecipesForMaterial(const MaterialData *mat,
   (void)user;
   for (size_t r = 0; r < sizeof(shapedRelations) / sizeof(shapedRelations[0]);
        r++) {
-    shaped(TextFormat("1 %s", Material_FormName(shapedRelations[r].outForm,
-                                               mat->name)),
+    shaped(TextFormat("1 %s",
+                      Material_FormName(shapedRelations[r].outForm, mat->name)),
            "III", "III", "III",
            TextFormat("I=%s",
                       Material_FormName(shapedRelations[r].inForm, mat->name)));

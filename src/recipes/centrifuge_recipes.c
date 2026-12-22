@@ -2,8 +2,7 @@
 #include "module_init.h"
 
 RECIPE_MODULE(CentrifugeRecipes, "centrifuge", VOLT_MV) {
-  recipe(
-      "15 Tailings Dust -> 5 Coal Dust + 1 Raw Copper Ore + 1 Raw Tin Ore");
+  recipe("15 Tailings Dust -> 5 Coal Dust + 1 Raw Copper Ore + 1 Raw Tin Ore");
   recipe("15 Tailings Dust -> 5 Coal Dust + 2 Rich Dust | mode:2");
   recipe("25 Rich Dust -> 2 Iron Oxide Dust + 3 Chromite Sand Dust");
   recipe("2 Soot Dust -> 1 Raw Iron Ore @20% + 1 Raw Copper Ore @20% + 1 Ash "

@@ -8,11 +8,8 @@
 #define WASHER_RECIPE_ID "washer"
 
 static MachineSlot slots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_OUT, MACHINE_SLOT_OUT,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void WasherInit(void) {

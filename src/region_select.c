@@ -204,7 +204,7 @@ void Region_SelectDraw(void) {
                   (Color){120, 240, 160, 255});
   if (!selectActive || !hasCurrent)
     return;
-  Color fill = dragging ? (Color){100, 180, 255, 40}
-                        : (Color){100, 180, 255, 80};
+  Color fill =
+      dragging ? (Color){100, 180, 255, 40} : (Color){100, 180, 255, 80};
   RegionDrawBox(current, fill, (Color){140, 210, 255, 255});
 }

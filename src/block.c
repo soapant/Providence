@@ -282,7 +282,8 @@ BlockId Block_Register(BlockDef def) {
   return (BlockId)(blockCount - 1);
 }
 
-static Color AtlasTileColor(Image img, int tile, int tilesPerRow) {  if (img.data == NULL || img.width <= 0)
+static Color AtlasTileColor(Image img, int tile, int tilesPerRow) {
+  if (img.data == NULL || img.width <= 0)
     return (Color){110, 110, 110, 255};
   int tx = (tile % tilesPerRow) * TEXTURE_SIZE;
   int ty = (tile / tilesPerRow) * TEXTURE_SIZE;
@@ -335,7 +336,8 @@ static uint16_t AtlasTileLookup(const uint32_t *slots, int mask,
   }
 }
 
-void Block_InitRegistry(void) {  if (!blockHashMutexReady) {
+void Block_InitRegistry(void) {
+  if (!blockHashMutexReady) {
     PlatformMutexInit(&blockHashMutex);
     blockHashMutexReady = true;
   }
@@ -393,11 +395,10 @@ void Block_InitRegistry(void) {  if (!blockHashMutexReady) {
   for (BlockId b = 0; b < blockCount; b++) {
     for (int f = 0; f < 6; f++) {
       const char *p = defs[b].tex[f] != NULL ? defs[b].tex[f] : defs[b].tex[0];
-      tileIndex[b][f] =
-          p != NULL
-              ? AtlasTileLookup(tileSlots, tileMask, (const char *const *)paths,
-                                p)
-              : 0;
+      tileIndex[b][f] = p != NULL
+                            ? AtlasTileLookup(tileSlots, tileMask,
+                                              (const char *const *)paths, p)
+                            : 0;
     }
     slotTileIndex[b] =
         defs[b].slotTex
@@ -1080,13 +1081,17 @@ void Block_LoadCoreData(const char *handPath) {
         continue;
       char tex[512];
       snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name,
-               pass == 0 ? "_ore.png" : pass == 1 ? "_block.png" : "_frame.png");
+               pass == 0   ? "_ore.png"
+               : pass == 1 ? "_block.png"
+                           : "_frame.png");
       if (!BlockPathExists(tex))
         continue;
       char color[96], name[192], dropItem[192];
       Material_ColorDisplay(mat->name, color, sizeof(color));
       snprintf(name, sizeof(name), "%s %s", color,
-               pass == 0 ? "Ore" : pass == 1 ? "Block" : "Frame Block");
+               pass == 0   ? "Ore"
+               : pass == 1 ? "Block"
+                           : "Frame Block");
       BlockDef def = {0};
       def.name = name;
       for (int f = 0; f < 6; f++)

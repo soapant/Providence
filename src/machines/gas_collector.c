@@ -44,9 +44,9 @@ static void CollectorTickCommon(MachineContext *ctx, bool airOnly) {
   if (ctx->state->fluidCount < 1)
     return;
   BlockFluidTank *tank = &ctx->state->fluids[0];
-  uint32_t capacity =
-      tank->capacity > 0 ? tank->capacity
-                         : MachineTankCapacity(&ctx->def->fluidTanks[0]);
+  uint32_t capacity = tank->capacity > 0
+                          ? tank->capacity
+                          : MachineTankCapacity(&ctx->def->fluidTanks[0]);
   if ((tank->id != FLUID_NONE && tank->id != node.fluid) ||
       tank->amount >= capacity)
     return;

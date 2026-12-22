@@ -31,5 +31,5 @@ typedef void (*ColorfulColorFn)(const ColorfulColor *color, void *user);
 void Colorful_ForEachColorDo(ColorfulColorFn fn, void *user);
 void Colorful_ForEachColorAt(const char *file, int line, VoltageTier tier,
                              const char *tmpl);
-#define Colorful_ForEachColor(tier, tmpl)                                       \
+#define Colorful_ForEachColor(tier, tmpl)                                      \
   Colorful_ForEachColorAt(__FILE__, __LINE__, (tier), (tmpl))

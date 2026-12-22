@@ -53,21 +53,22 @@ void Gui_FlushTooltips(void) {
     float y = queuedTooltip.rect.y + 4.0f +
               (i == 0 ? 0.0f : 18.0f + (float)(i - 1) * 18.0f);
     Ui_DrawTextMarkup(queuedTooltip.lines[i],
-                      (Vector2){queuedTooltip.rect.x + 4.0f, y},
-                      Ui_Scale(20), queuedTooltip.colors[i]);
+                      (Vector2){queuedTooltip.rect.x + 4.0f, y}, Ui_Scale(20),
+                      queuedTooltip.colors[i]);
   }
   queuedTooltip.active = false;
 }
 
 static Model BuildConnectableModel(uint16_t bid) {
   enum { MAX_VERTS = 512 };
+
   Mesh mesh = {0};
   mesh.vertices = malloc(MAX_VERTS * 3 * sizeof(float));
   mesh.normals = malloc(MAX_VERTS * 3 * sizeof(float));
   mesh.texcoords = malloc(MAX_VERTS * 2 * sizeof(float));
   unsigned char *colors = malloc(MAX_VERTS * 4);
-  if (mesh.vertices == NULL || mesh.normals == NULL ||
-      mesh.texcoords == NULL || colors == NULL) {
+  if (mesh.vertices == NULL || mesh.normals == NULL || mesh.texcoords == NULL ||
+      colors == NULL) {
     free(mesh.vertices);
     free(mesh.normals);
     free(mesh.texcoords);
@@ -529,8 +530,7 @@ static bool SearchTokensMatch(const char *hay, const char *needle) {
     for (const char *h = hay; *h != '\0' && !found; h++) {
       size_t i = 0;
       while (i < len && h[i] != '\0' &&
-             tolower((unsigned char)h[i]) ==
-                 tolower((unsigned char)start[i]))
+             tolower((unsigned char)h[i]) == tolower((unsigned char)start[i]))
         i++;
       found = i == len;
     }
@@ -559,16 +559,16 @@ int Search_MatchRank(const char *hay, const char *needle) {
   size_t h = strlen(hay);
   if (h == n) {
     size_t i = 0;
-    while (i < n && tolower((unsigned char)hay[i]) ==
-                        tolower((unsigned char)needle[i]))
+    while (i < n &&
+           tolower((unsigned char)hay[i]) == tolower((unsigned char)needle[i]))
       i++;
     if (i == n)
       return 0;
   }
   if (h > n) {
     size_t i = 0;
-    while (i < n && tolower((unsigned char)hay[i]) ==
-                        tolower((unsigned char)needle[i]))
+    while (i < n &&
+           tolower((unsigned char)hay[i]) == tolower((unsigned char)needle[i]))
       i++;
     if (i == n)
       return 1;
@@ -615,9 +615,8 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   Rectangle panel = {(float)screen->panelX, (float)screen->panelY,
                      (float)screen->panelW, (float)screen->panelH};
-  bool rightItemList =
-      (screen->screenKind == GUI_SCREEN_KIND_ITEMS ||
-       screen->screenKind == GUI_SCREEN_KIND_BOOKMARKS);
+  bool rightItemList = (screen->screenKind == GUI_SCREEN_KIND_ITEMS ||
+                        screen->screenKind == GUI_SCREEN_KIND_BOOKMARKS);
   if (!rightItemList)
     Ui_DrawPanelTex(Ui_TexMainPanel(), panel, WHITE);
   Vector2 mouse = GetMousePosition();
@@ -642,8 +641,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.height);
     }
     Texture2D slotTex = Ui_TexSlot();
-    Color tint =
-        (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
+    Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
     if (slotTex.id != 0) {
       Ui_DrawPanelTex(slotTex, view, tint);
     } else {
@@ -777,9 +775,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     int ty = (int)mouse.y - 16;
     const char *tooltipLines[2] = {name, amtBuf};
     const Color tooltipColors[2] = {WHITE, LIGHTGRAY};
-    Gui_QueueTooltip((Rectangle){(float)tx, (float)ty, (float)boxW,
-                                 (float)boxH},
-                     tooltipLines, tooltipColors, 2);
+    Gui_QueueTooltip(
+        (Rectangle){(float)tx, (float)ty, (float)boxW, (float)boxH},
+        tooltipLines, tooltipColors, 2);
   } else if (hotSlot != NULL && hotStack.count > 0 && hotStack.id != 0) {
     const char *name = "?";
     const char *lines[5];
@@ -875,9 +873,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       tooltipLines[tooltipCount] = extraLines[i];
       tooltipColors[tooltipCount++] = LIGHTGRAY;
     }
-    Gui_QueueTooltip((Rectangle){(float)bx, (float)by, (float)boxW,
-                                 (float)boxH},
-                     tooltipLines, tooltipColors, tooltipCount);
+    Gui_QueueTooltip(
+        (Rectangle){(float)bx, (float)by, (float)boxW, (float)boxH},
+        tooltipLines, tooltipColors, tooltipCount);
   }
 
   if (screen->showSearch) {

@@ -245,8 +245,7 @@ static void ParseTasks(char *list, Quest *q) {
     if (q->taskCount >= QUEST_MAX_TASKS)
       break;
     if (strcmp(tok, "check") == 0 || strcmp(tok, "checkbox") == 0) {
-      q->tasks[q->taskCount++] =
-          (QuestTask){QUEST_TASK_CHECKBOX, ITEM_NONE, 1};
+      q->tasks[q->taskCount++] = (QuestTask){QUEST_TASK_CHECKBOX, ITEM_NONE, 1};
       continue;
     }
     char *p = tok;
@@ -460,8 +459,7 @@ bool Quests_IsUnlocked(const struct World *world, int index) {
   return true;
 }
 
-static struct QuestProgress *ProgressFind(struct World *world,
-                                          const char *id) {
+static struct QuestProgress *ProgressFind(struct World *world, const char *id) {
   if (world == NULL || id == NULL)
     return NULL;
   for (int i = 0; i < world->questProgressCount; i++)
@@ -722,8 +720,8 @@ bool Quests_SaveRead(struct World *world, const unsigned char *data,
     return false;
   SaveCursor c = SaveCursor_Init(data, len);
   uint32_t version = 0, count = 0;
-  if (!SaveCursor_U32(&c, &version) ||
-      (version != 1 && version != 2) || !SaveCursor_U32(&c, &count))
+  if (!SaveCursor_U32(&c, &version) || (version != 1 && version != 2) ||
+      !SaveCursor_U32(&c, &count))
     return false;
   world->questProgressCount = 0;
   for (uint32_t i = 0; i < count; i++) {
@@ -765,10 +763,9 @@ static bool QuestKeybind(GameState *game, void *user) {
 
 void Quests_Init(void) {
   World_RegisterSaveSection("quests", Quests_SaveWrite, Quests_SaveRead, NULL);
-  InputAction action =
-      Input_RegisterAction("world.quests", "Quest Book", "World",
-                           INPUT_CTX_WORLD | INPUT_CTX_INVENTORY,
-                           Input_KeyFromName("`"), 0);
+  InputAction action = Input_RegisterAction(
+      "world.quests", "Quest Book", "World",
+      INPUT_CTX_WORLD | INPUT_CTX_INVENTORY, Input_KeyFromName("`"), 0);
   if (action != INPUT_ACTION_INVALID)
     Input_RegisterKeybind(action, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                           QuestKeybind, NULL);

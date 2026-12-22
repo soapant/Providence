@@ -35,10 +35,9 @@ static void MinerTick(MachineContext *ctx) {
   VoltageTier tier = Machine_EffectiveTier(ctx);
   if (!Machine_TickPowered(ctx, 200, MACHINE_POWER_EU))
     return;
-  Machine_ProduceItem(
-      ctx, 0, out,
-      Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,
-                              MACHINE_PROV_OUTPUT));
+  Machine_ProduceItem(ctx, 0, out,
+                      Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,
+                                              MACHINE_PROV_OUTPUT));
 }
 
 static void MinerDraw(GuiScreen *screen, const MachineDef *m) {
@@ -72,7 +71,7 @@ static bool MinerInfo(GameState *game, ItemId item, FluidId fluid, int mode,
   Item *it = Item_Get(item);
   snprintf(out->title, sizeof(out->title), "%s",
            it != NULL && it->displayName != NULL ? it->displayName
-                                                : "Miner output");
+                                                 : "Miner output");
   snprintf(out->header, sizeof(out->header), "Miner");
   out->iconItem = Item_FromName("ULV Miner");
   RecipeInfo_Line(out, "Mined from: %s", source);

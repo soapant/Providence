@@ -74,16 +74,16 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
   Vector2 mouse = GetMousePosition();
   bool hover = enabled && CheckCollisionPointRec(mouse, r);
   Color bg = !enabled ? (Color){40, 40, 50, 255}
-                     : hover ? (Color){95, 95, 140, 255}
-                             : (Color){60, 60, 92, 255};
+             : hover  ? (Color){95, 95, 140, 255}
+                      : (Color){60, 60, 92, 255};
   DrawRectangleRec(r, bg);
   DrawRectangleLinesEx(r, 1, enabled ? WHITE : GRAY);
   float fs = Ui_Scale(20);
   Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
-  DrawTextEx(Ui_Font(), label,
-             (Vector2){r.x + (r.width - ts.x) * 0.5f,
-                       r.y + (r.height - ts.y) * 0.5f},
-             fs, 0, enabled ? WHITE : GRAY);
+  DrawTextEx(
+      Ui_Font(), label,
+      (Vector2){r.x + (r.width - ts.x) * 0.5f, r.y + (r.height - ts.y) * 0.5f},
+      fs, 0, enabled ? WHITE : GRAY);
   return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
@@ -95,9 +95,9 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
     Rectangle cb = {x, y, box, box};
     bool hot = !done && CheckCollisionPointRec(GetMousePosition(), cb);
     Color green = {110, 220, 110, 255};
-    DrawRectangleRec(cb, done ? green
-                              : hot ? (Color){80, 80, 120, 255}
-                                    : (Color){38, 38, 54, 255});
+    DrawRectangleRec(cb, done  ? green
+                         : hot ? (Color){80, 80, 120, 255}
+                               : (Color){38, 38, 54, 255});
     DrawRectangleLinesEx(cb, 2, done ? green : WHITE);
     if (done) {
       DrawLineEx((Vector2){cb.x + box * 0.2f, cb.y + box * 0.55f},
@@ -108,8 +108,8 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
                  WHITE);
     }
     DrawTextEx(Ui_Font(), "Checkbox",
-               (Vector2){x + box + Ui_Scale(10), y + Ui_Scale(4)},
-               Ui_Scale(24), 0, done ? green : WHITE);
+               (Vector2){x + box + Ui_Scale(10), y + Ui_Scale(4)}, Ui_Scale(24),
+               0, done ? green : WHITE);
     if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       Quests_SetTaskChecked(game, questIndex, taskIndex, true);
       Quests_Evaluate(game);
@@ -129,9 +129,9 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
   DrawTextEx(Ui_Font(), text, (Vector2){x + Ui_Scale(42), y + Ui_Scale(6)},
              Ui_Scale(24), 0, col);
   if (task->type == QUEST_TASK_CONSUME)
-    DrawTextEx(Ui_Font(), "(submit)", (Vector2){x + w - Ui_Scale(90),
-                                               y + Ui_Scale(6)},
-               Ui_Scale(20), 0, (Color){200, 180, 90, 255});
+    DrawTextEx(Ui_Font(), "(submit)",
+               (Vector2){x + w - Ui_Scale(90), y + Ui_Scale(6)}, Ui_Scale(20),
+               0, (Color){200, 180, 90, 255});
 }
 
 static void QuestScreenDraw(GuiScreen *scr, void *user) {
@@ -149,8 +149,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   int detailX = scr->panelX + scr->panelW - 12 - detailW;
   int canvasX = x0 + 14;
   int canvasW = detailX - 10 - canvasX;
-  Rectangle canvas = {(float)canvasX, (float)y0, (float)canvasW,
-                      (float)bodyH};
+  Rectangle canvas = {(float)canvasX, (float)y0, (float)canvasW, (float)bodyH};
   Vector2 mouse = GetMousePosition();
   bool showChapters = mouse.x < (float)(x0 + tabW + 6);
   bool clicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
@@ -205,9 +204,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   }
 
   enum { QUEST_GRAPH_MAX = 256 };
+
   QuestGraphNode nodes[QUEST_GRAPH_MAX];
-  int nodeCount =
-      Quests_LayoutChapter(selectedChapter, nodes, QUEST_GRAPH_MAX);
+  int nodeCount = Quests_LayoutChapter(selectedChapter, nodes, QUEST_GRAPH_MAX);
   int shownNodes = 0;
   for (int i = 0; i < nodeCount; i++)
     if (Quests_IsUnlocked(&game->world, nodes[i].quest))
@@ -333,8 +332,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
                           nodeRects[i].width - 8, false);
     }
     DrawRectangleLinesEx(nodeRects[i],
-                         nodes[i].quest == selectedQuest ? 3.0f : 2.0f,
-                         border);
+                         nodes[i].quest == selectedQuest ? 3.0f : 2.0f, border);
   }
   EndScissorMode();
   if (hovered >= 0) {
@@ -362,8 +360,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
                Ui_Scale(18), 0, WHITE);
   }
   if (showChapters) {
-    Rectangle panel = {(float)(x0 + 10), (float)y0, (float)tabW,
-                       (float)bodyH};
+    Rectangle panel = {(float)(x0 + 10), (float)y0, (float)tabW, (float)bodyH};
     DrawRectangleRec(panel, (Color){22, 22, 32, 245});
     DrawRectangleLinesEx(panel, 1, (Color){90, 90, 110, 255});
     int ty = y0 + 8;
@@ -372,9 +369,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 32.0f};
       bool sel = visibleChapters[i] == selectedChapter;
       bool hover = CheckCollisionPointRec(mouse, r);
-      DrawRectangleRec(r, sel ? (Color){80, 80, 120, 255}
-                              : hover ? (Color){55, 55, 80, 255}
-                                      : (Color){38, 38, 54, 255});
+      DrawRectangleRec(r, sel     ? (Color){80, 80, 120, 255}
+                          : hover ? (Color){55, 55, 80, 255}
+                                  : (Color){38, 38, 54, 255});
       DrawRectangleLinesEx(r, 1, sel ? YELLOW : (Color){90, 90, 110, 255});
       if (c->icon != ITEM_NONE) {
         ItemStack st = {c->icon, 1, {0, 0}};
@@ -405,8 +402,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   DrawTextEx(Ui_Font(), "Tasks", (Vector2){dx, dy}, bodyFs, 0, YELLOW);
   dy += Ui_Scale(34);
   for (int t = 0; t < q->taskCount; t++) {
-    DrawTaskRow(game, selectedQuest, t, &q->tasks[t], dx, dy,
-                (float)detailW);
+    DrawTaskRow(game, selectedQuest, t, &q->tasks[t], dx, dy, (float)detailW);
     dy += Ui_Scale(44);
   }
   if (q->taskCount == 0)
@@ -432,8 +428,8 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
         snprintf(text, sizeof(text), "%llu %s",
                  (unsigned long long)rw->optionCounts[o],
                  it != NULL ? it->name : "?");
-        DrawTextEx(Ui_Font(), text, (Vector2){opt.x + 34, opt.y + 4}, bodyFs,
-                   0, WHITE);
+        DrawTextEx(Ui_Font(), text, (Vector2){opt.x + 34, opt.y + 4}, bodyFs, 0,
+                   WHITE);
         if (CheckCollisionPointRec(GetMousePosition(), opt) &&
             IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
           selectedChoice = o;
@@ -447,8 +443,8 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       snprintf(text, sizeof(text), "%llu %s",
                (unsigned long long)rw->optionCounts[0],
                it != NULL ? it->name : "?");
-      DrawTextEx(Ui_Font(), text, (Vector2){dx + Ui_Scale(38), dy + 2},
-                 bodyFs, 0, WHITE);
+      DrawTextEx(Ui_Font(), text, (Vector2){dx + Ui_Scale(38), dy + 2}, bodyFs,
+                 0, WHITE);
       dy += Ui_Scale(40);
     }
   }

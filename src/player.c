@@ -39,8 +39,8 @@ static CollisionBox Player_CollideBox(World *world, float minX, float minY,
         int boxCount = 0;
         if (y < WORLD_HEIGHT_BASE) {
           boxes[0].min = (Vector3){(float)x, (float)y, (float)z};
-          boxes[0].max = (Vector3){(float)x + 1.0f, (float)y + 1.0f,
-                                  (float)z + 1.0f};
+          boxes[0].max =
+              (Vector3){(float)x + 1.0f, (float)y + 1.0f, (float)z + 1.0f};
           boxCount = 1;
         } else {
           boxCount = World_BlockBoxes(world, x, y, z, boxes, 7);
@@ -50,8 +50,8 @@ static CollisionBox Player_CollideBox(World *world, float minX, float minY,
                 bminZ = boxes[bi].min.z;
           float bmaxX = boxes[bi].max.x, bmaxY = boxes[bi].max.y,
                 bmaxZ = boxes[bi].max.z;
-          if (maxX <= bminX || minX >= bmaxX || maxY <= bminY || minY >= bmaxY ||
-              maxZ <= bminZ || minZ >= bmaxZ)
+          if (maxX <= bminX || minX >= bmaxX || maxY <= bminY ||
+              minY >= bmaxY || maxZ <= bminZ || minZ >= bmaxZ)
             continue;
           out.hit = true;
           if (bminX < out.minX)
@@ -248,11 +248,10 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
   feet.y += vel.y * dt;
   bool onGround = false;
   {
-    CollisionBox cb =
-        Player_CollideBox(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                          feet.z - PLAYER_HALF_WIDTH,
-                          feet.x + PLAYER_HALF_WIDTH, feet.y + height,
-                          feet.z + PLAYER_HALF_WIDTH);
+    CollisionBox cb = Player_CollideBox(
+        world, feet.x - PLAYER_HALF_WIDTH, feet.y, feet.z - PLAYER_HALF_WIDTH,
+        feet.x + PLAYER_HALF_WIDTH, feet.y + height,
+        feet.z + PLAYER_HALF_WIDTH);
     if (cb.hit) {
       if (vel.y <= 0.0f) {
         feet.y = cb.maxY + COLLISION_EPS;
@@ -266,11 +265,10 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
 
   feet.x += vel.x * dt;
   {
-    CollisionBox cb =
-        Player_CollideBox(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                          feet.z - PLAYER_HALF_WIDTH,
-                          feet.x + PLAYER_HALF_WIDTH, feet.y + height,
-                          feet.z + PLAYER_HALF_WIDTH);
+    CollisionBox cb = Player_CollideBox(
+        world, feet.x - PLAYER_HALF_WIDTH, feet.y, feet.z - PLAYER_HALF_WIDTH,
+        feet.x + PLAYER_HALF_WIDTH, feet.y + height,
+        feet.z + PLAYER_HALF_WIDTH);
     if (cb.hit) {
       if (vel.x >= 0.0f) {
         feet.x = cb.minX - PLAYER_HALF_WIDTH - COLLISION_EPS;
@@ -283,11 +281,10 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
 
   feet.z += vel.z * dt;
   {
-    CollisionBox cb =
-        Player_CollideBox(world, feet.x - PLAYER_HALF_WIDTH, feet.y,
-                          feet.z - PLAYER_HALF_WIDTH,
-                          feet.x + PLAYER_HALF_WIDTH, feet.y + height,
-                          feet.z + PLAYER_HALF_WIDTH);
+    CollisionBox cb = Player_CollideBox(
+        world, feet.x - PLAYER_HALF_WIDTH, feet.y, feet.z - PLAYER_HALF_WIDTH,
+        feet.x + PLAYER_HALF_WIDTH, feet.y + height,
+        feet.z + PLAYER_HALF_WIDTH);
     if (cb.hit) {
       if (vel.z >= 0.0f) {
         feet.z = cb.minZ - PLAYER_HALF_WIDTH - COLLISION_EPS;

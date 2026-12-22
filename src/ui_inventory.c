@@ -104,7 +104,8 @@ void UiInventory_Update(GameState *game) {
     }
   }
   if (sl != NULL && !game->guiSearchActive &&
-      (Input_ActionPressed(INPUT_PULL_CHAIN) || Input_ActionPressed(INPUT_PUSH_ITEM))) {
+      (Input_ActionPressed(INPUT_PULL_CHAIN) ||
+       Input_ActionPressed(INPUT_PUSH_ITEM))) {
     FluidId targetFluid = FLUID_NONE;
     if (sl->flags & (GUI_SLOT_FLAG_FLUID_LIST | GUI_SLOT_FLAG_FLUID_TANK)) {
       FluidStack tfs = {0};
@@ -120,32 +121,32 @@ void UiInventory_Update(GameState *game) {
       if (Input_ActionPressed(INPUT_PULL_CHAIN))
         PullFluidCellsFromNearby(game, targetFluid);
     } else {
-    ItemStack hov = Gui_GetSlotStack(sl);
-    if (hov.id != ITEM_NONE && hov.count > 0) {
-      bool ctrlK = Input_ModDown(INPUT_MOD_CTRL);
-      bool altK = Input_ModDown(INPUT_MOD_ALT);
-      bool shiftK = Input_ModDown(INPUT_MOD_SHIFT);
-      bool pKey = Input_ActionPressed(INPUT_PUSH_ITEM);
-      bool bookmark =
-          (sl->flags & GUI_SLOT_FLAG_BOOKMARK) && sl->listEntry >= 0;
-      uint32_t amount = 1;
-      if (bookmark) {
-        ItemBookmarkEntry *bm = &game->world.itemBookmarks[sl->listEntry];
-        if (bm->count > 0)
-          amount = bm->count;
-      }
-      if (pKey) {
-        if (ctrlK && shiftK && bookmark) {
-          PullChainFromNearby(game, hov.id, amount);
-          ChainCraft(game, hov.id, amount);
+      ItemStack hov = Gui_GetSlotStack(sl);
+      if (hov.id != ITEM_NONE && hov.count > 0) {
+        bool ctrlK = Input_ModDown(INPUT_MOD_CTRL);
+        bool altK = Input_ModDown(INPUT_MOD_ALT);
+        bool shiftK = Input_ModDown(INPUT_MOD_SHIFT);
+        bool pKey = Input_ActionPressed(INPUT_PUSH_ITEM);
+        bool bookmark =
+            (sl->flags & GUI_SLOT_FLAG_BOOKMARK) && sl->listEntry >= 0;
+        uint32_t amount = 1;
+        if (bookmark) {
+          ItemBookmarkEntry *bm = &game->world.itemBookmarks[sl->listEntry];
+          if (bm->count > 0)
+            amount = bm->count;
         }
-      } else if (ctrlK && altK)
-        ChainCraft(game, hov.id, amount);
-      else if (ctrlK && shiftK)
-        PullChainFromNearby(game, hov.id, amount);
-      else
-        PullItemFromNearby(game, hov.id);
-    }
+        if (pKey) {
+          if (ctrlK && shiftK && bookmark) {
+            PullChainFromNearby(game, hov.id, amount);
+            ChainCraft(game, hov.id, amount);
+          }
+        } else if (ctrlK && altK)
+          ChainCraft(game, hov.id, amount);
+        else if (ctrlK && shiftK)
+          PullChainFromNearby(game, hov.id, amount);
+        else
+          PullItemFromNearby(game, hov.id);
+      }
     }
   }
 
@@ -219,8 +220,8 @@ void UiInventory_Update(GameState *game) {
         bm->count = (uint32_t)v;
       }
     } else if (ctrlK && wheel != 0.0f && game->cursorStack.count > 0) {
-      ItemId next = Colorful_CycleVariant(game->cursorStack.id,
-                                         wheel > 0.0f ? 1 : -1);
+      ItemId next =
+          Colorful_CycleVariant(game->cursorStack.id, wheel > 0.0f ? 1 : -1);
       if (next != ITEM_NONE) {
         uint64_t maxs = (uint64_t)ItemStack_Max(next);
         game->cursorStack.id = next;
@@ -768,9 +769,9 @@ void UiInventory_Draw(GameState *game) {
         float ty = itemPullBtnRect.y - fs - 8.0f;
         const char *lines[1] = {tip};
         const Color colors[1] = {WHITE};
-        Gui_QueueTooltip((Rectangle){tx - 4.0f, ty - 4.0f, tw + 8.0f,
-                                     fs + 8.0f},
-                         lines, colors, 1);
+        Gui_QueueTooltip(
+            (Rectangle){tx - 4.0f, ty - 4.0f, tw + 8.0f, fs + 8.0f}, lines,
+            colors, 1);
       }
     }
     int visible = ITEM_LIST_COLS * ITEM_LIST_ROWS;
@@ -849,8 +850,12 @@ void UiInventory_Draw(GameState *game) {
       if (anchor.width <= 0.0f)
         anchor = (Rectangle){(float)(l.contentX + 12), (float)l.contentY,
                              (float)l.slotSize, (float)l.slotSize};
-      MachineContext mctx = {&game->world, game->guiBlockX, game->guiBlockY,
-                             game->guiBlockZ, mst, pm};
+      MachineContext mctx = {&game->world,
+                             game->guiBlockX,
+                             game->guiBlockY,
+                             game->guiBlockZ,
+                             mst,
+                             pm};
       MachineOutputRate rates[8];
       int rn = Machine_GetOutputRates(&mctx, rates, 8);
       float fs = Ui_Scale(26);
@@ -877,14 +882,13 @@ void UiInventory_Draw(GameState *game) {
           snprintf(per, sizeof(per), "%.1f", ps);
         else
           snprintf(per, sizeof(per), "%.2f", ps);
-        const char *line =
-            rates[i].chance >= 100
-                ? TextFormat("%s (%s/s)", nm, per)
-                : TextFormat("%s (%s/s) %u%%", nm, per,
-                             (unsigned)rates[i].chance);
+        const char *line = rates[i].chance >= 100
+                               ? TextFormat("%s (%s/s)", nm, per)
+                               : TextFormat("%s (%s/s) %u%%", nm, per,
+                                            (unsigned)rates[i].chance);
         float tw = MeasureTextEx(Ui_Font(), line, fs, 0).x;
-        DrawTextEx(Ui_Font(), line,
-                   (Vector2){(float)l.panelX - 8.0f - tw, yy}, fs, 0, WHITE);
+        DrawTextEx(Ui_Font(), line, (Vector2){(float)l.panelX - 8.0f - tw, yy},
+                   fs, 0, WHITE);
         yy += lh;
       }
     }

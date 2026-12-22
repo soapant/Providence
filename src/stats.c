@@ -328,7 +328,8 @@ uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
     if (buckets > STATS_COARSE_BUCKETS)
       buckets = STATS_COARSE_BUCKETS;
     for (int i = 0; i < buckets; i++) {
-      int b = (gCoarseHead - i + STATS_COARSE_BUCKETS * 2) % STATS_COARSE_BUCKETS;
+      int b =
+          (gCoarseHead - i + STATS_COARSE_BUCKETS * 2) % STATS_COARSE_BUCKETS;
       sum += consumed ? s->coarseConsumed[b] : s->coarseProduced[b];
     }
   }

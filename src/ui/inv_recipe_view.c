@@ -120,8 +120,7 @@ static bool RecipeView_Open(GameState *game, ItemId id, int mode) {
   }
   bool leadingInfo = RecipeInfo_HasLeadingInfo(game, id, FLUID_NONE, mode);
   game->recipeView.open = true;
-  game->recipeView.index =
-      leadingInfo || count <= 0 ? 0 : infoCount + pick;
+  game->recipeView.index = leadingInfo || count <= 0 ? 0 : infoCount + pick;
   RecipeView_HistoryPush(game);
   return true;
 }
@@ -142,11 +141,9 @@ static bool RecipeView_OpenFluid(GameState *game, FluidId id, int mode) {
     game->recipeView = prev;
     return false;
   }
-  bool leadingInfo =
-      RecipeInfo_HasLeadingInfo(game, ITEM_NONE, id, mode);
+  bool leadingInfo = RecipeInfo_HasLeadingInfo(game, ITEM_NONE, id, mode);
   game->recipeView.open = true;
-  game->recipeView.index =
-      leadingInfo || count <= 0 ? 0 : infoCount + pick;
+  game->recipeView.index = leadingInfo || count <= 0 ? 0 : infoCount + pick;
   RecipeView_HistoryPush(game);
   return true;
 }

@@ -124,8 +124,7 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
     goto done;
   }
   if (leftPressed && (sl->flags & GUI_SLOT_FLAG_FLUID_TANK) &&
-      sl->world != NULL &&
-      (fs.id == FLUID_NONE || fs.id == held->fluid.id) &&
+      sl->world != NULL && (fs.id == FLUID_NONE || fs.id == held->fluid.id) &&
       held->fluid.id != FLUID_NONE && held->fluid.amount > 0) {
     FluidCapability fc = {0};
     if (World_GetFluidCapability(sl->world, sl->wx, sl->wy, sl->wz, &fc)) {
@@ -154,13 +153,12 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
         } else {
           uint64_t leftFull = cells - fullMoved - 1;
           if (leftFull > 0) {
-            ItemStack full = {held->id, (U128)leftFull,
-                              {held->fluid.id, perCell}};
+            ItemStack full = {
+                held->id, (U128)leftFull, {held->fluid.id, perCell}};
             Inv_Add(game->mainInv, INV_SLOTS, full);
             if (full.count > 0) {
-              uint64_t remainTotal =
-                  (uint64_t)(perCell - partialMoved) +
-                  U128_ToU64(full.count) * (uint64_t)perCell;
+              uint64_t remainTotal = (uint64_t)(perCell - partialMoved) +
+                                     U128_ToU64(full.count) * (uint64_t)perCell;
               uint64_t remainCells = 1 + U128_ToU64(full.count);
               held->count = (U128)remainCells;
               held->fluid.amount = (uint32_t)(remainTotal / remainCells);

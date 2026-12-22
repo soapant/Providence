@@ -96,8 +96,7 @@ bool ItemCap_Get(const ItemCapability *cap, int slot, ItemStack *out);
 bool ItemCap_Set(const ItemCapability *cap, int slot, ItemStack stack);
 U128 ItemCap_TransferOnSide(const ItemCapability *src, int srcSlot,
                             const ItemCapability *dst, int dstSlot,
-                            U128 maxAmount, BlockDir srcSide,
-                            BlockDir dstSide);
+                            U128 maxAmount, BlockDir srcSide, BlockDir dstSide);
 
 int EnergyCap_StorageCount(const EnergyCapability *cap);
 bool EnergyCap_Ensure(const EnergyCapability *cap, int count);

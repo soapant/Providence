@@ -78,8 +78,8 @@ static int HologramPlaceFromInventory(GameState *game) {
     if (d > maxDist)
       maxDist = d;
   }
-  Vector3 fwd = Vector3Subtract(game->player.camera.target,
-                                game->player.camera.position);
+  Vector3 fwd =
+      Vector3Subtract(game->player.camera.target, game->player.camera.position);
   fwd.y = 0.0f;
   int facing = (int)BlockFacing_FromForward(fwd);
   int placed = 0;
@@ -92,8 +92,8 @@ static int HologramPlaceFromInventory(GameState *game) {
         continue;
       int px, py, pz;
       Multiblock_CellPos(&game->world, hologram.x, hologram.y, hologram.z,
-                         pattern, cell, hologram.facing, hologram.rot, &px,
-                         &py, &pz);
+                         pattern, cell, hologram.facing, hologram.rot, &px, &py,
+                         &pz);
       if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
         continue;
       if (World_GetBlock(&game->world, px, py, pz) != BLOCK_AIR)

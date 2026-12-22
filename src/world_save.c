@@ -90,8 +90,8 @@ static void World_FreeSaveRefs(World *world) {
 
 static uint32_t gSaveLoadVersion = SAVE_VERSION;
 
-static bool SaveWriteSettings(World *world, uint32_t *len,
-                              unsigned char **data, void *ud) {
+static bool SaveWriteSettings(World *world, uint32_t *len, unsigned char **data,
+                              void *ud) {
   (void)ud;
   SaveBuf b;
   SaveBuf_Init(&b);
@@ -144,8 +144,8 @@ static bool SaveReadSettings(World *world, const unsigned char *data,
   for (uint32_t i = 0; i < count && c.ok; i++) {
     char id[64];
     int32_t primary = 0, secondary = 0;
-    if (!SaveCursor_Str(&c, id, sizeof(id)) ||
-        !SaveCursor_I32(&c, &primary) || !SaveCursor_I32(&c, &secondary))
+    if (!SaveCursor_Str(&c, id, sizeof(id)) || !SaveCursor_I32(&c, &primary) ||
+        !SaveCursor_I32(&c, &secondary))
       break;
     int action = Input_ActionFromId(id);
     if (action >= 0)
@@ -864,8 +864,8 @@ void World_ApplyPendingBlockStates(World *world) {
   PendingApplyLeave(world);
 }
 
-static bool SaveWritePlaytime(World *world, uint32_t *len,
-                              unsigned char **data, void *ud) {
+static bool SaveWritePlaytime(World *world, uint32_t *len, unsigned char **data,
+                              void *ud) {
   (void)ud;
   *len = 0;
   *data = NULL;

@@ -121,8 +121,7 @@ REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
                                          [1] = {.role = MACHINE_SLOT_OUTPUT,
                                                 .takeOnly = true}),
                   .tickFn = FakeBusTick, .multiblock = &fakeBusSet,
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.input = true}}),
+                  .energyStorageCount = 1, .energyStorages = {{.input = true}}),
                  (.name = "Fake Bus Controller",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
                                        "assets/block/furnace_side.png",
@@ -475,9 +474,10 @@ int main(void) {
   WORLD_LOCK(&w);
   dstate = World_FindDetachedStateLocked(&w, -20, -20, 10, &detachedId);
   assert(dstate != NULL && detachedId == fakeCtrl);
-  bool processedDetached = BlockState_Slot(dstate, 1)->id == Item_FromName("Stick") &&
-                           BlockState_Slot(dstate, 1)->count == 1 &&
-                           BlockState_Slot(dstate, 0)->count == 0;
+  bool processedDetached =
+      BlockState_Slot(dstate, 1)->id == Item_FromName("Stick") &&
+      BlockState_Slot(dstate, 1)->count == 1 &&
+      BlockState_Slot(dstate, 0)->count == 0;
   WORLD_UNLOCK(&w);
   assert(processedDetached);
   for (int i = 0; i < 600 && World_GetBlockState(&w, -20, -20, 10) == NULL;
@@ -643,8 +643,8 @@ int main(void) {
     assert(Multiblock_PumpBuses(&w, 34, -20, 20, &twoSet, tierState));
     assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_MV);
     U128 amt = 0, cap = 0, mr = 0, me = 0;
-    assert(World_BlockStateGetEnergyEx(&w, 34, -20, 20, 0, &amt, &cap, &mr,
-                                       &me));
+    assert(
+        World_BlockStateGetEnergyEx(&w, 34, -20, 20, 0, &amt, &cap, &mr, &me));
     assert(mr == (U128)VoltageTier_EuPerTick(VOLT_MV));
     assert(cap >= (U128)VoltageTier_EuPerTick(VOLT_MV) * 32);
 

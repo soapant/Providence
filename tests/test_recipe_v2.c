@@ -144,7 +144,8 @@ int main(void) {
   assert(st.fluids[1].amount == 900);
   assert(st.fluids[2].amount == 0);
 
-  st.fluids[1] = (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
+  st.fluids[1] =
+      (BlockFluidTank){.id = FLUID_NONE, .amount = 0, .capacity = 1000};
   for (int i = 0; i < 5; i++)
     assert(Machine_ProcessRecipe(&ctx, -1, NULL, 100));
   assert(st.fluids[1].id == lava && st.fluids[1].amount == 250);

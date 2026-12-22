@@ -46,10 +46,12 @@ int main(void) {
     Stats_PostTick(NULL, 0, NULL);
   assert(Stats_SeriesPace(STATS_KIND_ITEM, cidx, STATS_WINDOW_1M, false) ==
          30.0);
-  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_1H, false) == 5);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_1H, false) ==
+         5);
   for (int t = 0; t < 3600 * TICK_HZ - 100; t++)
     Stats_PostTick(NULL, 0, NULL);
-  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_1H, false) == 0);
+  assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_1H, false) ==
+         0);
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_10H, false) ==
          5);
   assert(Stats_SeriesWindow(STATS_KIND_ITEM, cidx, STATS_WINDOW_24H, false) ==

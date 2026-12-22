@@ -53,7 +53,7 @@ static int RunQuery(const char *kind, const char *name) {
   InitWindow(1, 1, "Providence Query");
   Game_InitData();
   int rc = strcmp(kind, "quest") == 0 ? Quest_QueryPrint(name)
-                                     : Registry_QueryPrint(kind, name);
+                                      : Registry_QueryPrint(kind, name);
   CloseWindow();
   return rc;
 }
@@ -251,9 +251,12 @@ int main(int argc, char **argv) {
       doBakeAtlas = true;
     } else if (strcmp(argv[i], "--cook-registries") == 0) {
       doCookRegistries = true;
-      if (i + 1 < argc) cookOut = argv[++i];
-      if (i + 1 < argc) cookHashOut = argv[++i];
-      if (i + 1 < argc) cookHash = strtoull(argv[++i], NULL, 16);
+      if (i + 1 < argc)
+        cookOut = argv[++i];
+      if (i + 1 < argc)
+        cookHashOut = argv[++i];
+      if (i + 1 < argc)
+        cookHash = strtoull(argv[++i], NULL, 16);
     } else if (strcmp(argv[i], "--dump") == 0) {
       dumpPath = "build/game_dump.json";
       if (i + 1 < argc && argv[i + 1][0] != '-')

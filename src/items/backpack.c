@@ -69,10 +69,9 @@ static bool BackpackUse(Item *item, ItemStack *stack, GameState *game,
 }
 
 static void BackpackInit(void) {
-  InputAction action =
-      Input_RegisterAction("world.backpack", "Backpack", "World",
-                           INPUT_CTX_WORLD | INPUT_CTX_INVENTORY,
-                           Input_KeyFromName("B"), 0);
+  InputAction action = Input_RegisterAction(
+      "world.backpack", "Backpack", "World",
+      INPUT_CTX_WORLD | INPUT_CTX_INVENTORY, Input_KeyFromName("B"), 0);
   if (action != INPUT_ACTION_INVALID)
     Input_RegisterKeybind(action, KEYBIND_CTX_WORLD | KEYBIND_CTX_INVENTORY,
                           BackpackKeybind, NULL);

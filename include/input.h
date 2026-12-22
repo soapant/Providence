@@ -71,7 +71,7 @@ typedef enum InputAction {
 } InputAction;
 
 #define INPUT_MAX_ACTIONS 128
-#define INPUT_ACTION_INVALID ((InputAction)-1)
+#define INPUT_ACTION_INVALID ((InputAction) - 1)
 
 typedef struct InputActionDef {
   const char *id;

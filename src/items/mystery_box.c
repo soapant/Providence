@@ -21,11 +21,12 @@ typedef struct MysteryBoxTable {
   int count;
 } MysteryBoxTable;
 
-#define MYSTERY_BOX_REGISTER_TABLE(tier_, ...)                                \
-  do {                                                                        \
-    static const MysteryEntry entries_##tier_[] = {__VA_ARGS__};              \
-    RegisterTable((tier_), entries_##tier_,                                   \
-                  (int)(sizeof(entries_##tier_) / sizeof(entries_##tier_[0])));\
+#define MYSTERY_BOX_REGISTER_TABLE(tier_, ...)                                 \
+  do {                                                                         \
+    static const MysteryEntry entries_##tier_[] = {__VA_ARGS__};               \
+    RegisterTable(                                                             \
+        (tier_), entries_##tier_,                                              \
+        (int)(sizeof(entries_##tier_) / sizeof(entries_##tier_[0])));          \
   } while (0)
 
 static MysteryBoxTable tables[VOLT_COUNT];
@@ -135,9 +136,8 @@ static bool MysteryBoxUse(Item *item, ItemStack *stack, GameState *game,
              table->entries[picked].item);
     return true;
   }
-  int rewardCount = table->entries[picked].count > 0
-                        ? table->entries[picked].count
-                        : 1;
+  int rewardCount =
+      table->entries[picked].count > 0 ? table->entries[picked].count : 1;
   ItemStack add = {reward, (U128)rewardCount, {0, 0}};
   Inv_Add(game->mainInv, INV_SLOTS, add);
   if (add.count > 0)
@@ -206,8 +206,8 @@ static void MysteryBoxInfoBuild(GuiScreen *scr, GuiLayout *l, GameState *game,
     infoStacks[infoDrawn] = (ItemStack){id, (U128)rewardCount, {0, 0}};
     int col = infoDrawn % cols;
     int row = infoDrawn / cols;
-    Rectangle r = {x0 + (float)col * (slot + gapF),
-                   y0 + (float)row * rowH, slot, slot};
+    Rectangle r = {x0 + (float)col * (slot + gapF), y0 + (float)row * rowH,
+                   slot, slot};
     Gui_AddSlotEx(scr, r, &infoStacks[infoDrawn],
                   GUI_SLOT_FLAG_TAKE_ONLY | GUI_SLOT_FLAG_NO_QUICK |
                       GUI_SLOT_FLAG_INFO,
@@ -227,8 +227,7 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
     const char *empty = "No rewards configured for this tier";
     float ew = MeasureTextEx(Ui_Font(), empty, fs, 0).x;
     DrawTextEx(Ui_Font(), empty,
-               (Vector2){(float)scr->panelX +
-                             ((float)scr->panelW - ew) * 0.5f,
+               (Vector2){(float)scr->panelX + ((float)scr->panelW - ew) * 0.5f,
                          (float)scr->contentY + Ui_Scale(24)},
                fs, 0, LIGHTGRAY);
     return;
@@ -254,7 +253,7 @@ static void MysteryBoxInfoDraw(GuiScreen *scr, GameState *game, void *user) {
     float pw = MeasureTextEx(Ui_Font(), pct, pfs, 0).x;
     Color col = chance >= 20.0   ? (Color){255, 210, 90, 255}
                 : chance >= 10.0 ? WHITE
-                                  : LIGHTGRAY;
+                                 : LIGHTGRAY;
     DrawTextEx(Ui_Font(), pct,
                (Vector2){slot->rect.x + (slot->rect.width - pw) * 0.5f,
                          slot->rect.y + slot->rect.height + 1.0f},
@@ -333,58 +332,48 @@ static bool MysteryBoxInfo(GameState *game, ItemId item, FluidId fluid,
 
 static void MysteryBoxInit(void) {
   MYSTERY_BOX_REGISTER_TABLE(
-      VOLT_ULV,
-      {"Tin Dust", 10, 8}, {"Copper Dust", 10, 8}, {"Iron Dust", 10, 8},
-      {"Lead Dust", 8, 6}, {"Coal Dust", 10, 10}, {"Charcoal Dust", 6, 4},
-      {"Stone Dust", 6, 8}, {"Sand", 4, 8}, {"Clay", 4, 8},
-      {"Kaolin Dust", 4, 4}, {"Silica Dust", 5, 4}, {"Limestone Dust", 4, 4},
-      {"Carbon Dust", 4, 4}, {"Glass", 4, 8}, {"Oak Log", 6, 16},
-      {"Rubber", 5, 3}, {"Resin", 5, 3},
-      {"Gasket", 5, 2}, {"O Ring", 4, 2}, {"Ball Bearing", 3, 1},
-      {"Molding Compound", 4, 2}, {"Ceramic Tube", 3, 1},
-      {"Solder Ingot", 3, 1}, {"Tin Foil", 4, 8}, {"Tin Plate", 4, 4},
-      {"Tin Fine Wire", 4, 8}, {"Copper Fine Wire", 4, 8},
+      VOLT_ULV, {"Tin Dust", 10, 8}, {"Copper Dust", 10, 8},
+      {"Iron Dust", 10, 8}, {"Lead Dust", 8, 6}, {"Coal Dust", 10, 10},
+      {"Charcoal Dust", 6, 4}, {"Stone Dust", 6, 8}, {"Sand", 4, 8},
+      {"Clay", 4, 8}, {"Kaolin Dust", 4, 4}, {"Silica Dust", 5, 4},
+      {"Limestone Dust", 4, 4}, {"Carbon Dust", 4, 4}, {"Glass", 4, 8},
+      {"Oak Log", 6, 16}, {"Rubber", 5, 3}, {"Resin", 5, 3}, {"Gasket", 5, 2},
+      {"O Ring", 4, 2}, {"Ball Bearing", 3, 1}, {"Molding Compound", 4, 2},
+      {"Ceramic Tube", 3, 1}, {"Solder Ingot", 3, 1}, {"Tin Foil", 4, 8},
+      {"Tin Plate", 4, 4}, {"Tin Fine Wire", 4, 8}, {"Copper Fine Wire", 4, 8},
       {"Copper 1x Wire", 4, 8}, {"Tin 1x Wire", 3, 8},
       {"Solder Fine Wire", 3, 8}, {"Iron Fine Wire", 2, 8},
-      {"Carbon Fine Wire", 2, 8}, {"Graphite Dust", 3, 1},
-      {"Iron Ingot", 3, 2}, {"Tin Ingot", 3, 2},
-      {"Copper Ingot", 3, 2}, {"Lead Ingot", 3, 2},
-      {"Steel Plate", 2, 1}, {"Steel Ingot", 2, 1},
-      {"Cast Iron Ingot", 2, 1}, {"Coke Dust", 2, 2},
-      {"Circuit Board", 3, 2}, {"ULV Circuit", 2, 2},
+      {"Carbon Fine Wire", 2, 8}, {"Graphite Dust", 3, 1}, {"Iron Ingot", 3, 2},
+      {"Tin Ingot", 3, 2}, {"Copper Ingot", 3, 2}, {"Lead Ingot", 3, 2},
+      {"Steel Plate", 2, 1}, {"Steel Ingot", 2, 1}, {"Cast Iron Ingot", 2, 1},
+      {"Coke Dust", 2, 2}, {"Circuit Board", 3, 2}, {"ULV Circuit", 2, 2},
       {"ULV Electric Motor", 2, 1}, {"Tin Rotor", 2, 1},
       {"ULV Electric Piston", 2, 1}, {"ULV Conveyor Module", 2, 1},
-      {"ULV Electric Pump", 2, 1}, {"ULV Chip", 1, 1},
-      {"ULV Connector", 1, 1}, {"Tin Winding", 1, 1}, {"Tin Cage", 1, 1},
-      {"SMC Core", 1, 1}, {"Molded Housing", 1, 1},
-      {"Contact Pin", 1, 2}, {"Contact Tip", 1, 2},
+      {"ULV Electric Pump", 2, 1}, {"ULV Chip", 1, 1}, {"ULV Connector", 1, 1},
+      {"Tin Winding", 1, 1}, {"Tin Cage", 1, 1}, {"SMC Core", 1, 1},
+      {"Molded Housing", 1, 1}, {"Contact Pin", 1, 2}, {"Contact Tip", 1, 2},
       {"Tin Probe", 1, 1}, {"Tin Sheath", 1, 1}, {"Tin Spring", 1, 1},
-      {"Steel Shaft", 1, 1}, {"Mechanical Seal", 1, 1},
-      {"Level Sensor", 1, 1}, {"Agitator", 1, 1},
-      {"ULV Breaker", 1, 1}, {"ULV Contactor", 1, 1}, {"ULV Fuse", 1, 1},
-      {"ULV Sensor", 1, 1}, {"ULV Emitter", 1, 1}, {"ULV Robot Arm", 1, 1},
-      {"ULV Voltage Coil", 1, 1}, {"ULV Field Generator", 1, 1},
-      {"ULV Fluid Regulator", 1, 1},
+      {"Steel Shaft", 1, 1}, {"Mechanical Seal", 1, 1}, {"Level Sensor", 1, 1},
+      {"Agitator", 1, 1}, {"ULV Breaker", 1, 1}, {"ULV Contactor", 1, 1},
+      {"ULV Fuse", 1, 1}, {"ULV Sensor", 1, 1}, {"ULV Emitter", 1, 1},
+      {"ULV Robot Arm", 1, 1}, {"ULV Voltage Coil", 1, 1},
+      {"ULV Field Generator", 1, 1}, {"ULV Fluid Regulator", 1, 1},
       {"Burner Miner", 1, 1}, {"Burner Generator", 1, 1},
-      {"ULV Wiremill", 1, 1}, {"ULV Assembler", 1, 1},
-      {"ULV Bender", 1, 1}, {"ULV Alloy Smelter", 1, 1},
-      {"ULV Chemical Reactor", 1, 1}, {"ULV Grinder", 1, 1},
-      {"ULV Extractor", 1, 1}, {"ULV Mixer", 1, 1},
-      {"ULV Kiln", 1, 1}, {"ULV Lathe", 1, 1},
-      {"ULV Winding Machine", 1, 1}, {"ULV Stamping Press", 1, 1},
-      {"ULV Hydraulic Press", 1, 1}, {"ULV Fluid Extractor", 1, 1},
-      {"ULV Electrolyzer", 1, 1}, {"ULV Distillation Column", 1, 1},
-      {"ULV Crusher", 1, 1}, {"ULV Ore Mill", 1, 1},
-      {"ULV Washer", 1, 1}, {"ULV Filter Press", 1, 1},
-      {"ULV Roaster", 1, 1},
-      {"White Wool", 4, 8},
-      {"Alpha", 3, 6}, {"Beta", 3, 6}, {"Gamma", 3, 6},
-      {"Delta", 2, 6}, {"Epsilon", 2, 6}, {"Zeta", 2, 6},
-      {"Eta", 2, 6}, {"Theta", 2, 6},
-      {"Iota", 1, 4}, {"Kappa", 1, 4}, {"Lambda", 1, 4}, {"Mu", 1, 4},
-      {"Nu", 1, 4}, {"Xi", 1, 4}, {"Omicron", 1, 4}, {"Rho", 1, 4},
-      {"Sigma", 1, 4}, {"Tau", 1, 4}, {"Upsilon", 1, 4}, {"Phi", 1, 4},
-      {"Chi", 1, 4}, {"Psi", 1, 4}, {"Omega", 1, 4});
+      {"ULV Wiremill", 1, 1}, {"ULV Assembler", 1, 1}, {"ULV Bender", 1, 1},
+      {"ULV Alloy Smelter", 1, 1}, {"ULV Chemical Reactor", 1, 1},
+      {"ULV Grinder", 1, 1}, {"ULV Extractor", 1, 1}, {"ULV Mixer", 1, 1},
+      {"ULV Kiln", 1, 1}, {"ULV Lathe", 1, 1}, {"ULV Winding Machine", 1, 1},
+      {"ULV Stamping Press", 1, 1}, {"ULV Hydraulic Press", 1, 1},
+      {"ULV Fluid Extractor", 1, 1}, {"ULV Electrolyzer", 1, 1},
+      {"ULV Distillation Column", 1, 1}, {"ULV Crusher", 1, 1},
+      {"ULV Ore Mill", 1, 1}, {"ULV Washer", 1, 1}, {"ULV Filter Press", 1, 1},
+      {"ULV Roaster", 1, 1}, {"White Wool", 4, 8}, {"Alpha", 3, 6},
+      {"Beta", 3, 6}, {"Gamma", 3, 6}, {"Delta", 2, 6}, {"Epsilon", 2, 6},
+      {"Zeta", 2, 6}, {"Eta", 2, 6}, {"Theta", 2, 6}, {"Iota", 1, 4},
+      {"Kappa", 1, 4}, {"Lambda", 1, 4}, {"Mu", 1, 4}, {"Nu", 1, 4},
+      {"Xi", 1, 4}, {"Omicron", 1, 4}, {"Rho", 1, 4}, {"Sigma", 1, 4},
+      {"Tau", 1, 4}, {"Upsilon", 1, 4}, {"Phi", 1, 4}, {"Chi", 1, 4},
+      {"Psi", 1, 4}, {"Omega", 1, 4});
 
   for (VoltageTier t = VOLT_ULV; t <= VOLT_MAX; t++) {
     const char *tierName = VoltageTier_Name(t);

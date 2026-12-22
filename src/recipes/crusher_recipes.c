@@ -27,7 +27,8 @@ RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
   recipe("10 Basalt Dust -> 5 Silica Dust + 2 Iron Oxide Dust + 1 Magnesia "
          "Dust @80% + 1 Calcite Dust @70% | 170s");
 
-  recipe("10 Limestone Dust -> 7 Calcite Dust + 2 Magnesia Dust @60% + 1 Silica Dust @50% | 170s");
+  recipe("10 Limestone Dust -> 7 Calcite Dust + 2 Magnesia Dust @60% + 1 "
+         "Silica Dust @50% | 170s");
 }
 
 RECIPE_MODULE(SilicateCrushRecipes, "crusher", VOLT_LV) {
@@ -48,9 +49,8 @@ RECIPE_MODULE(TailingsReprocessRecipes, "crusher", VOLT_ULV) {
 }
 
 static const char *const recyclableForms[] = {
-    "coil",    "foil",  "gear",   "gear_small", "lens",
-    "pipe",    "ring",  "rod_long", "rotor",    "screw",
-    "spring",  "washer", "wire_fine",
+    "coil",     "foil",  "gear",  "gear_small", "lens",   "pipe",      "ring",
+    "rod_long", "rotor", "screw", "spring",     "washer", "wire_fine",
 };
 
 static uint64_t RecycleGcd(uint64_t a, uint64_t b) {
@@ -123,8 +123,7 @@ static void CrusherRecyclePost(void) {
       for (int o = 0; o < r->outputCount; o++) {
         if (r->outputChance != NULL && r->outputChance[o] < 100)
           continue;
-        if (r->outputs[o].kind != INGREDIENT_ITEM ||
-            r->outputs[o].amount == 0)
+        if (r->outputs[o].kind != INGREDIENT_ITEM || r->outputs[o].amount == 0)
           continue;
         outIdx = o;
         outCount++;
@@ -187,8 +186,7 @@ static void CrusherRecyclePost(void) {
                  (unsigned long long)num, dust);
       else
         snprintf(buf, sizeof(buf), "%llu %s -> %llu %s",
-                 (unsigned long long)den, form, (unsigned long long)num,
-                 dust);
+                 (unsigned long long)den, form, (unsigned long long)num, dust);
       recipe(buf);
     }
   }

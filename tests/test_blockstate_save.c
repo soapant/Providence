@@ -88,8 +88,8 @@ int main(void) {
     for (int i = 0; i < 4; i++)
       unlink(bak[i]);
     for (int pass = 1; pass <= 4; pass++) {
-      *BlockState_Slot(st, 0) = (ItemStack){Item_FromName("Cobblestone"), pass,
-                                            {0, 0}};
+      *BlockState_Slot(st, 0) =
+          (ItemStack){Item_FromName("Cobblestone"), pass, {0, 0}};
       assert(World_Save(&w, (Vector3){0, 1, 0}, 0, 0, path, mainInv, 36,
                         craftInv, 9, &cursor, 0));
     }
@@ -104,12 +104,11 @@ int main(void) {
       int hs = 0;
       Vector3 lpos;
       float lyaw, lpitch;
-      assert(World_Load(&lw, &lpos, &lyaw, &lpitch, bak[i], mi, 36, ci, 9,
-                        &cur, &hs));
+      assert(World_Load(&lw, &lpos, &lyaw, &lpitch, bak[i], mi, 36, ci, 9, &cur,
+                        &hs));
       BlockState *lst = World_GetBlockState(&lw, x, y, z);
       assert(lst != NULL);
-      assert(U128_ToU64(BlockState_Slot(lst, 0)->count) ==
-             (uint64_t)(4 - i));
+      assert(U128_ToU64(BlockState_Slot(lst, 0)->count) == (uint64_t)(4 - i));
       World_Unload(&lw);
     }
     for (int i = 0; i < 4; i++)
@@ -125,8 +124,8 @@ int main(void) {
     U128 bigEnergy = U128_FromU64(123456789012ull);
     World_BlockStateEnsureFluids(&w, x, y, z, 1);
     assert(World_BlockStateSetFluid(&w, x, y, z, 0, water, 1234, 4000));
-    assert(World_BlockStateSetEnergyEx(&w, x, y, z, 0, bigEnergy,
-                                       U128_MAX, 1000, 1000));
+    assert(World_BlockStateSetEnergyEx(&w, x, y, z, 0, bigEnergy, U128_MAX,
+                                       1000, 1000));
     static const uint32_t versions[] = {19, 20, 21, 22};
     for (size_t vi = 0; vi < sizeof(versions) / sizeof(versions[0]); vi++) {
       uint32_t v = versions[vi];

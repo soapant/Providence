@@ -11,7 +11,8 @@ typedef struct {
 } CookReader;
 
 static inline bool CookReader_Read(CookReader *r, void *out, size_t n) {
-  if (r == NULL || out == NULL || r->pos + n > r->len) return false;
+  if (r == NULL || out == NULL || r->pos + n > r->len)
+    return false;
   memcpy(out, r->p + r->pos, n);
   r->pos += n;
   return true;

@@ -152,8 +152,8 @@ static void TestFluidGenTick(MachineContext *ctx) {
 }
 
 REGISTER_MACHINE(test_fluid_gen, "Test Fluid Generator",
-                 (.id = "test_fluid_generator",
-                  .name = "Test Fluid Generator", .fluidTankCount = 1,
+                 (.id = "test_fluid_generator", .name = "Test Fluid Generator",
+                  .fluidTankCount = 1,
                   .fluidTanks = {{.capacity = 1000, .input = true}},
                   .kind = MACHINE_KIND_EU_PRODUCER, .voltageTier = VOLT_ULV,
                   .energyStorageCount = 1,
@@ -374,7 +374,8 @@ int main(void) {
 
     Machine mc2 = Place(12, y, 4, "Test Fluid Generator");
     MachineContext ctx2 = {&w, mc2.x, mc2.y, mc2.z, mc2.st, mc2.m};
-    assert(World_BlockStateSetFluid(&w, mc2.x, mc2.y, mc2.z, 0, water, 1000, 1000));
+    assert(World_BlockStateSetFluid(&w, mc2.x, mc2.y, mc2.z, 0, water, 1000,
+                                    1000));
     for (int i = 0; i < 10; i++)
       mc2.m->tickFn(&ctx2);
     assert(World_BlockStateGetFluid(&w, mc2.x, mc2.y, mc2.z, 0, &fs, &cap));

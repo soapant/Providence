@@ -19,7 +19,8 @@
 #define COPY_GADGET_NAME "Region Copy Gadget"
 #define COPY_GADGET_ICON "assets/item/construction_wand.png"
 #define COPY_GADGET_MAX_DIM 9
-#define COPY_GADGET_MAX_VOLUME (COPY_GADGET_MAX_DIM * COPY_GADGET_MAX_DIM * COPY_GADGET_MAX_DIM)
+#define COPY_GADGET_MAX_VOLUME                                                 \
+  (COPY_GADGET_MAX_DIM * COPY_GADGET_MAX_DIM * COPY_GADGET_MAX_DIM)
 
 typedef struct CopyEntry {
   int rx, ry, rz;
@@ -47,12 +48,10 @@ static bool CopyKVKey(const char *key) {
       strcmp(key, MACHINE_SIDE_IO_KEY) != 0)
     return false;
   static const char *const skip[] = {
-      BLOCK_CTRL_X_KEY,       BLOCK_CTRL_Y_KEY,
-      BLOCK_CTRL_Z_KEY,       BLOCK_CTRL_ID_KEY,
-      BLOCK_MB_FORMED_KEY,    BLOCK_MB_FACING_KEY,
-      BLOCK_MB_ROT_KEY,       BLOCK_MB_TIER_KEY,
-      BLOCK_MB_PROVIDENCE_KEY, BLOCK_MB_PARALLEL_KEY,
-      BLOCK_MB_PERFECT_OC_KEY,
+      BLOCK_CTRL_X_KEY,      BLOCK_CTRL_Y_KEY,        BLOCK_CTRL_Z_KEY,
+      BLOCK_CTRL_ID_KEY,     BLOCK_MB_FORMED_KEY,     BLOCK_MB_FACING_KEY,
+      BLOCK_MB_ROT_KEY,      BLOCK_MB_TIER_KEY,       BLOCK_MB_PROVIDENCE_KEY,
+      BLOCK_MB_PARALLEL_KEY, BLOCK_MB_PERFECT_OC_KEY,
   };
   for (size_t i = 0; i < sizeof(skip) / sizeof(skip[0]); i++)
     if (strcmp(key, skip[i]) == 0)
@@ -74,8 +73,7 @@ static void SetAnchor(int x, int y, int z) {
   anchorZ = z;
   haveAnchor = true;
   Region_PreviewSet((BlockRegion){x, y, z, x + clipboard.sx - 1,
-                                  y + clipboard.sy - 1,
-                                  z + clipboard.sz - 1});
+                                  y + clipboard.sy - 1, z + clipboard.sz - 1});
 }
 
 static void CaptureRegion(GameState *game, BlockRegion region) {
@@ -211,7 +209,8 @@ static void PasteAtAnchor(GameState *game) {
     int x = anchorX + e->rx;
     int y = anchorY + e->ry;
     int z = anchorZ + e->rz;
-    const MachineDef *m = Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+    const MachineDef *m =
+        Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
     if (m == NULL || m->multiblock == NULL)
       continue;
     BlockState *st = World_GetBlockState(world, x, y, z);
@@ -279,10 +278,9 @@ static bool GadgetUse(Item *item, ItemStack *stack, GameState *game, int button,
     }
     if (!clipboard.valid) {
       if (game->hasTarget)
-        Region_SelectStartClick(GadgetRegionDone, game,
-                                (int)game->targetBlock.x,
-                                (int)game->targetBlock.y,
-                                (int)game->targetBlock.z);
+        Region_SelectStartClick(
+            GadgetRegionDone, game, (int)game->targetBlock.x,
+            (int)game->targetBlock.y, (int)game->targetBlock.z);
       return true;
     }
     if (!game->hasTarget)

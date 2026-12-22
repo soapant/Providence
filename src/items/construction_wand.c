@@ -56,8 +56,8 @@ static bool WandUse(Item *item, ItemStack *stack, GameState *game, int button,
     return false;
   if (available > (U128)WAND_LIMIT)
     available = (U128)WAND_LIMIT;
-  Vector3 fwd = Vector3Subtract(game->player.camera.target,
-                                game->player.camera.position);
+  Vector3 fwd =
+      Vector3Subtract(game->player.camera.target, game->player.camera.position);
   fwd.y = 0.0f;
   WandFill fill = {
       .game = game,

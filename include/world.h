@@ -311,13 +311,13 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
                 const char *path, ItemStack *mainInv, int mainInvCount,
                 ItemStack *craftInv, int craftInvCount, ItemStack *cursor,
                 int *hotbarSlot);
+
 typedef struct {
   Vector3 min;
   Vector3 max;
 } BlockBox;
 
-int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
-                     int max);
+int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out, int max);
 void World_TrackBlock(World *world, int x, int y, int z);
 void World_UntrackBlock(World *world);
 int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,
@@ -395,8 +395,8 @@ bool World_BlockStateSetEnergyEx(World *world, int x, int y, int z, int storage,
                                  U128 maxExtract);
 U128 World_BlockStateAddEnergy(World *world, int x, int y, int z, int storage,
                                U128 amount);
-U128 World_BlockStateRemoveEnergy(World *world, int x, int y, int z, int storage,
-                                 U128 amount);
+U128 World_BlockStateRemoveEnergy(World *world, int x, int y, int z,
+                                  int storage, U128 amount);
 U128 World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
                                     int sStorage, int dx, int dy, int dz,
                                     int dStorage, U128 amount);
@@ -425,7 +425,7 @@ const char *BlockState_GetString(BlockState *state, const char *key,
                                  const char *fallback);
 ItemId BlockState_GetItem(BlockState *state, const char *key, ItemId fallback);
 FluidId BlockState_GetFluid(BlockState *state, const char *key,
-                           FluidId fallback);
+                            FluidId fallback);
 bool BlockState_SetInt(BlockState *state, const char *key, int32_t value);
 bool BlockState_SetFloat(BlockState *state, const char *key, float value);
 bool BlockState_SetBool(BlockState *state, const char *key, int value);

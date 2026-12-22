@@ -24,14 +24,29 @@ typedef struct {
 } CheckCtx;
 
 static const char *checkCategories[] = {
-    "recipe-machine",   "recipe-empty-slot",  "recipe-empty",
-    "recipe-shaped",    "tag-unknown",        "machine-capacity",
-    "duplicate-recipe", "recipe-overlap",      "item-tier",
-    "fluid-tier",       "item-no-producer",   "item-no-consumer",
-    "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
-    "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
-    "recipe-shadowed",  "recipe-tier",        "recipe-ingredient",
-    "machine-tier",     "quest",
+    "recipe-machine",
+    "recipe-empty-slot",
+    "recipe-empty",
+    "recipe-shaped",
+    "tag-unknown",
+    "machine-capacity",
+    "duplicate-recipe",
+    "recipe-overlap",
+    "item-tier",
+    "fluid-tier",
+    "item-no-producer",
+    "item-no-consumer",
+    "item-orphan",
+    "fluid-no-producer",
+    "fluid-no-consumer",
+    "fluid-orphan",
+    "machine-no-recipes",
+    "machine-no-producer",
+    "recipe-shadowed",
+    "recipe-tier",
+    "recipe-ingredient",
+    "machine-tier",
+    "quest",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -140,11 +155,11 @@ void Game_CheckFilterArg(const char *arg) {
     return;
   if (strcmp(spec, "content") == 0) {
     static const char *const contentCats[] = {
-        "recipe-machine",  "recipe-empty-slot", "recipe-empty",
-        "recipe-shaped",   "tag-unknown",       "machine-capacity",
-        "duplicate-recipe", "recipe-overlap",   "recipe-shadowed",
-        "recipe-tier",     "recipe-ingredient", "machine-tier",
-        "item-tier",       "fluid-tier",        "quest"};
+        "recipe-machine",   "recipe-empty-slot", "recipe-empty",
+        "recipe-shaped",    "tag-unknown",       "machine-capacity",
+        "duplicate-recipe", "recipe-overlap",    "recipe-shadowed",
+        "recipe-tier",      "recipe-ingredient", "machine-tier",
+        "item-tier",        "fluid-tier",        "quest"};
     for (size_t i = 0; i < sizeof(contentCats) / sizeof(contentCats[0]); i++) {
       if (suppress)
         CheckAddSuppress(contentCats[i]);
@@ -396,10 +411,12 @@ static void CheckMachineExists(CheckCtx *c) {
 static void CheckMachinesHaveRecipes(CheckCtx *c) {
   if (!CheckWants("machine-no-recipes"))
     return;
+
   struct {
     char *key;
     int value;
   } *recipeIds = NULL;
+
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
@@ -418,8 +435,8 @@ static void CheckMachinesHaveRecipes(CheckCtx *c) {
     ptrdiff_t state = shgeti(recipeIds, m->recipeId);
     if (state >= 0 && recipeIds[state].value != 0)
       continue;
-    Warn(c, "machine-no-recipes",
-         "machine '%s' (recipeId '%s') has no recipes", m->id, m->recipeId);
+    Warn(c, "machine-no-recipes", "machine '%s' (recipeId '%s') has no recipes",
+         m->id, m->recipeId);
     shput(recipeIds, m->recipeId, 2);
   }
   hmfree(recipeIds);
@@ -466,19 +483,24 @@ static void CheckMachinesHaveProducers(CheckCtx *c) {
         iprod[ing->item] = 1;
     }
   }
+
   typedef struct {
     const MachineDef *def;
     ItemId item;
   } ProducerItem;
+
   typedef struct {
     char *base;
     ProducerItem *items;
   } ProducerGroup;
+
   ProducerGroup *groups = NULL;
+
   struct {
     char *key;
     int value;
   } *groupIndex = NULL;
+
   for (BlockId b = 1; b < Block_Count(); b++) {
     const MachineDef *m = Block_GetMachineDef(b);
     if (m == NULL)
@@ -538,8 +560,8 @@ static void CheckMachinesHaveProducers(CheckCtx *c) {
 }
 
 static void CheckRecipeShape(CheckCtx *c) {
-  if (!CheckWants("recipe-empty-slot") &&
-      !CheckWants("recipe-empty") && !CheckWants("recipe-shaped"))
+  if (!CheckWants("recipe-empty-slot") && !CheckWants("recipe-empty") &&
+      !CheckWants("recipe-shaped"))
     return;
   int count = Recipes_Count();
   for (int i = 0; i < count; i++) {
@@ -556,15 +578,15 @@ static void CheckRecipeShape(CheckCtx *c) {
       }
     }
     if (nonEmptyIn == 0)
-      Err(c, "recipe-empty", "%srecipe #%d (%s) has no inputs", RecipeLoc(r),
-          i, r->machine);
+      Err(c, "recipe-empty", "%srecipe #%d (%s) has no inputs", RecipeLoc(r), i,
+          r->machine);
     int nonEmptyOut = 0;
     for (int k = 0; k < r->outputCount; k++)
       if (r->outputs[k].amount > 0)
         nonEmptyOut++;
     if (nonEmptyOut == 0)
-      Err(c, "recipe-empty", "%srecipe #%d (%s) has no outputs",
-          RecipeLoc(r), i, r->machine);
+      Err(c, "recipe-empty", "%srecipe #%d (%s) has no outputs", RecipeLoc(r),
+          i, r->machine);
     if (r->shaped && r->inputCount != 9)
       Err(c, "recipe-shaped",
           "%sshaped recipe #%d (%s) has %d input slots (expected 9)",
@@ -595,9 +617,8 @@ static void CheckTags(CheckCtx *c) {
 }
 
 static void CheckOrphans(CheckCtx *c) {
-  if (!CheckWants("item-no-producer") &&
-      !CheckWants("item-no-consumer") && !CheckWants("item-orphan") &&
-      !CheckWants("fluid-no-producer") &&
+  if (!CheckWants("item-no-producer") && !CheckWants("item-no-consumer") &&
+      !CheckWants("item-orphan") && !CheckWants("fluid-no-producer") &&
       !CheckWants("fluid-no-consumer") && !CheckWants("fluid-orphan"))
     return;
   int icount = (int)Item_Count();
@@ -670,9 +691,8 @@ static void CheckOrphans(CheckCtx *c) {
       continue;
     bool prod = iprod[i] != 0, cons = icons[i] != 0;
     Item *item = Item_Get((ItemId)i);
-    bool isMachine =
-        item != NULL && item->type == ITEM_TYPE_BLOCK &&
-        Block_GetMachineDef((BlockId)item->blockId) != NULL;
+    bool isMachine = item != NULL && item->type == ITEM_TYPE_BLOCK &&
+                     Block_GetMachineDef((BlockId)item->blockId) != NULL;
     if (!prod && cons)
       Err(c, "item-no-producer", "item '%s' is used but never produced",
           ItemName((ItemId)i));
@@ -908,9 +928,8 @@ static void CheckMachineItemTiers(CheckCtx *c) {
     if (it == NULL)
       continue;
     if ((int)it->scienceTier > nameTier)
-      Err(c, "machine-tier",
-          "machine '%s' is %s tier but its item requires %s", m->name,
-          TierName((uint8_t)nameTier), TierName(it->scienceTier));
+      Err(c, "machine-tier", "machine '%s' is %s tier but its item requires %s",
+          m->name, TierName((uint8_t)nameTier), TierName(it->scienceTier));
   }
 }
 
@@ -1082,9 +1101,9 @@ static void CheckRecipeTiers(CheckCtx *c) {
         continue;
       }
       if (tier > gate)
-        Err(c, "recipe-tier",
-            "%srecipe #%d (%s) at %s consumes %s (%s)", RecipeLoc(r), i,
-            r->machine, TierName((uint8_t)gate), name, TierName((uint8_t)tier));
+        Err(c, "recipe-tier", "%srecipe #%d (%s) at %s consumes %s (%s)",
+            RecipeLoc(r), i, r->machine, TierName((uint8_t)gate), name,
+            TierName((uint8_t)tier));
     }
     for (int k = 0; k < r->outputCount; k++) {
       const Ingredient *ing = &r->outputs[k];
@@ -1110,13 +1129,11 @@ static void CheckRecipeTiers(CheckCtx *c) {
         continue;
       }
       if (tier > gate) {
-        bool nextScience = ing->kind == INGREDIENT_ITEM &&
-                           tier == gate + 1 &&
+        bool nextScience = ing->kind == INGREDIENT_ITEM && tier == gate + 1 &&
                            Item_HasTag(ing->item, "science");
         if (!nextScience)
-          Err(c, "recipe-tier",
-              "%srecipe #%d (%s) at %s produces %s (%s)", RecipeLoc(r), i,
-              r->machine, TierName((uint8_t)gate), name,
+          Err(c, "recipe-tier", "%srecipe #%d (%s) at %s produces %s (%s)",
+              RecipeLoc(r), i, r->machine, TierName((uint8_t)gate), name,
               TierName((uint8_t)tier));
       }
     }
@@ -1132,8 +1149,7 @@ static void CheckParseErrors(CheckCtx *c) {
 }
 
 static void CheckDuplicates(CheckCtx *c) {
-  if (!CheckWants("duplicate-recipe") &&
-      !CheckWants("recipe-overlap"))
+  if (!CheckWants("duplicate-recipe") && !CheckWants("recipe-overlap"))
     return;
   int *bucketOf = NULL;
   CheckBucket *buckets = CheckBuildBuckets(&bucketOf);
@@ -1155,11 +1171,9 @@ static void CheckDuplicates(CheckCtx *c) {
       if (a->mode != b->mode)
         continue;
       if (!a->shaped && !b->shaped && !RecipeOutputsEq(a, b) &&
-          RecipeSingleGuaranteedOutput(a) &&
-          RecipeSingleGuaranteedOutput(b) &&
+          RecipeSingleGuaranteedOutput(a) && RecipeSingleGuaranteedOutput(b) &&
           a->voltageFloor == b->voltageFloor &&
-          a->scienceTier == b->scienceTier &&
-          RecipeInputsSameIdentities(a, b))
+          a->scienceTier == b->scienceTier && RecipeInputsSameIdentities(a, b))
         Err(c, "recipe-overlap", "%s has the same recipe as %s", OutputName(a),
             OutputName(b));
       if (a->shaped != b->shaped)
@@ -1191,8 +1205,7 @@ static void CheckQuests(CheckCtx *c) {
     for (int t = 0; t < q->taskCount; t++) {
       const Item *it = Item_Get(q->tasks[t].item);
       if (it != NULL && it->scienceTier > q->minTier)
-        Err(c, "quest",
-            "quest '%s' at %s requires %s (%s)", q->id,
+        Err(c, "quest", "quest '%s' at %s requires %s (%s)", q->id,
             TierName(q->minTier), it->name, TierName(it->scienceTier));
     }
     int choices = 0;

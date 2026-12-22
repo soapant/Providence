@@ -359,16 +359,15 @@ static char *BookmarkChainTip(GameState *game, ItemId id, uint32_t amount) {
     const char *nm;
     U128 have = 0;
     if (raw[i].tool) {
-      nm = raw[i].tag != NULL
-               ? raw[i].tag
-               : (Item_Get(raw[i].id) != NULL ? Item_Get(raw[i].id)->name
-                                             : "?");
+      nm =
+          raw[i].tag != NULL
+              ? raw[i].tag
+              : (Item_Get(raw[i].id) != NULL ? Item_Get(raw[i].id)->name : "?");
       have = TipHaveTool(game, nearby, nearbyCount, raw[i].tag, raw[i].id);
       uint64_t est = (raw[i].need + 199) / 200;
       if (have >= raw[i].need)
         wrote = snprintf(buf + len, sizeof(bufs[0]) - len,
-                         "\n%s x%llu (%llu dur)", nm,
-                         (unsigned long long)est,
+                         "\n%s x%llu (%llu dur)", nm, (unsigned long long)est,
                          (unsigned long long)raw[i].need);
       else {
         char haveText[48];
@@ -496,12 +495,11 @@ void BuildBookmarkListScreen(GameState *game, GuiScreen *screen) {
     if (slotIdx >= 0 && !(flags & GUI_SLOT_FLAG_FLUID_LIST)) {
       ItemBookmarkEntry *bm = &game->world.itemBookmarks[bmIndex[idx]];
       screen->slots[slotIdx].listEntry = bmIndex[idx];
-      bool hovered =
-          CheckCollisionPointRec(GetMousePosition(), screen->slots[slotIdx].rect);
+      bool hovered = CheckCollisionPointRec(GetMousePosition(),
+                                            screen->slots[slotIdx].rect);
       if (hovered && (Input_ModDown(INPUT_MOD_ALT)))
-        screen->slots[slotIdx].user =
-            BookmarkChainTip(game, screen->itemList[idx].id,
-                             bm->count > 0 ? bm->count : 1);
+        screen->slots[slotIdx].user = BookmarkChainTip(
+            game, screen->itemList[idx].id, bm->count > 0 ? bm->count : 1);
     }
   }
 }

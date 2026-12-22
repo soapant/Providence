@@ -808,7 +808,8 @@ bool Commands_Update(GameState *game) {
     else
       HistoryNext();
   }
-  if (Input_ActionPressed(INPUT_TEXT_SUBMIT) || Input_ActionPressed(INPUT_TEXT_SUBMIT_KP)) {
+  if (Input_ActionPressed(INPUT_TEXT_SUBMIT) ||
+      Input_ActionPressed(INPUT_TEXT_SUBMIT_KP)) {
     char toRun[CMD_TEXT_MAX];
     snprintf(toRun, sizeof(toRun), "%s", cmd.text);
     if (cmd.len > 1 && (cmd.histCount == 0 ||
@@ -825,7 +826,8 @@ bool Commands_Update(GameState *game) {
     ExecuteText(game, toRun);
     return false;
   }
-  if ((Input_ActionPressed(INPUT_TEXT_BACKSPACE) || Input_ActionPressedRepeat(INPUT_TEXT_BACKSPACE)) &&
+  if ((Input_ActionPressed(INPUT_TEXT_BACKSPACE) ||
+       Input_ActionPressedRepeat(INPUT_TEXT_BACKSPACE)) &&
       cmd.len > 1) {
     cmd.text[--cmd.len] = '\0';
     cmd.sel = 0;

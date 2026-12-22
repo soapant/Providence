@@ -107,8 +107,7 @@ static U128 ChainPoolTake(ChainPool *p, const Ingredient *ing,
                           uint64_t amount) {
   U128 taken = 0;
   for (int i = 0; i < p->count && taken < amount; i++) {
-    if (p->items[i].count == 0 ||
-        !Ingredient_MatchesItem(ing, p->items[i].id))
+    if (p->items[i].count == 0 || !Ingredient_MatchesItem(ing, p->items[i].id))
       continue;
     U128 take = (U128)amount - taken;
     if (take > p->items[i].count)
@@ -364,7 +363,7 @@ bool ChainCraft(GameState *game, ItemId id, uint32_t amount) {
     return false;
   for (int i = 0; i < cc.toolCount; i++) {
     ItemStack *sl = cc.tools[i].kind == 0 ? &game->craftInv[cc.tools[i].slot]
-                                         : &game->mainInv[cc.tools[i].slot];
+                                          : &game->mainInv[cc.tools[i].slot];
     if (sl->id != cc.tools[i].id)
       continue;
     Item *it = Item_Get(cc.tools[i].id);
@@ -391,8 +390,8 @@ static bool RawHasRecipe(ItemId id) {
   return false;
 }
 
-static void RawAddTool(ChainRawEntry *out, int *count, int max,
-                       const char *tag, ItemId id, uint64_t dur) {
+static void RawAddTool(ChainRawEntry *out, int *count, int max, const char *tag,
+                       ItemId id, uint64_t dur) {
   for (int i = 0; i < *count; i++) {
     ChainRawEntry *e = &out[i];
     if (!e->tool)
@@ -413,8 +412,8 @@ static void RawAddTool(ChainRawEntry *out, int *count, int max,
   }
 }
 
-static void RawAddTag(ChainRawEntry *out, int *count, int max,
-                      const char *tag, uint64_t amount, bool addAmount) {
+static void RawAddTag(ChainRawEntry *out, int *count, int max, const char *tag,
+                      uint64_t amount, bool addAmount) {
   if (tag == NULL)
     return;
   for (int i = 0; i < *count; i++) {
@@ -438,8 +437,7 @@ typedef struct {
   int count;
 } RawPool;
 
-static U128 RawPoolTake(RawPool *pool, const Ingredient *ing,
-                         U128 amount) {
+static U128 RawPoolTake(RawPool *pool, const Ingredient *ing, U128 amount) {
   if (pool == NULL || amount == 0)
     return 0;
   U128 taken = 0;
@@ -551,8 +549,8 @@ static void RawExpand(ItemId id, uint64_t amount, ChainRawEntry *out,
                   RawHasRecipe((ItemId)it))
                 pick = (ItemId)it;
             if (pick != ITEM_NONE)
-              RawExpand(pick, U128_ToU64(need), out, count, max, stack, depth + 1,
-                        have, prefer);
+              RawExpand(pick, U128_ToU64(need), out, count, max, stack,
+                        depth + 1, have, prefer);
             else
               RawAddTag(out, count, max, in->tags[0], U128_ToU64(need), true);
             continue;

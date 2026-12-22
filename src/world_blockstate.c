@@ -140,7 +140,7 @@ bool BlockState_FilterAllows(BlockState *state, bool fluid, uint32_t id) {
   for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
     const char *key = Block_FilterSlotKey(i);
     uint32_t v = fluid ? (uint32_t)BlockState_GetFluid(state, key, FLUID_NONE)
-                      : (uint32_t)BlockState_GetItem(state, key, ITEM_NONE);
+                       : (uint32_t)BlockState_GetItem(state, key, ITEM_NONE);
     if (v == 0)
       continue;
     any = true;
@@ -642,8 +642,8 @@ bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
 }
 
 bool World_BlockStateGetEnergyEx(World *world, int x, int y, int z, int storage,
-                                 U128 *amount, U128 *capacity,
-                                 U128 *maxReceive, U128 *maxExtract) {
+                                 U128 *amount, U128 *capacity, U128 *maxReceive,
+                                 U128 *maxExtract) {
   if (amount)
     *amount = 0;
   if (capacity)
@@ -1050,7 +1050,7 @@ ItemId BlockState_GetItem(BlockState *state, const char *key, ItemId fallback) {
 }
 
 FluidId BlockState_GetFluid(BlockState *state, const char *key,
-                           FluidId fallback) {
+                            FluidId fallback) {
   BlockKV *e = BlockState_KVFind(state, key);
   if (e == NULL)
     return fallback;

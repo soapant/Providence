@@ -108,8 +108,7 @@ static bool ConduitFaceTarget(World *world, int x, int y, int z, int mode,
     return false;
   if (Machine_SideConfigured(world, *nx, *ny, *nz, BlockDir_Opposite(face)))
     return false;
-  BlockType *nbt =
-      Block_GetType((BlockId)World_GetBlock(world, *nx, *ny, *nz));
+  BlockType *nbt = Block_GetType((BlockId)World_GetBlock(world, *nx, *ny, *nz));
   return !Block_HasTag(nbt, "conduit");
 }
 
@@ -191,8 +190,8 @@ static U128 RouteConduit(World *world, int x, int y, int z,
     return 0;
   }
   ConduitSink sinks[CONDUIT_BFS_MAX];
-  int sinkCount = ConduitCollectSinks(world, x, y, z, def->kind, filterId, sinks,
-                                     CONDUIT_BFS_MAX);
+  int sinkCount = ConduitCollectSinks(world, x, y, z, def->kind, filterId,
+                                      sinks, CONDUIT_BFS_MAX);
   if (sinkCount == 0)
     return 0;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
@@ -209,8 +208,7 @@ static U128 RouteConduit(World *world, int x, int y, int z,
       int tanks = FluidCap_TankCount(&mcap);
       for (int t = 0; t < tanks && moved == 0; t++) {
         moved = FluidCap_TransferOnSide(fluidCap, 0, &mcap, t, def->rate,
-                                        (BlockDir)sk->hop,
-                                        (BlockDir)sk->mside);
+                                        (BlockDir)sk->hop, (BlockDir)sk->mside);
         FluidStack ds = {0};
         uint32_t dcap = 0;
         if (moved == 0 && FluidCap_Get(&mcap, t, &ds, &dcap) && ds.amount > 0 &&
@@ -227,10 +225,10 @@ static U128 RouteConduit(World *world, int x, int y, int z,
                                (BlockDir)sk->mside, ownItem, &mcap, &mslot))
         continue;
       U128 share = (ownItem.count + (U128)sinkCount - 1) / (U128)sinkCount;
-      moved = ItemCap_TransferOnSide(
-          itemCap, 0, &mcap, mslot,
-          share < (U128)def->rate ? share : (U128)def->rate,
-          (BlockDir)sk->hop, (BlockDir)sk->mside);
+      moved = ItemCap_TransferOnSide(itemCap, 0, &mcap, mslot,
+                                     share < (U128)def->rate ? share
+                                                             : (U128)def->rate,
+                                     (BlockDir)sk->hop, (BlockDir)sk->mside);
     }
     if (moved > 0) {
       if (st != NULL)

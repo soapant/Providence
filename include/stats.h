@@ -47,8 +47,7 @@ int Stats_FindSeries(StatsKind kind, uint16_t id);
 uint64_t Stats_SeriesTotal(StatsKind kind, int index, bool consumed);
 uint64_t Stats_SeriesWindow(StatsKind kind, int index, StatsWindow window,
                             bool consumed);
-uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back,
-                            bool consumed);
+uint32_t Stats_SeriesBucket(StatsKind kind, int index, int back, bool consumed);
 double Stats_SeriesPace(StatsKind kind, int index, StatsWindow window,
                         bool consumed);
 int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,

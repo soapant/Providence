@@ -177,7 +177,8 @@ void Game_InitData(void) {
     Machines_Init();
     if (!RegistryCook_LoadActive()) {
       cooked = false;
-      TraceLog(LOG_WARNING, "[cook] failed to load cooked registries, falling back");
+      TraceLog(LOG_WARNING,
+               "[cook] failed to load cooked registries, falling back");
     }
   }
   if (!cooked) {
@@ -321,8 +322,7 @@ static void PauseMenuLayout(GameState *game, Rectangle *resume,
   int cx = game->w / 2, cy = game->h / 2;
   int total = 3 * bh + 2 * gap;
   int y = cy - total / 2 + 20;
-  *resume = (Rectangle){(float)(cx - bw / 2), (float)y, (float)bw,
-                        (float)bh};
+  *resume = (Rectangle){(float)(cx - bw / 2), (float)y, (float)bw, (float)bh};
   *settings = (Rectangle){(float)(cx - bw / 2), (float)(y + bh + gap),
                           (float)bw, (float)bh};
   *saveExit = (Rectangle){(float)(cx - bw / 2), (float)(y + 2 * (bh + gap)),
@@ -378,11 +378,11 @@ static void SettingsLayout_Make(GameState *game, SettingsLayout *sl) {
   int px = (game->w - pw) / 2;
   int py = (game->h - ph) / 2;
   sl->panel = (Rectangle){(float)px, (float)py, (float)pw, (float)ph};
-  sl->list = (Rectangle){(float)(px + 16), (float)(py + 64),
-                         (float)(pw - 32), (float)(ph - 128)};
+  sl->list = (Rectangle){(float)(px + 16), (float)(py + 64), (float)(pw - 32),
+                         (float)(ph - 128)};
   int bw = (pw - 48) / 2;
-  sl->reset = (Rectangle){(float)(px + 16), (float)(py + ph - 52),
-                          (float)bw, 40.0f};
+  sl->reset =
+      (Rectangle){(float)(px + 16), (float)(py + ph - 52), (float)bw, 40.0f};
   sl->back = (Rectangle){(float)(px + 32 + bw), (float)(py + ph - 52),
                          (float)bw, 40.0f};
 }
@@ -424,23 +424,22 @@ static int SettingsBuildRows(GameState *game, const SettingsLayout *sl,
       continue;
     if (last == NULL || strcmp(last, d->category) != 0) {
       if (n < max)
-        rows[n++] = (SettingsRow){{sl->list.x, y, sl->list.width - 10.0f, 28.0f},
-                                 -1, d->category};
+        rows[n++] = (SettingsRow){
+            {sl->list.x, y, sl->list.width - 10.0f, 28.0f}, -1, d->category};
       y += 28.0f;
       last = d->category;
     }
     if (n < max)
-      rows[n++] = (SettingsRow){{sl->list.x, y, sl->list.width - 10.0f, 34.0f},
-                               i, NULL};
+      rows[n++] = (SettingsRow){
+          {sl->list.x, y, sl->list.width - 10.0f, 34.0f}, i, NULL};
     y += 34.0f;
   }
   return n;
 }
 
 static bool SettingsKeyIsCancel(int key) {
-  return key != 0 &&
-         (key == Input_ActionPrimaryKey(INPUT_CANCEL) ||
-          key == Input_ActionSecondaryKey(INPUT_CANCEL));
+  return key != 0 && (key == Input_ActionPrimaryKey(INPUT_CANCEL) ||
+                      key == Input_ActionSecondaryKey(INPUT_CANCEL));
 }
 
 static void Game_SettingsInput(GameState *game) {
@@ -478,8 +477,7 @@ static void Game_SettingsInput(GameState *game) {
   Vector2 m = GetMousePosition();
   if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
     for (int i = 0; i < rowCount; i++) {
-      if (rows[i].action < 0 ||
-          !CheckCollisionPointRec(m, rows[i].rect) ||
+      if (rows[i].action < 0 || !CheckCollisionPointRec(m, rows[i].rect) ||
           !CheckCollisionPointRec(m, sl.list))
         continue;
       Input_ResetBinding((InputAction)rows[i].action);
@@ -497,8 +495,7 @@ static void Game_SettingsInput(GameState *game) {
     return;
   }
   for (int i = 0; i < rowCount; i++) {
-    if (rows[i].action < 0 ||
-        !CheckCollisionPointRec(m, rows[i].rect) ||
+    if (rows[i].action < 0 || !CheckCollisionPointRec(m, rows[i].rect) ||
         !CheckCollisionPointRec(m, sl.list))
       continue;
     game->keybindCapture = rows[i].action;
@@ -601,8 +598,7 @@ static U128 Game_InsertIntoMachine(GameState *game, int bx, int by, int bz,
         placedTotal += take;
       } else if (cur.id == sel->id && cur.fluid.id == sel->fluid.id &&
                  cur.fluid.amount == sel->fluid.amount && cur.count < maxs) {
-        U128 take =
-            maxs - cur.count < remaining ? maxs - cur.count : remaining;
+        U128 take = maxs - cur.count < remaining ? maxs - cur.count : remaining;
         if (!ItemStack_CanMerge(&cur, sel->id, take))
           continue;
         cur.count += take;
@@ -993,8 +989,8 @@ void Game_Update(GameState *game) {
     }
   }
 
-  if (!game->invOpen && !cmdEscaped && !mapEscaped &&
-      !Region_SelectActive() && Input_ActionPressed(INPUT_PAUSE)) {
+  if (!game->invOpen && !cmdEscaped && !mapEscaped && !Region_SelectActive() &&
+      Input_ActionPressed(INPUT_PAUSE)) {
     game->paused = true;
     EnableCursor();
     GetMouseDelta();
@@ -1130,9 +1126,8 @@ void Game_Update(GameState *game) {
       int pz = bz + (int)game->targetNormal.z;
 
       bool crouching = game->player.crouching;
-      bool shiftHeld =
-          crouching || Input_ModDown(INPUT_MOD_SHIFT) ||
-          Input_ModDown(INPUT_MOD_CTRL);
+      bool shiftHeld = crouching || Input_ModDown(INPUT_MOD_SHIFT) ||
+                       Input_ModDown(INPUT_MOD_CTRL);
       if (!used && shiftHeld && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
         BlockId tbid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
         BlockType *tbt = Block_GetType(tbid);
@@ -1199,8 +1194,8 @@ void Game_Update(GameState *game) {
   if (!game->invOpen && !ctrlHeld && !altHeld &&
       IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
     ItemStack *useSel = Game_HeldStack(game);
-    leftUsed = Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT,
-                        true);
+    leftUsed =
+        Item_Use(Item_Get(useSel->id), useSel, game, ITEM_USE_LEFT, true);
   }
 
   if (!game->hasTarget)
@@ -1290,10 +1285,10 @@ void Game_Update(GameState *game) {
     BlockId target = (BlockId)World_GetBlock(&game->world, bx, by, bz);
     BlockType *bt = Block_GetType(target);
     ItemCapability cap = {0};
-    bool capLoot = bt != NULL && bt->machineIndex < 0 &&
-                   World_BlockMaybeHasCapability(&game->world, bx, by, bz,
-                                                 CAP_ITEM) &&
-                   World_GetItemCapability(&game->world, bx, by, bz, &cap);
+    bool capLoot =
+        bt != NULL && bt->machineIndex < 0 &&
+        World_BlockMaybeHasCapability(&game->world, bx, by, bz, CAP_ITEM) &&
+        World_GetItemCapability(&game->world, bx, by, bz, &cap);
     if (bt != NULL && (bt->machineIndex >= 0 || capLoot)) {
       SweepFadeAdd(bx, by, bz, 0);
       bool seen = false;
@@ -1442,11 +1437,10 @@ static void DrawBlockThickWires(World *world, int x, int y, int z, float t,
   BlockBox boxes[7];
   int n = World_BlockBoxes(world, x, y, z, boxes, 7);
   if (n == 0) {
-    DrawThickBoxWires((Vector3){(float)x - 0.01f, (float)y - 0.01f,
-                                (float)z - 0.01f},
-                      (Vector3){(float)x + 1.01f, (float)y + 1.01f,
-                                (float)z + 1.01f},
-                      t, col);
+    DrawThickBoxWires(
+        (Vector3){(float)x - 0.01f, (float)y - 0.01f, (float)z - 0.01f},
+        (Vector3){(float)x + 1.01f, (float)y + 1.01f, (float)z + 1.01f}, t,
+        col);
     return;
   }
   for (int i = 0; i < n; i++)
@@ -1456,9 +1450,9 @@ static void DrawBlockThickWires(World *world, int x, int y, int z, float t,
 static void DrawSweepHighlights(World *world) {
   if (insertSweepActive) {
     for (int i = 0; i < insertSweepCount; i++)
-      DrawBlockThickWires(world, insertSweepCoords[i][0], insertSweepCoords[i][1],
-                          insertSweepCoords[i][2], 0.05f,
-                          (Color){60, 140, 255, 220});
+      DrawBlockThickWires(world, insertSweepCoords[i][0],
+                          insertSweepCoords[i][1], insertSweepCoords[i][2],
+                          0.05f, (Color){60, 140, 255, 220});
   }
   double now = GetTime();
   for (int i = 0; i < sweepFadeCount; i++) {
@@ -1469,7 +1463,7 @@ static void DrawSweepHighlights(World *world) {
                   ? 1.0f
                   : 1.0f - (float)((e - SWEEP_FADE_HOLD) / SWEEP_FADE_TIME);
     Color c = sweepFadeKind[i] == 1 ? (Color){170, 70, 0, 255}
-                                   : (Color){255, 140, 0, 255};
+                                    : (Color){255, 140, 0, 255};
     c.a = (unsigned char)(220.0f * a);
     DrawBlockThickWires(world, sweepFadeCoords[i][0], sweepFadeCoords[i][1],
                         sweepFadeCoords[i][2], 0.05f, c);
@@ -1576,10 +1570,9 @@ void Game_Draw3D(GameState *game) {
   if (game->hasTarget) {
     bool faceSplit = false;
     if (Game_HoldingTag(game, "tool:wrench")) {
-      BlockId targetId =
-          (BlockId)World_GetBlock(&game->world, (int)game->targetBlock.x,
-                                  (int)game->targetBlock.y,
-                                  (int)game->targetBlock.z);
+      BlockId targetId = (BlockId)World_GetBlock(
+          &game->world, (int)game->targetBlock.x, (int)game->targetBlock.y,
+          (int)game->targetBlock.z);
       const MachineDef *targetMachine = Block_GetMachineDef(targetId);
       if (targetMachine != NULL && targetMachine->multiblock == NULL) {
         DrawMachineFaceSplit(&game->world, game->targetBlock,
@@ -1589,10 +1582,9 @@ void Game_Draw3D(GameState *game) {
     }
     if (!faceSplit) {
       BlockBox boxes[7];
-      int boxCount =
-          World_BlockBoxes(&game->world, (int)game->targetBlock.x,
-                           (int)game->targetBlock.y, (int)game->targetBlock.z,
-                           boxes, 7);
+      int boxCount = World_BlockBoxes(&game->world, (int)game->targetBlock.x,
+                                      (int)game->targetBlock.y,
+                                      (int)game->targetBlock.z, boxes, 7);
       if (boxCount == 0) {
         Vector3 center =
             Vector3Add(game->targetBlock, (Vector3){0.5f, 0.5f, 0.5f});
@@ -1953,8 +1945,7 @@ static void Game_DrawSettingsMenu(GameState *game) {
     else if (hot)
       DrawRectangleRec(row->rect, (Color){55, 58, 78, 210});
     DrawTextEx(Ui_Font(), Input_ActionLabel((InputAction)row->action),
-               (Vector2){row->rect.x + 8.0f, row->rect.y + 7.0f}, fs, 0,
-               WHITE);
+               (Vector2){row->rect.x + 8.0f, row->rect.y + 7.0f}, fs, 0, WHITE);
     const char *keyText =
         capturing ? "Press a key..."
                   : Input_ActionBindingText((InputAction)row->action);

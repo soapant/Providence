@@ -841,13 +841,13 @@ void ItemChain_WriteJson(FILE *f, const ChainGraph *graph) {
     fprintf(f,
             "    {\"index\": %d, \"machine\": ", graph->recipes[i].recipeIndex);
     ChainJStr(f, r->machine);
-    fprintf(
-        f,
-        ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
-        "\"euPerTick\": %llu, \"timeSeconds\": %g, \"depth\": %d, \"inputs\": [",
-        (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
-        (unsigned long long)r->euPerTick, timeSeconds,
-        graph->recipes[i].depth);
+    fprintf(f,
+            ", \"mode\": %d, \"scienceTier\": %d, \"effectiveTier\": %d, "
+            "\"euPerTick\": %llu, \"timeSeconds\": %g, \"depth\": %d, "
+            "\"inputs\": [",
+            (int)r->mode, (int)r->scienceTier, ChainRecipeEffectiveTier(r),
+            (unsigned long long)r->euPerTick, timeSeconds,
+            graph->recipes[i].depth);
     for (int j = 0; j < r->inputCount; j++) {
       if (j > 0)
         fputs(", ", f);

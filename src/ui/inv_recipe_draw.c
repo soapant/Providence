@@ -125,7 +125,8 @@ static void RecipeViewNavSync(RecipeViewNav *nav) {
   nav->pageCount = 0;
   for (int i = 0; i < nav->count; i++) {
     const Recipe *rr = Recipes_Get(nav->indices[i]);
-    if (rr != NULL && strcmp(rr->machine, nav->machines[nav->machineIndex]) == 0)
+    if (rr != NULL &&
+        strcmp(rr->machine, nav->machines[nav->machineIndex]) == 0)
       nav->pageIndices[nav->pageCount++] = nav->indices[i];
   }
   nav->page = 0;
@@ -374,7 +375,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   } else {
     const MachineDef *md = Machine_Find(machines[nav.machineIndex]);
     title = md != NULL && md->name[0] != '\0' ? md->name
-                                             : machines[nav.machineIndex];
+                                              : machines[nav.machineIndex];
   }
   int tab = RecipeViewNavTab(&nav);
 
@@ -382,11 +383,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     GuiLayout l = hd.l;
     RecipeInfoPage *info = &infos[nav.index];
     DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
-    Ui_DrawPanelTex(
-        Ui_TexMainPanel(),
-        (Rectangle){(float)l.panelX, (float)hd.drawPanelY, (float)l.panelW,
-                    (float)hd.drawPanelH},
-        WHITE);
+    Ui_DrawPanelTex(Ui_TexMainPanel(),
+                    (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
+                                (float)l.panelW, (float)hd.drawPanelH},
+                    WHITE);
     RecipeViewHeaderDraw(&hd, title, icons, tabCount, tab, nav.page,
                          nav.pageCount);
     GuiScreen preview = {0};
@@ -407,8 +407,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       info->drawOverride(&preview, game, info->user);
     else
       RecipeView_DrawInfoLines(&l, info);
-    if (!game->guiSearchActive &&
-        Input_ModDown(INPUT_MOD_SHIFT)) {
+    if (!game->guiSearchActive && Input_ModDown(INPUT_MOD_SHIFT)) {
       if (Input_ActionPressed(INPUT_RECIPE_HISTORY_NEXT))
         RecipeView_HistoryGo(game, 1);
       else if (Input_ActionPressed(INPUT_RECIPE_HISTORY_PREV))
@@ -475,7 +474,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   } else {
     const MachineDef *md = Machine_Find(machines[nav.machineIndex]);
     title = md != NULL && md->name[0] != '\0' ? md->name
-                                             : machines[nav.machineIndex];
+                                              : machines[nav.machineIndex];
   }
   r = Recipes_Get(indices[nav.index - infoCount]);
   if (!r) {
@@ -584,9 +583,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   GuiScreen_Draw(&preview, NULL);
   Gui_DrawMachineMode(&preview, (int)r->mode);
   bool fluidCellClick = false;
-  if (!game->guiSearchActive &&
-      (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) ||
-       IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))) {
+  if (!game->guiSearchActive && (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) ||
+                                 IsMouseButtonPressed(MOUSE_BUTTON_RIGHT))) {
     bool lp = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
     bool rp = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
     Vector2 mouse = GetMousePosition();
@@ -637,8 +635,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         break;
     }
     if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
-        (Input_ActionPressed(INPUT_RECIPE) ||
-         Input_ActionPressed(INPUT_USES) ||
+        (Input_ActionPressed(INPUT_RECIPE) || Input_ActionPressed(INPUT_USES) ||
          Input_ActionDown(INPUT_BOOKMARK))) {
       int vis = Gui_MachineStripVisibleCount(&l, tabCount);
       for (int k = 0; k < vis; k++) {

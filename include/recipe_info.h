@@ -5,8 +5,8 @@
 #define RECIPE_INFO_MAX_LINES 64
 #define RECIPE_INFO_MAX_PAGES 128
 
-typedef void (*RecipeInfoBuildFn)(GuiScreen *scr, GuiLayout *l,
-                                  GameState *game, void *user);
+typedef void (*RecipeInfoBuildFn)(GuiScreen *scr, GuiLayout *l, GameState *game,
+                                  void *user);
 typedef void (*RecipeInfoDrawFn)(GuiScreen *scr, GameState *game, void *user);
 
 typedef struct {

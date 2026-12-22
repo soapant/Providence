@@ -147,8 +147,8 @@ static bool Ui_ParseColorMarkup(const char *p, Color *out, size_t *adv) {
 
 typedef void (*UiMarkupRunFn)(const char *run, Color color, void *user);
 
-static void UiForEachMarkupRun(const char *text, Color base,
-                               UiMarkupRunFn fn, void *user) {
+static void UiForEachMarkupRun(const char *text, Color base, UiMarkupRunFn fn,
+                               void *user) {
   if (text == NULL)
     return;
   Color cur = base;

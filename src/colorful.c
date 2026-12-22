@@ -161,9 +161,8 @@ static bool ColorfulFamilyRegistered(const char *family) {
   return false;
 }
 
-static void ColorfulRegisterBaseBlock(const char *family,
-                                      const char *display, float hardness,
-                                      uint8_t ctmInset) {
+static void ColorfulRegisterBaseBlock(const char *family, const char *display,
+                                      float hardness, uint8_t ctmInset) {
   char tex[160];
   snprintf(tex, sizeof(tex), "assets/block/colorful/%s_base.png", family);
   if (!FileExists(tex))
@@ -171,8 +170,8 @@ static void ColorfulRegisterBaseBlock(const char *family,
   char name[160];
   snprintf(name, sizeof(name), "%.*s", 95, display);
   char tags[160];
-  snprintf(tags, sizeof(tags), "%s%s,colorful_base,decor",
-           COLORFUL_TAG_PREFIX, family);
+  snprintf(tags, sizeof(tags), "%s%s,colorful_base,decor", COLORFUL_TAG_PREFIX,
+           family);
   BlockDef def = {0};
   for (int f = 0; f < 6; f++)
     def.tex[f] = tex;
@@ -196,16 +195,16 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
     return;
   ColorfulStr(registeredFamilies[registeredFamilyCount],
               sizeof(registeredFamilies[0]), family);
-  ColorfulStr(familyDisplays[registeredFamilyCount],
-              sizeof(familyDisplays[0]), display);
+  ColorfulStr(familyDisplays[registeredFamilyCount], sizeof(familyDisplays[0]),
+              display);
   familyBases[registeredFamilyCount][0] = '\0';
   familyCenters[registeredFamilyCount][0] = '\0';
   familyFroms[registeredFamilyCount][0] = '\0';
   familyCenterSlots[registeredFamilyCount] = 4;
   const ColorfulFamilyMeta *meta = ColorfulFamilyMetaFind(family);
   if (meta != NULL && meta->center[0] != '\0') {
-    ColorfulStr(familyCenters[registeredFamilyCount],
-                sizeof(familyCenters[0]), meta->center);
+    ColorfulStr(familyCenters[registeredFamilyCount], sizeof(familyCenters[0]),
+                meta->center);
     familyCenterSlots[registeredFamilyCount] = meta->centerSlot % 9;
   }
   if (meta != NULL && meta->from[0] != '\0')
@@ -227,8 +226,8 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
       snprintf(baseTags, sizeof(baseTags), "colorful:%s,decor", family);
       baseDef.tags = baseTags;
       Block_Register(baseDef);
-      ColorfulStr(familyBases[registeredFamilyCount],
-                  sizeof(familyBases[0]), meta->base);
+      ColorfulStr(familyBases[registeredFamilyCount], sizeof(familyBases[0]),
+                  meta->base);
     }
   }
   registeredFamilyCount++;
@@ -247,8 +246,7 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
     if (useSide)
       ColorfulBlockTex(side, sizeof(side), colors[c].id, family, "_side");
     if (useBottom)
-      ColorfulBlockTex(bottom, sizeof(bottom), colors[c].id, family,
-                       "_bottom");
+      ColorfulBlockTex(bottom, sizeof(bottom), colors[c].id, family, "_bottom");
     const char *topPath = useTop ? top : plain;
     const char *sidePath = useSide ? side : plain;
     const char *bottomPath = useBottom ? bottom : topPath;
@@ -262,8 +260,8 @@ static void ColorfulRegisterFamilyBlocks(const char *family,
     char familyTag[64];
     ColorfulStr(familyTag, sizeof(familyTag), family);
     snprintf(tags, sizeof(tags), "%s%s,%s%.*s,decor", COLORFUL_TAG_PREFIX,
-             familyTag, COLORFUL_COLOR_PREFIX,
-             (int)sizeof(colors[c].id) - 1, colors[c].id);
+             familyTag, COLORFUL_COLOR_PREFIX, (int)sizeof(colors[c].id) - 1,
+             colors[c].id);
     def.name = name;
     snprintf(tex[0], sizeof(tex[0]), "%s", bottomPath);
     snprintf(tex[1], sizeof(tex[1]), "%s", topPath);
@@ -443,8 +441,8 @@ ItemId Colorful_CycleVariant(ItemId id, int dir) {
   return ITEM_NONE;
 }
 
-static void ColorfulExpandTemplate(const ColorfulColor *color,
-                                   const char *tmpl, char *out, size_t cap) {
+static void ColorfulExpandTemplate(const ColorfulColor *color, const char *tmpl,
+                                   char *out, size_t cap) {
   size_t o = 0;
   for (const char *p = tmpl; *p != '\0' && o + 1 < cap;) {
     if (p[0] == '%' && p[1] == '{') {

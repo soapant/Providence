@@ -1541,9 +1541,11 @@ int World_ForEachFacePlane(World *world, int x, int y, int z, BlockDir normal,
     return 0;
   int nx, ny, nz;
   BlockDir_Delta(normal, &nx, &ny, &nz);
+
   typedef struct {
     int x, y, z;
   } Cell;
+
   Cell *queue = malloc(sizeof(Cell) * (size_t)limit);
   Cell *visited = malloc(sizeof(Cell) * (size_t)limit);
   if (queue == NULL || visited == NULL) {
@@ -1824,10 +1826,9 @@ double World_RealPlaySeconds(const World *world) {
   if (world == NULL)
     return 0.0;
   uint64_t now = Platform_NowMicros();
-  double session =
-      now > world->playSessionStartUs
-          ? (double)(now - world->playSessionStartUs) / 1000000.0
-          : 0.0;
+  double session = now > world->playSessionStartUs
+                       ? (double)(now - world->playSessionStartUs) / 1000000.0
+                       : 0.0;
   return world->playSeconds + session;
 }
 

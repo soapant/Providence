@@ -150,8 +150,8 @@ void Machines_Init(void);
 void Machines_Shutdown(void);
 bool Machine_Register(MachineDef def);
 BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex);
-bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
-                        U128 count);
+bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id, U128 count);
+
 typedef enum {
   MACHINE_STATUS_NONE = 0,
   MACHINE_STATUS_RUNNING,
@@ -160,6 +160,7 @@ typedef enum {
   MACHINE_STATUS_NO_FUEL,
   MACHINE_STATUS_OUTPUT_FULL,
 } MachineStatus;
+
 const char *Machine_StatusName(int status);
 const char *Machine_StatusColor(int status);
 int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
@@ -168,12 +169,14 @@ U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
                              int parallel);
 void Machine_ResetTrackedProduction(struct World *world, int x, int y, int z);
 void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m);
+
 typedef enum {
   MACHINE_PROV_EU = 0,
   MACHINE_PROV_INPUT,
   MACHINE_PROV_OUTPUT,
   MACHINE_PROV_TIME,
 } MachineProvidenceMult;
+
 uint64_t Machine_ApplyProvidence(MachineContext *ctx, uint64_t amount,
                                  MachineProvidenceMult mult);
 const MachineSlot *Machine_Slot(const MachineDef *m, int slot);
@@ -210,8 +213,7 @@ void Machine_ProduceItem(MachineContext *ctx, int slotIdx, ItemId out,
 ItemStack *MachineCtx_Slot(MachineContext *ctx, int slot);
 bool Machine_SideConfigured(World *world, int x, int y, int z, BlockDir side);
 bool Machine_AcceptsItem(World *world, int x, int y, int z, BlockDir side,
-                         ItemStack item, ItemCapability *outCap,
-                         int *outSlot);
+                         ItemStack item, ItemCapability *outCap, int *outSlot);
 
 static inline VoltageTier Machine_EffectiveTier(const MachineContext *ctx) {
   if (!ctx || !ctx->def)

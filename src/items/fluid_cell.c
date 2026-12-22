@@ -25,7 +25,7 @@ static bool FluidContainerUse(Item *item, ItemStack *stack,
   if (button == ITEM_USE_RIGHT) {
     for (int t = 0; t < tanks; t++)
       if (FluidCap_DrainInto(&fc, t, &stack->fluid, item->fluidCapacity,
-                            UINT32_MAX) > 0)
+                             UINT32_MAX) > 0)
         return true;
     return false;
   }

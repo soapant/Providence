@@ -42,9 +42,8 @@ RECIPE_MODULE(ColorfulRecipes, RECIPE_MACHINE_CRAFTING_TABLE, VOLT_ULV) {
       if (color == NULL || color->dust[0] == '\0')
         continue;
       char line[256];
-      snprintf(line, sizeof(line),
-               "8 #colorful:%s + 1 %s -> 8 %s %s", family, color->dust,
-               color->name, display);
+      snprintf(line, sizeof(line), "8 #colorful:%s + 1 %s -> 8 %s %s", family,
+               color->dust, color->name, display);
       recipe(line);
     }
   }

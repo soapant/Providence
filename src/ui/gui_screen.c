@@ -264,15 +264,15 @@ static void FilterGridDraw(GuiScreen *scr, void *user) {
                   (int)s->rect.width - 4, (int)s->rect.height - 4,
                   (Color){255, 255, 255, 40});
   }
-  bool blacklist =
-      World_FilterModeGet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ);
+  bool blacklist = World_FilterModeGet(scr->boundWorld, scr->boundX,
+                                       scr->boundY, scr->boundZ);
   const char *label = blacklist ? "Blacklist" : "Whitelist";
   float fs = Ui_Scale(24);
   Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
   Vector2 pos = {(float)(scr->panelX + scr->panelW) - ts.x - 10.0f,
                  (float)scr->mainY - ts.y - 4.0f};
-  bool hot = CheckCollisionPointRec(GetMousePosition(), (Rectangle){pos.x, pos.y,
-                                                                   ts.x, ts.y});
+  bool hot = CheckCollisionPointRec(GetMousePosition(),
+                                    (Rectangle){pos.x, pos.y, ts.x, ts.y});
   if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     blacklist = !blacklist;
     World_FilterModeSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ,
@@ -295,12 +295,11 @@ int Gui_AddFilterGrid(GuiScreen *scr, int x, int y, int cols, int rows,
     unsigned flags = GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK;
     if (fluid)
       flags |= GUI_SLOT_FLAG_FLUID_TANK;
-    int idx = Gui_AddSlotEx(
-        scr,
-        (Rectangle){(float)(x + (i % cols) * step),
-                    (float)(y + (i / cols) * step), (float)slotSize,
-                    (float)slotSize},
-        NULL, flags, i, NULL);
+    int idx = Gui_AddSlotEx(scr,
+                            (Rectangle){(float)(x + (i % cols) * step),
+                                        (float)(y + (i / cols) * step),
+                                        (float)slotSize, (float)slotSize},
+                            NULL, flags, i, NULL);
     GuiSlot *s = &scr->slots[idx];
     s->onClick = FilterSlotClick;
     s->user = (void *)(intptr_t)(fluid ? 1 : 0);
@@ -320,9 +319,8 @@ int Gui_AddFilterGrid(GuiScreen *scr, int x, int y, int cols, int rows,
   return added;
 }
 
-bool Gui_OpenItemContainer(GameState *game, const char *title,
-                            ItemStack *slots, int slotCount, int cols,
-                            int screenKind) {
+bool Gui_OpenItemContainer(GameState *game, const char *title, ItemStack *slots,
+                           int slotCount, int cols, int screenKind) {
   if (game == NULL || slots == NULL || slotCount <= 0 || cols <= 0)
     return false;
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
@@ -350,7 +348,8 @@ bool Gui_OpenItemContainer(GameState *game, const char *title,
     Rectangle rect = {(float)(viewport.x + (i % cols) * step),
                       (float)(viewport.y + (i / cols) * step),
                       (float)l.slotSize, (float)l.slotSize};
-    Gui_AddSlotEx(&game->gui, rect, &slots[i], GUI_SLOT_FLAG_CONTAINER, i, NULL);
+    Gui_AddSlotEx(&game->gui, rect, &slots[i], GUI_SLOT_FLAG_CONTAINER, i,
+                  NULL);
   }
   Gui_EndScrollArea(&game->gui);
   Gui_AppendInventory(&game->gui, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
@@ -444,7 +443,8 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
       ItemId cell = ITEM_NONE;
       for (ItemId i = 1; i < (ItemId)Item_Count() && cell == ITEM_NONE; i++) {
         Item *it = Item_Get(i);
-        if (it != NULL && it->fluidCapacity > 0 && Item_HasTag(i, "fluid_container"))
+        if (it != NULL && it->fluidCapacity > 0 &&
+            Item_HasTag(i, "fluid_container"))
           cell = i;
       }
       if (cell == ITEM_NONE || slot->fluidEntry == FLUID_NONE)
@@ -501,8 +501,9 @@ void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
         if (cursor->count > maxs)
           cursor->count = maxs;
       } else {
-        *cursor = (ItemStack){
-            slotStack->id, amount, {slotStack->fluid.id, slotStack->fluid.amount}};
+        *cursor = (ItemStack){slotStack->id,
+                              amount,
+                              {slotStack->fluid.id, slotStack->fluid.amount}};
         cursor->durability = slotStack->durability;
       }
     }

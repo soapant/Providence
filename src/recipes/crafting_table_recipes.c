@@ -7,7 +7,8 @@ static void CraftingTableMaterialRecipes(const MaterialData *mat, void *user) {
          "...", TextFormat("C=%s", Material_FormName("ingot", mat->name)),
          "T=~1 tool:hammer");
   shaped(TextFormat("2 %s", Material_FormName("fine_wire", mat->name)), "...",
-         "CTC", "...", TextFormat("C=%s", Material_FormName("ingot", mat->name)),
+         "CTC", "...",
+         TextFormat("C=%s", Material_FormName("ingot", mat->name)),
          "T=~1 tool:wire_cutter");
 }
 
@@ -50,7 +51,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
          "T=~1 tool:hammer");
   recipe("2 Wood Dust + ~1 tool:mortar -> 1 Resin");
   recipe("5 Coal Dust + ~1 tool:mortar -> 1 Graphite Dust");
-  recipe("3 Steel Rod + 2 Lead Ingot + ~1 tool:wire_cutter + ~1 tool:hammer -> 1 Steel Leadscrew");
+  recipe("3 Steel Rod + 2 Lead Ingot + ~1 tool:wire_cutter + ~1 tool:hammer -> "
+         "1 Steel Leadscrew");
   recipe("6 Resin + 6 Charcoal Dust -> 1 Rubber");
   recipe("8 Copper 2x Wire + 1 Resin -> 1 Circuit Board");
   recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 6 Solder 1x Wire -> 1 "
@@ -76,7 +78,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
              VoltageTier_Name(td->tier));
     snprintf(keyBuf, sizeof(keyBuf), "P=%s", plateName);
     Recipes_SetContext("crafting_table", td->tier);
-    shaped(outBuf, "PPP", "PTP", "PPP", keyBuf,"T=~1 tool:wrench");
+    shaped(outBuf, "PPP", "PTP", "PPP", keyBuf, "T=~1 tool:wrench");
     Recipes_SetContext("crafting_table", VOLT_ULV);
     recipe_tier(td->tier,
                 "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
@@ -85,8 +87,8 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
 }
 
 RECIPE_MODULE(LvCraftingTableRecipes, "crafting_table", VOLT_LV) {
-  shaped("1 Hologram Projector", "PPP", "GTG", "PPP", "P=Paper",
-         "G=Glass", "T=Tin Foil");
+  shaped("1 Hologram Projector", "PPP", "GTG", "PPP", "P=Paper", "G=Glass",
+         "T=Tin Foil");
   recipe("2 Steel Plate + 2 PVC Sheet + 1 Gasket -> 2 Chemical Casing");
   recipe("4 Chemical Casing + 2 PVC Pipe + 1 Agitator + 1 LV Electric Pump + "
          "1 Level Sensor + 2 Steel Baffles + 1 LV Chemical Reactor -> "

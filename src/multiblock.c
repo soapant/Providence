@@ -163,10 +163,9 @@ static void MultiblockInitRotations(void) {
 }
 
 void Multiblock_CellPos(struct World *world, int x, int y, int z,
-                              const Multiblock *pattern,
-                              const MultiblockCell *cell, int facingOverride,
-                              int rotOverride, int *outX, int *outY,
-                              int *outZ) {
+                        const Multiblock *pattern, const MultiblockCell *cell,
+                        int facingOverride, int rotOverride, int *outX,
+                        int *outY, int *outZ) {
   int dx = cell->dx;
   int dy = cell->dy;
   int dz = cell->dz;
@@ -266,7 +265,7 @@ static bool MultiblockCellLinkable(struct World *world, int x, int y, int z,
                                    int *outX, int *outY, int *outZ) {
   int px, py, pz;
   Multiblock_CellPos(world, x, y, z, pattern, cell, facingOverride, rotOverride,
-                    &px, &py, &pz);
+                     &px, &py, &pz);
   if (px == x && py == y && pz == z)
     return false;
   BlockId actual = (BlockId)World_GetBlock(world, px, py, pz);
@@ -291,7 +290,7 @@ static void MultiblockUnlinkOwnEx(struct World *world, int x, int y, int z,
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
     Multiblock_CellPos(world, x, y, z, pattern, cell, storedFacing, storedRot,
-                      &px, &py, &pz);
+                       &px, &py, &pz);
     if (px == x && py == y && pz == z)
       continue;
     if (exceptPattern != NULL) {
@@ -299,8 +298,8 @@ static void MultiblockUnlinkOwnEx(struct World *world, int x, int y, int z,
       for (int j = 0; j < exceptPattern->cellCount && !shared; j++) {
         int ex, ey, ez;
         Multiblock_CellPos(world, x, y, z, exceptPattern,
-                          &exceptPattern->cells[j], INT32_MIN, exceptRot, &ex,
-                          &ey, &ez);
+                           &exceptPattern->cells[j], INT32_MIN, exceptRot, &ex,
+                           &ey, &ez);
         shared = ex == px && ey == py && ez == pz;
       }
       if (shared)
@@ -463,7 +462,7 @@ static int MultiblockCountBuses(struct World *world, int x, int y, int z,
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
     Multiblock_CellPos(world, x, y, z, pattern, &pattern->cells[i], facing, rot,
-                      &px, &py, &pz);
+                       &px, &py, &pz);
     BlockType *bt = Block_GetType((BlockId)World_GetBlock(world, px, py, pz));
     if (bt != NULL && bt->busKind != BUS_NONE)
       count++;
@@ -502,7 +501,7 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
         const MultiblockCell *cell = &pattern->cells[i];
         int px, py, pz;
         Multiblock_CellPos(world, x, y, z, pattern, cell, facing, r, &px, &py,
-                          &pz);
+                           &pz);
         bool loaded;
         if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
           loaded = true;
@@ -545,7 +544,8 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
-    Multiblock_CellPos(world, x, y, z, pattern, cell, facing, -1, &px, &py, &pz);
+    Multiblock_CellPos(world, x, y, z, pattern, cell, facing, -1, &px, &py,
+                       &pz);
     bool loaded;
     if (py < WORLD_HEIGHT_BASE || py >= WORLD_HEIGHT_BASE + WORLD_HEIGHT) {
       loaded = true;
@@ -864,7 +864,8 @@ static void MultiblockPumpItemsIn(struct World *world, int bx, int by, int bz,
         ItemStack dst = ctrl->slots[cs];
         if (!MultiblockStacksCompatible(dst, src))
           continue;
-        U128 space = (U128)maxStack > dst.count ? (U128)maxStack - dst.count : 0;
+        U128 space =
+            (U128)maxStack > dst.count ? (U128)maxStack - dst.count : 0;
         U128 move = src.count < space ? src.count : space;
         if (move == 0)
           continue;
@@ -903,8 +904,7 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
         dst = (ItemStack){0};
       if (!MultiblockStacksCompatible(dst, src))
         continue;
-      U128 space =
-          (U128)maxStack > dst.count ? (U128)maxStack - dst.count : 0;
+      U128 space = (U128)maxStack > dst.count ? (U128)maxStack - dst.count : 0;
       U128 move = src.count < space ? src.count : space;
       if (move == 0)
         continue;
@@ -990,8 +990,7 @@ static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
     if (!ctrlDef->energyStorages[cs].input)
       continue;
     BlockEnergyStorage *dst = &ctrl->energy[cs];
-    U128 space =
-        dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
+    U128 space = dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
     U128 move = amount < maxExtract ? amount : maxExtract;
     if (move > space)
       move = space;
@@ -1057,7 +1056,7 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
     Multiblock_CellPos(world, x, y, z, pattern, cell, facing, matchedRot, &px,
-                      &py, &pz);
+                       &py, &pz);
     BlockId bid = (BlockId)World_GetBlock(world, px, py, pz);
     if (bid == BLOCK_AIR)
       continue;
@@ -1269,8 +1268,8 @@ bool Multiblock_BestView(struct World *world, int x, int y, int z,
       for (int i = 0; i < pattern->cellCount; i++) {
         const MultiblockCell *cell = &pattern->cells[i];
         int px, py, pz;
-        Multiblock_CellPos(world, x, y, z, pattern, cell, facing, rot, &px,
-                           &py, &pz);
+        Multiblock_CellPos(world, x, y, z, pattern, cell, facing, rot, &px, &py,
+                           &pz);
         bool loaded = MultiblockChunkLoaded(world, px, py, pz);
         BlockId actual = BLOCK_AIR;
         if (loaded) {
@@ -1285,9 +1284,8 @@ bool Multiblock_BestView(struct World *world, int x, int y, int z,
       }
       int limit = MultiblockBusLimit(pattern);
       bool busOver = busCount > limit;
-      bool better =
-          !found || mismatches < bestMismatches ||
-          (mismatches == bestMismatches && busOver && !bestBusOver);
+      bool better = !found || mismatches < bestMismatches ||
+                    (mismatches == bestMismatches && busOver && !bestBusOver);
       if (better) {
         found = true;
         bestMismatches = mismatches;
@@ -1419,12 +1417,18 @@ void Multiblock_DumpSet(const MultiblockSet *set, const char *title,
     for (int i = 1; i < pattern->cellCount; i++) {
       int dx = pattern->cells[i].dx, dy = pattern->cells[i].dy,
           dz = pattern->cells[i].dz;
-      if (dx < minX) minX = dx;
-      if (dx > maxX) maxX = dx;
-      if (dy < minY) minY = dy;
-      if (dy > maxY) maxY = dy;
-      if (dz < minZ) minZ = dz;
-      if (dz > maxZ) maxZ = dz;
+      if (dx < minX)
+        minX = dx;
+      if (dx > maxX)
+        maxX = dx;
+      if (dy < minY)
+        minY = dy;
+      if (dy > maxY)
+        maxY = dy;
+      if (dz < minZ)
+        minZ = dz;
+      if (dz > maxZ)
+        maxZ = dz;
     }
     fprintf(out,
             "pattern %d: %d cells  ignoreFacing=%s anyOrientation=%s "

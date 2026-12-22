@@ -60,15 +60,14 @@ REGISTER_MACHINE(test_item_sink, "Test Item Sink",
                   .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
                   .drop = "Test Item Sink"));
 
-REGISTER_MACHINE(test_fluid_source, "Test Fluid Source",
-                 (.id = "test_fluid_source", .name = "Test Fluid Source",
-                  .fluidTankCount = 1,
-                  .fluidTanks = {{.capacity = 8000,
-                                  .input = true,
-                                  .output = true}}),
-                 (.name = "Test Fluid Source",
-                  .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
-                  .drop = "Test Fluid Source"));
+REGISTER_MACHINE(
+    test_fluid_source, "Test Fluid Source",
+    (.id = "test_fluid_source", .name = "Test Fluid Source",
+     .fluidTankCount = 1,
+     .fluidTanks = {{.capacity = 8000, .input = true, .output = true}}),
+    (.name = "Test Fluid Source",
+     .tex = BLOCK_TEX_ALL("assets/block/stone.png"), .solid = true,
+     .drop = "Test Fluid Source"));
 
 REGISTER_MACHINE(test_fluid_sink, "Test Fluid Sink",
                  (.id = "test_fluid_sink", .name = "Test Fluid Sink",
@@ -211,8 +210,7 @@ int main(void) {
     FluidId water = Fluid_FromName("water");
     assert(water != FLUID_NONE);
     assert(World_BlockStateSetFluid(&w, x0, y, z0, 0, water, 4000, 8000));
-    assert(World_BlockStateSetFluid(&w, x0 + 1, y, z0, 0, water, 1000,
-                                    16000));
+    assert(World_BlockStateSetFluid(&w, x0 + 1, y, z0, 0, water, 1000, 16000));
     for (int t = 0; t < 120; t++)
       World_Tick(&w);
     FluidStack got = {0};
@@ -295,8 +293,8 @@ int main(void) {
     uint32_t cap = 0;
     {
       FluidCapability dstCap = {0};
-      assert(World_GetFluidCapabilityOnSide(&w, x0 + 1, y, z0,
-                                            BLOCK_DIR_NEG_X, &dstCap));
+      assert(World_GetFluidCapabilityOnSide(&w, x0 + 1, y, z0, BLOCK_DIR_NEG_X,
+                                            &dstCap));
       assert(FluidCap_Add(&dstCap, 0, steam, 100) == 0);
     }
     for (int t = 0; t < 120; t++)
@@ -319,8 +317,7 @@ int main(void) {
     Place(x0 + 1, y, z0 + 1, "Test Item Sink");
     Place(x0 + 1, y, z0 - 1, "Test Item Sink");
     assert(BlockState_SetInt(StateAt(x0 + 1, y, z0), BLOCK_FACE_MODE_KEY,
-                             (1 << BLOCK_DIR_POS_Z) |
-                                 (1 << BLOCK_DIR_NEG_Z)));
+                             (1 << BLOCK_DIR_POS_Z) | (1 << BLOCK_DIR_NEG_Z)));
     ItemId sand = Item_FromName("Sand");
     assert(sand != ITEM_NONE);
     assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,

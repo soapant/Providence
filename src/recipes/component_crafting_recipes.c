@@ -47,8 +47,8 @@ static const WireBundleShape wireBundleShapes[] = {
 static void ComponentCraftingMaterialRecipes(const MaterialData *mat,
                                              void *user) {
   (void)user;
-  for (size_t r = 0; r < sizeof(componentCraftRelations) /
-                             sizeof(componentCraftRelations[0]);
+  for (size_t r = 0;
+       r < sizeof(componentCraftRelations) / sizeof(componentCraftRelations[0]);
        r++) {
     const ComponentCraftRelation *rel = &componentCraftRelations[r];
     char *inName = Material_FormName(rel->inForm, mat->name);
@@ -68,8 +68,8 @@ static void ComponentCraftingMaterialRecipes(const MaterialData *mat,
   snprintf(wireOut, sizeof(wireOut), "1 %s", wire1x);
   shaped(wireOut, "IT.", "...", "...", inKey, toolKey);
 
-  for (size_t w = 0;
-       w < sizeof(wireBundleShapes) / sizeof(wireBundleShapes[0]); w++) {
+  for (size_t w = 0; w < sizeof(wireBundleShapes) / sizeof(wireBundleShapes[0]);
+       w++) {
     const WireBundleShape *shape = &wireBundleShapes[w];
     char outBuf[256], wireKey[256];
     snprintf(outBuf, sizeof(outBuf), "1 %s %dx Wire", mat->displayName,
@@ -90,8 +90,8 @@ static void ComponentCraftingMaterialRecipes(const MaterialData *mat,
     shaped(outBuf, "WW.", "...", "...", wireKey);
   }
 
-  for (size_t w = 0;
-       w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]); w++) {
+  for (size_t w = 0; w < sizeof(wireBundleCounts) / sizeof(wireBundleCounts[0]);
+       w++) {
     int n = wireBundleCounts[w];
     int half = n / 2;
     char wireNx[192], wireHalf[192], outBuf[256], wireKey[256];

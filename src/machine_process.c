@@ -228,7 +228,8 @@ U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu) {
                      : baseEu * PROVIDENCE_MULT_SCALE;
   const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
   if (prov != NULL && prov->euMult > 0 &&
-      baseEu <= U128_MAX / ((U128)PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
+      baseEu <=
+          U128_MAX / ((U128)PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE))
     euMilli = baseEu * PROVIDENCE_MULT_SCALE * PROVIDENCE_MULT_SCALE /
               (U128)prov->euMult;
   int32_t carry = BlockState_GetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY, 0);
@@ -258,7 +259,8 @@ static uint64_t Machine_BurnLoad(MachineContext *ctx) {
 }
 
 static void Machine_BurnStore(MachineContext *ctx, uint64_t burn) {
-  BlockState_SetInt(ctx->state, MACHINE_BURN_EU_LO_KEY, (int32_t)(uint32_t)burn);
+  BlockState_SetInt(ctx->state, MACHINE_BURN_EU_LO_KEY,
+                    (int32_t)(uint32_t)burn);
   BlockState_SetInt(ctx->state, MACHINE_BURN_EU_HI_KEY,
                     (int32_t)(uint32_t)(burn >> 32));
 }
@@ -389,7 +391,7 @@ static uint32_t Machine_ProvidenceTime(MachineContext *ctx, uint32_t time) {
 }
 
 static uint32_t Machine_OcMinTicks(MachineContext *ctx, uint32_t baseTime,
-                                  int steps) {
+                                   int steps) {
   if (Machine_PerfectOverclock(ctx))
     return VoltageTier_PerfectOcMinTicks(baseTime, steps);
   return VoltageTier_OcMinTicks(baseTime, steps);
@@ -412,8 +414,7 @@ U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
   }
   if (parallel < 1)
     parallel = 1;
-  return U128_Mul(U128_FromU64(euPerTick64),
-                  U128_FromU64((uint64_t)parallel));
+  return U128_Mul(U128_FromU64(euPerTick64), U128_FromU64((uint64_t)parallel));
 }
 
 static uint64_t Machine_SatMulU64(uint64_t a, uint64_t b) {
@@ -469,8 +470,8 @@ static int Machine_MaxCopies(const Recipe *r, const ItemStack *inputs,
       copies = possibleCount;
     if (copies <= 0)
       return 0;
-    U128 need = U128_Mul(U128_FromU64(ing->amount),
-                         U128_FromU64((uint64_t)copies));
+    U128 need =
+        U128_Mul(U128_FromU64(ing->amount), U128_FromU64((uint64_t)copies));
     if (ing->kind == INGREDIENT_FLUID) {
       for (int t = 0; t < fluidCount && need > 0; t++) {
         if (fluids[t].id != ing->fluid)
@@ -497,7 +498,8 @@ static void Machine_ScaleRecipe(const Recipe *r, int copies, Recipe *out,
   *out = *r;
   for (int i = 0; i < r->inputCount; i++) {
     inputBuf[i] = r->inputs[i];
-    inputBuf[i].amount = Machine_SatMulU64(inputBuf[i].amount, (uint64_t)copies);
+    inputBuf[i].amount =
+        Machine_SatMulU64(inputBuf[i].amount, (uint64_t)copies);
   }
   for (int i = 0; i < r->outputCount; i++) {
     outputBuf[i] = r->outputs[i];
@@ -562,9 +564,8 @@ static void MachinePredictProduction(MachineContext *ctx, const MachineDef *m,
   pctx.state = clone;
   int tickIv = 1;
   {
-    BlockType *bt =
-        Block_GetType((BlockId)World_GetBlock(ctx->world, ctx->x, ctx->y,
-                                             ctx->z));
+    BlockType *bt = Block_GetType(
+        (BlockId)World_GetBlock(ctx->world, ctx->x, ctx->y, ctx->z));
     if (bt != NULL && bt->tickInterval > 1)
       tickIv = (int)bt->tickInterval;
   }
@@ -574,14 +575,13 @@ static void MachinePredictProduction(MachineContext *ctx, const MachineDef *m,
   ItemStack prev[MACHINE_PROD_SLOTS_MAX];
   for (int k = 0; k < outN; k++)
     prev[k] = outSlots[k] < clone->slotCount ? clone->slots[outSlots[k]]
-                                            : (ItemStack){0};
+                                             : (ItemStack){0};
   for (uint32_t i = 0; i < cap; i++) {
     m->tickFn(&pctx);
     bool produced = false;
     for (int k = 0; k < outN; k++) {
-      ItemStack cur = outSlots[k] < clone->slotCount
-                          ? clone->slots[outSlots[k]]
-                          : (ItemStack){0};
+      ItemStack cur = outSlots[k] < clone->slotCount ? clone->slots[outSlots[k]]
+                                                     : (ItemStack){0};
       U128 delta = 0;
       if (cur.id == prev[k].id) {
         if (cur.count > prev[k].count)
@@ -615,9 +615,8 @@ void Machine_RunTrackedTick(MachineContext *ctx, const MachineDef *m) {
   if (ctx == NULL || m == NULL || m->tickFn == NULL)
     return;
   World *world = ctx->world;
-  bool track = world != NULL && world->trackActive &&
-               world->trackX == ctx->x && world->trackY == ctx->y &&
-               world->trackZ == ctx->z;
+  bool track = world != NULL && world->trackActive && world->trackX == ctx->x &&
+               world->trackY == ctx->y && world->trackZ == ctx->z;
   if (!track) {
     m->tickFn(ctx);
     return;
@@ -712,8 +711,8 @@ int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
         continue;
       out[n].kind = 0;
       out[n].id = (uint16_t)prodId;
-      out[n].perSecondMilli = (uint32_t)((double)prodCount * tickHz * 1000.0 /
-                                        (double)prodTicks);
+      out[n].perSecondMilli =
+          (uint32_t)((double)prodCount * tickHz * 1000.0 / (double)prodTicks);
       out[n].chance = 100;
       n++;
     }
@@ -725,7 +724,7 @@ int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
   uint32_t fullTime = baseTime;
   if (r->energyType == RECIPE_ENERGY_EU) {
     int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                          (VoltageTier)r->voltageFloor);
+                                           (VoltageTier)r->voltageFloor);
     fullTime = Machine_OcMinTicks(ctx, baseTime, steps);
   }
   fullTime = Machine_ProvidenceTime(ctx, fullTime);
@@ -1007,8 +1006,7 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
   MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
   uint32_t cycle =
       ctx->def->defaultTime > 0 ? ctx->def->defaultTime : fallbackCycle;
-  uint64_t scaledCycle =
-      Machine_ApplyProvidence(ctx, cycle, MACHINE_PROV_TIME);
+  uint64_t scaledCycle = Machine_ApplyProvidence(ctx, cycle, MACHINE_PROV_TIME);
   if (scaledCycle == 0)
     scaledCycle = 1;
   if (scaledCycle > UINT32_MAX)
@@ -1088,8 +1086,7 @@ static const Recipe *MachineMatchRecipe(MachineContext *ctx,
     sig ^= (uint64_t)fluids[i].amount + 0x9e3779b97f4a7c15ULL + (sig << 6) +
            (sig >> 2);
   }
-  bool cacheHit =
-      ctx->state->recipeCacheValid && ctx->state->recipeSig == sig;
+  bool cacheHit = ctx->state->recipeCacheValid && ctx->state->recipeSig == sig;
   if (cacheHit && ctx->state->recipeCache >= 0)
     r = Recipes_Get(ctx->state->recipeCache);
   if (!cacheHit) {
@@ -1483,8 +1480,7 @@ bool Machine_SideConfigured(World *world, int x, int y, int z, BlockDir side) {
 }
 
 bool Machine_AcceptsItem(World *world, int x, int y, int z, BlockDir side,
-                         ItemStack item, ItemCapability *outCap,
-                         int *outSlot) {
+                         ItemStack item, ItemCapability *outCap, int *outSlot) {
   ItemCapability cap = {0};
   if (!World_GetItemCapabilityOnSide(world, x, y, z, side, &cap))
     return false;

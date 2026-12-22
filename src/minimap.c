@@ -203,8 +203,7 @@ void Minimap_Draw(GameState *game) {
   float fontSize = Ui_Scale(20);
   float lineH = fontSize + Ui_Scale(6);
   for (int i = 0; i < 2; i++) {
-    snprintf(line, sizeof(line), "%s %s",
-             i == 0 ? "PlayTime" : "Real Playtime",
+    snprintf(line, sizeof(line), "%s %s", i == 0 ? "PlayTime" : "Real Playtime",
              i == 0 ? tickText : realText);
     Vector2 ts = MeasureTextEx(Ui_Font(), line, fontSize, 0);
     DrawTextEx(Ui_Font(), line,

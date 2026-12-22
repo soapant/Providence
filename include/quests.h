@@ -14,7 +14,9 @@
 #define QUEST_CHOICE_MAX 8
 
 enum { QUEST_TASK_HAVE = 0, QUEST_TASK_CONSUME = 1, QUEST_TASK_CHECKBOX = 2 };
+
 enum { QUEST_REWARD_ITEM = 0, QUEST_REWARD_CHOICE = 1 };
+
 enum { QUEST_PROGRESS_DONE = 1, QUEST_PROGRESS_CLAIMED = 2 };
 
 typedef struct {
@@ -106,11 +108,11 @@ bool Quests_SaveRead(struct World *world, const unsigned char *data,
 
 #define quest(str_) Quests_RegisterQuest(str_)
 
-#define QUEST_CHAPTER(fn_, id_, name_, icon_, tier_)                          \
-  static void fn_(void);                                                      \
+#define QUEST_CHAPTER(fn_, id_, name_, icon_, tier_)                           \
+  static void fn_(void);                                                       \
   static void fn_##_register(void) {                                           \
     Quests_SetChapter((id_), (name_), (icon_), (tier_));                       \
-    fn_();                                                                    \
-  }                                                                           \
-  REGISTER_MODULE(MODULE_PRIO_QUEST_CONTENT, fn_##_register);                 \
+    fn_();                                                                     \
+  }                                                                            \
+  REGISTER_MODULE(MODULE_PRIO_QUEST_CONTENT, fn_##_register);                  \
   static void fn_(void)

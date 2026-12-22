@@ -479,7 +479,7 @@ typedef struct MachineGuiCounts {
 } MachineGuiCounts;
 
 static MachineGuiCounts MachineGuiCounts_Make(const GuiLayout *l,
-                                               const MachineDef *m) {
+                                              const MachineDef *m) {
   MachineGuiCounts c = {0};
   c.step = l->slotSize + l->pad;
   c.cx = l->panelX + l->panelW / 2;
@@ -487,10 +487,10 @@ static MachineGuiCounts MachineGuiCounts_Make(const GuiLayout *l,
   c.arrowRight = c.cx + 50;
   c.leftCols =
       (c.arrowLeft - 12 - l->slotSize - (l->contentX + 12)) / c.step + 1;
-  c.rightCols = (l->panelX + l->panelW - l->pad - l->slotSize -
-                 (c.arrowRight + 12)) /
-                    c.step +
-                1;
+  c.rightCols =
+      (l->panelX + l->panelW - l->pad - l->slotSize - (c.arrowRight + 12)) /
+          c.step +
+      1;
   if (c.leftCols < 1)
     c.leftCols = 1;
   if (c.rightCols < 1)
@@ -728,7 +728,7 @@ static void GuiFormatRate(double ps, char *out, size_t cap) {
 }
 
 static void GuiDrawCenteredMarkup(const char *text, float cx, float y, float fs,
-                                 Color color) {
+                                  Color color) {
   float w = Ui_MeasureTextMarkup(text, fs);
   Ui_DrawTextMarkup(text, (Vector2){cx - w * 0.5f, y}, fs, color);
 }

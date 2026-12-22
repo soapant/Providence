@@ -76,7 +76,7 @@ static bool IngredientLabel(const Ingredient *ing, char *out, size_t cap) {
     out[0] = '\0';
     for (int t = 0; t < ing->tagCount && n + 1 < cap; t++)
       n += (size_t)snprintf(out + n, cap - n, "%s%s", t > 0 ? "," : "",
-                           ing->tags[t]);
+                            ing->tags[t]);
     return true;
   }
   return false;
@@ -118,8 +118,8 @@ static bool RecipeMatchesQuery(const Recipe *r, const char *needle,
 
 static void PrintRecipeMatch(int index, const Recipe *r) {
   printf("#%d %s %s %ut m%d%s [%s:%d]: ", index, r->machine,
-         VoltageTier_Name((VoltageTier)r->voltageFloor), r->time,
-         (int)r->mode, r->shaped ? " shaped" : "", r->file, (int)r->line);
+         VoltageTier_Name((VoltageTier)r->voltageFloor), r->time, (int)r->mode,
+         r->shaped ? " shaped" : "", r->file, (int)r->line);
   if (r->euPerTick > 0)
     printf("[%llueu/t] ", (unsigned long long)r->euPerTick);
   PrintIngredientList(r->inputs, r->inputCount);
@@ -227,7 +227,8 @@ int Registry_QueryPrint(const char *kind, const char *name) {
     QueryRecipeCounts(true, id, &produced, &used);
     printf("item: %s\n", it->name);
     printf("id: %d\n", (int)id);
-    printf("display: %s\n", it->displayName != NULL ? it->displayName : it->name);
+    printf("display: %s\n",
+           it->displayName != NULL ? it->displayName : it->name);
     printf("tier: %s\n", VoltageTier_Name((VoltageTier)it->scienceTier));
     printf("tags: %s\n", it->tags != NULL ? it->tags : "");
     printf("maxStack: %u\n", (unsigned)it->maxStack);
@@ -250,7 +251,8 @@ int Registry_QueryPrint(const char *kind, const char *name) {
     Color col = Fluid_Color(id);
     printf("fluid: %s\n", fl->name);
     printf("id: %d\n", (int)id);
-    printf("display: %s\n", fl->displayName != NULL ? fl->displayName : fl->name);
+    printf("display: %s\n",
+           fl->displayName != NULL ? fl->displayName : fl->name);
     printf("tier: %s\n", VoltageTier_Name((VoltageTier)fl->scienceTier));
     printf("color: #%02X%02X%02X\n", col.r, col.g, col.b);
     printf("tooltip: %s\n", fl->tooltip != NULL ? fl->tooltip : "");
@@ -317,8 +319,7 @@ int Registry_QueryPrint(const char *kind, const char *name) {
     printf("recipe: #%ld\n", index);
     printf("machine: %s\n", r->machine);
     printf("tier: %s\n", VoltageTier_Name((VoltageTier)r->voltageFloor));
-    printf("science tier: %s\n",
-           VoltageTier_Name((VoltageTier)r->scienceTier));
+    printf("science tier: %s\n", VoltageTier_Name((VoltageTier)r->scienceTier));
     printf("time: %u\n", r->time);
     printf("mode: %d\n", (int)r->mode);
     printf("eu/t: %llu\n", (unsigned long long)r->euPerTick);
@@ -330,7 +331,8 @@ int Registry_QueryPrint(const char *kind, const char *name) {
     printf("\n");
     return 0;
   }
-  fprintf(stderr, "unknown query kind '%s' (item, fluid, machine, block, recipe)\n",
+  fprintf(stderr,
+          "unknown query kind '%s' (item, fluid, machine, block, recipe)\n",
           kind);
   return 1;
 }
@@ -1124,8 +1126,7 @@ static unsigned RecipeNameHash(const char *s) {
 static ItemId RecipeDef_FindVoltageForm(VoltageTier tier, const char *form) {
   if (form == NULL || strlen(form) >= sizeof(voltageFormCache[0][0].key))
     return RecipeDef_FindVoltageFormScan(tier, form);
-  VoltageLookupEntry *ce =
-      &voltageFormCache[tier][RecipeNameHash(form) & 127u];
+  VoltageLookupEntry *ce = &voltageFormCache[tier][RecipeNameHash(form) & 127u];
   if (ce->key[0] != '\0' && strcmp(ce->key, form) == 0)
     return ce->id;
   ItemId id = RecipeDef_FindVoltageFormScan(tier, form);
@@ -1139,8 +1140,7 @@ static ItemId RecipeDef_FindVoltagePart(VoltageTier tier, const char *part) {
     return ITEM_NONE;
   if (strlen(part) >= sizeof(voltagePartCache[0][0].key))
     return RecipeDef_FindVoltagePartScan(tier, part);
-  VoltageLookupEntry *ce =
-      &voltagePartCache[tier][RecipeNameHash(part) & 63u];
+  VoltageLookupEntry *ce = &voltagePartCache[tier][RecipeNameHash(part) & 63u];
   if (ce->key[0] != '\0' && strcmp(ce->key, part) == 0)
     return ce->id;
   ItemId id = RecipeDef_FindVoltagePartScan(tier, part);
@@ -1278,7 +1278,8 @@ static bool RecipeDef_ResolveIO(const RecipeDef *def, const RecipeIODef *io,
         TraceLog(LOG_WARNING, "[recipes] %s:%d: %s unknown item '%s'", file,
                  line, field, io->item);
       RecipeParseErrorRecord(file, line, field, "unknown item '%s'%s%s%s",
-                             io->item, suggestion != NULL ? " (did you mean '" : "",
+                             io->item,
+                             suggestion != NULL ? " (did you mean '" : "",
                              suggestion != NULL ? suggestion : "",
                              suggestion != NULL ? "'?)" : "");
       return false;
@@ -1888,25 +1889,65 @@ void Recipes_Init(void) {
   Recipes_FlushQueuedDefs();
 }
 
-static bool RCookWriteU32(FILE *f, uint32_t v) { return fwrite(&v, 4, 1, f) == 1; }
-static bool RCookWriteU64(FILE *f, uint64_t v) { return fwrite(&v, 8, 1, f) == 1; }
-static bool RCookWriteU16(FILE *f, uint16_t v) { return fwrite(&v, 2, 1, f) == 1; }
-static bool RCookWriteU8(FILE *f, uint8_t v) { return fwrite(&v, 1, 1, f) == 1; }
-static bool RCookWriteBool(FILE *f, bool v) { uint8_t b = v ? 1 : 0; return RCookWriteU8(f, b); }
-static bool RCookReadU32(CookReader *cr, uint32_t *v) { return v && CookReader_Read(cr, v, 4); }
-static bool RCookReadU64(CookReader *cr, uint64_t *v) { return v && CookReader_Read(cr, v, 8); }
-static bool RCookReadU16(CookReader *cr, uint16_t *v) { return v && CookReader_Read(cr, v, 2); }
-static bool RCookReadU8(CookReader *cr, uint8_t *v) { return v && CookReader_Read(cr, v, 1); }
-static bool RCookReadBool(CookReader *cr, bool *v) { uint8_t b = 0; if (!RCookReadU8(cr, &b)) return false; *v = b != 0; return true; }
+static bool RCookWriteU32(FILE *f, uint32_t v) {
+  return fwrite(&v, 4, 1, f) == 1;
+}
+
+static bool RCookWriteU64(FILE *f, uint64_t v) {
+  return fwrite(&v, 8, 1, f) == 1;
+}
+
+static bool RCookWriteU16(FILE *f, uint16_t v) {
+  return fwrite(&v, 2, 1, f) == 1;
+}
+
+static bool RCookWriteU8(FILE *f, uint8_t v) {
+  return fwrite(&v, 1, 1, f) == 1;
+}
+
+static bool RCookWriteBool(FILE *f, bool v) {
+  uint8_t b = v ? 1 : 0;
+  return RCookWriteU8(f, b);
+}
+
+static bool RCookReadU32(CookReader *cr, uint32_t *v) {
+  return v && CookReader_Read(cr, v, 4);
+}
+
+static bool RCookReadU64(CookReader *cr, uint64_t *v) {
+  return v && CookReader_Read(cr, v, 8);
+}
+
+static bool RCookReadU16(CookReader *cr, uint16_t *v) {
+  return v && CookReader_Read(cr, v, 2);
+}
+
+static bool RCookReadU8(CookReader *cr, uint8_t *v) {
+  return v && CookReader_Read(cr, v, 1);
+}
+
+static bool RCookReadBool(CookReader *cr, bool *v) {
+  uint8_t b = 0;
+  if (!RCookReadU8(cr, &b))
+    return false;
+  *v = b != 0;
+  return true;
+}
 
 static bool RCookWriteIngredient(FILE *f, const Ingredient *ing) {
-  if (!RCookWriteU8(f, ing->kind)) return false;
-  if (!RCookWriteU16(f, ing->item)) return false;
-  if (!RCookWriteU16(f, ing->fluid)) return false;
-  if (!RCookWriteU64(f, ing->amount)) return false;
-  if (!RCookWriteU32(f, (uint32_t)ing->tagCount)) return false;
+  if (!RCookWriteU8(f, ing->kind))
+    return false;
+  if (!RCookWriteU16(f, ing->item))
+    return false;
+  if (!RCookWriteU16(f, ing->fluid))
+    return false;
+  if (!RCookWriteU64(f, ing->amount))
+    return false;
+  if (!RCookWriteU32(f, (uint32_t)ing->tagCount))
+    return false;
   for (int i = 0; i < ing->tagCount; i++) {
-    if (fwrite(ing->tags[i], 1, RECIPE_TAG_LEN, f) != RECIPE_TAG_LEN) return false;
+    if (fwrite(ing->tags[i], 1, RECIPE_TAG_LEN, f) != RECIPE_TAG_LEN)
+      return false;
   }
   return true;
 }
@@ -1914,17 +1955,24 @@ static bool RCookWriteIngredient(FILE *f, const Ingredient *ing) {
 static bool RCookReadIngredient(CookReader *cr, Ingredient *ing) {
   memset(ing, 0, sizeof(*ing));
   uint32_t tagCount = 0;
-  if (!RCookReadU8(cr, &ing->kind)) return false;
-  if (!RCookReadU16(cr, &ing->item)) return false;
-  if (!RCookReadU16(cr, &ing->fluid)) return false;
-  if (!RCookReadU64(cr, &ing->amount)) return false;
-  if (!RCookReadU32(cr, &tagCount)) return false;
+  if (!RCookReadU8(cr, &ing->kind))
+    return false;
+  if (!RCookReadU16(cr, &ing->item))
+    return false;
+  if (!RCookReadU16(cr, &ing->fluid))
+    return false;
+  if (!RCookReadU64(cr, &ing->amount))
+    return false;
+  if (!RCookReadU32(cr, &tagCount))
+    return false;
   ing->tagCount = (int)tagCount;
   if (ing->tagCount > 0) {
     ing->tags = calloc((size_t)ing->tagCount, RECIPE_TAG_LEN);
-    if (ing->tags == NULL) return false;
+    if (ing->tags == NULL)
+      return false;
     for (int i = 0; i < ing->tagCount; i++) {
-      if (!CookReader_Read(cr, ing->tags[i], RECIPE_TAG_LEN)) return false;
+      if (!CookReader_Read(cr, ing->tags[i], RECIPE_TAG_LEN))
+        return false;
       ing->tags[i][RECIPE_TAG_LEN - 1] = 0;
     }
   }
@@ -1932,96 +1980,178 @@ static bool RCookReadIngredient(CookReader *cr, Ingredient *ing) {
 }
 
 bool Recipes_WriteCook(FILE *f) {
-  if (f == NULL) return false;
-  if (!RCookWriteU32(f, (uint32_t)recipeCount)) return false;
+  if (f == NULL)
+    return false;
+  if (!RCookWriteU32(f, (uint32_t)recipeCount))
+    return false;
   for (int i = 0; i < recipeCount; i++) {
     const Recipe *r = &recipes[i];
-    if (fwrite(r->machine, 1, RECIPE_MACHINE_NAME_MAX, f) != RECIPE_MACHINE_NAME_MAX) return false;
-    if (fwrite(r->file, 1, RECIPE_SOURCE_MAX, f) != RECIPE_SOURCE_MAX) return false;
-    if (!RCookWriteU32(f, (uint32_t)r->line)) return false;
-    if (!RCookWriteBool(f, r->shaped)) return false;
-    if (!RCookWriteU32(f, (uint32_t)r->inputCount)) return false;
-    if (!RCookWriteU32(f, (uint32_t)r->outputCount)) return false;
-    if (!RCookWriteU32(f, r->time)) return false;
-    if (!RCookWriteU8(f, (uint8_t)r->energyType)) return false;
-    if (!RCookWriteU64(f, r->euPerTick)) return false;
-    if (!RCookWriteU8(f, r->voltageFloor)) return false;
-    if (!RCookWriteU8(f, r->scienceTier)) return false;
-    if (!RCookWriteU8(f, r->mode)) return false;
+    if (fwrite(r->machine, 1, RECIPE_MACHINE_NAME_MAX, f) !=
+        RECIPE_MACHINE_NAME_MAX)
+      return false;
+    if (fwrite(r->file, 1, RECIPE_SOURCE_MAX, f) != RECIPE_SOURCE_MAX)
+      return false;
+    if (!RCookWriteU32(f, (uint32_t)r->line))
+      return false;
+    if (!RCookWriteBool(f, r->shaped))
+      return false;
+    if (!RCookWriteU32(f, (uint32_t)r->inputCount))
+      return false;
+    if (!RCookWriteU32(f, (uint32_t)r->outputCount))
+      return false;
+    if (!RCookWriteU32(f, r->time))
+      return false;
+    if (!RCookWriteU8(f, (uint8_t)r->energyType))
+      return false;
+    if (!RCookWriteU64(f, r->euPerTick))
+      return false;
+    if (!RCookWriteU8(f, r->voltageFloor))
+      return false;
+    if (!RCookWriteU8(f, r->scienceTier))
+      return false;
+    if (!RCookWriteU8(f, r->mode))
+      return false;
     for (int j = 0; j < r->inputCount; j++)
-      if (!RCookWriteIngredient(f, &r->inputs[j])) return false;
+      if (!RCookWriteIngredient(f, &r->inputs[j]))
+        return false;
     for (int j = 0; j < r->outputCount; j++)
-      if (!RCookWriteIngredient(f, &r->outputs[j])) return false;
+      if (!RCookWriteIngredient(f, &r->outputs[j]))
+        return false;
     for (int j = 0; j < r->outputCount; j++) {
       uint8_t ch = r->outputChance ? r->outputChance[j] : 100;
-      if (!RCookWriteU8(f, ch)) return false;
+      if (!RCookWriteU8(f, ch))
+        return false;
     }
     bool hasNC = r->inputNonconsumable != NULL;
-    if (!RCookWriteBool(f, hasNC)) return false;
+    if (!RCookWriteBool(f, hasNC))
+      return false;
     if (hasNC) {
       for (int j = 0; j < r->inputCount; j++)
-        if (!RCookWriteU8(f, r->inputNonconsumable[j])) return false;
+        if (!RCookWriteU8(f, r->inputNonconsumable[j]))
+          return false;
     }
   }
   return true;
 }
 
 bool Recipes_LoadCook(CookReader *cr) {
-  if (cr == NULL) return false;
+  if (cr == NULL)
+    return false;
   uint32_t count = 0;
-  if (!RCookReadU32(cr, &count)) return false;
+  if (!RCookReadU32(cr, &count))
+    return false;
   Recipes_Clear();
   for (int i = 0; i < (int)arrlen(machineBuckets); i++)
     RecipeBucket_Reset(&machineBuckets[i]);
   for (uint32_t i = 0; i < count; i++) {
     Recipe r;
     memset(&r, 0, sizeof(r));
-    if (!CookReader_Read(cr, r.machine, RECIPE_MACHINE_NAME_MAX)) { Recipe_Free(&r); return false; }
+    if (!CookReader_Read(cr, r.machine, RECIPE_MACHINE_NAME_MAX)) {
+      Recipe_Free(&r);
+      return false;
+    }
     r.machine[RECIPE_MACHINE_NAME_MAX - 1] = 0;
-    if (!CookReader_Read(cr, r.file, RECIPE_SOURCE_MAX)) { Recipe_Free(&r); return false; }
+    if (!CookReader_Read(cr, r.file, RECIPE_SOURCE_MAX)) {
+      Recipe_Free(&r);
+      return false;
+    }
     r.file[RECIPE_SOURCE_MAX - 1] = 0;
     uint32_t srcLine = 0;
-    if (!RCookReadU32(cr, &srcLine)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU32(cr, &srcLine)) {
+      Recipe_Free(&r);
+      return false;
+    }
     r.line = (int32_t)srcLine;
     uint32_t inN = 0, outN = 0;
-    if (!RCookReadBool(cr, &r.shaped)) { Recipe_Free(&r); return false; }
-    if (!RCookReadU32(cr, &inN)) { Recipe_Free(&r); return false; }
-    if (!RCookReadU32(cr, &outN)) { Recipe_Free(&r); return false; }
-    if (!RCookReadU32(cr, &r.time)) { Recipe_Free(&r); return false; }
+    if (!RCookReadBool(cr, &r.shaped)) {
+      Recipe_Free(&r);
+      return false;
+    }
+    if (!RCookReadU32(cr, &inN)) {
+      Recipe_Free(&r);
+      return false;
+    }
+    if (!RCookReadU32(cr, &outN)) {
+      Recipe_Free(&r);
+      return false;
+    }
+    if (!RCookReadU32(cr, &r.time)) {
+      Recipe_Free(&r);
+      return false;
+    }
     uint8_t et = 0;
-    if (!RCookReadU8(cr, &et)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU8(cr, &et)) {
+      Recipe_Free(&r);
+      return false;
+    }
     r.energyType = (RecipeEnergyType)et;
-    if (!RCookReadU64(cr, &r.euPerTick)) { Recipe_Free(&r); return false; }
-    if (!RCookReadU8(cr, &r.voltageFloor)) { Recipe_Free(&r); return false; }
-    if (!RCookReadU8(cr, &r.scienceTier)) { Recipe_Free(&r); return false; }
-    if (!RCookReadU8(cr, &r.mode)) { Recipe_Free(&r); return false; }
+    if (!RCookReadU64(cr, &r.euPerTick)) {
+      Recipe_Free(&r);
+      return false;
+    }
+    if (!RCookReadU8(cr, &r.voltageFloor)) {
+      Recipe_Free(&r);
+      return false;
+    }
+    if (!RCookReadU8(cr, &r.scienceTier)) {
+      Recipe_Free(&r);
+      return false;
+    }
+    if (!RCookReadU8(cr, &r.mode)) {
+      Recipe_Free(&r);
+      return false;
+    }
     r.inputCount = (int)inN;
     r.outputCount = (int)outN;
     if (r.inputCount > 0) {
       r.inputs = calloc((size_t)r.inputCount, sizeof(Ingredient));
-      if (r.inputs == NULL) { Recipe_Free(&r); return false; }
+      if (r.inputs == NULL) {
+        Recipe_Free(&r);
+        return false;
+      }
     }
     if (r.outputCount > 0) {
       r.outputs = calloc((size_t)r.outputCount, sizeof(Ingredient));
       r.outputChance = calloc((size_t)r.outputCount, sizeof(uint8_t));
-      if (r.outputs == NULL || r.outputChance == NULL) { Recipe_Free(&r); return false; }
+      if (r.outputs == NULL || r.outputChance == NULL) {
+        Recipe_Free(&r);
+        return false;
+      }
     }
     for (int j = 0; j < r.inputCount; j++)
-      if (!RCookReadIngredient(cr, &r.inputs[j])) { Recipe_Free(&r); return false; }
+      if (!RCookReadIngredient(cr, &r.inputs[j])) {
+        Recipe_Free(&r);
+        return false;
+      }
     for (int j = 0; j < r.outputCount; j++)
-      if (!RCookReadIngredient(cr, &r.outputs[j])) { Recipe_Free(&r); return false; }
+      if (!RCookReadIngredient(cr, &r.outputs[j])) {
+        Recipe_Free(&r);
+        return false;
+      }
     for (int j = 0; j < r.outputCount; j++) {
       uint8_t ch = 100;
-      if (!RCookReadU8(cr, &ch)) { Recipe_Free(&r); return false; }
+      if (!RCookReadU8(cr, &ch)) {
+        Recipe_Free(&r);
+        return false;
+      }
       r.outputChance[j] = ch;
     }
     bool hasNC = false;
-    if (!RCookReadBool(cr, &hasNC)) { Recipe_Free(&r); return false; }
+    if (!RCookReadBool(cr, &hasNC)) {
+      Recipe_Free(&r);
+      return false;
+    }
     if (hasNC) {
       r.inputNonconsumable = calloc((size_t)r.inputCount, sizeof(uint8_t));
-      if (r.inputNonconsumable == NULL && r.inputCount > 0) { Recipe_Free(&r); return false; }
+      if (r.inputNonconsumable == NULL && r.inputCount > 0) {
+        Recipe_Free(&r);
+        return false;
+      }
       for (int j = 0; j < r.inputCount; j++)
-        if (!RCookReadU8(cr, &r.inputNonconsumable[j])) { Recipe_Free(&r); return false; }
+        if (!RCookReadU8(cr, &r.inputNonconsumable[j])) {
+          Recipe_Free(&r);
+          return false;
+        }
     }
     Recipes_Register(r);
   }
@@ -2154,8 +2284,7 @@ const MachineSlot *Machine_Slot(const MachineDef *m, int slot) {
   return &m->slots[slot];
 }
 
-bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id,
-                        U128 count) {
+bool Machine_SlotAccept(const MachineDef *m, int slot, ItemId id, U128 count) {
   if (id == ITEM_NONE || count == 0)
     return true;
   const MachineSlot *s = Machine_Slot(m, slot);
@@ -2719,8 +2848,3 @@ bool Recipes_MachineHasInput(const char *machine, ItemId id) {
   }
   return false;
 }
-
-
-
-
-

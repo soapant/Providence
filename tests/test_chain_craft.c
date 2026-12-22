@@ -22,8 +22,7 @@ static void QueueItem(const char *name, const char *tags) {
   Item_Register(def);
 }
 
-static void QueueTool(const char *name, const char *tags,
-                      uint16_t durability) {
+static void QueueTool(const char *name, const char *tags, uint16_t durability) {
   ItemDef def = {0};
   def.name = name;
   def.displayName = name;
@@ -42,8 +41,7 @@ static Ingredient Ing(ItemId id, uint64_t n) {
 static void AddRecipe(ItemId out, uint64_t outN, const Ingredient *ins, int n,
                       bool lastNonconsumable) {
   Recipe r = {0};
-  snprintf(r.machine, sizeof(r.machine), "%s",
-           RECIPE_MACHINE_CRAFTING_TABLE);
+  snprintf(r.machine, sizeof(r.machine), "%s", RECIPE_MACHINE_CRAFTING_TABLE);
   r.inputs = malloc(sizeof(Ingredient) * (size_t)n);
   memcpy(r.inputs, ins, sizeof(Ingredient) * (size_t)n);
   r.inputCount = n;
@@ -86,12 +84,11 @@ int main(void) {
   ItemId c = Item_FromName("chain_test_c");
   ItemId d = Item_FromName("chain_test_d");
   ItemId tool = Item_FromName("chain_test_tool");
-  assert(a != ITEM_NONE && b != ITEM_NONE && c != ITEM_NONE &&
-         d != ITEM_NONE && tool != ITEM_NONE);
+  assert(a != ITEM_NONE && b != ITEM_NONE && c != ITEM_NONE && d != ITEM_NONE &&
+         tool != ITEM_NONE);
   AddRecipe(b, 1, (Ingredient[]){Ing(c, 2)}, 1, false);
   AddRecipe(a, 1, (Ingredient[]){Ing(b, 1), Ing(c, 1)}, 2, false);
-  Ingredient tagTool = {
-      .kind = INGREDIENT_TAG, .amount = 1, .tagCount = 1};
+  Ingredient tagTool = {.kind = INGREDIENT_TAG, .amount = 1, .tagCount = 1};
   tagTool.tags = malloc(sizeof(*tagTool.tags));
   snprintf(tagTool.tags[0], RECIPE_TAG_LEN, "tool:chain_test");
   AddRecipe(d, 1, (Ingredient[]){Ing(a, 1), tagTool}, 2, true);
@@ -209,8 +206,7 @@ int main(void) {
   game.mainInv[0] = (ItemStack){d, 1, {0, 0}};
   assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
                                  (ItemStack){c, 5, {0, 0}}));
-  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1,
-                                 (ItemStack){0}));
+  assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1, (ItemStack){0}));
   PullChainFromNearby(&game, d, 1);
   assert(InvCount(&game, c) >= 3);
   assert(InvCount(&game, d) == 1);
@@ -227,10 +223,8 @@ int main(void) {
   {
     memset(game.mainInv, 0, sizeof(game.mainInv));
     game.mainInv[0] = (ItemStack){c, 7, {0, 0}};
-    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0,
-                                   (ItemStack){0}));
-    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1,
-                                   (ItemStack){0}));
+    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 0, (ItemStack){0}));
+    assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1, (ItemStack){0}));
     uint64_t pushed = PushItemToNearby(&game, c, 7);
     assert(pushed == 7);
     uint64_t inChest = 0;

@@ -16,8 +16,8 @@ static void GasBurnerTick(MachineContext *ctx) {
   Machine_BurnFluidEu(ctx, 0, (U128)eu);
 }
 
-static bool GasBurnerInfo(GameState *game, ItemId item, FluidId fluid,
-                          int mode, RecipeInfoPage *out) {
+static bool GasBurnerInfo(GameState *game, ItemId item, FluidId fluid, int mode,
+                          RecipeInfoPage *out) {
   (void)game;
   (void)item;
   if (mode != 1 || fluid == FLUID_NONE)

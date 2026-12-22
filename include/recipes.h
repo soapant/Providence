@@ -164,7 +164,7 @@ void Recipes_ForEachVoltageAt(const char *file, int line, const char *tmpl);
     Recipes_SetContext((machine_), (tier_));                                   \
     fn_();                                                                     \
   }                                                                            \
-  REGISTER_MODULE(MODULE_PRIO_RECIPE_CONTENT, fn_##_register);                \
+  REGISTER_MODULE(MODULE_PRIO_RECIPE_CONTENT, fn_##_register);                 \
   static void fn_(void)
 
 static inline bool Ingredient_IsEmpty(const Ingredient *ing) {

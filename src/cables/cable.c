@@ -191,7 +191,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
         if (!allowsSide || !canExt)
           continue;
         U128 moved = EnergyCap_TransferOnSide(&nb, ns, &self, 0, limit,
-                                                  sideFromN[i], sideToN[i]);
+                                              sideFromN[i], sideToN[i]);
         if (moved > 0) {
           a += moved;
           if (limit > moved)
@@ -224,7 +224,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
         if (want == 0)
           break;
         U128 pushed = EnergyCap_TransferOnSide(&self, 0, &nb, nd, want,
-                                                   sideToN[i], sideFromN[i]);
+                                               sideToN[i], sideFromN[i]);
         if (pushed > 0) {
           a -= pushed;
           if (limit > pushed)
@@ -260,7 +260,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
             delta = rate;
           if (delta > 0) {
             U128 moved = EnergyCap_TransferOnSide(&self, 0, &nb, 0, delta,
-                                                      sideToN[i], sideFromN[i]);
+                                                  sideToN[i], sideFromN[i]);
             if (moved > 0) {
               a -= moved;
               if (limit > moved)

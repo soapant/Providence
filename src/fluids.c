@@ -168,9 +168,8 @@ Color Fluid_Color(FluidId id) {
     return (Color){255, 255, 255, 255};
   if (fl->color.a != 0)
     return fl->color;
-  Color c = fl->texturePath != NULL
-                ? FluidColorFromTexture(fl->texturePath)
-                : (Color){255, 255, 255, 255};
+  Color c = fl->texturePath != NULL ? FluidColorFromTexture(fl->texturePath)
+                                    : (Color){255, 255, 255, 255};
   fl->color = c;
   return c;
 }

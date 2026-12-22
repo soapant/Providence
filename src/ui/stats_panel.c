@@ -103,8 +103,8 @@ static PanelLayout MakeLayout(GameState *game) {
   float pad = 16.0f;
   float x = l.panel.x + pad;
   float top = l.panel.y + 14.0f;
-  l.search = (Rectangle){l.panel.x + l.panel.width - pad - 340.0f, top, 340.0f,
-                         44.0f};
+  l.search =
+      (Rectangle){l.panel.x + l.panel.width - pad - 340.0f, top, 340.0f, 44.0f};
   float tabsY = top + 58.0f;
   for (int i = 0; i < PANEL_TABS; i++)
     l.tabs[i] = (Rectangle){x + (float)i * 134.0f, tabsY, 126.0f, 44.0f};
@@ -124,12 +124,12 @@ static PanelLayout MakeLayout(GameState *game) {
   float colW = (l.panel.width - pad * 3.0f) * 0.5f;
   l.prodList = (Rectangle){x, listY, colW, listH};
   l.consList = (Rectangle){x + colW + pad, listY, colW, listH};
-  l.prodRows = (Rectangle){l.prodList.x, l.prodList.y + PANEL_HEADER_H,
-                           l.prodList.width,
-                           l.prodList.height - PANEL_HEADER_H};
-  l.consRows = (Rectangle){l.consList.x, l.consList.y + PANEL_HEADER_H,
-                           l.consList.width,
-                           l.consList.height - PANEL_HEADER_H};
+  l.prodRows =
+      (Rectangle){l.prodList.x, l.prodList.y + PANEL_HEADER_H, l.prodList.width,
+                  l.prodList.height - PANEL_HEADER_H};
+  l.consRows =
+      (Rectangle){l.consList.x, l.consList.y + PANEL_HEADER_H, l.consList.width,
+                  l.consList.height - PANEL_HEADER_H};
   l.visibleRows = (int)(l.prodRows.height / PANEL_ROW_H);
   if (l.visibleRows < 1)
     l.visibleRows = 1;
@@ -164,8 +164,7 @@ static bool SearchMatches(const char *name) {
   for (const char *p = name; *p; p++) {
     size_t i = 0;
     while (i < needleLen && p[i] != '\0' &&
-           tolower((unsigned char)p[i]) ==
-               tolower((unsigned char)gSearch[i]))
+           tolower((unsigned char)p[i]) == tolower((unsigned char)gSearch[i]))
       i++;
     if (i == needleLen)
       return true;
@@ -261,7 +260,8 @@ bool StatsPanel_Update(GameState *game) {
     return false;
   }
 
-  if (!gSearchActive && (Input_ActionPressed(INPUT_CANCEL) || Input_ActionPressed(INPUT_PRODUCTION))) {
+  if (!gSearchActive && (Input_ActionPressed(INPUT_CANCEL) ||
+                         Input_ActionPressed(INPUT_PRODUCTION))) {
     PanelClose(game);
     return true;
   }
@@ -279,7 +279,8 @@ bool StatsPanel_Update(GameState *game) {
       if (len > 0)
         gSearch[len - 1] = '\0';
     }
-    if (Input_ActionPressed(INPUT_CANCEL) || Input_ActionPressed(INPUT_TEXT_SUBMIT))
+    if (Input_ActionPressed(INPUT_CANCEL) ||
+        Input_ActionPressed(INPUT_TEXT_SUBMIT))
       gSearchActive = false;
   }
 
@@ -321,10 +322,10 @@ static void DrawButton(Rectangle r, const char *label, bool active) {
   DrawRectangleLinesEx(r, 1.0f,
                        active ? (Color){120, 170, 220, 255} : ColBorder);
   Vector2 ts = MeasureTextEx(Ui_Font(), label, 26, 0);
-  DrawTextEx(Ui_Font(), label,
-             (Vector2){r.x + (r.width - ts.x) * 0.5f,
-                       r.y + (r.height - ts.y) * 0.5f},
-             26, 0, active ? WHITE : ColText);
+  DrawTextEx(
+      Ui_Font(), label,
+      (Vector2){r.x + (r.width - ts.x) * 0.5f, r.y + (r.height - ts.y) * 0.5f},
+      26, 0, active ? WHITE : ColText);
 }
 
 static void DrawSearchBox(const PanelLayout *l) {
@@ -423,8 +424,8 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
   snprintf(countText, sizeof(countText), "%d", count);
   Vector2 cs = MeasureTextEx(Ui_Font(), countText, 26, 0);
   DrawTextEx(Ui_Font(), countText,
-             (Vector2){list.x + list.width - cs.x - 10.0f, list.y + 5.0f}, 26, 0,
-             ColDim);
+             (Vector2){list.x + list.width - cs.x - 10.0f, list.y + 5.0f}, 26,
+             0, ColDim);
 
   Vector2 mouse = GetMousePosition();
   for (int i = 0; i < l->visibleRows && scroll + i < count; i++) {
@@ -473,8 +474,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     char amount[32];
     double windowMinutes = Stats_WindowMinutes(gWindow);
     FormatValue(amount, sizeof(amount),
-                (consumed ? e->consRate : e->prodRate) * windowMinutes,
-                false);
+                (consumed ? e->consRate : e->prodRate) * windowMinutes, false);
     Vector2 as = MeasureTextEx(Ui_Font(), amount, 22, 0);
     Vector2 ap = {icon.x + icon.width - as.x - 1.0f,
                   icon.y + icon.height - as.y};
@@ -553,8 +553,10 @@ static void DrawMinimapButton(GameState *game) {
     return;
   Rectangle b = MinimapButtonRect(game);
   bool hover = CheckCollisionPointRec(GetMousePosition(), b);
-  DrawRectangleRec(b, hover ? (Color){60, 60, 72, 230} : (Color){30, 30, 38, 210});
-  DrawRectangleLinesEx(b, 1.0f, hover ? (Color){150, 150, 160, 255} : ColBorder);
+  DrawRectangleRec(b,
+                   hover ? (Color){60, 60, 72, 230} : (Color){30, 30, 38, 210});
+  DrawRectangleLinesEx(b, 1.0f,
+                       hover ? (Color){150, 150, 160, 255} : ColBorder);
   float x0 = b.x + 6.0f;
   float y0 = b.y + b.height - 7.0f;
   Vector2 pts[] = {{x0, y0 - 3.0f},
@@ -593,12 +595,14 @@ void StatsPanel_Draw(GameState *game) {
 
   Vector2 mouse = GetMousePosition();
   if (CheckCollisionPointRec(mouse, l.prodRows)) {
-    int row = (int)((mouse.y - l.prodRows.y) / (float)PANEL_ROW_H) + gProdScroll;
+    int row =
+        (int)((mouse.y - l.prodRows.y) / (float)PANEL_ROW_H) + gProdScroll;
     if (row >= 0 && row < gProdCount)
       hoverProd = row;
   }
   if (CheckCollisionPointRec(mouse, l.consRows)) {
-    int row = (int)((mouse.y - l.consRows.y) / (float)PANEL_ROW_H) + gConsScroll;
+    int row =
+        (int)((mouse.y - l.consRows.y) / (float)PANEL_ROW_H) + gConsScroll;
     if (row >= 0 && row < gConsCount)
       hoverCons = row;
   }

@@ -631,29 +631,49 @@ static bool gen_embedded_run(void) {
   {
     Nob_String_Builder cook = {0};
     unsigned long long cookHash = 0;
-    if (nob_read_entire_file("build/registry_cook.bin", &cook) && cook.count > 0) {
+    if (nob_read_entire_file("build/registry_cook.bin", &cook) &&
+        cook.count > 0) {
       Nob_String_Builder hashSb = {0};
-      if (nob_read_entire_file("build/registry_cook.hash", &hashSb) && hashSb.count > 0) {
+      if (nob_read_entire_file("build/registry_cook.hash", &hashSb) &&
+          hashSb.count > 0) {
         char tmp[64] = {0};
-        size_t n = hashSb.count < sizeof(tmp) - 1 ? hashSb.count : sizeof(tmp) - 1;
+        size_t n =
+            hashSb.count < sizeof(tmp) - 1 ? hashSb.count : sizeof(tmp) - 1;
         memcpy(tmp, hashSb.items, n);
         cookHash = strtoull(tmp, NULL, 16);
       }
       nob_sb_free(hashSb);
       nob_sb_append_cstr(&lines, "__asm__(\n");
       nob_sb_append_cstr(&lines, "\".section .rodata\\n\"\n");
-      nob_sb_append_cstr(&lines, "\".global providence_registry_cook_data\\n\"\n");
+      nob_sb_append_cstr(&lines,
+                         "\".global providence_registry_cook_data\\n\"\n");
       nob_sb_append_cstr(&lines, "\"providence_registry_cook_data:\\n\"\n");
-      nob_sb_append_cstr(&lines, "\".incbin \\\"build/registry_cook.bin\\\"\\n\"\n");
+      nob_sb_append_cstr(&lines,
+                         "\".incbin \\\"build/registry_cook.bin\\\"\\n\"\n");
       nob_sb_append_cstr(&lines, ");\n");
-      nob_sb_append_cstr(&lines, "extern const unsigned char providence_registry_cook_data[];\n");
-      nob_sb_append_cstr(&lines, "const unsigned char *providence_registry_cook_blob = providence_registry_cook_data;\n");
-      nob_sb_appendf(&lines, "const unsigned int providence_registry_cook_blob_len = %zuU;\n", cook.count);
-      nob_sb_appendf(&lines, "const unsigned long long providence_registry_cook_hash = %lluULL;\n", cookHash);
+      nob_sb_append_cstr(
+          &lines,
+          "extern const unsigned char providence_registry_cook_data[];\n");
+      nob_sb_append_cstr(&lines,
+                         "const unsigned char *providence_registry_cook_blob = "
+                         "providence_registry_cook_data;\n");
+      nob_sb_appendf(
+          &lines,
+          "const unsigned int providence_registry_cook_blob_len = %zuU;\n",
+          cook.count);
+      nob_sb_appendf(
+          &lines,
+          "const unsigned long long providence_registry_cook_hash = %lluULL;\n",
+          cookHash);
     } else {
-      nob_sb_append_cstr(&lines, "const unsigned char *providence_registry_cook_blob = 0;\n");
-      nob_sb_append_cstr(&lines, "const unsigned int providence_registry_cook_blob_len = 0;\n");
-      nob_sb_append_cstr(&lines, "const unsigned long long providence_registry_cook_hash = 0ULL;\n");
+      nob_sb_append_cstr(
+          &lines, "const unsigned char *providence_registry_cook_blob = 0;\n");
+      nob_sb_append_cstr(
+          &lines,
+          "const unsigned int providence_registry_cook_blob_len = 0;\n");
+      nob_sb_append_cstr(
+          &lines,
+          "const unsigned long long providence_registry_cook_hash = 0ULL;\n");
     }
     nob_sb_free(cook);
   }
@@ -910,7 +930,8 @@ static void print_usage(const char *prog) {
   printf(
       "  -c, --check         Build and validate all registered game data \n");
   printf("                      (with -c: --loose reports without failing)\n");
-  printf("                      --update-baseline refreshes the data check baseline\n");
+  printf("                      --update-baseline refreshes the data check "
+         "baseline\n");
   printf("                      --no-baseline skips baseline comparison\n");
   printf("  --check-chain <tier> <targets...>  With -c: verify each "
          "target's whole chain is <= tier (e.g. -c --check-chain ULV "
@@ -1031,8 +1052,8 @@ static bool ChangedTokenMatchesTest(const char *token, size_t len,
   for (size_t i = 0; i < len; i++)
     tok[i] = (char)tolower((unsigned char)token[i]);
   tok[len] = '\0';
-  static const char *const ignore[] = {"test", "src", "include", "core",
-                                       "assets", "data", "main", "json"};
+  static const char *const ignore[] = {"test",   "src",  "include", "core",
+                                       "assets", "data", "main",    "json"};
   for (size_t i = 0; i < NOB_ARRAY_LEN(ignore); i++)
     if (strcmp(tok, ignore[i]) == 0)
       return false;
@@ -1055,8 +1076,8 @@ static bool ChangedPathMatchesTest(const char *path, const char *testSrc) {
     const char *start = p;
     while (*p && isalnum((unsigned char)*p))
       p++;
-    if (p > start && ChangedTokenMatchesTest(start, (size_t)(p - start),
-                                            testName))
+    if (p > start &&
+        ChangedTokenMatchesTest(start, (size_t)(p - start), testName))
       return true;
   }
   return false;
@@ -1161,7 +1182,8 @@ int main(int argc, char **argv) {
       query_name = argv[++i];
     } else if (strcmp("--dump-multiblock", arg) == 0) {
       if (i + 1 >= argc) {
-        nob_log(NOB_ERROR, "--dump-multiblock requires a machine or block name");
+        nob_log(NOB_ERROR,
+                "--dump-multiblock requires a machine or block name");
         return 1;
       }
       multiblock_dump_name = argv[++i];
@@ -1200,8 +1222,8 @@ int main(int argc, char **argv) {
                strcmp(arg, "--no-machines") == 0 ||
                strcmp(arg, "-no-machines") == 0 ||
                strcmp(arg, "--no-items") == 0 ||
-               strcmp(arg, "-no-items") == 0 ||
-               strcmp(arg, "--loose") == 0 || strcmp(arg, "-loose") == 0) {
+               strcmp(arg, "-no-items") == 0 || strcmp(arg, "--loose") == 0 ||
+               strcmp(arg, "-loose") == 0) {
       nob_da_append(&check_filters, strdup(arg));
     } else if (test_names_open && arg[0] != '-') {
       nob_da_append(&test_filters, strdup(arg));
@@ -1647,10 +1669,10 @@ int main(int argc, char **argv) {
     nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
     for (size_t i = 0; i < check_filters.count; i++)
       nob_cmd_append(&check_cmd, check_filters.items[i]);
-    bool baseline = !check_no_baseline &&
-                    (check_update_baseline ||
-                     nob_file_exists(DATA_CHECK_BASELINE)) &&
-                    !CheckFiltersAffectBaseline(&check_filters);
+    bool baseline =
+        !check_no_baseline &&
+        (check_update_baseline || nob_file_exists(DATA_CHECK_BASELINE)) &&
+        !CheckFiltersAffectBaseline(&check_filters);
     if (!baseline) {
       if (!nob_cmd_run(&check_cmd)) {
         nob_log(NOB_ERROR, "Data check reported errors");

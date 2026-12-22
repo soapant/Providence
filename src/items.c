@@ -67,7 +67,8 @@ static void ItemConcat(char *out, size_t cap, const char *first, ...) {
   size_t o = 0;
   va_list ap;
   va_start(ap, first);
-  for (const char *part = first; part != NULL; part = va_arg(ap, const char *)) {
+  for (const char *part = first; part != NULL;
+       part = va_arg(ap, const char *)) {
     size_t n = strlen(part);
     if (o + n >= cap)
       n = cap - 1 - o;
@@ -137,8 +138,8 @@ void Item_Register(ItemDef def) {
   ItemDef copy = def;
   copy.name = ItemOwnStr(def.name);
   copy.displayName = def.displayName != NULL && def.displayName != def.name
-                          ? ItemOwnStr(def.displayName)
-                          : copy.name;
+                         ? ItemOwnStr(def.displayName)
+                         : copy.name;
   copy.icon = ItemOwnStr(def.icon);
   copy.overlayIcon = ItemOwnStr(def.overlayIcon);
   copy.slotIcon = ItemOwnStr(def.slotIcon);
@@ -457,7 +458,7 @@ void Item_LoadDusts(const char *path) {
             def.scienceTier = (uint8_t)t;
         }
       }
-          Item_Register(def);
+      Item_Register(def);
     }
   }
   Json_Free(root);
@@ -874,10 +875,12 @@ static void Item_LoadFormDir(const char *dirPath, bool onlyTierMaterials,
           continue;
         if (pass == 0 && !mat->hasOre)
           continue;
-        const char *suffix =
-            pass == 0 ? "_ore.png" : pass == 1 ? "_block.png" : "_frame.png";
-        const char *word =
-            pass == 0 ? "Ore" : pass == 1 ? "Block" : "Frame Block";
+        const char *suffix = pass == 0   ? "_ore.png"
+                             : pass == 1 ? "_block.png"
+                                         : "_frame.png";
+        const char *word = pass == 0   ? "Ore"
+                           : pass == 1 ? "Block"
+                                       : "Frame Block";
         char tex[512];
         snprintf(tex, sizeof(tex), "assets/block/ores/%s%s", mat->name, suffix);
         if (!ItemFileExists(tex))
@@ -1578,83 +1581,168 @@ void Item_BindUseHandlers(void) {
   }
 }
 
-static bool CookWriteU32(FILE *f, uint32_t v) { return fwrite(&v, 4, 1, f) == 1; }
-static bool CookWriteU64(FILE *f, uint64_t v) { return fwrite(&v, 8, 1, f) == 1; }
-static bool CookWriteI32(FILE *f, int32_t v) { return fwrite(&v, 4, 1, f) == 1; }
-static bool CookWriteU16(FILE *f, uint16_t v) { return fwrite(&v, 2, 1, f) == 1; }
+static bool CookWriteU32(FILE *f, uint32_t v) {
+  return fwrite(&v, 4, 1, f) == 1;
+}
+
+static bool CookWriteU64(FILE *f, uint64_t v) {
+  return fwrite(&v, 8, 1, f) == 1;
+}
+
+static bool CookWriteI32(FILE *f, int32_t v) {
+  return fwrite(&v, 4, 1, f) == 1;
+}
+
+static bool CookWriteU16(FILE *f, uint16_t v) {
+  return fwrite(&v, 2, 1, f) == 1;
+}
+
 static bool CookWriteU8(FILE *f, uint8_t v) { return fwrite(&v, 1, 1, f) == 1; }
+
 static bool CookWriteF32(FILE *f, float v) { return fwrite(&v, 4, 1, f) == 1; }
-static bool CookWriteBool(FILE *f, bool v) { uint8_t b = v ? 1 : 0; return CookWriteU8(f, b); }
+
+static bool CookWriteBool(FILE *f, bool v) {
+  uint8_t b = v ? 1 : 0;
+  return CookWriteU8(f, b);
+}
+
 static bool CookWriteStr(FILE *f, const char *s) {
-  if (s == NULL) return CookWriteU32(f, UINT32_MAX);
+  if (s == NULL)
+    return CookWriteU32(f, UINT32_MAX);
   uint32_t n = (uint32_t)strlen(s);
-  if (!CookWriteU32(f, n)) return false;
-  if (n > 0 && fwrite(s, 1, n, f) != n) return false;
+  if (!CookWriteU32(f, n))
+    return false;
+  if (n > 0 && fwrite(s, 1, n, f) != n)
+    return false;
   uint8_t z = 0;
   return fwrite(&z, 1, 1, f) == 1;
 }
-static bool CookReadU32(CookReader *r, uint32_t *v) { return v && CookReader_Read(r, v, 4); }
-static bool CookReadU64(CookReader *r, uint64_t *v) { return v && CookReader_Read(r, v, 8); }
-static bool CookReadI32(CookReader *r, int32_t *v) { return v && CookReader_Read(r, v, 4); }
-static bool CookReadU16(CookReader *r, uint16_t *v) { return v && CookReader_Read(r, v, 2); }
-static bool CookReadU8(CookReader *r, uint8_t *v) { return v && CookReader_Read(r, v, 1); }
-static bool CookReadF32(CookReader *r, float *v) { return v && CookReader_Read(r, v, 4); }
-static bool CookReadBool(CookReader *r, bool *v) { uint8_t b = 0; if (!CookReadU8(r, &b)) return false; *v = b != 0; return true; }
+
+static bool CookReadU32(CookReader *r, uint32_t *v) {
+  return v && CookReader_Read(r, v, 4);
+}
+
+static bool CookReadU64(CookReader *r, uint64_t *v) {
+  return v && CookReader_Read(r, v, 8);
+}
+
+static bool CookReadI32(CookReader *r, int32_t *v) {
+  return v && CookReader_Read(r, v, 4);
+}
+
+static bool CookReadU16(CookReader *r, uint16_t *v) {
+  return v && CookReader_Read(r, v, 2);
+}
+
+static bool CookReadU8(CookReader *r, uint8_t *v) {
+  return v && CookReader_Read(r, v, 1);
+}
+
+static bool CookReadF32(CookReader *r, float *v) {
+  return v && CookReader_Read(r, v, 4);
+}
+
+static bool CookReadBool(CookReader *r, bool *v) {
+  uint8_t b = 0;
+  if (!CookReadU8(r, &b))
+    return false;
+  *v = b != 0;
+  return true;
+}
+
 static bool CookReadStr(CookReader *r, char **out) {
   uint32_t n = 0;
-  if (!CookReadU32(r, &n)) return false;
-  if (n == UINT32_MAX) { *out = NULL; return true; }
-  if (r->pos + (size_t)n + 1 > r->len) return false;
+  if (!CookReadU32(r, &n))
+    return false;
+  if (n == UINT32_MAX) {
+    *out = NULL;
+    return true;
+  }
+  if (r->pos + (size_t)n + 1 > r->len)
+    return false;
   char *s = (char *)(r->p + r->pos);
-  if (s[n] != '\0') return false;
+  if (s[n] != '\0')
+    return false;
   r->pos += (size_t)n + 1;
   *out = s;
   return true;
 }
 
 bool Item_WriteCook(FILE *f) {
-  if (f == NULL) return false;
-  if (!CookWriteU32(f, (uint32_t)itemCount)) return false;
-  if (!CookWriteU32(f, (uint32_t)atlasTilesPerRow)) return false;
-  if (!CookWriteU32(f, (uint32_t)atlasPixelSize)) return false;
-  if (!CookWriteU64(f, atlasSigStored)) return false;
-  if (!CookWriteI32(f, (int32_t)atlasNpathsStored)) return false;
+  if (f == NULL)
+    return false;
+  if (!CookWriteU32(f, (uint32_t)itemCount))
+    return false;
+  if (!CookWriteU32(f, (uint32_t)atlasTilesPerRow))
+    return false;
+  if (!CookWriteU32(f, (uint32_t)atlasPixelSize))
+    return false;
+  if (!CookWriteU64(f, atlasSigStored))
+    return false;
+  if (!CookWriteI32(f, (int32_t)atlasNpathsStored))
+    return false;
   for (uint32_t i = 0; i < (uint32_t)itemCount; i++) {
     Item *it = &registry[i];
-    if (!CookWriteStr(f, it->name)) return false;
-    if (!CookWriteStr(f, it->displayName)) return false;
-    if (!CookWriteStr(f, it->tags)) return false;
-    if (!CookWriteStr(f, it->tooltip)) return false;
-    if (!CookWriteStr(f, it->instanceKind)) return false;
-    if (!CookWriteU16(f, it->iconTile)) return false;
-    if (!CookWriteU16(f, it->overlayTile)) return false;
-    if (!CookWriteBool(f, it->hasOverlay)) return false;
-    if (!CookWriteU16(f, it->slotIconTile)) return false;
-    if (!CookWriteBool(f, it->hasSlotIcon)) return false;
-    if (!CookWriteU32(f, it->maxStack)) return false;
-    if (!CookWriteU8(f, (uint8_t)it->type)) return false;
-    if (!CookWriteU16(f, it->blockId)) return false;
-    if (!CookWriteF32(f, it->hardnessMulti)) return false;
-    if (!CookWriteU8(f, it->breakRadius)) return false;
-    if (!CookWriteU32(f, it->fluidCapacity)) return false;
-    if (!CookWriteU16(f, it->durability)) return false;
-    if (!CookWriteU8(f, it->scienceTier)) return false;
-    if (!CookWriteU32(f, it->fuelValue)) return false;
+    if (!CookWriteStr(f, it->name))
+      return false;
+    if (!CookWriteStr(f, it->displayName))
+      return false;
+    if (!CookWriteStr(f, it->tags))
+      return false;
+    if (!CookWriteStr(f, it->tooltip))
+      return false;
+    if (!CookWriteStr(f, it->instanceKind))
+      return false;
+    if (!CookWriteU16(f, it->iconTile))
+      return false;
+    if (!CookWriteU16(f, it->overlayTile))
+      return false;
+    if (!CookWriteBool(f, it->hasOverlay))
+      return false;
+    if (!CookWriteU16(f, it->slotIconTile))
+      return false;
+    if (!CookWriteBool(f, it->hasSlotIcon))
+      return false;
+    if (!CookWriteU32(f, it->maxStack))
+      return false;
+    if (!CookWriteU8(f, (uint8_t)it->type))
+      return false;
+    if (!CookWriteU16(f, it->blockId))
+      return false;
+    if (!CookWriteF32(f, it->hardnessMulti))
+      return false;
+    if (!CookWriteU8(f, it->breakRadius))
+      return false;
+    if (!CookWriteU32(f, it->fluidCapacity))
+      return false;
+    if (!CookWriteU16(f, it->durability))
+      return false;
+    if (!CookWriteU8(f, it->scienceTier))
+      return false;
+    if (!CookWriteU32(f, it->fuelValue))
+      return false;
   }
   return true;
 }
 
 bool Item_LoadCook(CookReader *r) {
-  if (r == NULL) return false;
+  if (r == NULL)
+    return false;
   uint32_t count = 0, tpr = 0, px = 0;
   uint64_t sig = 0;
   int32_t npaths = 0;
-  if (!CookReadU32(r, &count)) return false;
-  if (!CookReadU32(r, &tpr)) return false;
-  if (!CookReadU32(r, &px)) return false;
-  if (!CookReadU64(r, &sig)) return false;
-  if (!CookReadI32(r, &npaths)) return false;
-  if (count == 0 || count > 1000000) return false;
+  if (!CookReadU32(r, &count))
+    return false;
+  if (!CookReadU32(r, &tpr))
+    return false;
+  if (!CookReadU32(r, &px))
+    return false;
+  if (!CookReadU64(r, &sig))
+    return false;
+  if (!CookReadI32(r, &npaths))
+    return false;
+  if (count == 0 || count > 1000000)
+    return false;
 
   if (!itemHashMutexReady) {
     PlatformMutexInit(&itemHashMutex);
@@ -1688,20 +1776,36 @@ bool Item_LoadCook(CookReader *r) {
     if (!CookReadStr(r, &s))
       return false;
     it->instanceKind = s;
-    if (!CookReadU16(r, &it->iconTile)) return false;
-    if (!CookReadU16(r, &it->overlayTile)) return false;
-    if (!CookReadBool(r, &it->hasOverlay)) return false;
-    if (!CookReadU16(r, &it->slotIconTile)) return false;
-    if (!CookReadBool(r, &it->hasSlotIcon)) return false;
-    if (!CookReadU32(r, &it->maxStack)) return false;
-    uint8_t type = 0; if (!CookReadU8(r, &type)) return false; it->type = (ItemType)type;
-    if (!CookReadU16(r, &it->blockId)) return false;
-    if (!CookReadF32(r, &it->hardnessMulti)) return false;
-    if (!CookReadU8(r, &it->breakRadius)) return false;
-    if (!CookReadU32(r, &it->fluidCapacity)) return false;
-    if (!CookReadU16(r, &it->durability)) return false;
-    if (!CookReadU8(r, &it->scienceTier)) return false;
-    if (!CookReadU32(r, &it->fuelValue)) return false;
+    if (!CookReadU16(r, &it->iconTile))
+      return false;
+    if (!CookReadU16(r, &it->overlayTile))
+      return false;
+    if (!CookReadBool(r, &it->hasOverlay))
+      return false;
+    if (!CookReadU16(r, &it->slotIconTile))
+      return false;
+    if (!CookReadBool(r, &it->hasSlotIcon))
+      return false;
+    if (!CookReadU32(r, &it->maxStack))
+      return false;
+    uint8_t type = 0;
+    if (!CookReadU8(r, &type))
+      return false;
+    it->type = (ItemType)type;
+    if (!CookReadU16(r, &it->blockId))
+      return false;
+    if (!CookReadF32(r, &it->hardnessMulti))
+      return false;
+    if (!CookReadU8(r, &it->breakRadius))
+      return false;
+    if (!CookReadU32(r, &it->fluidCapacity))
+      return false;
+    if (!CookReadU16(r, &it->durability))
+      return false;
+    if (!CookReadU8(r, &it->scienceTier))
+      return false;
+    if (!CookReadU32(r, &it->fuelValue))
+      return false;
     it->onUse = NULL;
     it->parsedTags = NULL;
     it->parsedTagCount = 0;
@@ -1722,15 +1826,17 @@ bool Item_LoadCook(CookReader *r) {
     atlasImage = LoadImage(pngPath);
     if (atlasImage.data == NULL || atlasImage.width != (int)px ||
         atlasImage.height != (int)px) {
-      fprintf(stderr, "[cook] atlas load failed baked=%d emb.sig=%llu want.sig=%llu emb.np=%d want.np=%d emb.tpr=%d want.tpr=%d emb.px=%d want.px=%d img=%p w=%d h=%d\n",
-              (int)bakedLoaded,
-              (unsigned long long)providence_items_atlas_sig,
-              (unsigned long long)sig,
-              providence_items_atlas_npaths, (int)npaths,
-              providence_items_atlas_tilesPerRow, (int)tpr,
-              providence_items_atlas_pixelSize, (int)px,
-              atlasImage.data, atlasImage.width, atlasImage.height);
-      if (atlasImage.data != NULL) UnloadImage(atlasImage);
+      fprintf(stderr,
+              "[cook] atlas load failed baked=%d emb.sig=%llu want.sig=%llu "
+              "emb.np=%d want.np=%d emb.tpr=%d want.tpr=%d emb.px=%d "
+              "want.px=%d img=%p w=%d h=%d\n",
+              (int)bakedLoaded, (unsigned long long)providence_items_atlas_sig,
+              (unsigned long long)sig, providence_items_atlas_npaths,
+              (int)npaths, providence_items_atlas_tilesPerRow, (int)tpr,
+              providence_items_atlas_pixelSize, (int)px, atlasImage.data,
+              atlasImage.width, atlasImage.height);
+      if (atlasImage.data != NULL)
+        UnloadImage(atlasImage);
       TraceLog(LOG_WARNING, "[cook] missing items atlas for cooked registry");
       return false;
     }
@@ -1917,6 +2023,3 @@ void *ItemInstance_PayloadAt(int index) {
              ? instanceEntries[index].payload
              : NULL;
 }
-
-
-
