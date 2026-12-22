@@ -623,7 +623,8 @@ static void CheckOrphans(CheckCtx *c) {
     return;
   }
   static const char *const exemptTags[] = {"worldgen", "raw", "raw_ore",
-                                           "voltage_part:circuit"};
+                                           "voltage_part:circuit",
+                                           "voltage_part:mystery_box"};
   for (size_t e = 0; e < sizeof(exemptTags) / sizeof(exemptTags[0]); e++) {
     int n = 0;
     const ItemId *ids = Item_TagItems(exemptTags[e], &n);
