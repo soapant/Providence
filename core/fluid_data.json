@@ -1617,7 +1617,7 @@
     "brightness": "83.14",
     "displayName": "Alkali Solution",
     "tooltip": "NaOH (aq)",
-    "voltageTier": "MV",
+    "voltageTier": "LV",
     "timeValue": 2.0
   },
   {

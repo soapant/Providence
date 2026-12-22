@@ -2023,7 +2023,7 @@
     "saturation": "4.00",
     "brightness": "95.00",
     "displayName": "Rock Salt",
-    "maxTier": "LV",
+    "maxTier": "ULV",
     "euLossPerBlock": "12",
     "hasOre": "yes",
     "veinWeight": "40",

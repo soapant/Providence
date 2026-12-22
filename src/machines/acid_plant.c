@@ -18,7 +18,7 @@ static void AcidPlantInit(void) {
       .baseName = "Acid Plant",
       .overlayTex = "assets/block/machines/chemical_reactor_overlay.png",
       .recipeId = ACID_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_LV,
       .slots = slots,
       .fluidTanks =
           {

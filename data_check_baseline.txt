@@ -1,2 +1,2 @@
-[check] 33 errors, 1398 warnings
-[check] by category: fluid-tier=33 item-no-consumer=169 item-orphan=1059 fluid-no-consumer=8 fluid-orphan=143 machine-no-recipes=3 machine-no-producer=16
+[check] 24 errors, 1398 warnings
+[check] by category: fluid-tier=24 item-no-consumer=169 item-orphan=1059 fluid-no-consumer=8 fluid-orphan=143 machine-no-recipes=3 machine-no-producer=16
