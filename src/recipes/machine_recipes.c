@@ -156,8 +156,7 @@ static void BuildMachineRecipes(bool assembler) {
 
   MachineRecipeRange("Air Collector",
                      "2 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 "
-                     "voltage_pump + 1 voltage_motor "
-                     "+ 1 Flow Meter",
+                     "voltage_pump + 1 voltage_motor",
                      assembler);
   MachineRecipeRange(
       "Miner",
