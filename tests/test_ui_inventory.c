@@ -499,21 +499,25 @@ int main(void) {
   }
 
   {
-    MachineSlot slots[2] = {{.role = MACHINE_SLOT_INPUT},
+    MachineSlot slots[3] = {{.role = MACHINE_SLOT_INPUT},
+                            {.role = MACHINE_SLOT_OUTPUT},
                             {.role = MACHINE_SLOT_AUX}};
     MachineDef m = {0};
     m.slots = slots;
-    m.slotCount = 2;
+    m.slotCount = 3;
     m.providenceSlot = MACHINE_PROVIDENCE_SLOT_ALWAYS;
-    ItemStack preview[2] = {{in, 1, {0, 0}}, {out, 1, {0, 0}}};
+    ItemStack preview[3] = {{in, 1, {0, 0}}, {out, 1, {0, 0}}, {in, 1, {0, 0}}};
     MachineDef filtered = {0};
-    MachineSlot filteredSlots[2];
+    MachineSlot filteredSlots[3];
     MachineFluidTankDef filteredTanks[BLOCK_FLUID_TANKS_MAX];
-    ItemStack filteredStacks[2];
+    ItemStack filteredStacks[3];
     Recipe r = {0};
     assert(RecipeViewBuildFilteredDef(&r, &m, preview, &filtered, filteredSlots,
                                       filteredTanks, filteredStacks));
-    assert(filtered.providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS);
+    assert(filtered.providenceSlot == MACHINE_PROVIDENCE_SLOT_NEVER);
+    assert(filtered.slotCount == 2);
+    assert(filteredSlots[0].role == MACHINE_SLOT_INPUT);
+    assert(filteredSlots[1].role == MACHINE_SLOT_OUTPUT);
   }
 
   {

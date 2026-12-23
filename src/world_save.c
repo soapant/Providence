@@ -6,6 +6,7 @@
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
 #define SAVE_VERSION 22
+#define SAVE_LEGACY_FLUID_TANKS_MAX 9
 #define SAVE_BACKUP_COUNT 3
 #define KEYBIND_SAVE_MAGIC 0x4B425631u
 
@@ -428,7 +429,8 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data,
     if (!SaveCursor_I32(&c, &x) || !SaveCursor_I32(&c, &y) ||
         !SaveCursor_I32(&c, &z) || !SaveCursor_I32(&c, &fc) || fc < 0)
       return false;
-    int stored = gSaveLoadVersion >= 13 ? fc : BLOCK_FLUID_TANKS_MAX;
+    int stored =
+        gSaveLoadVersion >= 13 ? fc : SAVE_LEGACY_FLUID_TANKS_MAX;
     BlockFluidTank *tanks =
         stored > 0 ? calloc((size_t)stored, sizeof(BlockFluidTank)) : NULL;
     if (stored > 0 && tanks == NULL)

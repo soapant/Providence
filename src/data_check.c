@@ -46,6 +46,7 @@ static const char *checkCategories[] = {
     "recipe-tier",
     "recipe-ingredient",
     "machine-tier",
+    "machine-self-input",
     "quest",
 };
 static const char *checkOnly[32];
@@ -159,7 +160,8 @@ void Game_CheckFilterArg(const char *arg) {
         "recipe-shaped",    "tag-unknown",       "machine-capacity",
         "duplicate-recipe", "recipe-overlap",    "recipe-shadowed",
         "recipe-tier",      "recipe-ingredient", "machine-tier",
-        "item-tier",        "fluid-tier",        "quest"};
+        "machine-self-input", "item-tier",      "fluid-tier",
+        "quest"};
     for (size_t i = 0; i < sizeof(contentCats) / sizeof(contentCats[0]); i++) {
       if (suppress)
         CheckAddSuppress(contentCats[i]);
@@ -1306,6 +1308,326 @@ static void CheckQuests(CheckCtx *c) {
   }
 }
 
+static int SelfInputFind(int *parent, int i) {
+  while (parent[i] != i) {
+    parent[i] = parent[parent[i]];
+    i = parent[i];
+  }
+  return i;
+}
+
+static void SelfInputUnion(int *parent, int a, int b) {
+  a = SelfInputFind(parent, a);
+  b = SelfInputFind(parent, b);
+  if (a != b)
+    parent[b] = a;
+}
+
+static bool SelfInputGuaranteed(const Recipe *r, int k) {
+  return r->outputs[k].amount > 0 &&
+         (r->outputChance == NULL || r->outputChance[k] >= 100);
+}
+
+static bool SelfInputProducedOnlyBy(const int *groups, int group) {
+  if (groups == NULL || arrlen(groups) == 0)
+    return false;
+  for (int i = 0; i < (int)arrlen(groups); i++)
+    if (groups[i] != group)
+      return false;
+  return true;
+}
+
+static bool SelfInputProducedByOther(const int *groups, int group) {
+  for (int i = 0; i < (int)arrlen(groups); i++)
+    if (groups[i] != group)
+      return true;
+  return false;
+}
+
+static bool SelfInputItemAvailable(ItemId item, int group,
+                                   const unsigned char *itemAvail,
+                                   int *const *itemProducers) {
+  if (item == ITEM_NONE || item >= Item_Count())
+    return false;
+  if (itemAvail[item])
+    return true;
+  if (Item_IsWorldObtainable(item))
+    return true;
+  return SelfInputProducedByOther(itemProducers[item], group);
+}
+
+static bool SelfInputFluidAvailable(FluidId fluid, int group,
+                                    const unsigned char *fluidAvail,
+                                    int *const *fluidProducers) {
+  if (fluid == FLUID_NONE || fluid >= Fluid_Count())
+    return false;
+  if (fluidAvail[fluid])
+    return true;
+  if (GasGen_IsCollectedFluid(fluid))
+    return true;
+  return SelfInputProducedByOther(fluidProducers[fluid], group);
+}
+
+static bool SelfInputIngredientAvailable(const Ingredient *ing, int group,
+                                         const unsigned char *itemAvail,
+                                         const unsigned char *fluidAvail,
+                                         int *const *itemProducers,
+                                         int *const *fluidProducers) {
+  if (ing == NULL || ing->amount == 0)
+    return true;
+  if (ing->kind == INGREDIENT_ITEM)
+    return SelfInputItemAvailable(ing->item, group, itemAvail, itemProducers);
+  if (ing->kind == INGREDIENT_FLUID)
+    return SelfInputFluidAvailable(ing->fluid, group, fluidAvail,
+                                   fluidProducers);
+  if (ing->kind == INGREDIENT_TAG) {
+    for (int t = 0; t < ing->tagCount; t++) {
+      int n = 0;
+      const ItemId *ids = Item_TagItems(ing->tags[t], &n);
+      for (int i = 0; i < n; i++)
+        if (SelfInputItemAvailable(ids[i], group, itemAvail, itemProducers))
+          return true;
+    }
+    return false;
+  }
+  return true;
+}
+
+static bool SelfInputIngredientOnlyGroup(const Ingredient *ing, int group,
+                                         int *const *itemProducers,
+                                         int *const *fluidProducers) {
+  if (ing == NULL || ing->amount == 0)
+    return false;
+  if (ing->kind == INGREDIENT_ITEM) {
+    if (Item_IsWorldObtainable(ing->item))
+      return false;
+    return SelfInputProducedOnlyBy(itemProducers[ing->item], group);
+  }
+  if (ing->kind == INGREDIENT_FLUID) {
+    if (GasGen_IsCollectedFluid(ing->fluid))
+      return false;
+    return SelfInputProducedOnlyBy(fluidProducers[ing->fluid], group);
+  }
+  if (ing->kind == INGREDIENT_TAG) {
+    bool any = false;
+    for (int t = 0; t < ing->tagCount; t++) {
+      int n = 0;
+      const ItemId *ids = Item_TagItems(ing->tags[t], &n);
+      for (int i = 0; i < n; i++) {
+        if (Item_IsWorldObtainable(ids[i]))
+          return false;
+        if (!SelfInputProducedOnlyBy(itemProducers[ids[i]], group))
+          return false;
+        any = true;
+      }
+    }
+    return any;
+  }
+  return false;
+}
+
+static void CheckMachineSelfInput(CheckCtx *c) {
+  if (!CheckWants("machine-self-input"))
+    return;
+  int machineCount = Machine_Count();
+  int recipeCount = Recipes_Count();
+  if (machineCount <= 0 || recipeCount <= 0)
+    return;
+  int *parent = malloc((size_t)machineCount * sizeof(int));
+  if (parent == NULL)
+    return;
+  for (int i = 0; i < machineCount; i++)
+    parent[i] = i;
+
+  struct {
+    char *key;
+    int value;
+  } *idOwner = NULL;
+  for (int i = 0; i < machineCount; i++) {
+    const MachineDef *m = Machine_Get(i);
+    int idCount = Machine_RecipeIdCount(m) + 1;
+    for (int k = 0; k < idCount; k++) {
+      const char *id = k == 0 ? m->id : Machine_RecipeIdAt(m, k - 1);
+      if (id == NULL || id[0] == '\0')
+        continue;
+      ptrdiff_t pos = shgeti(idOwner, id);
+      if (pos < 0)
+        shput(idOwner, id, i);
+      else
+        SelfInputUnion(parent, i, idOwner[pos].value);
+    }
+  }
+
+  struct {
+    char *key;
+    int value;
+  } *idGroup = NULL;
+  for (int i = 0; i < hmlen(idOwner); i++)
+    shput(idGroup, idOwner[i].key, SelfInputFind(parent, idOwner[i].value));
+
+  int *recipeGroup = malloc((size_t)recipeCount * sizeof(int));
+  int **groupRecipes = calloc((size_t)machineCount, sizeof(int *));
+  if (recipeGroup == NULL || groupRecipes == NULL) {
+    free(recipeGroup);
+    free(groupRecipes);
+    hmfree(idGroup);
+    hmfree(idOwner);
+    free(parent);
+    return;
+  }
+  for (int i = 0; i < recipeCount; i++) {
+    recipeGroup[i] = -1;
+    const Recipe *r = Recipes_Get(i);
+    ptrdiff_t pos = shgeti(idGroup, r->machine);
+    if (pos < 0)
+      continue;
+    int g = SelfInputFind(parent, idGroup[pos].value);
+    recipeGroup[i] = g;
+    arrput(groupRecipes[g], i);
+  }
+
+  int itemCount = (int)Item_Count();
+  int fluidCount = (int)Fluid_Count();
+  int **itemProducers = calloc((size_t)(itemCount > 0 ? itemCount : 1),
+                               sizeof(int *));
+  int **fluidProducers = calloc((size_t)(fluidCount > 0 ? fluidCount : 1),
+                                sizeof(int *));
+  if (itemProducers == NULL || fluidProducers == NULL) {
+    free(itemProducers);
+    free(fluidProducers);
+    for (int i = 0; i < machineCount; i++)
+      arrfree(groupRecipes[i]);
+    free(groupRecipes);
+    free(recipeGroup);
+    hmfree(idGroup);
+    hmfree(idOwner);
+    free(parent);
+    return;
+  }
+  for (int i = 0; i < recipeCount; i++) {
+    int g = recipeGroup[i];
+    if (g < 0)
+      continue;
+    const Recipe *r = Recipes_Get(i);
+    for (int k = 0; k < r->outputCount; k++) {
+      if (!SelfInputGuaranteed(r, k))
+        continue;
+      const Ingredient *o = &r->outputs[k];
+      int **list = NULL;
+      if (o->kind == INGREDIENT_ITEM && o->item < itemCount)
+        list = &itemProducers[o->item];
+      else if (o->kind == INGREDIENT_FLUID && o->fluid < fluidCount)
+        list = &fluidProducers[o->fluid];
+      if (list == NULL)
+        continue;
+      int len = (int)arrlen(*list);
+      if (len == 0 || (*list)[len - 1] != g)
+        arrput(*list, g);
+    }
+  }
+
+  for (int g = 0; g < machineCount; g++) {
+    int n = (int)arrlen(groupRecipes[g]);
+    if (n == 0)
+      continue;
+    unsigned char *reachable = calloc((size_t)n, 1);
+    unsigned char *itemAvail = calloc((size_t)(itemCount > 0 ? itemCount : 1), 1);
+    unsigned char *fluidAvail =
+        calloc((size_t)(fluidCount > 0 ? fluidCount : 1), 1);
+    if (reachable == NULL || itemAvail == NULL || fluidAvail == NULL) {
+      free(reachable);
+      free(itemAvail);
+      free(fluidAvail);
+      continue;
+    }
+    bool changed = true;
+    while (changed) {
+      changed = false;
+      for (int p = 0; p < n; p++) {
+        if (reachable[p])
+          continue;
+        const Recipe *r = Recipes_Get(groupRecipes[g][p]);
+        bool ok = true;
+        for (int k = 0; k < r->inputCount && ok; k++)
+          if (!SelfInputIngredientAvailable(&r->inputs[k], g, itemAvail,
+                                            fluidAvail, itemProducers,
+                                            fluidProducers))
+            ok = false;
+        if (!ok)
+          continue;
+        reachable[p] = 1;
+        changed = true;
+        for (int k = 0; k < r->outputCount; k++) {
+          if (!SelfInputGuaranteed(r, k))
+            continue;
+          const Ingredient *o = &r->outputs[k];
+          if (o->kind == INGREDIENT_ITEM && o->item < itemCount)
+            itemAvail[o->item] = 1;
+          else if (o->kind == INGREDIENT_FLUID && o->fluid < fluidCount)
+            fluidAvail[o->fluid] = 1;
+        }
+      }
+    }
+
+    struct {
+      char *key;
+      int value;
+    } *reported = NULL;
+    for (int p = 0; p < n; p++) {
+      if (reachable[p])
+        continue;
+      int ri = groupRecipes[g][p];
+      const Recipe *r = Recipes_Get(ri);
+      for (int k = 0; k < r->inputCount; k++) {
+        const Ingredient *ing = &r->inputs[k];
+        if (SelfInputIngredientAvailable(ing, g, itemAvail, fluidAvail,
+                                         itemProducers, fluidProducers))
+          continue;
+        if (!SelfInputIngredientOnlyGroup(ing, g, itemProducers,
+                                          fluidProducers))
+          continue;
+        char ingText[160];
+        IngredientText(ing, ingText, sizeof(ingText));
+        char key[192];
+        snprintf(key, sizeof(key), "%d|%s", g, ingText);
+        if (shgeti(reported, key) >= 0)
+          continue;
+        shput(reported, key, 1);
+        Err(c, "machine-self-input",
+            "%srecipe #%d (%s) needs '%s' but %s is its only producer and "
+            "cannot bootstrap it",
+            RecipeLoc(r), ri, r->machine, ingText, r->machine);
+      }
+    }
+    hmfree(reported);
+    free(reachable);
+    free(itemAvail);
+    free(fluidAvail);
+  }
+
+  for (int i = 0; i < itemCount; i++)
+    arrfree(itemProducers[i]);
+  for (int i = 0; i < fluidCount; i++)
+    arrfree(fluidProducers[i]);
+  free(itemProducers);
+  free(fluidProducers);
+  for (int i = 0; i < machineCount; i++)
+    arrfree(groupRecipes[i]);
+  free(groupRecipes);
+  free(recipeGroup);
+  hmfree(idGroup);
+  hmfree(idOwner);
+  free(parent);
+}
+
+int Game_CheckSelfInput(FILE *out) {
+  if (out == NULL)
+    out = stdout;
+  CheckCtx c = {.out = out, .errors = 0, .warnings = 0};
+  CheckMachineSelfInput(&c);
+  return c.errors;
+}
+
 int Game_CheckData(FILE *out) {
   if (out == NULL)
     out = stdout;
@@ -1314,6 +1636,7 @@ int Game_CheckData(FILE *out) {
   CheckRecipeShape(&c);
   CheckTags(&c);
   CheckCapacity(&c);
+  CheckMachineSelfInput(&c);
   CheckDuplicates(&c);
   CheckShadowed(&c);
   CheckRecipeTiers(&c);
