@@ -7,7 +7,7 @@
 
 #define QUEST_ID_MAX 32
 #define QUEST_NAME_MAX 64
-#define QUEST_DESC_MAX 256
+#define QUEST_DESC_MAX 1024
 #define QUEST_MAX_TASKS 8
 #define QUEST_MAX_REWARDS 8
 #define QUEST_MAX_DEPS 8

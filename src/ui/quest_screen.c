@@ -36,7 +36,7 @@ static void DrawWrappedText(const char *text, float x, float *y, float maxW,
                             float fs, Color color) {
   if (text == NULL)
     return;
-  char line[768] = {0};
+  char line[QUEST_DESC_MAX] = {0};
   const char *p = text;
   while (*p != '\0') {
     while (*p == ' ')
@@ -52,7 +52,7 @@ static void DrawWrappedText(const char *text, float x, float *y, float maxW,
       n = sizeof(word) - 1;
     memcpy(word, p, n);
     word[n] = '\0';
-    char test[768];
+    char test[QUEST_DESC_MAX];
     snprintf(test, sizeof(test), "%s%s%s", line, line[0] != '\0' ? " " : "",
              word);
     if (line[0] != '\0' && MeasureTextEx(Ui_Font(), test, fs, 0).x > maxW) {

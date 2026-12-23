@@ -693,6 +693,7 @@ void UiInventory_Update(GameState *game) {
       game->recipeView.open = false;
     else {
       game->invOpen = false;
+      game->guiOpen = false;
       game->guiSearchActive = false;
       game->guiSearchTargetSlots = false;
       game->guiSearchSelectAll = false;
