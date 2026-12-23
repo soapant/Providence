@@ -514,6 +514,8 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
     return false;
   int fn = 0;
   for (int i = 0; i < m->slotCount; i++) {
+    if (Machine_HasProvidenceSlot(m) && i == m->slotCount - 1)
+      continue;
     if (slots[i].id == ITEM_NONE || slots[i].count == 0)
       continue;
     outSlots[fn] = m->slots[i];
@@ -551,6 +553,7 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
   if (tn > 0)
     memcpy(outDef->fluidTanks, outTanks, (size_t)tn * sizeof(*outTanks));
   outDef->fluidTankCount = tn;
+  outDef->providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
   return true;
 }
 
