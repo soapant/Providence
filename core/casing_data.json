@@ -488,7 +488,7 @@
   {
     "name": "Chemically Inert Casing",
     "voltageTier": "ULV",
-    "hex": "#0b000a",
+    "hex": "#202020",
     "base": "smooth"
   }
 ]
