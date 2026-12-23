@@ -648,8 +648,8 @@ static void BuildMachineRecipes(bool assembler) {
                      assembler);
   MachineRecipeRange(
       "Assembler",
-      "2 voltage_robot_arm + 2 voltage_conveyor + 2 material_channel + 1 Plc + "
-      "1 material_busbar + 1 voltage_breaker",
+      "3 voltage_robot_arm + 2 voltage_conveyor + 2 material_channel + 1 Plc + "
+      "5 material_busbar + 2 voltage_breaker",
       assembler);
   MachineRecipeRange("Crystal Puller",
                      "1 Steel Gas Tank + 2 Ceramic Fibre Insulation +"
