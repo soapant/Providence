@@ -59,4 +59,14 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " count is the amount. Ctrl+Alt+C crafts the chain."
         " Ctrl+Shift+C pulls the chain from nearby storage."
         " Ctrl+Shift+P pulls, then crafts.");
+
+  quest("ideo | Ideology | icon:Glass | pos:1,1 | dep:intr |"
+        " tasks: check | rewards: 1 ULV Mystery Box |"
+        " desc: Automation is the entire game. "
+        "Heavily inspired by GT: New Horizons and Factorio's Pyanodons, "
+        "this isn't a Minecraft clone it strips away the unnecessary clutter "
+        "(redstone, tool tiers, day/night cycles, enemies, and hunger) "
+        "to go all in on factory building. "
+        "Built for deeper complexity than both GTNH and Pyanodons, "
+        "with modern QoL and native performance so you can scale as big as you want.");
 }
