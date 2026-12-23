@@ -444,11 +444,20 @@ int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
   if (!screen || !m || m->fluidTankCount <= 0)
     return 0;
   int step = l->slotSize + l->pad;
-  int rows = (l->mainY - l->contentY) / step;
+  int rowsAvail = (l->mainY - l->contentY) / step;
+  if (rowsAvail < 1)
+    rowsAvail = 1;
+  int rows = m->fluidTankCount < rowsAvail ? m->fluidTankCount : rowsAvail;
   if (rows < 1)
     rows = 1;
-  int x0 = l->contentX + 12;
-  int y0 = l->contentY;
+  int cols = (m->fluidTankCount + rows - 1) / rows;
+  int gridW = cols * step - l->pad;
+  int gridH = rows * step - l->pad;
+  int areaX = l->contentX + l->pad;
+  int areaW = l->panelW - 2 * l->pad;
+  int areaH = l->mainY - l->contentY;
+  int x0 = areaX + (areaW - gridW) / 2;
+  int y0 = l->contentY + (areaH - gridH) / 2;
   for (int i = 0; i < m->fluidTankCount; i++) {
     int col = i / rows, row = i % rows;
     Rectangle r = {(float)(x0 + col * step), (float)(y0 + row * step),
