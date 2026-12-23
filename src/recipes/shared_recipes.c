@@ -47,12 +47,12 @@ static const SharedRecipe sharedRecipes[] = {
      VOLT_ULV, VOLT_LV},
     {"2 Steel Plate + 2 PVC Sheet + 1 Gasket -> 2 Chemical Casing | 20s",
      VOLT_LV, VOLT_LV},
-    {"4 Chemical Casing + 2 PVC Pipe + 1 Agitator + 1 LV Electric Pump + 1 "
+    {"4 Chemical Casing + 2 PVC Pipe + 2 LV Robot Arm + 1 LV Electric Pump + 1 "
      "Level Sensor + 2 Steel Baffles + 1 LV Chemical Reactor -> 1 Large "
      "Chemical Reactor | 120s",
      VOLT_LV, VOLT_LV},
     {"4 ULV Machine Casing + 2 Steel Pipe + 2 LV Electric Pump + 1 LV Miner + "
-     "2 Steel Baffles -> 1 Large Miner | 90s",
+     "2 Steel Baffles + 1 LV Robot Arm + 2 LV Electric Motor-> 1 Large Miner | 90s",
      VOLT_LV, VOLT_LV},
 };
 
