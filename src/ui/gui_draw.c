@@ -640,15 +640,17 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.width,
                        (int)screen->scrollRect.height);
     }
-    Texture2D slotTex = Ui_TexSlot();
-    Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
-    if (slotTex.id != 0) {
-      Ui_DrawPanelTex(slotTex, view, tint);
-    } else {
-      Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
-                                                   : (Color){40, 40, 40, 200};
-      DrawRectangle(x, y, w, h, bg);
-      DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
+    if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || hot) {
+      Texture2D slotTex = Ui_TexSlot();
+      Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
+      if (slotTex.id != 0) {
+        Ui_DrawPanelTex(slotTex, view, tint);
+      } else {
+        Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
+                                                     : (Color){40, 40, 40, 200};
+        DrawRectangle(x, y, w, h, bg);
+        DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
+      }
     }
     ItemStack drawStack = Gui_GetSlotStack(s);
     ItemStack *draw = &drawStack;
