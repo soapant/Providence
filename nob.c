@@ -1304,6 +1304,21 @@ int main(int argc, char **argv) {
                     nob_file_exists("build/registry_cook.bin");
     }
     nob_sb_free(stamp);
+    if (cookStampOk) {
+      Nob_String_Builder cooked = {0};
+      if (nob_read_entire_file("build/registry_cook.hash", &cooked) &&
+          cooked.count > 0) {
+        char hashBuf[64];
+        size_t n = cooked.count < sizeof(hashBuf) - 1 ? cooked.count
+                                                      : sizeof(hashBuf) - 1;
+        memcpy(hashBuf, cooked.items, n);
+        hashBuf[n] = '\0';
+        cookStampOk = strtoull(hashBuf, NULL, 16) == cookHash;
+      } else {
+        cookStampOk = false;
+      }
+      nob_sb_free(cooked);
+    }
   }
   if (!atlasStampOk || !cookStampOk) {
     if (!gen_embedded_run() &&
