@@ -124,9 +124,13 @@ static void Game_Autosave(GameState *game) {
     lastSaveTime = GetTime();
     return;
   }
-  if (World_Save(&game->world, game->player.camera.position, game->player.yaw,
+  uint64_t start = Platform_NowMicros();
+  bool saved =
+      World_Save(&game->world, game->player.camera.position, game->player.yaw,
                  game->player.pitch, SAVE_PATH, game->mainInv, INV_SLOTS,
-                 game->craftInv, 9, &game->cursorStack, game->hotbarSlot)) {
+                 game->craftInv, 9, &game->cursorStack, game->hotbarSlot);
+  game->debugSaveMs = (float)(Platform_NowMicros() - start) / 1000.0f;
+  if (saved) {
     Game_SaveSnapshot(game);
   } else {
     TraceLog(LOG_WARNING, "[save] failed to save %s", SAVE_PATH);
@@ -922,6 +926,12 @@ void Game_Update(GameState *game) {
   Ui_WheelFrameReset();
   if (Input_ActionPressed(INPUT_DEBUG_OVERLAY))
     game->debugOverlay = !game->debugOverlay;
+  if (Input_ActionPressed(INPUT_DEBUG_DETAIL)) {
+    game->debugDetailOverlay = !game->debugDetailOverlay;
+    game->world.profileTicks = game->debugDetailOverlay;
+    if (game->debugDetailOverlay)
+      World_ResetTickProfile(&game->world);
+  }
   if (game->paused) {
     if (game->pauseSettingsOpen)
       Game_SettingsInput(game);
@@ -1078,7 +1088,7 @@ void Game_Update(GameState *game) {
 
   {
     float now = GetTime();
-    if (now - lastSaveTime > 2.0f) {
+    if (now - lastSaveTime > 30.0f) {
       Game_Autosave(game);
     }
   }
@@ -2113,6 +2123,187 @@ static void DrawDebugOverlay(GameState *game) {
   }
 }
 
+static float GameTps(GameState *game);
+
+typedef struct DebugDetailWindow {
+  double start;
+  int frames;
+  float frameSum;
+  float frameMin;
+  float frameMax;
+  float avg;
+  float min;
+  float max;
+  uint64_t cpuUs;
+  float cpuPct;
+  float cpuMs;
+} DebugDetailWindow;
+
+static DebugDetailWindow debugDetail;
+
+static void DebugDetailSample(void) {
+  double now = GetTime();
+  float frameMs = GetFrameTime() * 1000.0f;
+  uint64_t cpuUs = Platform_ProcessCpuMicros();
+  if (debugDetail.start == 0.0) {
+    debugDetail.start = now;
+    debugDetail.cpuUs = cpuUs;
+    debugDetail.frameMin = frameMs;
+    debugDetail.frameMax = frameMs;
+  }
+  debugDetail.frames++;
+  debugDetail.frameSum += frameMs;
+  if (frameMs < debugDetail.frameMin)
+    debugDetail.frameMin = frameMs;
+  if (frameMs > debugDetail.frameMax)
+    debugDetail.frameMax = frameMs;
+  double elapsed = now - debugDetail.start;
+  if (elapsed < 0.5)
+    return;
+  debugDetail.avg = debugDetail.frameSum / (float)debugDetail.frames;
+  debugDetail.min = debugDetail.frameMin;
+  debugDetail.max = debugDetail.frameMax;
+  if (debugDetail.cpuUs != 0 && cpuUs >= debugDetail.cpuUs) {
+    uint64_t delta = cpuUs - debugDetail.cpuUs;
+    debugDetail.cpuPct =
+        (float)((double)delta / (elapsed * 1000000.0) * 100.0);
+    debugDetail.cpuMs =
+        (float)((double)delta / 1000.0 / (double)debugDetail.frames);
+  } else {
+    debugDetail.cpuPct = 0.0f;
+    debugDetail.cpuMs = 0.0f;
+  }
+  debugDetail.cpuUs = cpuUs;
+  debugDetail.start = now;
+  debugDetail.frames = 0;
+  debugDetail.frameSum = 0.0f;
+  debugDetail.frameMin = 1e30f;
+  debugDetail.frameMax = 0.0f;
+}
+
+static void DrawDebugDetailOverlay(GameState *game) {
+  if (!game->debugDetailOverlay)
+    return;
+  DebugDetailSample();
+  World *world = &game->world;
+  double tickAvgMs =
+      world->profileTickCount > 0
+          ? (double)world->profileTickUsTotal /
+                (double)world->profileTickCount / 1000.0
+          : 0.0;
+  double machineAvgMs =
+      world->profileTickCount > 0
+          ? (double)world->profileMachineUsTotal /
+                (double)world->profileTickCount / 1000.0
+          : 0.0;
+  float frameMs = GetFrameTime() * 1000.0f;
+  float gpuMs = frameMs - debugDetail.cpuMs;
+  if (gpuMs < 0.0f)
+    gpuMs = 0.0f;
+  float gpuPct = frameMs > 0.0f ? gpuMs / frameMs * 100.0f : 0.0f;
+  int px = (int)game->player.camera.position.x;
+  int py = (int)game->player.camera.position.y;
+  int pz = (int)game->player.camera.position.z;
+  int ccx = ChunkCoord(px);
+  int ccz = ChunkCoord(pz);
+  char lines[28][192];
+  int n = 0;
+  snprintf(lines[n++], sizeof(lines[0]), "Providence Debug Detail (F1)");
+  snprintf(lines[n++], sizeof(lines[0]),
+           "FPS: %d   Refresh: %d Hz   Size: %dx%d", GetFPS(),
+           GetMonitorRefreshRate(GetCurrentMonitor()), game->w, game->h);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "Frame: %.2f ms   Min: %.2f   Avg: %.2f   Max: %.2f", frameMs,
+           debugDetail.min, debugDetail.avg, debugDetail.max);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "CPU: %.1f%%   %.2f ms/frame   GPU/present: %.1f%%   %.2f ms",
+           debugDetail.cpuPct, debugDetail.cpuMs, gpuPct, gpuMs);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "Tick Hz: %.0f   TPS: %.1f   Tick: %.2f ms last   %.2f avg   "
+           "%.2f max",
+           world->tickHz, GameTps(game),
+           (double)world->profileTickUsLast / 1000.0, tickAvgMs,
+           (double)world->profileTickUsMax / 1000.0);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "Machine tick: %.2f ms last   %.2f avg   %.2f max",
+           (double)world->profileMachineUsLast / 1000.0, machineAvgMs,
+           (double)world->profileMachineUsMax / 1000.0);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "Ticks: %u scheduled   %u executed   %d queued",
+           (unsigned)world->profileScheduledLast,
+           (unsigned)world->profileExecutedLast, world->tickCount);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "Chunks: %d loaded   %d drawn   render distance %d", world->count,
+           world->drawCap, world->render_distance);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "Autosave: %.2f ms   Minimap: %.2f ms", game->debugSaveMs,
+           game->debugMapMs);
+  snprintf(lines[n++], sizeof(lines[0]),
+           "World: seed %llu   tick %llu   edits %d   drops %d",
+           (unsigned long long)world->seed,
+           (unsigned long long)world->tickTime, world->editCount,
+           (int)arrlen(game->drops));
+  snprintf(lines[n++], sizeof(lines[0]), "Player: %d / %d / %d", px, py, pz);
+  snprintf(lines[n++], sizeof(lines[0]), "Chunk: %d %d   local %d %d", ccx,
+           ccz, px - ccx * CHUNK_SIZE, pz - ccz * CHUNK_SIZE);
+  if (game->hasTarget) {
+    int bx = (int)game->targetBlock.x;
+    int by = (int)game->targetBlock.y;
+    int bz = (int)game->targetBlock.z;
+    BlockId bid = (BlockId)World_GetBlock(world, bx, by, bz);
+    BlockType *bt = Block_GetType(bid);
+    snprintf(lines[n++], sizeof(lines[0]),
+             "Target: %d / %d / %d   %s (id %u)", bx, by, bz,
+             bt != NULL && bt->name != NULL ? bt->name : "Unknown",
+             (unsigned)bid);
+  } else {
+    snprintf(lines[n++], sizeof(lines[0]), "Target: none");
+  }
+
+  float fontSize = Ui_Scale(18);
+  float lineH = fontSize + 3.0f;
+  float pad = 8.0f;
+  float maxW = 0.0f;
+  for (int i = 0; i < n; i++) {
+    float w = MeasureTextEx(Ui_Font(), lines[i], fontSize, 0).x;
+    if (w > maxW)
+      maxW = w;
+  }
+  float bgW = maxW + pad * 2.0f;
+  float bgH = lineH * (float)n + pad * 2.0f;
+  float bgX = (float)game->w - bgW - 6.0f;
+  float bgY = (float)game->h - bgH - 6.0f;
+  if (bgY < 6.0f)
+    bgY = 6.0f;
+  Rectangle bg = {bgX, bgY, bgW, bgH};
+  DrawRectangleRec(bg, (Color){0, 0, 0, 190});
+  DrawRectangleLinesEx(bg, 1, (Color){120, 120, 140, 220});
+  for (int i = 0; i < n; i++) {
+    Color col = i == 0 ? YELLOW : WHITE;
+    const char *sep = strstr(lines[i], ": ");
+    if (sep != NULL) {
+      int labelLen = (int)(sep - lines[i]) + 2;
+      char label[64];
+      if (labelLen >= (int)sizeof(label))
+        labelLen = (int)sizeof(label) - 1;
+      memcpy(label, lines[i], (size_t)labelLen);
+      label[labelLen] = '\0';
+      DrawTextEx(Ui_Font(), label,
+                 (Vector2){bg.x + pad, bg.y + pad + i * lineH}, fontSize, 0,
+                 (Color){170, 220, 255, 255});
+      DrawTextEx(
+          Ui_Font(), lines[i] + labelLen,
+          (Vector2){bg.x + pad + MeasureTextEx(Ui_Font(), label, fontSize, 0).x,
+                    bg.y + pad + i * lineH},
+          fontSize, 0, col);
+    } else {
+      DrawTextEx(Ui_Font(), lines[i],
+                 (Vector2){bg.x + pad, bg.y + pad + i * lineH}, fontSize, 0,
+                 col);
+    }
+  }
+}
+
 void Game_DropGuiStack(GameState *game, ItemStack *stack, bool whole) {
   if (stack == NULL || stack->count == 0 || stack->id == ITEM_NONE)
     return;
@@ -2141,25 +2332,30 @@ void Game_DropGuiStack(GameState *game, ItemStack *stack, bool whole) {
     ItemStack_Clear(stack);
 }
 
+static float GameTps(GameState *game) {
+  static double windowStart = 0.0;
+  static uint64_t ticksAtStart = 0;
+  static float shown = 0.0f;
+  double now = GetTime();
+  if (windowStart == 0.0) {
+    windowStart = now;
+    ticksAtStart = game->world.tickTime;
+  } else if (now - windowStart >= 0.5) {
+    shown = (float)((double)(game->world.tickTime - ticksAtStart) /
+                    (now - windowStart));
+    windowStart = now;
+    ticksAtStart = game->world.tickTime;
+  }
+  return shown;
+}
+
 void Game_Draw2D(GameState *game) {
   DrawDebugOverlay(game);
+  DrawDebugDetailOverlay(game);
   int currentFPS = GetFPS();
   DrawTextEx(Ui_Font(), TextFormat("FPS: %i", currentFPS),
              (Vector2){(float)(10), (float)(10)}, Ui_Scale(20), 0, GREEN);
-  static double tpsWindowStart = 0.0;
-  static uint64_t tpsTicksAtStart = 0;
-  static float tpsShown = 0.0f;
-  double tpsNow = GetTime();
-  if (tpsWindowStart == 0.0) {
-    tpsWindowStart = tpsNow;
-    tpsTicksAtStart = game->world.tickTime;
-  } else if (tpsNow - tpsWindowStart >= 0.5) {
-    tpsShown = (float)((double)(game->world.tickTime - tpsTicksAtStart) /
-                       (tpsNow - tpsWindowStart));
-    tpsWindowStart = tpsNow;
-    tpsTicksAtStart = game->world.tickTime;
-  }
-  DrawTextEx(Ui_Font(), TextFormat("TPS: %.0f", tpsShown),
+  DrawTextEx(Ui_Font(), TextFormat("TPS: %.0f", GameTps(game)),
              (Vector2){(float)(10), (float)(10) + Ui_Scale(20) + 4.0f},
              Ui_Scale(20), 0, GREEN);
   DrawTargetInfo(game);

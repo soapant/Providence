@@ -80,6 +80,9 @@ typedef struct GameState {
   RecipeViewState recipeView;
   bool skipMouseDelta;
   bool debugOverlay;
+  bool debugDetailOverlay;
+  float debugSaveMs;
+  float debugMapMs;
   bool pauseSettingsOpen;
   int keybindCapture;
   int keybindScroll;

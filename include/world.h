@@ -221,6 +221,16 @@ typedef struct World {
   int trackX, trackY, trackZ;
   uint64_t trackPredictTime;
   uint64_t tickTime;
+  bool profileTicks;
+  uint64_t profileTickUsLast;
+  uint64_t profileMachineUsLast;
+  uint64_t profileTickUsMax;
+  uint64_t profileMachineUsMax;
+  uint64_t profileTickUsTotal;
+  uint64_t profileMachineUsTotal;
+  uint64_t profileTickCount;
+  uint32_t profileScheduledLast;
+  uint32_t profileExecutedLast;
   uint64_t playTicks;
   double playSeconds;
   uint64_t playSessionStartUs;
@@ -328,6 +338,7 @@ void World_Tick(World *world);
 void World_ScheduleOreRegrow(World *world, int x, int y, int z, BlockId block);
 void World_AdvanceTicks(World *world, float dt);
 void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx);
+void World_ResetTickProfile(World *world);
 void World_ScheduleTick(World *world, int x, int y, int z, uint32_t delayTicks);
 void World_ScheduleTickFor(World *world, int x, int y, int z, BlockId type,
                            uint32_t delayTicks);

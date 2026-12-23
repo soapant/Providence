@@ -42,6 +42,7 @@ bool Platform_MakeDirectory(const char *path);
 
 uint64_t Platform_NowMicros(void);
 uint64_t Platform_NowNanos(void);
+uint64_t Platform_ProcessCpuMicros(void);
 bool Platform_ProfileEnabled(void);
 void Platform_ProfileLog(const char *label, uint64_t startMicros);
 void Platform_Sleep(int seconds);

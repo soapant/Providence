@@ -37,6 +37,8 @@ static const InputActionDef coreDefs[] = {
                      INPUT_CTX_WORLD | INPUT_CTX_PAUSE, KEY_ESCAPE, 0},
     [INPUT_DEBUG_OVERLAY] = {"world.debug", "Debug Overlay", "World",
                              INPUT_CTX_WORLD, KEY_F3, 0},
+    [INPUT_DEBUG_DETAIL] = {"world.debug_detail", "Debug Detail", "World",
+                            INPUT_CTX_WORLD, KEY_F1, 0},
     [INPUT_DROP] = {"world.drop", "Drop Item", "World",
                     INPUT_CTX_WORLD | INPUT_CTX_INVENTORY, KEY_Q, 0},
     [INPUT_PULL_NEARBY] = {"world.pull", "Pull Nearby Block", "World",

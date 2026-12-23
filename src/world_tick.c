@@ -460,6 +460,9 @@ static void World_ProcessOreRegrows(World *world, uint64_t now) {
 
 void World_Tick(World *world) {
   uint64_t now = world->tickTime;
+  bool profile = world->profileTicks;
+  uint64_t tickStartUs = profile ? Platform_NowMicros() : 0;
+  uint64_t machineUs = 0;
   if (!world->tickDueActive) {
     World_ProcessOreRegrows(world, now);
     world->tickDueCount = 0;
@@ -481,6 +484,8 @@ void World_Tick(World *world) {
     WORLD_UNLOCK(world);
     world->tickDuePos = 0;
     world->tickDueActive = true;
+    if (profile)
+      world->profileScheduledLast = (uint32_t)world->tickDueCount;
   }
 
   uint64_t sliceStartUs = Platform_NowMicros();
@@ -513,12 +518,15 @@ void World_Tick(World *world) {
       interval = bt->tickInterval;
     }
     WORLD_UNLOCK(world);
+    uint64_t machineStartUs = profile ? Platform_NowMicros() : 0;
     if (fnDef != NULL)
       fnDef(world, t.x, t.y, t.z, (BlockId)t.type, now, fnDefData);
     else if (fn != NULL)
       fn(world, t.x, t.y, t.z, (BlockId)t.type, now);
     else
       continue;
+    if (profile)
+      machineUs += Platform_NowMicros() - machineStartUs;
 
     if (interval > 0) {
       WORLD_LOCK(world);
@@ -533,6 +541,7 @@ void World_Tick(World *world) {
     }
   }
 
+  uint32_t executed = (uint32_t)world->tickDuePos;
   world->tickDueCount = 0;
   world->tickDuePos = 0;
   world->tickDueActive = false;
@@ -541,6 +550,33 @@ void World_Tick(World *world) {
     world->postTickFn(world, now, world->postTickCtx);
   world->tickTime = now + 1;
   world->playTicks++;
+  if (profile) {
+    uint64_t elapsedUs = Platform_NowMicros() - tickStartUs;
+    world->profileTickUsLast = elapsedUs;
+    world->profileMachineUsLast = machineUs;
+    if (elapsedUs > world->profileTickUsMax)
+      world->profileTickUsMax = elapsedUs;
+    if (machineUs > world->profileMachineUsMax)
+      world->profileMachineUsMax = machineUs;
+    world->profileTickUsTotal += elapsedUs;
+    world->profileMachineUsTotal += machineUs;
+    world->profileTickCount++;
+    world->profileExecutedLast = executed;
+  }
+}
+
+void World_ResetTickProfile(World *world) {
+  if (world == NULL)
+    return;
+  world->profileTickUsLast = 0;
+  world->profileMachineUsLast = 0;
+  world->profileTickUsMax = 0;
+  world->profileMachineUsMax = 0;
+  world->profileTickUsTotal = 0;
+  world->profileMachineUsTotal = 0;
+  world->profileTickCount = 0;
+  world->profileScheduledLast = 0;
+  world->profileExecutedLast = 0;
 }
 
 void World_SetPostTickHook(World *world, WorldPostTickFn fn, void *ctx) {

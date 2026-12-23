@@ -6,13 +6,13 @@
 #include "gui.h"
 #include "world.h"
 #include "world_internal.h"
+#include "platform.h"
 #include <limits.h>
 #include <math.h>
 #include <string.h>
 
 #define MINIMAP_BLOCKS 128
-#define MINIMAP_MIN_INTERVAL 0.15
-#define MINIMAP_REFRESH_SECS 1.0
+#define MINIMAP_MIN_INTERVAL 0.25
 #define FULLMAP_BLOCKS 256
 #define FULLMAP_REFRESH_SECS 2.0
 
@@ -22,6 +22,8 @@ static bool mapReady;
 static int mapCenterX;
 static int mapCenterZ;
 static double mapLastUpdate;
+static uint64_t mapLastEdits;
+static int mapLastChunks = -1;
 
 static Image fullImage;
 static Texture2D fullTex;
@@ -169,12 +171,18 @@ void Minimap_Draw(GameState *game) {
     mapLastUpdate = -1.0;
   }
   bool centerChanged = pcx != mapCenterX || pcz != mapCenterZ;
-  if ((centerChanged && now - mapLastUpdate >= MINIMAP_MIN_INTERVAL) ||
-      now - mapLastUpdate >= MINIMAP_REFRESH_SECS) {
+  bool editsChanged = game->world.editCounter != mapLastEdits;
+  bool chunksChanged = game->world.count != mapLastChunks;
+  if ((centerChanged || editsChanged || chunksChanged) &&
+      now - mapLastUpdate >= MINIMAP_MIN_INTERVAL) {
+    uint64_t start = Platform_NowMicros();
     Minimap_RebuildInto(&game->world, &mapImage, MINIMAP_BLOCKS, pcx, pcz);
     UpdateTexture(mapTex, mapImage.data);
+    game->debugMapMs = (float)(Platform_NowMicros() - start) / 1000.0f;
     mapCenterX = pcx;
     mapCenterZ = pcz;
+    mapLastEdits = game->world.editCounter;
+    mapLastChunks = game->world.count;
     mapLastUpdate = now;
   }
   float size = Ui_Scale(192);

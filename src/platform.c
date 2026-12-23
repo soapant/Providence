@@ -5,6 +5,9 @@
 #include <time.h>
 #include <errno.h>
 #include <sys/stat.h>
+#if !defined(_WIN32)
+#include <sys/resource.h>
+#endif
 
 #if defined(_WIN32)
 void PlatformMutexInit(PlatformMutex *mutex) {
@@ -193,4 +196,27 @@ void Platform_ProfileLog(const char *label, uint64_t startMicros) {
   uint64_t elapsed = Platform_NowMicros() - startMicros;
   fprintf(stderr, "[profile] %-24s %9.3f ms\n", label,
           (double)elapsed / 1000.0);
+}
+
+uint64_t Platform_ProcessCpuMicros(void) {
+#if defined(_WIN32)
+  FILETIME creation, exit, kernel, user;
+  if (!GetProcessTimes(GetCurrentProcess(), &creation, &exit, &kernel, &user))
+    return 0;
+  ULARGE_INTEGER k, u;
+  k.LowPart = kernel.dwLowDateTime;
+  k.HighPart = kernel.dwHighDateTime;
+  u.LowPart = user.dwLowDateTime;
+  u.HighPart = user.dwHighDateTime;
+  return (k.QuadPart + u.QuadPart) / 10ull;
+#else
+  struct rusage usage;
+  if (getrusage(RUSAGE_SELF, &usage) != 0)
+    return 0;
+  uint64_t user = (uint64_t)usage.ru_utime.tv_sec * 1000000ull +
+                  (uint64_t)usage.ru_utime.tv_usec;
+  uint64_t sys = (uint64_t)usage.ru_stime.tv_sec * 1000000ull +
+                 (uint64_t)usage.ru_stime.tv_usec;
+  return user + sys;
+#endif
 }
