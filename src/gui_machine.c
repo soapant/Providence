@@ -849,11 +849,13 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
     parallel = 1;
 
   VoltageTier tier = Machine_EffectiveTier(&ctx);
-  const char *tierName = VoltageTier_Name(tier);
-  const char *tierColor = VoltageTier_Color(tier);
   U128 eu = r != NULL ? Machine_RecipeEuPerTick(&ctx, r, parallel) : 0;
   if (eu == 0)
     eu = U128_FromU64(VoltageTier_EuPerTick((VoltageTier)m->voltageTier));
+  if (U128_ToU64(eu) > 0)
+    tier = VoltageTier_FromVoltage(U128_ToU64(eu));
+  const char *tierName = VoltageTier_Name(tier);
+  const char *tierColor = VoltageTier_Color(tier);
   char euText[48];
   U128_Format(euText, sizeof(euText), eu);
   char line[160];
