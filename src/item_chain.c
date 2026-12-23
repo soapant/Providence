@@ -485,6 +485,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
         bool bestPrimary = false;
         bool bestTrace = true;
         uint64_t bestOutAmt = 0;
+        uint64_t bestInputCost = UINT64_MAX;
         int bestEff = 1 << 30;
         for (int ci = 0; ci < found; ci++) {
           const Recipe *cand = Recipes_Get(scratch[ci]);
@@ -559,6 +560,12 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           bool primary = outPos == 0;
           bool trace =
               nodeOutAmt > 0 && maxOutAmt > 0 && nodeOutAmt * 20 < maxOutAmt;
+          uint64_t inputCost = 0;
+          for (int ii2 = 0; ii2 < cand->inputCount; ii2++) {
+            uint64_t add = cand->inputs[ii2].amount;
+            inputCost = inputCost > UINT64_MAX - add ? UINT64_MAX
+                                                     : inputCost + add;
+          }
 
           int eff = ChainRecipeEffectiveTier(cand);
           int candDepth = CHAIN_DEPTH_INF;
@@ -604,6 +611,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             better = eff < bestEff;
           else if (nodeChance != bestChance)
             better = nodeChance > bestChance;
+          else if (inputCost != bestInputCost)
+            better = inputCost < bestInputCost;
           else
             better = nodeOutAmt > bestOutAmt;
           if (better) {
@@ -613,6 +622,7 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
             bestDepth = candDepth;
             bestChance = nodeChance;
             bestOutAmt = nodeOutAmt;
+            bestInputCost = inputCost;
             bestEff = eff;
             chosenPos = ci;
           }
