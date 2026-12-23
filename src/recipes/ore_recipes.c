@@ -687,13 +687,18 @@ static void ChainAdd(const MaterialData *mat, const char *machine,
   int t = StageIndex(mat, machine);
   if (t < chainFloor)
     t = chainFloor;
+  ItemId produced = Item_FromName(input);
+  const Item *producedItem = produced != ITEM_NONE ? Item_Get(produced) : NULL;
+  if (producedItem != NULL && t > (int)producedItem->scienceTier)
+    t = (int)producedItem->scienceTier;
   if (chainStageCount < (int)(sizeof(chainStages) / sizeof(chainStages[0]))) {
     ChainStage *s = &chainStages[chainStageCount++];
     snprintf(s->machine, sizeof(s->machine), "%s", machine);
     snprintf(s->input, sizeof(s->input), "%s", input);
     s->tier = t;
   }
-  chainFloor = t;
+  if (t > chainFloor)
+    chainFloor = t;
 }
 
 static void BuildChain(const MaterialData *mat) {
