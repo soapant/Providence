@@ -117,7 +117,7 @@ static void BusCasingPaths(const char *tierLower, char *top, size_t topCap,
            "assets/block/casings/%s_machine_casing_bottom.png", tierLower);
 }
 
-static void BusRegisterVariant(int variant, VoltageTier tier) {
+static void BusRegisterVariant(int variant, VoltageTier tier, uint32_t amps) {
   const char *tierName = VoltageTier_Name(tier);
   if (tierName == NULL)
     return;
@@ -131,10 +131,21 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   BusCasingPaths(tierLower, casingTop, sizeof(casingTop), casingSide,
                  sizeof(casingSide), casingBottom, sizeof(casingBottom));
 
+  bool energy = variant == BUS_VARIANT_ENERGY_INPUT ||
+                variant == BUS_VARIANT_ENERGY_OUTPUT;
+  bool ampVariant = energy && amps != BUS_AMPS;
+  char ampSuffix[16] = "";
+  if (ampVariant)
+    snprintf(ampSuffix, sizeof(ampSuffix), "_%ua", amps);
   char id[64];
   char name[64];
-  snprintf(id, sizeof(id), "%s_%s", tierLower, kBusVariantSuffix[variant]);
-  snprintf(name, sizeof(name), "%s %s", tierName, kBusVariantLabel[variant]);
+  snprintf(id, sizeof(id), "%s_%s%s", tierLower, kBusVariantSuffix[variant],
+           ampSuffix);
+  if (ampVariant)
+    snprintf(name, sizeof(name), "%s %uA %s", tierName, amps,
+             kBusVariantLabel[variant]);
+  else
+    snprintf(name, sizeof(name), "%s %s", tierName, kBusVariantLabel[variant]);
   if (strlen(id) >= RECIPE_MACHINE_NAME_MAX ||
       strlen(name) >= RECIPE_MACHINE_NAME_MAX)
     return;
@@ -172,11 +183,13 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   } else {
     uint64_t eu = VoltageTier_EuPerTick(tier);
     bool input = variant == BUS_VARIANT_ENERGY_INPUT;
+    uint64_t ampFactor = amps / BUS_AMPS;
+    uint64_t capFactor = ampFactor * ampFactor;
     m.kind = input ? MACHINE_KIND_EU_CONSUMER : MACHINE_KIND_EU_PRODUCER;
     m.energyStorageCount = 1;
-    m.energyStorages[0].capacity = eu * 32ull;
-    m.energyStorages[0].maxReceive = eu * BUS_AMPS;
-    m.energyStorages[0].maxExtract = eu * BUS_AMPS;
+    m.energyStorages[0].capacity = eu * 32ull * capFactor;
+    m.energyStorages[0].maxReceive = eu * amps;
+    m.energyStorages[0].maxExtract = eu * amps;
     m.energyStorages[0].input = input;
     m.energyStorages[0].output = !input;
     m.energyStorages[0].tier = tier;
@@ -191,7 +204,16 @@ static void BusRegisterVariant(int variant, VoltageTier tier) {
   b.tex[3] = casingSide;
   b.tex[4] = casingSide;
   b.tex[5] = casingSide;
-  b.overlayTex = kBusVariantOverlay[variant];
+  const char *overlay = kBusVariantOverlay[variant];
+  char ampOverlay[96];
+  if (ampVariant) {
+    snprintf(ampOverlay, sizeof(ampOverlay), "assets/block/buses/%s_%ua.png",
+             variant == BUS_VARIANT_ENERGY_INPUT ? "bus_energy_input"
+                                                : "bus_energy_output",
+             amps);
+    overlay = ampOverlay;
+  }
+  b.overlayTex = overlay;
   b.solid = true;
   b.drop = name;
   b.machine = m.id;
@@ -329,9 +351,17 @@ void Buses_Init(void) {
   if (registered)
     return;
   registered = true;
+  static const uint32_t energyAmps[] = {2,   4,   16,  64,  128,
+                                        256, 512, 1024, 2048};
   for (int t = 1; t < VOLT_COUNT; t++)
-    for (int v = 0; v < BUS_VARIANT_COUNT; v++)
-      BusRegisterVariant(v, (VoltageTier)t);
+    for (int v = 0; v < BUS_VARIANT_COUNT; v++) {
+      if (v == BUS_VARIANT_ENERGY_INPUT || v == BUS_VARIANT_ENERGY_OUTPUT) {
+        for (size_t a = 0; a < sizeof(energyAmps) / sizeof(energyAmps[0]); a++)
+          BusRegisterVariant(v, (VoltageTier)t, energyAmps[a]);
+      } else {
+        BusRegisterVariant(v, (VoltageTier)t, 0);
+      }
+    }
   for (int level = 1; level <= 12; level++)
     ProvidenceHatchRegister(level);
   for (int t = 0; t < VOLT_COUNT; t++)
