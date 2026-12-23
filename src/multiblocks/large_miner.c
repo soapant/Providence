@@ -61,8 +61,6 @@ static void LargeMinerTick(MachineContext *ctx) {
   if (!Machine_TickPowered(ctx, 200, MACHINE_POWER_EU))
     return;
   int parallel = BlockState_GetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
-  if (parallel < 1)
-    parallel = 1;
   for (int mined = 0; mined < parallel; mined++) {
     found = -1;
     out = ITEM_NONE;
