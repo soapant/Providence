@@ -934,8 +934,7 @@ static void print_usage(const char *prog) {
          "baseline\n");
   printf("                      --no-baseline skips baseline comparison\n");
   printf("  --check-chain <tier> <targets...>  With -c: verify each "
-         "target's whole chain is <= tier (e.g. -c --check-chain ULV "
-         "Flask) \n");
+         "target's whole chain is <= tier (e.g. -c --check-chain Flask) \n");
   printf("  -W<cat>, -Wno-<cat>  Filter check categories (e.g. "
          "-Wno-fluid-no-consumer, -Witem-tier) \n");
   printf("  --machines/--items   Only show machine (no recipes / no "
