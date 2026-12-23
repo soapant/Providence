@@ -99,6 +99,119 @@ static bool ChainNodeIsLeaf(uint8_t kind, uint32_t id) {
 
 #define CHAIN_DEPTH_INF (1 << 28)
 
+static int *chainItemDepth;
+static int *chainFluidDepth;
+static int chainDepthItemCount = -1;
+static int chainDepthFluidCount = -1;
+static int chainDepthRecipeCount = -1;
+
+static void ChainDepthCacheFree(void) {
+  free(chainItemDepth);
+  free(chainFluidDepth);
+  chainItemDepth = NULL;
+  chainFluidDepth = NULL;
+  chainDepthItemCount = -1;
+  chainDepthFluidCount = -1;
+  chainDepthRecipeCount = -1;
+}
+
+static bool ChainEnsureDepths(int itemCount, int fluidCount, int recipeCount) {
+  if (chainItemDepth != NULL && chainDepthItemCount == itemCount &&
+      chainDepthFluidCount == fluidCount &&
+      chainDepthRecipeCount == recipeCount)
+    return true;
+  ChainDepthCacheFree();
+  int *idepth = malloc(sizeof(int) * (size_t)itemCount);
+  int *fdepth = malloc(sizeof(int) * (size_t)fluidCount);
+  unsigned char *itemProd = calloc((size_t)itemCount, 1);
+  unsigned char *fluidProd = calloc((size_t)fluidCount, 1);
+  if (idepth == NULL || fdepth == NULL || itemProd == NULL ||
+      fluidProd == NULL) {
+    free(idepth);
+    free(fdepth);
+    free(itemProd);
+    free(fluidProd);
+    return false;
+  }
+  for (int i = 0; i < itemCount; i++)
+    idepth[i] = CHAIN_DEPTH_INF;
+  for (int i = 0; i < fluidCount; i++)
+    fdepth[i] = CHAIN_DEPTH_INF;
+  for (int i = 0; i < recipeCount; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (r == NULL)
+      continue;
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *o = &r->outputs[k];
+      if (o->amount == 0)
+        continue;
+      if (o->kind == INGREDIENT_ITEM && o->item < itemCount)
+        itemProd[o->item] = 1;
+      else if (o->kind == INGREDIENT_FLUID && o->fluid < fluidCount)
+        fluidProd[o->fluid] = 1;
+    }
+  }
+  for (int i = 0; i < itemCount; i++)
+    if (!itemProd[i] || Item_IsWorldObtainable((ItemId)i))
+      idepth[i] = 0;
+  for (int i = 0; i < fluidCount; i++)
+    if (!fluidProd[i])
+      fdepth[i] = 0;
+  free(itemProd);
+  free(fluidProd);
+
+  bool changed = true;
+  while (changed) {
+    changed = false;
+    for (int i = 0; i < recipeCount; i++) {
+      const Recipe *r = Recipes_Get(i);
+      if (r == NULL)
+        continue;
+      int worst = 0;
+      bool bad = false;
+      for (int k = 0; k < r->inputCount; k++) {
+        const Ingredient *ing = &r->inputs[k];
+        int d = 0;
+        if (ing->kind == INGREDIENT_ITEM && ing->item < itemCount)
+          d = idepth[ing->item];
+        else if (ing->kind == INGREDIENT_FLUID && ing->fluid < fluidCount)
+          d = fdepth[ing->fluid];
+        else
+          continue;
+        if (d >= CHAIN_DEPTH_INF) {
+          bad = true;
+          break;
+        }
+        if (d > worst)
+          worst = d;
+      }
+      if (bad)
+        continue;
+      int cand = worst + 1;
+      for (int k = 0; k < r->outputCount; k++) {
+        const Ingredient *o = &r->outputs[k];
+        if (o->amount == 0)
+          continue;
+        if (o->kind == INGREDIENT_ITEM && o->item < itemCount &&
+            cand < idepth[o->item]) {
+          idepth[o->item] = cand;
+          changed = true;
+        } else if (o->kind == INGREDIENT_FLUID && o->fluid < fluidCount &&
+                   cand < fdepth[o->fluid]) {
+          fdepth[o->fluid] = cand;
+          changed = true;
+        }
+      }
+    }
+  }
+  chainItemDepth = idepth;
+  chainFluidDepth = fdepth;
+  chainDepthItemCount = itemCount;
+  chainDepthFluidCount = fluidCount;
+  chainDepthRecipeCount = recipeCount;
+  return true;
+}
+
 static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
                           int *memoFluid, unsigned char *visItem,
                           unsigned char *visFluid, int itemCount,
@@ -110,6 +223,8 @@ static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
   int count = kind == CHAIN_KIND_ITEM ? itemCount : fluidCount;
   if ((int)id >= count)
     return CHAIN_DEPTH_INF;
+  if (ChainEnsureDepths(itemCount, fluidCount, recipeCount))
+    return kind == CHAIN_KIND_ITEM ? chainItemDepth[id] : chainFluidDepth[id];
   if (memo[id] >= 0)
     return memo[id];
   if (ChainNodeIsLeaf(kind, id)) {
@@ -585,6 +700,11 @@ int ItemChain_ScanDepth(int depth, ChainScanFn fn, void *user) {
       if (kind == CHAIN_KIND_ITEM &&
           Item_FindTagPrefix((ItemId)id, "colorful:") != NULL)
         continue;
+      if (ChainEnsureDepths(itemCount, fluidCount, recipeCount)) {
+        int d = kind == CHAIN_KIND_ITEM ? chainItemDepth[id] : chainFluidDepth[id];
+        if (d < depth)
+          continue;
+      }
       ChainGraph graph;
       if (!ItemChain_Build((uint8_t)kind,
                            kind == CHAIN_KIND_ITEM ? (ItemId)id : ITEM_NONE,
