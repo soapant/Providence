@@ -255,8 +255,8 @@ static const StageOffset stageOffsets[] = {
 };
 
 static const double tierYield[VOLT_COUNT] = {
-    1.2, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0,  4.5,
-    5.0, 5.5, 6.0, 6.5, 8.0, 9.0, 10.0, 12.0,
+    2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0,  5.5,
+    6.0, 6.5, 7.0, 7.5, 10.0, 11.0, 13.0, 14.0,
 };
 
 static int TierIndex(const char *name) {
