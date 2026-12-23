@@ -851,9 +851,9 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
   VoltageTier tier = Machine_EffectiveTier(&ctx);
   const char *tierName = VoltageTier_Name(tier);
   const char *tierColor = VoltageTier_Color(tier);
-  U128 eu = st != NULL && st->energyCount > 0 ? st->energy[0].maxReceive : 0;
-  if (eu == 0 && r != NULL)
-    eu = Machine_RecipeEuPerTick(&ctx, r, parallel);
+  U128 eu = r != NULL ? Machine_RecipeEuPerTick(&ctx, r, parallel) : 0;
+  if (eu == 0)
+    eu = U128_FromU64(VoltageTier_EuPerTick((VoltageTier)m->voltageTier));
   char euText[48];
   U128_Format(euText, sizeof(euText), eu);
   char line[160];
@@ -881,8 +881,10 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
                       : "?";
     }
     char per[32];
-    GuiFormatRate((double)rates[i].perSecondMilli / 1000.0 * (double)parallel,
-                  per, sizeof(per));
+    double perSecond = (double)rates[i].perSecondMilli / 1000.0;
+    if (r != NULL)
+      perSecond *= (double)parallel;
+    GuiFormatRate(perSecond, per, sizeof(per));
     const char *text =
         rates[i].chance >= 100
             ? TextFormat("%s (%s/s)", nm, per)
