@@ -141,7 +141,7 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
   StrBuf sub;
   SB_Init(&buf);
   SB_Init(&sub);
-  for (VoltageTier t = firstTier; t <= VOLT_MAX; t++) {
+  for (VoltageTier t = firstTier; t <= VOLT_HV; t++) {
     const VoltageTierDef *td = VoltageTier_Get(t);
     if (td == NULL || td->ingotMaterial == NULL || td->ingotMaterial[0] == '\0')
       continue;
