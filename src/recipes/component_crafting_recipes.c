@@ -141,11 +141,11 @@ RECIPE_MODULE(SiliconReductionRecipes, "reduction_furnace", VOLT_LV) {
 }
 
 RECIPE_MODULE(SiliconCrystalRecipes, "crystal_puller", VOLT_LV) {
-  recipe("1 Silicon Ingot + 100 mB lubricant -> 2 Silicon Boule | 20s");
+  recipe("1 Silicon Ingot + 100 mB lubricant -> 2 Silicon Boule | 120s");
 }
 
 RECIPE_MODULE(SiliconWaferRecipes, "wafer_saw", VOLT_LV) {
-  recipe("1 Silicon Boule + 100 mB lubricant -> 16 Silicon Wafer | 10s");
+  recipe("1 Silicon Boule + 100 mB lubricant -> 16 Silicon Wafer | 40s");
 }
 
 RECIPE_MODULE(SiliconLithographyRecipes, "lithography_machine", VOLT_LV) {
