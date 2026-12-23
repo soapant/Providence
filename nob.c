@@ -815,7 +815,7 @@ static bool gen_textures(bool force) {
   }
   Nob_Cmd cmd = {0};
   static const char *gen_skip[] = {"apply_colors.py", "common.py",
-                                   "material_data.py"};
+                                   "material_data.py","gen_multiblock.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;
