@@ -1069,7 +1069,7 @@ static void MultiblockPumpEnergyOut(struct World *world, int bx, int by, int bz,
       move = busMaxReceive;
     if (move == 0)
       continue;
-    U128 added = World_BlockStateAddEnergy(world, bx, by, bz, 0, move);
+    U128 added = World_BlockStateAddEnergyInternal(world, bx, by, bz, 0, move);
     src->amount -= added;
     busAmount += added;
     if (added == 0)
@@ -1187,7 +1187,7 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
          cs < ctrlDef->energyStorageCount && cs < ctrlState->energyCount;
          cs++) {
       BlockEnergyStorage *es = &ctrlState->energy[cs];
-      es->capacity = v * 32;
+      es->capacity = v;
       if (es->amount > es->capacity)
         es->amount = es->capacity;
       if (ctrlDef->energyStorages[cs].input)
@@ -1201,6 +1201,34 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   BlockState_SetInt(ctrlState, BLOCK_MB_PERFECT_OC_KEY,
                     pattern->perfectOverclock ? 1 : 0);
   return true;
+}
+
+bool Multiblock_PumpEnergyOut(struct World *world, int x, int y, int z,
+                              const Multiblock *pattern, int matchedRot,
+                              struct BlockState *ctrlState) {
+  if (world == NULL || pattern == NULL || ctrlState == NULL)
+    return false;
+  const MachineDef *ctrlDef =
+      Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
+  if (ctrlDef == NULL)
+    return false;
+  int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
+                   ? World_GetBlockFacing(world, x, y, z)
+                   : INT32_MIN;
+  bool pumped = false;
+  for (int i = 0; i < pattern->cellCount; i++) {
+    const MultiblockCell *cell = &pattern->cells[i];
+    int px, py, pz;
+    Multiblock_CellPos(world, x, y, z, pattern, cell, facing, matchedRot, &px,
+                       &py, &pz);
+    BlockId bid = (BlockId)World_GetBlock(world, px, py, pz);
+    BlockType *bt = Block_GetType(bid);
+    if (bt == NULL || bt->busKind != BUS_ENERGY_OUTPUT)
+      continue;
+    MultiblockPumpEnergyOut(world, px, py, pz, ctrlState, ctrlDef);
+    pumped = true;
+  }
+  return pumped;
 }
 
 bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,

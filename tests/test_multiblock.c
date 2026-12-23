@@ -140,6 +140,25 @@ REGISTER_MACHINE(fake_bus_mb, "Fake Bus Controller",
                   .solid = true, .drop = "Fake Bus Controller",
                   .tickInterval = 1, .tickOnPlace = true));
 
+static const MultiblockCell fakeGenCells[] = {
+    MB_CELL_NAME(0, 0, 0, "Fake Generator Controller"),
+    MB_CELL_BUS(1, 0, 0, BUS_ENERGY_OUTPUT),
+};
+static const Multiblock fakeGenPatterns[] = {MB_PATTERN(fakeGenCells)};
+static const MultiblockSet fakeGenSet = {fakeGenPatterns, 1};
+
+REGISTER_MACHINE(fake_gen_mb, "Fake Generator Controller",
+                 (.id = "fake_gen_mb", .name = "Fake Generator Controller",
+                  .energyStorageCount = 1,
+                  .energyStorages = {{.output = true}},
+                  .multiblock = &fakeGenSet),
+                 (.name = "Fake Generator Controller",
+                  .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
+                                       "assets/block/furnace_side.png",
+                                       "assets/block/furnace_front.png"),
+                  .solid = true, .drop = "Fake Generator Controller",
+                  .tickInterval = 1, .tickOnPlace = true));
+
 static void InitGame(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -675,7 +694,7 @@ int main(void) {
     assert(
         World_BlockStateGetEnergyEx(&w, 34, -20, 20, 0, &amt, &cap, &mr, &me));
     assert(mr == (U128)VoltageTier_EuPerTick(VOLT_MV));
-    assert(cap >= (U128)VoltageTier_EuPerTick(VOLT_MV) * 32);
+    assert(cap == (U128)VoltageTier_EuPerTick(VOLT_MV));
 
     MultiblockCell fourCells[5] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
                                    MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
@@ -727,6 +746,32 @@ int main(void) {
   parPattern.perfectOverclock = true;
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, parState));
   assert(BlockState_GetInt(parState, BLOCK_MB_PERFECT_OC_KEY, -1) == 1);
+
+  {
+    BlockId genCtrl = Block_FromName("Fake Generator Controller");
+    BlockId energyOut = Block_FromName("LV Energy Output Hatch");
+    assert(genCtrl != BLOCK_AIR && energyOut != BLOCK_AIR);
+    for (int dx = -2; dx <= 2; dx++)
+      for (int dy = -2; dy <= 2; dy++)
+        for (int dz = -2; dz <= 2; dz++)
+          World_SetBlock(&w, 40 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
+    World_SetBlock(&w, 40, -20, 20, genCtrl);
+    World_SetBlockFacing(&w, 40, -20, 20, BLOCK_FACING_NEG_Z);
+    World_EnsureBlockRuntimeState(&w, 40, -20, 20, genCtrl);
+    World_SetBlock(&w, 41, -20, 20, energyOut);
+    World_EnsureBlockRuntimeState(&w, 41, -20, 20, energyOut);
+    assert(World_BlockStateSetEnergyEx(&w, 41, -20, 20, 0, 0, 1000, 16, 16));
+    BlockState *genState = World_GetBlockState(&w, 40, -20, 20);
+    assert(genState != NULL);
+    assert(World_BlockStateSetEnergyEx(&w, 40, -20, 20, 0, 100, 1000, 8, 8));
+    assert(Multiblock_PumpEnergyOut(&w, 40, -20, 20, &fakeGenPatterns[0], -1,
+                                    genState));
+    U128 amt = 0, cap = 0;
+    assert(World_BlockStateGetEnergy(&w, 41, -20, 20, 0, &amt, &cap));
+    assert(amt > 0);
+    assert(World_BlockStateGetEnergy(&w, 40, -20, 20, 0, &amt, &cap));
+    assert(amt < 100);
+  }
 
   World_Unload(&w);
   CloseWindow();
