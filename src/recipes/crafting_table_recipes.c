@@ -58,13 +58,6 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("1 Circuit Board + 2 Resistor + 2 Capacitor + 6 Solder 1x Wire -> 1 "
          "ULV Circuit");
 
-  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
-                     "1 Advanced Circuit Board + 4 SMD Resistor + "
-                     "1 SMD Capacitor + 2 SMD Inductor + 6 Bismuth Fine Wire -> 1 LV Circuit");
-  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
-                     "1 Advanced Circuit Board + 2 SMD Resistor + "
-                     "2 SMD Capacitor + 1 SMD Inductor + 1 SMD Transistor + "
-                     "1 SMD Diode -> 2 LV Circuit");
   recipe("3 Steel Plate + 1 Steel Pipe -> 1 Steel Gas Tank");
   recipe("2 Steel Ingot + 2 Steel Rod -> 1 Solid Core");
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
@@ -80,19 +73,10 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
     Recipes_SetContext("crafting_table", td->tier);
     shaped(outBuf, "PPP", "PTP", "PPP", keyBuf, "T=~1 tool:wrench");
     Recipes_SetContext("crafting_table", VOLT_ULV);
-    recipe_tier(td->tier,
-                "1 voltage_machine_casing + 4 material_bolt + 2 material_plate "
-                "+ 4 material_screw -> 1 voltage_machine_hull");
   }
 }
 
 RECIPE_MODULE(LvCraftingTableRecipes, "crafting_table", VOLT_LV) {
   shaped("1 Hologram Projector", "PPP", "GTG", "PPP", "P=Paper", "G=Glass",
          "T=Tin Foil");
-  recipe("2 Steel Plate + 2 PVC Sheet + 1 Gasket -> 2 Chemical Casing");
-  recipe("4 Chemical Casing + 2 PVC Pipe + 1 Agitator + 1 LV Electric Pump + "
-         "1 Level Sensor + 2 Steel Baffles + 1 LV Chemical Reactor -> "
-         "1 Large Chemical Reactor");
-  recipe("4 ULV Machine Casing + 2 Steel Pipe + 2 LV Electric Pump + "
-         "1 LV Miner + 2 Steel Baffles -> 1 Large Miner");
 }
