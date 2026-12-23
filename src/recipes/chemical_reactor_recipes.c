@@ -45,7 +45,7 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "Cyanide Solution | 15s");
   recipe("500 mB Oil + 1 Sodium Hydroxide Dust -> 1 Grease | 10s");
   recipe("1 Copper Clad Laminate + 250 mB Ferric Chloride -> 1 Circuit Board + "
-         "250 mB Acid Tailings | 10s");
+         "250 mB Acid Tailings | 60s");
   recipe("1 Tin Dust + 2 Silica Dust -> 1 Catalyst | 10s");
   recipe("1 Magnesium Dust + 500 mB Oxygen -> 1 Magnesium Oxide Dust | 10s");
   recipe("1 Sodium Sulfate Dust + 2 Carbon Dust -> 1 Sodium Sulfide Dust + 500 "
