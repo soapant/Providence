@@ -991,7 +991,12 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
     uint64_t eu = Machine_ApplyProvidence(
         ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx)),
         MACHINE_PROV_EU);
-    if (!Machine_PayEu(ctx, eu > 0 ? eu : 1)) {
+    int parallel = Machine_Parallel(ctx);
+    if (parallel < 1)
+      parallel = 1;
+    U128 cost = U128_Mul(U128_FromU64(eu > 0 ? eu : 1),
+                         U128_FromU64((uint64_t)parallel));
+    if (!Machine_PayEu(ctx, cost)) {
       MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
       return false;
     }

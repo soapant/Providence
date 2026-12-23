@@ -57,14 +57,35 @@ static void LargeMinerTick(MachineContext *ctx) {
   }
   if (Machine_OutputSlot(ctx, 0, out) == NULL)
     return;
+  int parallel = Machine_Parallel(ctx);
+  if (parallel < 1)
+    parallel = 1;
   VoltageTier tier = Machine_EffectiveTier(ctx);
   if (!Machine_TickPowered(ctx, 200, MACHINE_POWER_EU))
     return;
-  Machine_ProduceItem(ctx, 0, out,
-                      Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,
-                                              MACHINE_PROV_OUTPUT));
-  BlockState_SetInt(ctx->state, LARGE_MINER_CURSOR_KEY,
-                    (found + 1) % LARGE_MINER_AREA);
+  for (int mined = 0; mined < parallel; mined++) {
+    found = -1;
+    out = ITEM_NONE;
+    for (int offset = 0; offset < LARGE_MINER_AREA && found < 0; offset++) {
+      int index = (cursor + offset) % LARGE_MINER_AREA;
+      int depth = index / (LARGE_MINER_SPAN * LARGE_MINER_SPAN);
+      int spot = index % (LARGE_MINER_SPAN * LARGE_MINER_SPAN);
+      int dx = spot % LARGE_MINER_SPAN - LARGE_MINER_RADIUS;
+      int dz = spot / LARGE_MINER_SPAN - LARGE_MINER_RADIUS;
+      BlockId here = (BlockId)World_GetBlock(
+          ctx->world, ctx->x + dx, ctx->y + largeMinerBottom - 1 - depth,
+          ctx->z + dz);
+      if (Block_MinerGatherable(here, &out) != NULL)
+        found = index;
+    }
+    if (found < 0 || out == ITEM_NONE || Machine_OutputSlot(ctx, 0, out) == NULL)
+      break;
+    Machine_ProduceItem(ctx, 0, out,
+                        Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,
+                                                MACHINE_PROV_OUTPUT));
+    cursor = (found + 1) % LARGE_MINER_AREA;
+  }
+  BlockState_SetInt(ctx->state, LARGE_MINER_CURSOR_KEY, cursor);
 }
 
 static MachineDef largeMinerDef = {
@@ -79,7 +100,7 @@ static MachineDef largeMinerDef = {
     .kind = MACHINE_KIND_EU_CONSUMER,
     .voltageTier = VOLT_LV,
     .multiblock = &largeMinerSet,
-    .defaultTime = 100,
+    .defaultTime = 40,
     .tickFn = LargeMinerTick,
     .onDraw = Gui_DrawMultiblockControllerInfo,
     .noRecipeOverlay = true,
@@ -89,6 +110,8 @@ static void LargeMinerInit(void) {
   if (!MB_FROM_LAYERS(largeMinerLayers, largeMinerLegend,
                       &largeMinerPatterns[0]))
     return;
+
+  largeMinerPatterns[0].parallelLimit = 8;
   largeMinerBottom = 0;
   for (int i = 0; i < largeMinerPatterns[0].cellCount; i++)
     if (largeMinerPatterns[0].cells[i].dy < largeMinerBottom)
