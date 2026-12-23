@@ -484,5 +484,11 @@
     "voltageTier": "LuV",
     "hex": "#6b5b8a",
     "base": "tungstensteel_light_bolted"
+  },
+  {
+    "name": "Chemically Inert Casing",
+    "voltageTier": "ULV",
+    "hex": "#0b000a",
+    "base": "smooth"
   }
 ]
