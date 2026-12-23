@@ -211,8 +211,10 @@ void UiInventory_Update(GameState *game) {
       GuiSlot *hsl = Gui_HitTest(&left, m, &hv);
       if (hsl != NULL && hsl->listEntry >= 0) {
         ItemBookmarkEntry *bm = &game->world.itemBookmarks[hsl->listEntry];
+        long step = ctrlK ? 64L : 1L;
         long v = (long)(bm->count > 0 ? bm->count : 1) +
-                 (long)(wheel > 0.0f ? 1 : -1) * (long)(fabsf(wheel) + 0.5f);
+                 (long)(wheel > 0.0f ? 1 : -1) * step *
+                     (long)(fabsf(wheel) + 0.5f);
         if (v < 1)
           v = 1;
         if (v > 999999999L)
