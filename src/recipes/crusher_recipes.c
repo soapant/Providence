@@ -6,10 +6,10 @@
 
 RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
   recipe("1 Cobblestone -> 1 Crushed Stone | 10s");
-  recipe("1 Oak Log -> 1 Wood Dust | 3s");
+  recipe("1 Oak Log -> 1 Wood Dust | 8s");
   recipe("1 Clay -> 2 Raw Kaolin + 2 Silica Dust + 1 Feldspar Dust @25% + "
-         "1 Iron Oxide Dust @10% | 5s");
-  recipe("1 Kaolin Clay -> 4 Raw Kaolin | 5s");
+         "1 Iron Oxide Dust @10% | 10s");
+  recipe("1 Kaolin Clay -> 4 Raw Kaolin | 10s");
 
   recipe("1 Crushed Stone -> 1 Stone Dust + 1 Stone Dust @50% + 1 Granite "
          "Dust @20% + 1 Basalt Dust @20% + 1 Limestone Dust @25% | 30s");
@@ -18,7 +18,7 @@ RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
          "@75% + 1 Calcite Dust @50% + 1 Magnesia Dust @35% + 1 Kaolin Dust "
          "@25% | 60s");
 
-  recipe("10 Stone Dust -> 5 Tailings Dust @50% | mode:1 | 40s");
+  recipe("10 Stone Dust -> 5 Tailings Dust @50% | mode:1 | 50s");
 
   recipe(
       "10 Granite Dust -> 7 Silica Dust + 2 Alumina Dust + 1 Potash Dust @60% "
