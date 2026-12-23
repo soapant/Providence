@@ -765,8 +765,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
              : (fl && fl->name)      ? fl->name
                                      : "Fluid";
     }
-    snprintf(amtBuf, sizeof(amtBuf), "%u / %u mB", (unsigned)fs.amount,
-             (unsigned)cap);
+    snprintf(amtBuf, sizeof(amtBuf), "%u mB", (unsigned)fs.amount);
     int nameW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20));
     int tagsW = (int)Ui_MeasureTextMarkup(amtBuf, Ui_Scale(20));
     int boxW = (nameW > tagsW ? nameW : tagsW) + 8;

@@ -499,6 +499,70 @@ int main(void) {
   }
 
   {
+    MachineSlot slots[2] = {{.role = MACHINE_SLOT_INPUT},
+                            {.role = MACHINE_SLOT_AUX}};
+    MachineDef m = {0};
+    m.slots = slots;
+    m.slotCount = 2;
+    m.providenceSlot = MACHINE_PROVIDENCE_SLOT_ALWAYS;
+    ItemStack preview[2] = {{in, 1, {0, 0}}, {out, 1, {0, 0}}};
+    MachineDef filtered = {0};
+    MachineSlot filteredSlots[2];
+    MachineFluidTankDef filteredTanks[BLOCK_FLUID_TANKS_MAX];
+    ItemStack filteredStacks[2];
+    Recipe r = {0};
+    assert(RecipeViewBuildFilteredDef(&r, &m, preview, &filtered, filteredSlots,
+                                      filteredTanks, filteredStacks));
+    assert(filtered.providenceSlot == MACHINE_PROVIDENCE_SLOT_ALWAYS);
+  }
+
+  {
+    MachineDef md = {0};
+    snprintf(md.id, sizeof(md.id), "ui_test_machine");
+    snprintf(md.name, sizeof(md.name), "UI Test Machine");
+    md.recipeId = "ui_test_primary";
+    md.extraRecipeIds[0] = "ui_test_extra";
+    md.extraRecipeIdCount = 1;
+    assert(Machine_Register(md));
+    for (int k = 0; k < 2; k++) {
+      Recipe r = {0};
+      snprintf(r.machine, sizeof(r.machine), "%s",
+               k == 0 ? "ui_test_primary" : "ui_test_extra");
+      r.inputs = malloc(sizeof(Ingredient));
+      assert(r.inputs != NULL);
+      r.inputs[0] = (Ingredient){
+          .kind = INGREDIENT_ITEM, .item = in, .amount = 1};
+      r.inputCount = 1;
+      r.outputs = calloc(1, sizeof(Ingredient));
+      assert(r.outputs != NULL);
+      r.outputs[0] = (Ingredient){
+          .kind = INGREDIENT_ITEM, .item = out, .amount = 1};
+      r.outputCount = 1;
+      r.outputChance = calloc(1, 1);
+      assert(r.outputChance != NULL);
+      r.outputChance[0] = 100;
+      Recipes_Register(r);
+    }
+    const MachineDef *reg = Machine_Find("ui_test_machine");
+    assert(reg != NULL);
+    assert(RecipeView_OpenMachine(&game, reg));
+    int indices[16];
+    int n = RecipeView_Indices(&game, indices, 16);
+    bool sawPrimary = false, sawExtra = false;
+    for (int i = 0; i < n; i++) {
+      const Recipe *rr = Recipes_Get(indices[i]);
+      if (rr == NULL)
+        continue;
+      if (strcmp(rr->machine, "ui_test_primary") == 0)
+        sawPrimary = true;
+      if (strcmp(rr->machine, "ui_test_extra") == 0)
+        sawExtra = true;
+    }
+    assert(sawPrimary && sawExtra);
+    game.recipeView.open = false;
+  }
+
+  {
     assert(Search_MatchRank("Steel Ingot", "steel ingot") == 0);
     assert(Search_MatchRank("Steel Ingot", "STEEL INGOT") == 0);
     assert(Search_MatchRank("Steel Ingot", "steel") == 1);

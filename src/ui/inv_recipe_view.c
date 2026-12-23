@@ -10,6 +10,20 @@ static bool RecipeHasFluidIngredient(const Recipe *r, FluidId fid, bool input) {
   return false;
 }
 
+static bool RecipeViewMachineHas(const MachineDef *m, const char *machine) {
+  if (m == NULL || machine == NULL)
+    return false;
+  if (strcmp(m->id, machine) == 0)
+    return true;
+  int count = Machine_RecipeIdCount(m);
+  for (int i = 0; i < count; i++) {
+    const char *id = Machine_RecipeIdAt(m, i);
+    if (id != NULL && strcmp(id, machine) == 0)
+      return true;
+  }
+  return false;
+}
+
 int RecipeView_Indices(GameState *game, int *out, int max) {
   uint8_t tech = World_GetTechTier(&game->world);
   int n = 0;
@@ -26,12 +40,18 @@ int RecipeView_Indices(GameState *game, int *out, int max) {
     return n;
   }
   if (game->recipeView.machine[0] != '\0') {
+    const MachineDef *viewMachine = Machine_Find(game->recipeView.machine);
     int total = Recipes_Count();
     for (int i = 0; i < total && n < max; i++) {
       const Recipe *r = Recipes_Get(i);
       if (r == NULL || r->scienceTier > tech)
         continue;
-      if (strcmp(r->machine, game->recipeView.machine) != 0)
+      bool match;
+      if (viewMachine != NULL)
+        match = RecipeViewMachineHas(viewMachine, r->machine);
+      else
+        match = strcmp(r->machine, game->recipeView.machine) == 0;
+      if (!match)
         continue;
       out[n++] = i;
     }
@@ -152,10 +172,8 @@ bool RecipeView_OpenMachine(GameState *game, const MachineDef *m) {
   if (m == NULL)
     return false;
   RecipeViewState prev = game->recipeView;
-  const char *mid =
-      (m->recipeId != NULL && m->recipeId[0] != '\0') ? m->recipeId : m->id;
   snprintf(game->recipeView.machine, sizeof(game->recipeView.machine), "%s",
-           mid);
+           m->id);
   game->recipeView.fluid = FLUID_NONE;
   game->recipeView.item = ITEM_NONE;
   game->recipeView.mode = 0;
@@ -533,7 +551,6 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
   if (tn > 0)
     memcpy(outDef->fluidTanks, outTanks, (size_t)tn * sizeof(*outTanks));
   outDef->fluidTankCount = tn;
-  outDef->providenceSlot = MACHINE_PROVIDENCE_SLOT_NEVER;
   return true;
 }
 
