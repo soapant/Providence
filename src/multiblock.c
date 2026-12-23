@@ -1177,6 +1177,48 @@ static void MultiblockEnergySpaceCell(struct World *world, int x, int y, int z,
   }
 }
 
+typedef struct {
+  uint32_t total;
+  uint32_t limit;
+  FluidId id;
+} MultiblockFluidCtx;
+
+static void MultiblockFluidSpaceCell(struct World *world, int x, int y, int z,
+                                     BlockState *state, void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockFluidCtx *ctx = user;
+  if (state->fluidCount <= 0)
+    return;
+  BlockFluidTank *t = &state->fluids[0];
+  uint32_t space = t->capacity > t->amount ? t->capacity - t->amount : 0;
+  ctx->total += space;
+}
+
+static void MultiblockFluidAddCell(struct World *world, int x, int y, int z,
+                                   BlockState *state, void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockFluidCtx *ctx = user;
+  if (state->fluidCount <= 0 || ctx->limit == 0)
+    return;
+  BlockFluidTank *t = &state->fluids[0];
+  if (t->amount > 0 && t->id != ctx->id)
+    return;
+  uint32_t space = t->capacity > t->amount ? t->capacity - t->amount : 0;
+  uint32_t add = space < ctx->limit ? space : ctx->limit;
+  if (add == 0)
+    return;
+  t->id = ctx->id;
+  t->amount += add;
+  ctx->limit -= add;
+  ctx->total += add;
+}
+
 U128 Multiblock_EnergyAvailable(struct World *world, int x, int y, int z,
                                 BlockState *ctrlState) {
   MultiblockEnergyCtx ctx = {0};
@@ -1217,6 +1259,23 @@ U128 Multiblock_EnergySpace(struct World *world, int x, int y, int z,
   MultiblockEnergyCtx ctx = {0};
   MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_ENERGY_OUTPUT,
                               MultiblockEnergySpaceCell, &ctx);
+  return ctx.total;
+}
+
+uint32_t Multiblock_FluidSpace(struct World *world, int x, int y, int z,
+                               BlockState *ctrlState) {
+  MultiblockFluidCtx ctx = {0};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_FLUID_OUTPUT,
+                              MultiblockFluidSpaceCell, &ctx);
+  return ctx.total;
+}
+
+uint32_t Multiblock_AddFluid(struct World *world, int x, int y, int z,
+                             BlockState *ctrlState, FluidId id,
+                             uint32_t amount) {
+  MultiblockFluidCtx ctx = {.limit = amount, .id = id};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_FLUID_OUTPUT,
+                              MultiblockFluidAddCell, &ctx);
   return ctx.total;
 }
 

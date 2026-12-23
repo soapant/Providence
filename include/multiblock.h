@@ -138,6 +138,11 @@ U128 Multiblock_AddEnergy(struct World *world, int x, int y, int z,
                           struct BlockState *ctrlState, U128 amount);
 U128 Multiblock_EnergySpace(struct World *world, int x, int y, int z,
                             struct BlockState *ctrlState);
+uint32_t Multiblock_FluidSpace(struct World *world, int x, int y, int z,
+                               struct BlockState *ctrlState);
+uint32_t Multiblock_AddFluid(struct World *world, int x, int y, int z,
+                             struct BlockState *ctrlState, FluidId id,
+                             uint32_t amount);
 bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                             const Multiblock *pattern, int matchedRot,
                             struct BlockState *ctrlState);
