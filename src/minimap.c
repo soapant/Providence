@@ -30,6 +30,12 @@ static Texture2D fullTex;
 static bool fullReady;
 static bool fullDirty = true;
 static double fullLastUpdate;
+static float fullZoom = 1.0f;
+static float fullPanX;
+static float fullPanY;
+static bool fullPanning;
+static Vector2 fullLastMouse;
+static int fullPrevRenderDistance = -1;
 static bool mapOpen;
 
 static void Minimap_RebuildInto(World *world, Image *image, int blocks, int pcx,
@@ -81,6 +87,14 @@ bool Minimap_Update(GameState *game) {
     if (Input_ActionPressed(INPUT_MAP) || Input_ActionPressed(INPUT_CANCEL)) {
       mapOpen = false;
       fullDirty = true;
+      if (fullPrevRenderDistance >= 0) {
+        game->world.render_distance = fullPrevRenderDistance;
+        game->world.hasPlayerChunk = false;
+        fullPrevRenderDistance = -1;
+      }
+      DisableCursor();
+      GetMouseDelta();
+      game->skipMouseDelta = true;
       return true;
     }
     return false;
@@ -91,6 +105,22 @@ bool Minimap_Update(GameState *game) {
   if (Input_ActionPressed(INPUT_MAP)) {
     mapOpen = true;
     fullDirty = true;
+    fullZoom = 1.0f;
+    fullPanX = 0.0f;
+    fullPanY = 0.0f;
+    fullPanning = false;
+    fullLastMouse = GetMousePosition();
+    if (fullPrevRenderDistance < 0) {
+      fullPrevRenderDistance = game->world.render_distance;
+      int need = FULLMAP_BLOCKS / (2 * CHUNK_SIZE) + 1;
+      if (game->world.render_distance < need) {
+        game->world.render_distance = need;
+        game->world.hasPlayerChunk = false;
+      }
+    }
+    EnableCursor();
+    GetMouseDelta();
+    game->skipMouseDelta = true;
   }
   return false;
 }
@@ -112,29 +142,49 @@ static void Minimap_DrawFullscreen(GameState *game, int pcx, int pcz,
     fullDirty = false;
   }
   DrawRectangle(0, 0, game->w, game->h, (Color){8, 8, 10, 255});
-  float dim = (float)(game->w < game->h ? game->w : game->h);
-  float size = dim - Ui_Scale(48);
-  if (size < 64.0f)
-    size = dim;
-  float x = ((float)game->w - size) * 0.5f;
-  float y = ((float)game->h - size) * 0.5f;
+  Vector2 mouse = GetMousePosition();
+  float wheel = Ui_WheelMove();
+  if (wheel != 0.0f) {
+    float oldZoom = fullZoom;
+    fullZoom *= 1.0f + wheel * 0.1f;
+    if (fullZoom < 0.4f)
+      fullZoom = 0.4f;
+    if (fullZoom > 8.0f)
+      fullZoom = 8.0f;
+    float mx = mouse.x - (float)game->w * 0.5f - fullPanX;
+    float my = mouse.y - (float)game->h * 0.5f - fullPanY;
+    fullPanX -= mx * (fullZoom / oldZoom - 1.0f);
+    fullPanY -= my * (fullZoom / oldZoom - 1.0f);
+  }
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    fullPanning = true;
+  if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+    fullPanning = false;
+  if (fullPanning) {
+    fullPanX += mouse.x - fullLastMouse.x;
+    fullPanY += mouse.y - fullLastMouse.y;
+  }
+  fullLastMouse = mouse;
+
+  float base = (float)(game->w > game->h ? game->w : game->h);
+  float size = base * fullZoom;
+  Rectangle dst = {(float)game->w * 0.5f + fullPanX - size * 0.5f,
+                   (float)game->h * 0.5f + fullPanY - size * 0.5f, size, size};
   DrawTexturePro(
       fullTex, (Rectangle){0, 0, (float)FULLMAP_BLOCKS, (float)FULLMAP_BLOCKS},
-      (Rectangle){x, y, size, size}, (Vector2){0, 0}, 0.0f, WHITE);
-  DrawRectangleLinesEx((Rectangle){x, y, size, size}, 1,
-                       (Color){170, 170, 170, 255});
-  float cx = x + size * 0.5f;
-  float cy = y + size * 0.5f;
+      dst, (Vector2){0, 0}, 0.0f, WHITE);
+  float cx = dst.x + dst.width * 0.5f;
+  float cy = dst.y + dst.height * 0.5f;
   float r = Ui_Scale(5);
   DrawCircle((int)cx, (int)cy, r + 1.5f, (Color){0, 0, 0, 255});
   DrawCircle((int)cx, (int)cy, r, WHITE);
   const char *hint = "M / Esc to close";
   float fontSize = Ui_Scale(20);
   float hw = MeasureTextEx(Ui_Font(), hint, fontSize, 0).x;
-  float hy = y + size + 6.0f;
-  if (hy + fontSize <= (float)game->h)
-    DrawTextEx(Ui_Font(), hint, (Vector2){x + (size - hw) * 0.5f, hy}, fontSize,
-               0, (Color){200, 200, 200, 255});
+  DrawTextEx(Ui_Font(), hint,
+             (Vector2){(float)game->w * 0.5f - hw * 0.5f,
+                       (float)game->h - fontSize - 8.0f},
+             fontSize, 0, (Color){200, 200, 200, 255});
 }
 
 void Minimap_FormatTime(char *out, size_t cap, double seconds) {
