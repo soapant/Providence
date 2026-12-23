@@ -135,3 +135,4 @@ RECIPE_MODULE(AdvancedCircuitChemicalRecipes, "chemical_reactor", VOLT_LV) {
                      "500 mB ferric_chloride -> 2 Advanced Circuit Board + "
                      "500 mB acid_tailings | 10s");
 }
+
