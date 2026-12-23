@@ -17,6 +17,8 @@ typedef struct {
   const char *tex;
   const char *armTex;
   CapabilityKind kind;
+  uint32_t connectMask;
+  bool voids;
   uint32_t capacity;
   uint32_t rate;
   bool buffer;
@@ -307,12 +309,74 @@ static void ConduitPull(World *world, int x, int y, int z,
   RouteConduit(world, x, y, z, def, &selfItem, &selfFluid);
 }
 
+static void VoidConduitTick(World *world, int x, int y, int z,
+                            const ConduitDef *def) {
+  BlockState *st = World_EnsureBlockState(world, x, y, z);
+  if (st == NULL)
+    return;
+  int mode = BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0);
+  int off = BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0);
+  World_BlockStateEnsureSlots(world, x, y, z, 1);
+  World_BlockStateEnsureFluids(world, x, y, z, 1);
+  ItemCapability selfItem = {0};
+  FluidCapability selfFluid = {0};
+  if (!World_GetItemCapability(world, x, y, z, &selfItem) ||
+      !World_GetFluidCapability(world, x, y, z, &selfFluid))
+    return;
+  FluidStack selfStack = {0};
+  uint32_t selfCap = 0;
+  if (!FluidCap_Get(&selfFluid, 0, &selfStack, &selfCap) || selfCap == 0) {
+    selfCap = def->capacity > 0 ? def->capacity : 16000u;
+    FluidCap_Set(&selfFluid, 0, selfStack.id, selfStack.amount, selfCap);
+  }
+  for (BlockDir face = BLOCK_DIR_NEG_Y; face < BLOCK_DIR_COUNT; face++) {
+    if (off & (1 << (int)face))
+      continue;
+    if (mode & (1 << (int)face))
+      continue;
+    int dx, dy, dz;
+    BlockDir_Delta(face, &dx, &dy, &dz);
+    int nx = x + dx, ny = y + dy, nz = z + dz;
+    if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+      continue;
+    BlockDir nbSide = BlockDir_Opposite(face);
+    ItemCapability nbItem = {0};
+    if (World_GetItemCapabilityOnSide(world, nx, ny, nz, nbSide, &nbItem)) {
+      int slots = ItemCap_SlotCount(&nbItem);
+      for (int i = 0; i < slots; i++) {
+        U128 moved = ItemCap_TransferOnSide(&nbItem, i, &selfItem, 0,
+                                            (U128)def->rate, nbSide, face);
+        if (moved > 0)
+          ItemCap_Set(&selfItem, 0, (ItemStack){0});
+      }
+    }
+    FluidCapability nbFluid = {0};
+    if (World_GetFluidCapabilityOnSide(world, nx, ny, nz, nbSide, &nbFluid)) {
+      int tanks = FluidCap_TankCount(&nbFluid);
+      for (int i = 0; i < tanks; i++) {
+        uint32_t moved = FluidCap_TransferOnSide(
+            &nbFluid, i, &selfFluid, 0, def->rate, nbSide, face);
+        if (moved > 0) {
+          FluidStack cur = {0};
+          uint32_t cap = 0;
+          FluidCap_Get(&selfFluid, 0, &cur, &cap);
+          FluidCap_Set(&selfFluid, 0, FLUID_NONE, 0, cap);
+        }
+      }
+    }
+  }
+}
+
 static void ConduitTick(World *world, int x, int y, int z, BlockId id,
                         uint64_t tickTime) {
   (void)tickTime;
   const ConduitDef *def = ConduitDefOf(id);
   if (def == NULL)
     return;
+  if (def->voids) {
+    VoidConduitTick(world, x, y, z, def);
+    return;
+  }
   ConduitPull(world, x, y, z, def);
 }
 
@@ -330,7 +394,9 @@ static BlockId Conduit_Register(const ConduitDef *def) {
   for (int f = 0; f < 6; f++)
     b.tex[f] = def->tex;
   b.armTex = def->armTex;
-  b.connectKindMask = CONNECT_KIND_MASK(def->kind);
+  b.connectKindMask = def->connectMask != 0
+                          ? def->connectMask
+                          : CONNECT_KIND_MASK(def->kind);
   b.connectThickness = 6.0f / 16.0f;
   b.boxSize = b.connectThickness;
   b.connectInputTint = (Color){80, 140, 255, 255};
@@ -367,6 +433,17 @@ static void Conduits_Register(void) {
       .tex = "assets/block/fluid_conduit.png",
       .armTex = "assets/block/fluid_conduit_connector.png",
       .kind = CAP_FLUID,
+      .capacity = 16000u,
+      .rate = 4000u,
+      .buffer = true,
+  });
+  Conduit_Register(&(ConduitDef){
+      .name = "Void Conduit",
+      .tex = "assets/block/void_conduit.png",
+      .armTex = "assets/block/void_conduit_connector.png",
+      .kind = CAP_ITEM,
+      .connectMask = CONNECT_KIND_MASK(CAP_ITEM) | CONNECT_KIND_MASK(CAP_FLUID),
+      .voids = true,
       .capacity = 16000u,
       .rate = 4000u,
       .buffer = true,

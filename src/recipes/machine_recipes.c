@@ -435,6 +435,10 @@ static void BuildMachineRecipes(bool assembler) {
                       "2 Steel Pipe + 2 Steel Ring + 2 Gasket + "
                       "2 Dowel Pin");
 
+  MachineRecipeSingle("Void Conduit",
+                      "2 Tin Channel + 2 Steel Pipe + 2 Gasket + "
+                      "2 Dowel Pin");
+
   MachineRecipeRange("Gas Collector",
                      "4 material_pipe + 1 Steel Gas Tank + 1 Steel Baffles + 1 "
                      "voltage_pump + 1 voltage_motor "
