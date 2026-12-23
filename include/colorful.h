@@ -10,7 +10,7 @@ typedef struct ColorfulColor {
   char id[COLORFUL_ID_MAX];
   char name[COLORFUL_NAME_MAX];
   char hex[COLORFUL_HEX_MAX];
-  char dust[COLORFUL_NAME_MAX];
+  char pigment[COLORFUL_NAME_MAX];
 } ColorfulColor;
 
 int Colorful_ColorCount(void);

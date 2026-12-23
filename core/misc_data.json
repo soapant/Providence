@@ -106,5 +106,21 @@
     "type": "material",
     "tags": "kaolin,concentrate",
     "floor": 45
+  },
+  {
+    "name": "Dye Base",
+    "texture": "assets/item/dusts/dust_base.png",
+    "hex": "#d8c8a8",
+    "tier": "ULV",
+    "type": "material",
+    "tags": "dye_base"
+  },
+  {
+    "name": "Mordant",
+    "texture": "assets/item/dusts/dust_base.png",
+    "hex": "#e8e8e0",
+    "tier": "ULV",
+    "type": "material",
+    "tags": "mordant"
   }
 ]

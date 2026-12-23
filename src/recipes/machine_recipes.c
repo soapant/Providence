@@ -107,6 +107,10 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeSingle(
       "Drum", "6 material_plate + 2 material_ring + 1 Lip Seal + 1 Gasket");
 
+  MachineRecipeRange("Dye Vat",
+                     "4 Steel Plate + 2 Glass + 1 Agitator + 1 Gasket",
+                     assembler);
+
   MachineRecipeSingle("Burner Generator",
                       "1 Steel Gas Tank + 1 voltage_motor + "
                       "1 material_busbar + 1 Gasket + 1 voltage_breaker + 1 "

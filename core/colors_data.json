@@ -4,97 +4,97 @@
       "id": "white",
       "name": "White",
       "hex": "#F9FFFE",
-      "dust": "Calcite Dust"
+      "pigment": "Calcite Dust"
     },
     {
       "id": "light_gray",
       "name": "Light Gray",
       "hex": "#9D9D97",
-      "dust": "Gypsum Dust"
+      "pigment": "Gypsum Dust"
     },
     {
       "id": "gray",
       "name": "Gray",
       "hex": "#474F52",
-      "dust": "Graphite Dust"
+      "pigment": "Graphite Dust"
     },
     {
       "id": "black",
       "name": "Black",
       "hex": "#1D1D21",
-      "dust": "Coal Dust"
+      "pigment": "Coal Dust"
     },
     {
       "id": "brown",
       "name": "Brown",
       "hex": "#835432",
-      "dust": "Cast Iron Dust"
+      "pigment": "Cast Iron Dust"
     },
     {
       "id": "red",
       "name": "Red",
       "hex": "#B02E26",
-      "dust": "Iron Oxide Dust"
+      "pigment": "Hematite Dust"
     },
     {
       "id": "orange",
       "name": "Orange",
       "hex": "#F9801D",
-      "dust": "Copper Dust"
+      "pigment": "Copper Dust"
     },
     {
       "id": "yellow",
       "name": "Yellow",
       "hex": "#FED83D",
-      "dust": "Sulfur Dust"
+      "pigment": "Sulfur Dust"
     },
     {
       "id": "lime",
       "name": "Lime",
       "hex": "#80C71F",
-      "dust": "Quicklime Dust"
+      "pigment": "Quicklime Dust"
     },
     {
       "id": "green",
       "name": "Green",
       "hex": "#5E7C16",
-      "dust": "Shale Dust"
+      "pigment": "Nickel Dust"
     },
     {
       "id": "cyan",
       "name": "Cyan",
       "hex": "#169C9C",
-      "dust": "Salt Dust"
+      "pigment": "Cupric Chloride Dust"
     },
     {
       "id": "light_blue",
       "name": "Light Blue",
       "hex": "#3AB3DA",
-      "dust": "Brine Sludge Dust"
+      "pigment": "Brine Sludge Dust"
     },
     {
       "id": "blue",
       "name": "Blue",
       "hex": "#3C44AA",
-      "dust": "Galinstan Dust"
+      "pigment": "Cobalt Dust"
     },
     {
       "id": "purple",
       "name": "Purple",
       "hex": "#8932B8",
-      "dust": "Monazite Dust"
+      "pigment": "Manganese Dust"
     },
     {
       "id": "magenta",
       "name": "Magenta",
       "hex": "#C74EBD",
-      "dust": "Solder Dust"
+      "pigment": "Chromium Dust"
     },
     {
       "id": "pink",
       "name": "Pink",
       "hex": "#F38BAA",
-      "dust": "Slaked Lime Dust"
+      "pigment": "Rose Gold Dust"
     }
   ]
 }

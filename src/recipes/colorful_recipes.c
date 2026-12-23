@@ -24,6 +24,24 @@ static void ColorfulFamilyRecipe(const char *display, const char *from,
   shaped(out, rows[0], rows[1], rows[2], bulkKey, centerKey);
 }
 
+RECIPE_MODULE(DyeBaseRecipes, "chemical_reactor", VOLT_ULV) {
+  recipe("500 mB Tar + 1 Soda Ash Dust -> 1 Dye Base | 10s");
+  recipe("1 Alumina Dust + 1 Slaked Lime Dust -> 1 Mordant | 10s");
+}
+
+RECIPE_MODULE(DyeVatRecipes, "dye_vat", VOLT_ULV) {
+  for (int c = 0; c < Colorful_ColorCount(); c++) {
+    const ColorfulColor *color = Colorful_ColorAt(c);
+    if (color == NULL || color->pigment[0] == '\0')
+      continue;
+    char line[256];
+    snprintf(line, sizeof(line),
+             "1 %s + 1 Dye Base + 1 Mordant -> 1 %s Dye | 5s", color->pigment,
+             color->name);
+    recipe(line);
+  }
+}
+
 RECIPE_MODULE(ColorfulRecipes, RECIPE_MACHINE_CRAFTING_TABLE, VOLT_ULV) {
   int colorCount = Colorful_ColorCount();
   if (colorCount == 0)
