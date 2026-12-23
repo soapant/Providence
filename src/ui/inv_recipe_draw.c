@@ -509,7 +509,6 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       tankM = &filteredM;
     }
     m->buildGuiSlots(&preview, &l, game, drawM, drawSlots, false);
-    Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                         l.slotSize, l.pad);
     built = true;
@@ -565,11 +564,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     if (!preFilled)
       RecipeViewFillSlots(r, layoutM, slots, techTier);
     Gui_AddMachineDefaultSlots(&preview, &l, drawM, drawSlots, false);
-    if (m != NULL) {
-      if (m->buildGuiExtras)
-        m->buildGuiExtras(&preview, &l, game, m, slots, false);
-      Gui_AddProvidenceSlot(&preview, &l, m, slots, false);
-    }
+    if (m != NULL && m->buildGuiExtras)
+      m->buildGuiExtras(&preview, &l, game, m, slots, false);
     Gui_AppendInventory(&preview, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
                         l.slotSize, l.pad);
   }
