@@ -1319,7 +1319,7 @@ static void EnsureRuntimeStateForBlockState(BlockState **slotRef, BlockId id) {
         if (cap == 0)
           cap = v * 32ull;
         if (mr == 0)
-          mr = v;
+          mr = v * 2ull;
         if (me == 0)
           me = v;
       } else if (e < bt->energyPortCount) {
