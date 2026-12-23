@@ -42,6 +42,14 @@ RECIPE_MODULE(DyeVatRecipes, "dye_vat", VOLT_ULV) {
   }
 }
 
+RECIPE_MODULE(ColorfulBaseShortcuts, RECIPE_MACHINE_CRAFTING_TABLE,
+               VOLT_ULV) {
+  shaped("8 White Wool", "CC", "CC", "...", "C=Cellulose Dust");
+  shaped("8 Nu", "III", "IGI", "III", "I=Iron Dust", "G=Graphite Dust");
+  shaped("8 Omega", "LLL", "LGL", "LLL", "L=Lead Dust", "G=Graphite Dust");
+  shaped("8 Phi", "TTT", "TGT", "TTT", "T=Tin Dust", "G=Graphite Dust");
+}
+
 RECIPE_MODULE(ColorfulRecipes, RECIPE_MACHINE_CRAFTING_TABLE, VOLT_ULV) {
   int colorCount = Colorful_ColorCount();
   if (colorCount == 0)
