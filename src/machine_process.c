@@ -397,12 +397,10 @@ static uint32_t Machine_OcMinTicks(MachineContext *ctx, uint32_t baseTime,
   return VoltageTier_OcMinTicks(baseTime, steps);
 }
 
-U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
-                             int parallel) {
-  if (ctx == NULL || r == NULL)
+static uint64_t MachineEuPerTickForSteps(MachineContext *ctx,
+                                         const Recipe *r, int steps) {
+  if (ctx == NULL || r == NULL || steps < 0)
     return 0;
-  int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                         (VoltageTier)r->voltageFloor);
   uint64_t euPerTick64 =
       VoltageTier_OcEuPerTick((VoltageTier)r->voltageFloor, steps);
   if (euPerTick64 == 0)
@@ -412,6 +410,21 @@ U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
     uint64_t scaled = Machine_ScaleAmount(euPerTick64, prov->euMult, 0, NULL);
     euPerTick64 = scaled > 0 ? scaled : 1;
   }
+  return euPerTick64;
+}
+
+U128 Machine_RecipeEuPerTick(MachineContext *ctx, const Recipe *r,
+                             int parallel) {
+  if (ctx == NULL || r == NULL)
+    return 0;
+  int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
+                                         (VoltageTier)r->voltageFloor);
+  if (ctx->state != NULL) {
+    int locked = BlockState_GetInt(ctx->state, MACHINE_OC_STEPS_KEY, -1);
+    if (locked >= 0)
+      steps = locked;
+  }
+  uint64_t euPerTick64 = MachineEuPerTickForSteps(ctx, r, steps);
   if (parallel < 1)
     parallel = 1;
   return U128_Mul(U128_FromU64(euPerTick64), U128_FromU64((uint64_t)parallel));
@@ -920,6 +933,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   }
   ctx->state->progress = 0;
   BlockState_SetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
+  BlockState_SetInt(ctx->state, MACHINE_OC_STEPS_KEY, -1);
   return true;
 }
 
@@ -985,15 +999,121 @@ static bool Machine_BurnFuelTick(MachineContext *ctx, int fuelSlot,
   return true;
 }
 
+static U128 MachineInputEnergy(const MachineContext *ctx) {
+  if (ctx == NULL || ctx->def == NULL)
+    return 0;
+  const MachineDef *m = ctx->def;
+  bool anyInput = false;
+  for (int i = 0; i < m->energyStorageCount; i++)
+    if (m->energyStorages[i].input) {
+      anyInput = true;
+      break;
+    }
+  U128 available = 0;
+  for (int i = 0; i < m->energyStorageCount; i++) {
+    if (anyInput && !m->energyStorages[i].input)
+      continue;
+    BlockEnergyStorage *es = MachineCtx_Energy((MachineContext *)ctx, i);
+    if (es != NULL)
+      available = U128_Add(available, es->amount);
+  }
+  return available;
+}
+
+static U128 MachineInputReceive(const MachineContext *ctx) {
+  if (ctx == NULL || ctx->def == NULL)
+    return 0;
+  const MachineDef *m = ctx->def;
+  bool anyInput = false;
+  for (int i = 0; i < m->energyStorageCount; i++)
+    if (m->energyStorages[i].input) {
+      anyInput = true;
+      break;
+    }
+  U128 receive = 0;
+  for (int i = 0; i < m->energyStorageCount; i++) {
+    if (anyInput && !m->energyStorages[i].input)
+      continue;
+    BlockEnergyStorage *es = MachineCtx_Energy((MachineContext *)ctx, i);
+    if (es != NULL)
+      receive = U128_Add(receive, es->maxReceive);
+  }
+  return receive;
+}
+
 bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
                          const MachinePowerOpts *power) {
+  int steps = 0;
   if (power != NULL && power->useEu) {
-    uint64_t eu = Machine_ApplyProvidence(
-        ctx, VoltageTier_EuPerTick(Machine_EffectiveTier(ctx)),
-        MACHINE_PROV_EU);
-    int parallel = Machine_Parallel(ctx);
-    if (parallel < 1)
-      parallel = 1;
+    int baseTier = (int)ctx->def->voltageTier;
+    int maxSteps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
+                                               (VoltageTier)baseTier);
+    steps = maxSteps;
+    int parallel = 1;
+    int lockedParallel = BlockState_GetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
+    int lockedSteps = BlockState_GetInt(ctx->state, MACHINE_OC_STEPS_KEY, -1);
+    if (ctx->state->progress > 0 && lockedParallel > 0) {
+      parallel = lockedParallel;
+      if (lockedSteps >= 0)
+        steps = lockedSteps;
+    } else {
+      int desired = Machine_Parallel(ctx);
+      if (desired < 1)
+        desired = 1;
+      U128 budget = MachineInputEnergy(ctx);
+      U128 receive = MachineInputReceive(ctx);
+      if (receive > 0 && budget > receive)
+        budget = receive;
+      U128 bestScore = 0;
+      int bestParallel = 1;
+      int bestSteps = 0;
+      bool found = false;
+      for (int st = 0; st <= maxSteps; st++) {
+        uint64_t euOne = VoltageTier_OcEuPerTick((VoltageTier)baseTier, st);
+        if (euOne == 0)
+          euOne = VoltageTier_EuPerTick((VoltageTier)baseTier);
+        euOne = Machine_ApplyProvidence(ctx, euOne, MACHINE_PROV_EU);
+        if (euOne == 0)
+          euOne = 1;
+        U128 affordableU = budget / U128_FromU64(euOne);
+        uint64_t affordable = U128_ToU64(affordableU);
+        if (affordable > (uint64_t)desired)
+          affordable = (uint64_t)desired;
+        if (affordable < 1)
+          continue;
+        uint64_t speed = 1;
+        uint64_t mult = Machine_PerfectOverclock(ctx) ? 4 : 2;
+        for (int k = 0; k < st; k++) {
+          if (speed > UINT64_MAX / mult) {
+            speed = UINT64_MAX;
+            break;
+          }
+          speed *= mult;
+        }
+        U128 score =
+            U128_Mul(U128_FromU64(affordable), U128_FromU64(speed));
+        int cmp = found ? U128_Cmp(score, bestScore) : 1;
+        if (cmp > 0 || (cmp == 0 && affordable > (uint64_t)bestParallel)) {
+          found = true;
+          bestScore = score;
+          bestParallel = (int)affordable;
+          bestSteps = st;
+        }
+      }
+      if (found) {
+        parallel = bestParallel;
+        steps = bestSteps;
+      } else {
+        parallel = 1;
+        steps = 0;
+      }
+      BlockState_SetInt(ctx->state, MACHINE_PARALLEL_KEY, parallel);
+      BlockState_SetInt(ctx->state, MACHINE_OC_STEPS_KEY, steps);
+    }
+    uint64_t eu = VoltageTier_OcEuPerTick((VoltageTier)baseTier, steps);
+    if (eu == 0)
+      eu = VoltageTier_EuPerTick((VoltageTier)baseTier);
+    eu = Machine_ApplyProvidence(ctx, eu, MACHINE_PROV_EU);
     U128 cost = U128_Mul(U128_FromU64(eu > 0 ? eu : 1),
                          U128_FromU64((uint64_t)parallel));
     if (!Machine_PayEu(ctx, cost)) {
@@ -1011,7 +1131,8 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
   MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
   uint32_t cycle =
       ctx->def->defaultTime > 0 ? ctx->def->defaultTime : fallbackCycle;
-  uint64_t scaledCycle = Machine_ApplyProvidence(ctx, cycle, MACHINE_PROV_TIME);
+  cycle = Machine_OcMinTicks(ctx, cycle, steps);
+  uint64_t scaledCycle = Machine_ProvidenceTime(ctx, cycle);
   if (scaledCycle == 0)
     scaledCycle = 1;
   if (scaledCycle > UINT32_MAX)
@@ -1170,19 +1291,68 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       ctx->state->progress = 0;
     return false;
   }
+  int maxSteps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
+                                             (VoltageTier)r->voltageFloor);
+  int steps = maxSteps;
   int parallel = 1;
   {
     int hatch = Machine_Parallel(ctx);
-    if (hatch > 1) {
-      int locked = BlockState_GetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
-      if (ctx->state->progress > 0 && locked > 0) {
-        parallel = locked;
-      } else {
+    int lockedParallel = BlockState_GetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
+    int lockedSteps = BlockState_GetInt(ctx->state, MACHINE_OC_STEPS_KEY, -1);
+    if (ctx->state->progress > 0 && lockedParallel > 0) {
+      parallel = lockedParallel;
+      if (lockedSteps >= 0)
+        steps = lockedSteps;
+    } else {
+      int desired = 1;
+      if (hatch > 1) {
         int maxCopies =
             Machine_MaxCopies(r, inputs, matchN, fluids, inTankN, hatch);
-        parallel = maxCopies > 0 ? maxCopies : 1;
-        BlockState_SetInt(ctx->state, MACHINE_PARALLEL_KEY, parallel);
+        desired = maxCopies > 0 ? maxCopies : 1;
       }
+      U128 budget = MachineInputEnergy(ctx);
+      U128 bestScore = 0;
+      int bestParallel = 1;
+      int bestSteps = 0;
+      bool found = false;
+      for (int st = 0; st <= maxSteps; st++) {
+        uint64_t euOne = MachineEuPerTickForSteps(ctx, r, st);
+        if (euOne == 0)
+          euOne = 1;
+        U128 affordableU = budget / U128_FromU64(euOne);
+        uint64_t affordable = U128_ToU64(affordableU);
+        if (affordable > (uint64_t)desired)
+          affordable = (uint64_t)desired;
+        if (affordable < 1)
+          continue;
+        uint64_t speed = 1;
+        uint64_t mult = Machine_PerfectOverclock(ctx) ? 4 : 2;
+        for (int k = 0; k < st; k++) {
+          if (speed > UINT64_MAX / mult) {
+            speed = UINT64_MAX;
+            break;
+          }
+          speed *= mult;
+        }
+        U128 score =
+            U128_Mul(U128_FromU64(affordable), U128_FromU64(speed));
+        int cmp = found ? U128_Cmp(score, bestScore) : 1;
+        if (cmp > 0 || (cmp == 0 && affordable > (uint64_t)bestParallel)) {
+          found = true;
+          bestScore = score;
+          bestParallel = (int)affordable;
+          bestSteps = st;
+        }
+      }
+      if (found) {
+        parallel = bestParallel;
+        steps = bestSteps;
+      } else {
+        parallel = 1;
+        steps = 0;
+      }
+      BlockState_SetInt(ctx->state, MACHINE_PARALLEL_KEY, parallel);
+      BlockState_SetInt(ctx->state, MACHINE_OC_STEPS_KEY, steps);
     }
   }
   Recipe scaledRecipe;
@@ -1244,8 +1414,6 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
   }
 
   if (r->energyType == RECIPE_ENERGY_EU) {
-    int steps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                           (VoltageTier)r->voltageFloor);
     uint32_t baseTime = r->time > 0 ? r->time : defaultTime;
     uint32_t fullTime =
         Machine_ProvidenceTime(ctx, Machine_OcMinTicks(ctx, baseTime, steps));

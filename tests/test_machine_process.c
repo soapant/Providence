@@ -254,6 +254,38 @@ int main(void) {
   }
 
   {
+    Machine mc = Place(12, y, 4, "Test EU Machine");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    *BlockState_Slot(mc.st, 0) = (ItemStack){sand, 4, {0, 0}};
+    *BlockState_Slot(mc.st, 1) = (ItemStack){0};
+    BlockState_SetInt(mc.st, BLOCK_MB_PARALLEL_KEY, 4);
+    BlockState_SetInt(mc.st, BLOCK_MB_TIER_KEY, VOLT_LV);
+    assert(
+        World_BlockStateSetEnergyEx(&w, mc.x, mc.y, mc.z, 0, 20, 1000, 2, 2));
+    assert(Machine_ProcessRecipe(&ctx, -1, NULL, mc.m->defaultTime));
+    assert(BlockState_GetInt(mc.st, MACHINE_OC_STEPS_KEY, -1) == 0);
+    assert(BlockState_GetInt(mc.st, MACHINE_PARALLEL_KEY, 0) == 4);
+    U128 a = 0, c = 0;
+    World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
+    assert(a == 12);
+  }
+
+  {
+    Machine mc = Place(16, y, 4, "Test EU Machine");
+    MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
+    BlockState_SetInt(mc.st, BLOCK_MB_PARALLEL_KEY, 4);
+    BlockState_SetInt(mc.st, BLOCK_MB_TIER_KEY, VOLT_LV);
+    assert(
+        World_BlockStateSetEnergyEx(&w, mc.x, mc.y, mc.z, 0, 20, 1000, 8, 8));
+    assert(!Machine_TickPowered(&ctx, 200, MACHINE_POWER_EU));
+    assert(BlockState_GetInt(mc.st, MACHINE_OC_STEPS_KEY, -1) == 0);
+    assert(BlockState_GetInt(mc.st, MACHINE_PARALLEL_KEY, 0) == 4);
+    U128 a = 0, c = 0;
+    World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
+    assert(a == 12);
+  }
+
+  {
     Machine mc = Place(10, y, 2, "Test EU Machine");
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     *BlockState_Slot(mc.st, 0) = (ItemStack){sand, 1, {0, 0}};
