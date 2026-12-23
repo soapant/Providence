@@ -155,6 +155,35 @@ static bool SaveReadSettings(World *world, const unsigned char *data,
   return true;
 }
 
+static bool SaveWriteWorldgen(World *world, uint32_t *len,
+                              unsigned char **data, void *ud) {
+  (void)ud;
+  SaveBuf b;
+  SaveBuf_Init(&b);
+  SaveBuf_U32(&b, world->worldgenVersion);
+  SaveBuf_U32(&b, world->depositScale);
+  if (!b.ok) {
+    SaveBuf_Free(&b);
+    return false;
+  }
+  *data = b.data;
+  *len = (uint32_t)b.len;
+  return true;
+}
+
+static bool SaveReadWorldgen(World *world, const unsigned char *data,
+                             uint32_t len, void *ud) {
+  (void)ud;
+  SaveCursor c = SaveCursor_Init(data, len);
+  uint32_t version = 0;
+  uint32_t scale = 0;
+  if (!SaveCursor_U32(&c, &version) || !SaveCursor_U32(&c, &scale))
+    return false;
+  world->worldgenVersion = version;
+  world->depositScale = scale;
+  return true;
+}
+
 static bool SaveWriteTech(World *world, uint32_t *len, unsigned char **data,
                           void *ud) {
   (void)ud;
@@ -913,6 +942,8 @@ void World_InitSaveSections(void) {
                             SaveReadItemInstances, NULL);
   World_RegisterSaveSection("playtime", SaveWritePlaytime, SaveReadPlaytime,
                             NULL);
+  World_RegisterSaveSection("worldgen", SaveWriteWorldgen, SaveReadWorldgen,
+                            NULL);
 }
 
 bool World_RegisterSaveSection(const char *name, WorldSaveSectionWriteFn write,
@@ -1448,6 +1479,8 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   if (f == NULL)
     return false;
   memset(world->mbCache, 0, sizeof(world->mbCache));
+  world->worldgenVersion = 0;
+  world->depositScale = 0;
   world->tickDueActive = false;
   world->tickDueCount = 0;
   world->tickDuePos = 0;

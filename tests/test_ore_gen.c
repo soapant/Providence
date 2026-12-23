@@ -125,12 +125,13 @@ int main(void) {
   assert(differs);
 
   const char *path = "/tmp/pv_ore_seed.save";
+  uint32_t savedScale = w3.depositScale;
   assert(World_Save(&w3, (Vector3){0, 0, 0}, 0, 0, path, NULL, 0, NULL, 0, NULL,
                     0));
   World_Unload(&w3);
 
   World w4;
-  World_Init(&w4, 0);
+  World_InitDeferred(&w4, 0);
   w4.render_distance = 2;
   Vector3 pos;
   float yaw, pitch;
@@ -138,11 +139,19 @@ int main(void) {
   assert(
       World_Load(&w4, &pos, &yaw, &pitch, path, NULL, 0, NULL, 0, NULL, &hs));
   assert(w4.seed == 999);
+  assert(w4.worldgenVersion == WORLDGEN_VERSION);
+  assert(w4.depositScale == savedScale);
+  PumpWorld(&w4);
+  OreFound *d = NULL;
+  int countD = CollectOres(&w4, &d);
+  assert(countD == countC);
+  assert(OreFoundArraysEqual(c, d, countC));
   World_Unload(&w4);
 
   free(a);
   free(b);
   free(c);
+  free(d);
   remove(path);
   CloseWindow();
   printf("ok\n");

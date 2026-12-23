@@ -14,6 +14,7 @@
 
 #define TICK_HZ 20
 #define TICK_DT (1.0f / (float)TICK_HZ)
+#define WORLDGEN_VERSION 1
 
 #define RANDOM_TICK_SPEED 3
 #define MAX_SCHEDULED_PER_TICK 65536
@@ -221,6 +222,8 @@ typedef struct World {
   int trackX, trackY, trackZ;
   uint64_t trackPredictTime;
   uint64_t tickTime;
+  uint32_t worldgenVersion;
+  uint32_t depositScale;
   bool profileTicks;
   uint64_t profileTickUsLast;
   uint64_t profileMachineUsLast;

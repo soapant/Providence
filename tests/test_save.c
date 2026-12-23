@@ -23,6 +23,7 @@ int main(void) {
   Recipes_Init();
   World w;
   World_Init(&w, 0);
+  w.depositScale = 12345;
   Input_ResetDefaults();
   InputAction dynamic =
       Input_RegisterAction("test.dynamic", "Dynamic Test", "Test",
@@ -52,6 +53,8 @@ int main(void) {
   ok = World_Load(&w, &pos, &yaw, &pitch, "/tmp/pv.save", m2, 36, c2, 9, &cur2,
                   &hs);
   assert(ok);
+  assert(w.worldgenVersion == WORLDGEN_VERSION);
+  assert(w.depositScale == 12345);
   assert(m2[0].id == Item_FromName("Furnace") && m2[0].count == 3);
   assert(World_GetBlock(&w, 5, -30, 7) == Block_FromName("Stone"));
   Input_ResetDefaults();

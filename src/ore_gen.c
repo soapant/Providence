@@ -30,6 +30,7 @@ typedef struct {
   int depth;
   bool patch;
   bool surfaceHost;
+  uint64_t key;
 } DepositEntry;
 
 static DepositEntry deposits[DEPOSIT_MAX];
@@ -62,6 +63,28 @@ static uint64_t OreSetSeed(uint64_t worldSeed, int setX, int setZ) {
                (uint64_t)(uint32_t)setX * 0xC2B2AE3D27D4EB4FULL ^
                (uint64_t)(uint32_t)setZ * 0x165667B19E3779F9ULL;
   return OreMix(h);
+}
+
+static uint64_t OreStringHash(const char *s) {
+  uint64_t h = 1469598103934665603ULL;
+  if (s == NULL)
+    return h;
+  while (*s != '\0') {
+    h ^= (unsigned char)*s++;
+    h *= 1099511628211ULL;
+  }
+  return h;
+}
+
+static uint64_t DepositStableKey(const DepositEntry *e) {
+  BlockType *bt = Block_GetType(e->block);
+  BlockType *ht = Block_GetType(e->host);
+  char buf[256];
+  snprintf(buf, sizeof(buf), "%s|%s|%d|%d|%d|%d|%d|%d",
+           bt != NULL && bt->name != NULL ? bt->name : "?",
+           ht != NULL && ht->name != NULL ? ht->name : "?", e->yMin, e->yMax,
+           e->radiusMin, e->radiusMax, e->depth, e->patch ? 1 : 0);
+  return OreMix(OreStringHash(buf));
 }
 
 static void DepositLoadData(void);
@@ -126,6 +149,7 @@ static void DepositLoadData(void) {
       e->depth = (int)Json_Num(Json_Get(j, "depth"), 1);
       const char *shape = Json_Str(Json_Get(j, "shape"));
       e->patch = shape != NULL && strcmp(shape, "patch") == 0;
+      e->key = DepositStableKey(e);
       if (e->weight > 0) {
         depositTotalWeight += e->weight;
         depositCount++;
@@ -160,6 +184,7 @@ static void DepositLoadData(void) {
       e->depth = 2;
       e->patch = true;
       e->surfaceHost = true;
+      e->key = DepositStableKey(e);
       depositTotalWeight += e->weight;
       depositCount++;
     }
@@ -193,6 +218,49 @@ static bool DepositRollChunk(uint64_t seed, int chunkX, int chunkZ,
   int rRange = picked->radiusMax - picked->radiusMin + 1;
   *radius = picked->radiusMin +
             (rRange > 0 ? (int)OreRandBelow(&rng, (uint32_t)rRange) : 0);
+  return true;
+}
+
+static bool DepositRollChunkStable(World *world, int chunkX, int chunkZ,
+                                   const DepositEntry **out, int *cx, int *cz,
+                                   int *cy, int *radius) {
+  if (world == NULL || depositCount == 0)
+    return false;
+  uint32_t scale = world->depositScale;
+  if (scale == 0)
+    scale = OreGen_DefaultDepositScale();
+  uint64_t base = OreSetSeed(world->seed, chunkX, chunkZ);
+  const DepositEntry *best = NULL;
+  uint64_t bestScore = UINT64_MAX;
+  uint64_t bestHash = 0;
+  for (int i = 0; i < depositCount; i++) {
+    const DepositEntry *e = &deposits[i];
+    if (e->weight <= 0)
+      continue;
+    uint64_t h = OreMix(base ^ e->key);
+    uint32_t roll = (uint32_t)(h % scale);
+    if (roll >= (uint32_t)e->weight)
+      continue;
+    uint64_t score = ((uint64_t)roll << 32) / (uint32_t)e->weight;
+    if (score < bestScore) {
+      bestScore = score;
+      best = e;
+      bestHash = h;
+    }
+  }
+  if (best == NULL)
+    return false;
+  *out = best;
+  uint64_t hx = OreMix(bestHash ^ 0x243F6A8885A308D3ULL);
+  uint64_t hz = OreMix(bestHash ^ 0x13198A2E03707344ULL);
+  uint64_t hy = OreMix(bestHash ^ 0xA4093822299F31D0ULL);
+  uint64_t hr = OreMix(bestHash ^ 0x082EFA98EC4E6C89ULL);
+  *cx = chunkX * CHUNK_SIZE + (int)(hx % CHUNK_SIZE);
+  *cz = chunkZ * CHUNK_SIZE + (int)(hz % CHUNK_SIZE);
+  int yRange = best->yMax - best->yMin + 1;
+  *cy = best->yMin + (yRange > 0 ? (int)(hy % (uint32_t)yRange) : 0);
+  int rRange = best->radiusMax - best->radiusMin + 1;
+  *radius = best->radiusMin + (rRange > 0 ? (int)(hr % (uint32_t)rRange) : 0);
   return true;
 }
 
@@ -252,8 +320,14 @@ static void DepositPlaceInChunk(World *world, Chunk *chunk) {
     for (int dsz = -1; dsz <= 1; dsz++) {
       const DepositEntry *e = NULL;
       int cx = 0, cz = 0, cy = 0, radius = 0;
-      if (!DepositRollChunk(seed, chunk->chunkX + dsx, chunk->chunkZ + dsz, &e,
-                            &cx, &cz, &cy, &radius))
+      bool rolled = world->worldgenVersion >= WORLDGEN_VERSION
+                        ? DepositRollChunkStable(world, chunk->chunkX + dsx,
+                                                 chunk->chunkZ + dsz, &e, &cx,
+                                                 &cz, &cy, &radius)
+                        : DepositRollChunk(seed, chunk->chunkX + dsx,
+                                           chunk->chunkZ + dsz, &e, &cx, &cz,
+                                           &cy, &radius);
+      if (!rolled)
         continue;
       if (e->patch)
         DepositPlacePatch(chunk, e, cx, cz, radius);
@@ -261,6 +335,13 @@ static void DepositPlaceInChunk(World *world, Chunk *chunk) {
         DepositPlaceBlob(chunk, e, cx, cy, cz, radius);
     }
   }
+}
+
+uint32_t OreGen_DefaultDepositScale(void) {
+  uint64_t total = (uint64_t)depositTotalWeight + DEPOSIT_MISS_WEIGHT;
+  if (total == 0 || total > UINT32_MAX)
+    total = UINT32_MAX;
+  return (uint32_t)total;
 }
 
 void OreGen_PlaceInChunk(World *world, Chunk *chunk) {

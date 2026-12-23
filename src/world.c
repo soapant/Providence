@@ -1783,6 +1783,8 @@ bool World_GetHome(World *world, const char *name, Vector3 *out) {
 static void World_InitCommon(World *world, uint64_t seed, bool syncGenerate) {
   memset(world, 0, sizeof(*world));
   world->seed = seed;
+  world->worldgenVersion = WORLDGEN_VERSION;
+  world->depositScale = OreGen_DefaultDepositScale();
   World_InitSaveSections();
   world->render_distance = 4;
   world->tickHz = (float)TICK_HZ;
