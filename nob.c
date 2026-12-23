@@ -880,8 +880,31 @@ static uint64_t hash_file(uint64_t h, const char *path, const struct stat *st) {
   if (st != NULL) {
     fh ^= (uint64_t)st->st_size + 0x9e3779b97f4a7c15ULL + (fh << 6) + (fh >> 2);
     fh ^= (uint64_t)st->st_mtime * 1099511628211ULL;
+#if !defined(_WIN32)
+    fh ^= (uint64_t)st->st_mtim.tv_nsec * 0x9e3779b97f4a7c15ULL;
+#endif
   } else {
     fh ^= 0xdeadbeefULL;
+  }
+  return h + fh;
+}
+
+static uint64_t hash_file_contents(uint64_t h, const char *path) {
+  FILE *f = fopen(path, "rb");
+  if (f == NULL)
+    return h;
+  uint64_t fh = 1469598103934665603ULL;
+  unsigned char buf[65536];
+  size_t n;
+  while ((n = fread(buf, 1, sizeof(buf), f)) > 0)
+    for (size_t i = 0; i < n; i++) {
+      fh ^= buf[i];
+      fh *= 1099511628211ULL;
+    }
+  fclose(f);
+  for (const char *p = path; *p; p++) {
+    fh ^= (unsigned char)*p;
+    fh *= 1099511628211ULL;
   }
   return h + fh;
 }
@@ -897,7 +920,7 @@ static bool hash_collect_file(Nob_Walk_Entry entry) {
   struct stat st;
   const struct stat *stp = stat(entry.path, &st) == 0 ? &st : NULL;
   if (hashAtlasActive)
-    hashAccAtlas = hash_file(hashAccAtlas, entry.path, stp);
+    hashAccAtlas = hash_file_contents(hashAccAtlas, entry.path);
   hashAccCook = hash_file(hashAccCook, entry.path, stp);
   return true;
 }
