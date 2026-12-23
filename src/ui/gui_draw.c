@@ -640,7 +640,12 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.width,
                        (int)screen->scrollRect.height);
     }
-    if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || hot) {
+    ItemStack drawStack = Gui_GetSlotStack(s);
+    bool hasContent =
+        (s->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0
+            ? s->fluidEntry != FLUID_NONE
+            : drawStack.id != ITEM_NONE && drawStack.count > 0;
+    if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || (hot && hasContent)) {
       Texture2D slotTex = Ui_TexSlot();
       Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
       if (slotTex.id != 0) {
@@ -652,7 +657,6 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
       }
     }
-    ItemStack drawStack = Gui_GetSlotStack(s);
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
     if (draw->count == 0 && (s->flags & GUI_SLOT_FLAG_GHOST) &&
