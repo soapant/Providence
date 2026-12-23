@@ -28,6 +28,6 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
   recipe("8 Cobblestone -> 1 Furnace | mode:8");
   VOLTAGES_FOR_EACH(td) {
     recipe_tier(td->tier,
-                "8 material_plate -> 1 voltage_machine_casing | mode:8 | 8s");
+                "4 material_plate -> 1 voltage_machine_casing | mode:8 | 8s");
   }
 }

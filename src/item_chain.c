@@ -232,7 +232,7 @@ static void ChainFilterInit(ChainFilter *filter, int rootRecipe) {
   if (root == NULL)
     return;
   const MachineDef *rootMachine = Machine_Find(root->machine);
-  if (rootMachine == NULL)
+  if (rootMachine == NULL || rootMachine->multiblock == NULL)
     return;
   int idCount = Machine_RecipeIdCount(rootMachine) + 1;
   for (int k = 0; k < idCount && filter->count < 16; k++) {
