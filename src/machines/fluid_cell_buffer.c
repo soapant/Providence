@@ -9,18 +9,39 @@
 
 #define FLUID_CELL_BUFFER_CAPACITY 64000u
 
+static void PushTankToNeighbors(MachineContext *ctx, BlockFluidTank *tank) {
+  if (ctx == NULL || ctx->world == NULL || tank == NULL || tank->amount == 0 ||
+      tank->id == FLUID_NONE)
+    return;
+  for (BlockDir dir = BLOCK_DIR_NEG_Y; dir < BLOCK_DIR_COUNT; dir++) {
+    int dx, dy, dz;
+    BlockDir_Delta(dir, &dx, &dy, &dz);
+    FluidCapability nb = {0};
+    if (!World_GetFluidCapability(ctx->world, ctx->x + dx, ctx->y + dy,
+                                 ctx->z + dz, &nb))
+      continue;
+    for (int t = 0; t < nb.tankCount && tank->amount > 0; t++) {
+      if (!FluidCap_TankAllowsSide(&nb, t, BlockDir_Opposite(dir)))
+        continue;
+      uint32_t moved = FluidCap_Add(&nb, t, tank->id, tank->amount);
+      tank->amount -= moved;
+      if (tank->amount == 0)
+        tank->id = FLUID_NONE;
+    }
+  }
+}
+
 static void FluidCellBufferTick(MachineContext *ctx) {
-  if (ctx == NULL || ctx->world == NULL || ctx->state == NULL)
+  if (ctx == NULL || ctx->world == NULL || ctx->state == NULL ||
+      ctx->state->fluidCount <= 0)
     return;
   ItemStack *in = MachineCtx_Slot(ctx, 0);
   ItemStack *out = MachineCtx_Slot(ctx, 1);
   if (in == NULL || out == NULL)
     return;
-  FluidCapability cap = {0};
-  if (!World_GetFluidCapability(ctx->world, ctx->x, ctx->y, ctx->z, &cap))
-    return;
-  FluidCap_MoveCellStack(&cap, 0, in, out);
-  FluidCap_PushToNeighbors(&cap, 0, UINT32_MAX);
+  BlockFluidTank *tank = &ctx->state->fluids[0];
+  FluidCell_MoveStack(tank, in, out);
+  PushTankToNeighbors(ctx, tank);
 }
 
 static void FluidCellBufferInit(void) {

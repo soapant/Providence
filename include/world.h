@@ -393,6 +393,8 @@ uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
                                   FluidId id, uint32_t amount);
 uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z,
                                      int tank, FluidId id, uint32_t amount);
+uint64_t FluidCell_MoveStack(BlockFluidTank *tank, ItemStack *cells,
+                             ItemStack *out);
 uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
                                        int sTank, int dx, int dy, int dz,
                                        int dTank, uint32_t amount);

@@ -45,11 +45,11 @@ int main(void) {
   World_SetBlock(&w, 2, -20, 0, Block_FromName("Dirt"));
   World_BlockStateEnsureFluids(&w, 2, -20, 0, 1);
   World_BlockStateSetFluid(&w, 2, -20, 0, 0, FLUID_NONE, 0, 2000);
-  FluidCapability cap = {.world = &w, .x = 2, .y = -20, .z = 0,
-                         .tankCount = 1};
+  BlockState *cellState = World_GetBlockState(&w, 2, -20, 0);
+  assert(cellState != NULL);
   ItemStack cells = {cell, 2, {water, 1000}};
   ItemStack out = {0};
-  uint64_t moved = FluidCap_MoveCellStack(&cap, 0, &cells, &out);
+  uint64_t moved = FluidCell_MoveStack(&cellState->fluids[0], &cells, &out);
   assert(moved == 2000);
   assert(cells.count == 0);
   assert(out.id == cell && out.count == 2 && out.fluid.id == FLUID_NONE);
@@ -60,7 +60,7 @@ int main(void) {
 
   out = (ItemStack){0};
   cells = (ItemStack){cell, 3, {FLUID_NONE, 0}};
-  moved = FluidCap_MoveCellStack(&cap, 0, &cells, &out);
+  moved = FluidCell_MoveStack(&cellState->fluids[0], &cells, &out);
   assert(moved == 2000);
   assert(cells.id == cell && cells.count == 1 && cells.fluid.id == FLUID_NONE);
   assert(out.id == cell && out.count == 2 && out.fluid.id == water &&
@@ -69,7 +69,7 @@ int main(void) {
   World_BlockStateSetFluid(&w, 2, -20, 0, 0, water, 500, 2000);
   out = (ItemStack){0};
   cells = (ItemStack){cell, 1, {FLUID_NONE, 0}};
-  moved = FluidCap_MoveCellStack(&cap, 0, &cells, &out);
+  moved = FluidCell_MoveStack(&cellState->fluids[0], &cells, &out);
   assert(moved == 500);
   assert(cells.count == 0);
   assert(out.id == cell && out.count == 1 && out.fluid.id == water &&
@@ -78,7 +78,7 @@ int main(void) {
   World_BlockStateSetFluid(&w, 2, -20, 0, 0, water, 1500, 2000);
   out = (ItemStack){0};
   cells = (ItemStack){cell, 1, {water, 1000}};
-  moved = FluidCap_MoveCellStack(&cap, 0, &cells, &out);
+  moved = FluidCell_MoveStack(&cellState->fluids[0], &cells, &out);
   assert(moved == 500);
   assert(cells.count == 1 && cells.fluid.amount == 500);
   assert(out.count == 0);

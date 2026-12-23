@@ -151,7 +151,6 @@
     "brightness": "85.88",
     "displayName": "Bismuth",
     "maxTier": "LV",
-    "euLossPerBlock": "4",
     "hasOre": "yes",
     "veinWeight": "85",
     "companions": "lead:25",
