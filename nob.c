@@ -945,6 +945,8 @@ static void print_usage(const char *prog) {
   printf("  --item-chain <name>  Build and write the production chain "
          "JSON for an item/fluid (--chain-direction, --chain-depth, "
          "--chain-out) \n");
+  printf("  --chain-scan <depth>  Dump every chain that reaches <depth> to "
+         "build/chain_<depth>/ (--chain-out overrides) \n");
   printf("  -t, --test [names]  Build and run tests (only the named "
          "ones, e.g. machine_bench; 'changed' selects tests related to git "
          "changes) \n");
@@ -1127,6 +1129,8 @@ int main(int argc, char **argv) {
   bool do_find = false;
   Nob_File_Paths find_args = {0};
   bool do_chain = false;
+  bool do_chain_scan = false;
+  const char *chain_scan_depth = NULL;
   const char *chain_name = NULL;
   const char *chain_direction = NULL;
   const char *chain_depth = NULL;
@@ -1154,6 +1158,13 @@ int main(int argc, char **argv) {
       }
       do_chain = true;
       chain_name = argv[++i];
+    } else if (strcmp("--chain-scan", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "--chain-scan requires a depth");
+        return 1;
+      }
+      do_chain_scan = true;
+      chain_scan_depth = argv[++i];
     } else if (strcmp("--chain-direction", arg) == 0) {
       if (i + 1 >= argc) {
         nob_log(NOB_ERROR, "--chain-direction requires a value");
@@ -1651,6 +1662,15 @@ int main(int argc, char **argv) {
       return 1;
     }
     nob_log(NOB_INFO, "Wrote item chain for %s", chain_name);
+  }
+
+  if (do_chain_scan) {
+    Nob_Cmd scan_cmd = {0};
+    nob_cmd_append(&scan_cmd, BIN_OUTPUT, "--chain-scan", chain_scan_depth);
+    if (chain_out != NULL)
+      nob_cmd_append(&scan_cmd, "--chain-out", chain_out);
+    if (!nob_cmd_run(&scan_cmd))
+      return 1;
   }
 
   if (chain_check) {

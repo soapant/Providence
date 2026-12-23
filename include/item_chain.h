@@ -45,8 +45,12 @@ typedef struct {
   int recipeCap;
 } ChainGraph;
 
+typedef bool (*ChainScanFn)(int recipeIndex, const ChainGraph *graph,
+                            void *user);
+
 bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
                      int direction, int maxDepth, ChainGraph *out);
+int ItemChain_ScanDepth(int depth, ChainScanFn fn, void *user);
 void ItemChain_Free(ChainGraph *graph);
 int ItemChain_Resolve(const char *name, uint8_t *kindOut, ItemId *itemOut,
                       FluidId *fluidOut);

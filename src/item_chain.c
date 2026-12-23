@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include "deps/stb_ds.h"
 
 static int ChainAppendNode(ChainGraph *g, uint8_t kind, uint32_t id, int depth,
                            const char *tag) {
@@ -540,6 +541,76 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
   free(leafVisItem);
   free(leafVisFluid);
   return out->nodeCount > 0;
+}
+
+int ItemChain_ScanDepth(int depth, ChainScanFn fn, void *user) {
+  if (depth <= 0)
+    return -1;
+  int itemCount = Item_Count();
+  int fluidCount = Fluid_Count();
+  int recipeCount = Recipes_Count();
+  if (itemCount <= 0 || fluidCount <= 0 || recipeCount <= 0)
+    return 0;
+  unsigned char *itemOut = calloc((size_t)itemCount, 1);
+  unsigned char *fluidOut = calloc((size_t)fluidCount, 1);
+  unsigned char *seen = calloc((size_t)recipeCount, 1);
+  if (itemOut == NULL || fluidOut == NULL || seen == NULL) {
+    free(itemOut);
+    free(fluidOut);
+    free(seen);
+    return -1;
+  }
+  for (int i = 0; i < recipeCount; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (r == NULL)
+      continue;
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *o = &r->outputs[k];
+      if (o->amount == 0)
+        continue;
+      if (o->kind == INGREDIENT_ITEM && o->item < itemCount)
+        itemOut[o->item] = 1;
+      else if (o->kind == INGREDIENT_FLUID && o->fluid < fluidCount)
+        fluidOut[o->fluid] = 1;
+    }
+  }
+  int found = 0;
+  bool stop = false;
+  for (int kind = CHAIN_KIND_ITEM; kind <= CHAIN_KIND_FLUID && !stop; kind++) {
+    int count = kind == CHAIN_KIND_ITEM ? itemCount : fluidCount;
+    const unsigned char *outs = kind == CHAIN_KIND_ITEM ? itemOut : fluidOut;
+    for (int id = 1; id < count && !stop; id++) {
+      if (!outs[id])
+        continue;
+      if (kind == CHAIN_KIND_ITEM &&
+          Item_FindTagPrefix((ItemId)id, "colorful:") != NULL)
+        continue;
+      ChainGraph graph;
+      if (!ItemChain_Build((uint8_t)kind,
+                           kind == CHAIN_KIND_ITEM ? (ItemId)id : ITEM_NONE,
+                           kind == CHAIN_KIND_FLUID ? (FluidId)id : FLUID_NONE,
+                           CHAIN_UPSTREAM, depth, &graph))
+        continue;
+      bool reaches = false;
+      for (int i = 0; i < graph.recipeCount; i++)
+        if (graph.recipes[i].depth == depth - 1) {
+          reaches = true;
+          break;
+        }
+      int root = graph.recipeCount > 0 ? graph.recipes[0].recipeIndex : -1;
+      if (reaches && root >= 0 && root < recipeCount && !seen[root]) {
+        seen[root] = 1;
+        found++;
+        if (fn != NULL && !fn(root, &graph, user))
+          stop = true;
+      }
+      ItemChain_Free(&graph);
+    }
+  }
+  free(itemOut);
+  free(fluidOut);
+  free(seen);
+  return found;
 }
 
 void ItemChain_Free(ChainGraph *graph) {

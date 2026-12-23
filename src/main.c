@@ -8,6 +8,7 @@
 #include "recipes.h"
 #include "quests.h"
 #include "registry_cook.h"
+#include "platform.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -162,6 +163,88 @@ static int RunItemChain(const char *name, int direction, int maxDepth,
   return 0;
 }
 
+typedef struct {
+  const char *dir;
+  int depth;
+  int written;
+  int failed;
+} ChainScanCtx;
+
+static bool ChainScanWrite(int recipeIndex, const ChainGraph *graph,
+                           void *user) {
+  ChainScanCtx *ctx = user;
+  const Recipe *r = Recipes_Get(recipeIndex);
+  if (r == NULL || graph == NULL)
+    return true;
+  const char *name = NULL;
+  if (graph->targetKind == CHAIN_KIND_ITEM) {
+    const Item *it = Item_Get(graph->targetItem);
+    name = it != NULL ? it->name : NULL;
+  } else {
+    const Fluid *fl = Fluid_Get(graph->targetFluid);
+    name = fl != NULL ? fl->name : NULL;
+  }
+  if (name == NULL)
+    return true;
+  char machineSlug[160];
+  char nameSlug[160];
+  ItemChain_SlugName(r->machine, machineSlug, sizeof(machineSlug));
+  ItemChain_SlugName(name, nameSlug, sizeof(nameSlug));
+  if (machineSlug[0] == '\0')
+    snprintf(machineSlug, sizeof(machineSlug), "machine");
+  if (nameSlug[0] == '\0')
+    snprintf(nameSlug, sizeof(nameSlug), "output");
+  char path[512];
+  snprintf(path, sizeof(path), "%s/r%06d_%s_%s.json", ctx->dir, recipeIndex,
+           machineSlug, nameSlug);
+  FILE *out = fopen(path, "w");
+  if (out == NULL) {
+    ctx->failed++;
+  } else {
+    ItemChain_WriteJson(out, graph);
+    fclose(out);
+    ctx->written++;
+    if (ctx->written % 500 == 0)
+      fprintf(stderr, "chain-scan: %d files...\n", ctx->written);
+  }
+  return true;
+}
+
+static int RunChainScan(int depth, const char *outDir) {
+  SetTraceLogLevel(LOG_NONE);
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Chain Scan");
+  Game_InitData();
+  if (depth <= 0) {
+    fprintf(stderr, "chain-scan: depth must be positive\n");
+    CloseWindow();
+    return 1;
+  }
+  char defaultDir[128];
+  if (outDir == NULL) {
+    snprintf(defaultDir, sizeof(defaultDir), "build/chain_%d", depth);
+    outDir = defaultDir;
+  }
+  if (!Platform_MakeDirectory(outDir)) {
+    fprintf(stderr, "chain-scan: cannot create '%s'\n", outDir);
+    CloseWindow();
+    return 1;
+  }
+  ChainScanCtx ctx = {.dir = outDir, .depth = depth};
+  int found = ItemChain_ScanDepth(depth, ChainScanWrite, &ctx);
+  CloseWindow();
+  if (found < 0) {
+    fprintf(stderr, "chain-scan: failed\n");
+    return 1;
+  }
+  printf("chain-scan: %d recipes at depth %d -> %s (%d files", found, depth,
+         outDir, ctx.written);
+  if (ctx.failed > 0)
+    printf(", %d failed", ctx.failed);
+  printf(")\n");
+  return ctx.failed > 0 ? 1 : 0;
+}
+
 static int RunBakeAtlas(void) {
   SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
@@ -211,6 +294,8 @@ int main(int argc, char **argv) {
   bool findUses = false;
   int chainDir = CHAIN_UPSTREAM;
   int chainDepth = CHAIN_DEFAULT_DEPTH;
+  bool chainScan = false;
+  int chainScanDepth = 0;
   bool doCheck = false;
   bool doCheckRecipes = false;
   const char *checkChainTier = NULL;
@@ -289,6 +374,13 @@ int main(int argc, char **argv) {
         return 1;
       }
       chainName = argv[++i];
+    } else if (strcmp(argv[i], "--chain-scan") == 0) {
+      if (i + 1 >= argc) {
+        fprintf(stderr, "--chain-scan requires a depth\n");
+        return 1;
+      }
+      chainScan = true;
+      chainScanDepth = atoi(argv[++i]);
     } else if (strcmp(argv[i], "--chain-direction") == 0) {
       if (i + 1 >= argc) {
         fprintf(stderr, "--chain-direction requires a value\n");
@@ -358,6 +450,8 @@ int main(int argc, char **argv) {
     return RunDump(dumpPath);
   if (multiblockDumpName != NULL)
     return RunDumpMultiblock(multiblockDumpName);
+  if (chainScan)
+    return RunChainScan(chainScanDepth, chainOut);
   if (chainName != NULL)
     return RunItemChain(chainName, chainDir, chainDepth, chainOut);
   if (findName != NULL)
