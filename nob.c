@@ -916,6 +916,7 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
   nob_walk_dir("core", hash_collect_file);
   hashAtlasActive = false;
   nob_walk_dir("src", hash_collect_file);
+  nob_walk_dir("include", hash_collect_file);
   *atlasOut = hashAccAtlas;
   *cookOut = hashAccCook;
 }
