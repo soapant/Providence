@@ -63,8 +63,8 @@ static const VoltageRelation voltageRelations[] = {
      "material_busbar",
      "1 voltage_field_generator", 0, 0},
     {"1 material_frame + 1 material_casing + 1 material_pin + 1 "
-     "material_piston_body + 1 material_piston_head + 1 material_piston_rod + "
-     "1 material_winding + 2 Ball Bearing + 1 Plc",
+     "material_piston + 1 material_motor +"
+     "2 Ball Bearing + 1 Plc + 1 voltage_circuit",
      "1 voltage_robot_arm", 0, 0},
     {"1 material_case + 1 material_probe + 1 material_winding + 1 SMC Core + "
      "1 Rectifier + 1 Contact Pin + 1 Gasket",

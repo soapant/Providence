@@ -633,7 +633,7 @@ static void BuildMachineRecipes(bool assembler) {
                      assembler);
   MachineRecipeRange(
       "Chemical Reactor",
-      "1 Steel Gas Tank + 1 Steel Baffles + 1 Agitator + 1 material_coil +"
+      "1 Steel Gas Tank + 1 Steel Baffles + 1 Agitator + 1 voltage_robot_arm +"
       "1 voltage_pump + 1 Level Sensor + 1 Lip Seal",
       assembler);
   MachineRecipeRange("Fluid Heater",
