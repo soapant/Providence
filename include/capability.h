@@ -123,3 +123,5 @@ U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
                                U128 amount);
 uint32_t FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
                                   uint32_t amount);
+uint64_t FluidCap_MoveCellStack(const FluidCapability *cap, int tank,
+                                ItemStack *cells, ItemStack *out);

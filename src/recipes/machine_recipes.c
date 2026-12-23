@@ -110,6 +110,8 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeRange("Dye Vat",
                      "4 Steel Plate + 2 Glass + 1 Agitator + 1 Gasket",
                      assembler);
+  MachineRecipeSingle("Fluid Cell Buffer",
+                      "2 Steel Plate + 2 Glass + 1 Fluid Cell + 1 ULV Circuit");
 
   MachineRecipeSingle("Burner Generator",
                       "1 Steel Gas Tank + 1 voltage_motor + "

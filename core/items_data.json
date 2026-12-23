@@ -146,7 +146,7 @@
     {
       "name": "Fluid Cell",
       "icon": "assets/item/fluid_cell.png",
-      "maxStack": 1,
+      "maxStack": 64,
       "displayName": "Fluid Cell",
       "overlayIcon": "assets/item/fluid_cell_overlay.png",
       "fluidCapacity": 1000,
