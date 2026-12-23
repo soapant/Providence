@@ -1,15 +1,301 @@
 #include "recipes.h"
 #include "machines.h"
 #include "module_init.h"
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
+typedef struct {
+  uint8_t mechanical, structural, precision;
+} MachineCompExtra;
+
+static const MachineCompExtra kMachineCompExtra[VOLT_COUNT] = {
+    [VOLT_ULV] = {0, 0, 0},   [VOLT_LV] = {1, 1, 0},
+    [VOLT_MV] = {2, 1, 1},    [VOLT_HV] = {3, 2, 1},
+    [VOLT_EV] = {4, 2, 2},    [VOLT_IV] = {5, 3, 2},
+    [VOLT_LUV] = {6, 3, 3},   [VOLT_ZPM] = {7, 4, 3},
+    [VOLT_UV] = {8, 4, 4},    [VOLT_UHV] = {9, 5, 4},
+    [VOLT_UEV] = {10, 5, 5},  [VOLT_UIV] = {11, 6, 5},
+    [VOLT_UMV] = {12, 6, 6},  [VOLT_UXV] = {13, 7, 6},
+    [VOLT_OPV] = {14, 7, 7},  [VOLT_MAX] = {15, 8, 7},
+};
+
+typedef enum {
+  COMP_BUCKET_NONE = 0,
+  COMP_BUCKET_MECHANICAL,
+  COMP_BUCKET_STRUCTURAL,
+  COMP_BUCKET_PRECISION,
+} CompBucket;
+
+static CompBucket MachineCompBucket(const char *token) {
+  if (token == NULL)
+    return COMP_BUCKET_NONE;
+  static const char *const mechanical[] = {
+      "voltage_motor", "voltage_pump", "voltage_piston", "voltage_robot_arm",
+      "voltage_conveyor"};
+  static const char *const precision[] = {
+      "voltage_sensor", "voltage_emitter", "voltage_field_generator",
+      "voltage_breaker", "voltage_contactor", "voltage_fuse"};
+  static const char *const structural[] = {
+      "material_plate", "material_frame", "material_channel", "material_gear",
+      "material_rod", "material_pipe"};
+  for (size_t i = 0; i < sizeof(mechanical) / sizeof(mechanical[0]); i++)
+    if (strcmp(token, mechanical[i]) == 0)
+      return COMP_BUCKET_MECHANICAL;
+  for (size_t i = 0; i < sizeof(precision) / sizeof(precision[0]); i++)
+    if (strcmp(token, precision[i]) == 0)
+      return COMP_BUCKET_PRECISION;
+  for (size_t i = 0; i < sizeof(structural) / sizeof(structural[0]); i++)
+    if (strcmp(token, structural[i]) == 0)
+      return COMP_BUCKET_STRUCTURAL;
+  return COMP_BUCKET_NONE;
+}
+
+typedef struct {
+  char part[64];
+  int add;
+} MachinePartExtra;
+
+static void MachineCollectBucketParts(const char *inputs, CompBucket bucket,
+                                      MachinePartExtra *parts, int *count,
+                                      int maxCount) {
+  const char *p = inputs;
+  while (*p != '\0') {
+    if (strncmp(p, "voltage_", 8) == 0 || strncmp(p, "material_", 9) == 0) {
+      const char *start = p;
+      while (*p != '\0' && (isalnum((unsigned char)*p) || *p == '_'))
+        p++;
+      size_t len = (size_t)(p - start);
+      if (len < 64) {
+        char token[64];
+        memcpy(token, start, len);
+        token[len] = '\0';
+        if (MachineCompBucket(token) == bucket) {
+          bool seen = false;
+          for (int i = 0; i < *count; i++)
+            if (strcmp(parts[i].part, token) == 0)
+              seen = true;
+          if (!seen && *count < maxCount) {
+            snprintf(parts[*count].part, sizeof(parts[*count].part), "%s",
+                     token);
+            parts[*count].add = 0;
+            (*count)++;
+          }
+        }
+      }
+    } else {
+      p++;
+    }
+  }
+}
+
+static void MachineAssignBucketExtras(MachinePartExtra *parts, int count,
+                                      int extra) {
+  if (count <= 0)
+    return;
+  int base = extra / count;
+  int rem = extra % count;
+  for (int i = 0; i < count; i++)
+    parts[i].add = base + (i < rem ? 1 : 0);
+}
+
+static bool MachineTermToken(const char *term, char *out, size_t cap) {
+  const char *p = strstr(term, "voltage_");
+  const char *q = strstr(term, "material_");
+  if (p == NULL || (q != NULL && q < p))
+    p = q;
+  if (p == NULL)
+    return false;
+  size_t n = 0;
+  while (p[n] != '\0' && n + 1 < cap &&
+         (isalnum((unsigned char)p[n]) || p[n] == '_')) {
+    out[n] = p[n];
+    n++;
+  }
+  out[n] = '\0';
+  return n > 0;
+}
+
+static int MachinePartExtraFor(MachinePartExtra extras[3][32],
+                               const int counts[3], const char *token) {
+  for (int b = 0; b < 3; b++)
+    for (int i = 0; i < counts[b]; i++)
+      if (strcmp(extras[b][i].part, token) == 0)
+        return extras[b][i].add;
+  return 0;
+}
+
+static bool MachineTermBody(const char *term, char *out, size_t cap) {
+  if (term == NULL || out == NULL || cap == 0)
+    return false;
+  const char *p = term;
+  if (*p == '~')
+    return false;
+  if (isdigit((unsigned char)*p))
+    strtol(p, (char **)&p, 10);
+  while (*p == ' ')
+    p++;
+  if (*p == '\0')
+    return false;
+  snprintf(out, cap, "%.*s", (int)(cap - 1), p);
+  return true;
+}
+
+static void MachineCollectOtherParts(const char *inputs,
+                                     MachinePartExtra *parts, int *count,
+                                     int maxCount) {
+  const char *p = inputs;
+  while (*p != '\0') {
+    const char *end = strchr(p, '+');
+    const char *start = p;
+    const char *stop = end != NULL ? end : p + strlen(p);
+    while (start < stop && isspace((unsigned char)*start))
+      start++;
+    while (stop > start && isspace((unsigned char)stop[-1]))
+      stop--;
+    char term[512];
+    size_t len = (size_t)(stop - start);
+    size_t n = len < sizeof(term) - 1 ? len : sizeof(term) - 1;
+    memcpy(term, start, n);
+    term[n] = '\0';
+    if (strstr(term, "mB") == NULL && strstr(term, "mb") == NULL) {
+      char body[128];
+      if (MachineTermBody(term, body, sizeof(body)) &&
+          strncmp(body, "voltage_", 8) != 0 && body[0] != '#' &&
+          strncmp(body, "tool:", 5) != 0) {
+        bool seen = false;
+        for (int i = 0; i < *count; i++)
+          if (strcmp(parts[i].part, body) == 0)
+            seen = true;
+        if (!seen && *count < maxCount) {
+          snprintf(parts[*count].part, sizeof(parts[*count].part), "%.63s",
+                   body);
+          parts[*count].add = 0;
+          (*count)++;
+        }
+      }
+    }
+    if (end == NULL)
+      break;
+    p = end + 1;
+  }
+}
+
+static int MachineOtherExtraFor(const MachinePartExtra *parts, int count,
+                                const char *body) {
+  for (int i = 0; i < count; i++)
+    if (parts[i].add > 0 && strcmp(parts[i].part, body) == 0)
+      return parts[i].add;
+  return 0;
+}
+
+static void MachineTermAddCount(const char *term, int add, char *out,
+                                size_t cap) {
+  if (add <= 0) {
+    snprintf(out, cap, "%s", term);
+    return;
+  }
+  const char *p = term;
+  bool tilde = false;
+  if (*p == '~') {
+    tilde = true;
+    p++;
+  }
+  long count = 1;
+  if (isdigit((unsigned char)*p))
+    count = strtol(p, (char **)&p, 10);
+  while (*p == ' ')
+    p++;
+  char rest[512];
+  snprintf(rest, sizeof(rest), "%s", p);
+  snprintf(out, cap, "%s%ld %.200s", tilde ? "~" : "", count + add, rest);
+}
+
+static void MachineRecipeTierInputs(const char *inputs, VoltageTier tier,
+                                    char *out, size_t cap) {
+  snprintf(out, cap, "%s", inputs);
+  if (tier <= VOLT_ULV || tier >= VOLT_COUNT)
+    return;
+  const MachineCompExtra *extra = &kMachineCompExtra[tier];
+  MachinePartExtra parts[3][32];
+  int counts[3] = {0};
+  memset(parts, 0, sizeof(parts));
+  MachineCollectBucketParts(inputs, COMP_BUCKET_MECHANICAL, parts[0],
+                            &counts[0], 32);
+  MachineCollectBucketParts(inputs, COMP_BUCKET_STRUCTURAL, parts[1],
+                            &counts[1], 32);
+  MachineCollectBucketParts(inputs, COMP_BUCKET_PRECISION, parts[2],
+                            &counts[2], 32);
+  MachineAssignBucketExtras(parts[0], counts[0], extra->mechanical);
+  MachineAssignBucketExtras(parts[1], counts[1], extra->structural);
+  MachineAssignBucketExtras(parts[2], counts[2], extra->precision);
+
+  MachinePartExtra other[32];
+  int otherCount = 0;
+  memset(other, 0, sizeof(other));
+  MachineCollectOtherParts(inputs, other, &otherCount, 32);
+  int kept = 0;
+  for (int i = 0; i < otherCount; i++)
+    if (MachinePartExtraFor(parts, counts, other[i].part) == 0)
+      other[kept++] = other[i];
+  otherCount = kept;
+  int otherUsed = otherCount < 2 ? otherCount : 2;
+  if (otherUsed > 0) {
+    int base = extra->mechanical / otherUsed;
+    int rem = extra->mechanical % otherUsed;
+    for (int i = 0; i < otherUsed; i++)
+      other[i].add = base + (i < rem ? 1 : 0);
+  }
+
+  size_t used = 0;
+  out[0] = '\0';
+  const char *p = inputs;
+  while (*p != '\0') {
+    const char *end = strchr(p, '+');
+    const char *start = p;
+    const char *stop = end != NULL ? end : p + strlen(p);
+    while (start < stop && isspace((unsigned char)*start))
+      start++;
+    while (stop > start && isspace((unsigned char)stop[-1]))
+      stop--;
+    size_t len = (size_t)(stop - start);
+    char term[512];
+    size_t n = len < sizeof(term) - 1 ? len : sizeof(term) - 1;
+    memcpy(term, start, n);
+    term[n] = '\0';
+    int add = 0;
+    char token[64];
+    if (MachineTermToken(term, token, sizeof(token)))
+      add += MachinePartExtraFor(parts, counts, token);
+    char body[128];
+    if (MachineTermBody(term, body, sizeof(body)))
+      add += MachineOtherExtraFor(other, otherCount, body);
+    if (add > 0) {
+      char rewritten[512];
+      MachineTermAddCount(term, add, rewritten, sizeof(rewritten));
+      snprintf(term, sizeof(term), "%s", rewritten);
+    }
+    int written = snprintf(out + used, cap - used, "%s%s",
+                           used > 0 ? " + " : "", term);
+    if (written > 0) {
+      used += (size_t)written;
+      if (used >= cap)
+        used = cap - 1;
+    }
+    if (end == NULL)
+      break;
+    p = end + 1;
+  }
+}
+
 static void MachineRecipeTier(VoltageTier tier, const char *baseName,
                               const char *inputs, bool ulvEu) {
-  char buf[1024];
-  char fullInputs[768];
+  char buf[8192];
+  char tierInputs[2048];
+  char fullInputs[4096];
+  MachineRecipeTierInputs(inputs, tier, tierInputs, sizeof(tierInputs));
   snprintf(fullInputs, sizeof(fullInputs),
-           "%s + 1 voltage_circuit + 1 voltage_machine_hull", inputs);
+           "%s + 1 voltage_circuit + 1 voltage_machine_hull", tierInputs);
   if (tier == VOLT_ULV && ulvEu)
     snprintf(buf, sizeof(buf), "%s -> 1 %s %s | 2eu", fullInputs,
              VoltageTier_Name(tier), baseName);
