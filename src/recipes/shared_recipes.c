@@ -52,7 +52,7 @@ static const SharedRecipe sharedRecipes[] = {
      "Chemical Reactor | 120s",
      VOLT_LV, VOLT_LV},
     {"4 ULV Machine Casing + 2 Steel Pipe + 2 LV Electric Pump + 1 LV Miner + "
-     "2 Steel Baffles + 1 LV Robot Arm + 2 LV Electric Motor-> 1 Large Miner | 90s",
+     "2 Steel Baffles + 2 LV Electric Motor-> 1 Large Miner | 90s",
      VOLT_LV, VOLT_LV},
 };
 

@@ -212,10 +212,55 @@ static bool ChainEnsureDepths(int itemCount, int fluidCount, int recipeCount) {
   return true;
 }
 
+typedef struct {
+  const char *ids[16];
+  int count;
+} ChainFilter;
+
+static bool ChainFilterAllows(const ChainFilter *filter, const char *machine) {
+  if (filter == NULL || machine == NULL)
+    return true;
+  for (int i = 0; i < filter->count; i++)
+    if (strcmp(filter->ids[i], machine) == 0)
+      return false;
+  return true;
+}
+
+static void ChainFilterInit(ChainFilter *filter, int rootRecipe) {
+  memset(filter, 0, sizeof(*filter));
+  const Recipe *root = Recipes_Get(rootRecipe);
+  if (root == NULL)
+    return;
+  const MachineDef *rootMachine = Machine_Find(root->machine);
+  if (rootMachine == NULL)
+    return;
+  int idCount = Machine_RecipeIdCount(rootMachine) + 1;
+  for (int k = 0; k < idCount && filter->count < 16; k++) {
+    const char *id =
+        k == 0 ? rootMachine->id : Machine_RecipeIdAt(rootMachine, k - 1);
+    if (id == NULL || id[0] == '\0')
+      continue;
+    int owners = 0;
+    for (int mi = 0; mi < Machine_Count(); mi++) {
+      const MachineDef *m = Machine_Get(mi);
+      bool has = strcmp(m->id, id) == 0;
+      for (int r = 0; r < Machine_RecipeIdCount(m) && !has; r++) {
+        const char *rid = Machine_RecipeIdAt(m, r);
+        has = rid != NULL && strcmp(rid, id) == 0;
+      }
+      if (has)
+        owners++;
+    }
+    if (owners == 1)
+      filter->ids[filter->count++] = id;
+  }
+}
+
 static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
                           int *memoFluid, unsigned char *visItem,
                           unsigned char *visFluid, int itemCount,
-                          int fluidCount, int recipeCount, int depth) {
+                          int fluidCount, int recipeCount, int depth,
+                          const ChainFilter *filter) {
   if (depth > 64)
     return CHAIN_DEPTH_INF;
   int *memo = kind == CHAIN_KIND_ITEM ? memoItem : memoFluid;
@@ -242,6 +287,15 @@ static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
   int found = kind == CHAIN_KIND_ITEM
                   ? Recipes_FindByOutput((ItemId)id, buf, recipeCount)
                   : 0;
+  if (kind == CHAIN_KIND_ITEM) {
+    int allowed = 0;
+    for (int i = 0; i < found; i++) {
+      const Recipe *r = Recipes_Get(buf[i]);
+      if (r != NULL && ChainFilterAllows(filter, r->machine))
+        buf[allowed++] = buf[i];
+    }
+    found = allowed;
+  }
   if (kind == CHAIN_KIND_FLUID) {
     int total = Recipes_Count();
     int n = 0;
@@ -253,7 +307,7 @@ static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
           if (r->outputs[j].kind == INGREDIENT_FLUID &&
               r->outputs[j].fluid == (FluidId)id && r->outputs[j].amount > 0)
             has = true;
-        if (has)
+        if (has && ChainFilterAllows(filter, r->machine))
           buf[n++] = i;
       }
     }
@@ -272,11 +326,11 @@ static int ChainLeafDepth(uint8_t kind, uint32_t id, int *memoItem,
       if (ing->kind == INGREDIENT_ITEM)
         d = ChainLeafDepth(CHAIN_KIND_ITEM, ing->item, memoItem, memoFluid,
                            visItem, visFluid, itemCount, fluidCount,
-                           recipeCount, depth + 1);
+                           recipeCount, depth + 1, filter);
       else if (ing->kind == INGREDIENT_FLUID)
         d = ChainLeafDepth(CHAIN_KIND_FLUID, ing->fluid, memoItem, memoFluid,
                            visItem, visFluid, itemCount, fluidCount,
-                           recipeCount, depth + 1);
+                           recipeCount, depth + 1, filter);
       else
         continue;
       if (d >= CHAIN_DEPTH_INF) {
@@ -388,7 +442,10 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
     if (targetIdx >= 0)
       fluidNodeIdx[targetFluid] = targetIdx;
   }
+  ChainFilter filter = {0};
   for (int qi = 0; qi < out->nodeCount; qi++) {
+    if (qi == 1 && out->producerRecipe[0] >= 0)
+      ChainFilterInit(&filter, out->producerRecipe[0]);
     ChainNode node = out->nodes[qi];
     if (node.kind == CHAIN_KIND_TAG)
       continue;
@@ -411,6 +468,15 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
       else
         found =
             FindFluidRecipes((FluidId)node.id, upstream, scratch, recipeCount);
+      if (qi > 0) {
+        int allowed = 0;
+        for (int ci = 0; ci < found; ci++) {
+          const Recipe *cand = Recipes_Get(scratch[ci]);
+          if (cand != NULL && ChainFilterAllows(&filter, cand->machine))
+            scratch[allowed++] = scratch[ci];
+        }
+        found = allowed;
+      }
       int chosenPos = -1;
       if (upstream && found > 0) {
         int bestDepth = CHAIN_DEPTH_INF;
@@ -505,11 +571,13 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
               if (cing->kind == INGREDIENT_ITEM)
                 d = ChainLeafDepth(CHAIN_KIND_ITEM, cing->item, leafMemoItem,
                                    leafMemoFluid, leafVisItem, leafVisFluid,
-                                   itemCount, fluidCount, recipeCount, 0);
+                                   itemCount, fluidCount, recipeCount, 0,
+                                   &filter);
               else if (cing->kind == INGREDIENT_FLUID)
                 d = ChainLeafDepth(CHAIN_KIND_FLUID, cing->fluid, leafMemoItem,
                                    leafMemoFluid, leafVisItem, leafVisFluid,
-                                   itemCount, fluidCount, recipeCount, 0);
+                                   itemCount, fluidCount, recipeCount, 0,
+                                   &filter);
               else
                 continue;
               if (d >= CHAIN_DEPTH_INF) {
