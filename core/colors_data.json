@@ -58,7 +58,7 @@
       "id": "green",
       "name": "Green",
       "hex": "#5E7C16",
-      "pigment": "Nickel Dust"
+      "pigment": "Shale Dust"
     },
     {
       "id": "cyan",
@@ -76,25 +76,25 @@
       "id": "blue",
       "name": "Blue",
       "hex": "#3C44AA",
-      "pigment": "Cobalt Dust"
+      "pigment": "Galinstan Dust"
     },
     {
       "id": "purple",
       "name": "Purple",
       "hex": "#8932B8",
-      "pigment": "Manganese Dust"
+      "pigment": "Monazite Dust"
     },
     {
       "id": "magenta",
       "name": "Magenta",
       "hex": "#C74EBD",
-      "pigment": "Chromium Dust"
+      "pigment": "Solder Dust"
     },
     {
       "id": "pink",
       "name": "Pink",
       "hex": "#F38BAA",
-      "pigment": "Rose Gold Dust"
+      "pigment": "Slaked Lime Dust"
     }
   ]
 }
