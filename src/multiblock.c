@@ -1197,11 +1197,6 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
     }
   }
   BlockState_SetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, providenceGrade);
-  int parallelLimit = pattern->parallelLimit;
-  if (parallelLimit < 0)
-    parallelLimit = 0;
-  if (parallelMax > parallelLimit)
-    parallelMax = parallelLimit;
   BlockState_SetInt(ctrlState, BLOCK_MB_PARALLEL_KEY, parallelMax);
   BlockState_SetInt(ctrlState, BLOCK_MB_PERFECT_OC_KEY,
                     pattern->perfectOverclock ? 1 : 0);

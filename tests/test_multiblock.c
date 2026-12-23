@@ -708,7 +708,6 @@ int main(void) {
       MB_CELL_BUS(0, 1, 0, BUS_PARALLEL),
   };
   Multiblock parPattern = MB_PATTERN(parCells);
-  parPattern.parallelLimit = 16;
   MultiblockSet parSet = {&parPattern, 1};
   World_SetBlock(&w, 34, -20, 20, fakeCtrl);
   World_SetBlockFacing(&w, 34, -20, 20, BLOCK_FACING_NEG_Z);
@@ -724,7 +723,7 @@ int main(void) {
   World_SetBlock(&w, 34, -19, 20, hvParallel);
   World_EnsureBlockRuntimeState(&w, 34, -19, 20, hvParallel);
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, parState));
-  assert(BlockState_GetInt(parState, BLOCK_MB_PARALLEL_KEY, -1) == 16);
+  assert(BlockState_GetInt(parState, BLOCK_MB_PARALLEL_KEY, -1) == 32);
   parPattern.perfectOverclock = true;
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &parSet, parState));
   assert(BlockState_GetInt(parState, BLOCK_MB_PERFECT_OC_KEY, -1) == 1);

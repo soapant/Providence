@@ -109,7 +109,6 @@ static void LargeMinerInit(void) {
                       &largeMinerPatterns[0]))
     return;
 
-  largeMinerPatterns[0].parallelLimit = 8;
   largeMinerBottom = 0;
   for (int i = 0; i < largeMinerPatterns[0].cellCount; i++)
     if (largeMinerPatterns[0].cells[i].dy < largeMinerBottom)

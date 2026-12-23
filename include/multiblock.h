@@ -41,7 +41,6 @@ typedef struct Multiblock {
   bool ignoreFacing;
   bool anyOrientation;
   int maxBuses;
-  int parallelLimit;
   bool perfectOverclock;
 } Multiblock;
 
