@@ -7,6 +7,9 @@
 #include "providence.h"
 #include "stats.h"
 
+static int MachineHatchFluids(MachineContext *ctx, int busKind,
+                              BlockFluidTank **out, int max);
+
 static void StatsNoteMachine(MachineContext *ctx, StatsKind kind, uint16_t id,
                              bool consumed) {
   if (ctx == NULL || ctx->def == NULL)
@@ -217,10 +220,18 @@ static void MachineSetStatus(MachineContext *ctx, int status) {
 U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu) {
   if (ctx == NULL || ctx->state == NULL || baseEu == 0)
     return 0;
-  BlockEnergyStorage *e = MachineCtx_Energy(ctx, storage);
-  if (e == NULL || e->capacity == 0)
-    return 0;
-  U128 space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+  bool multiblock = ctx->def != NULL && ctx->def->multiblock != NULL;
+  BlockEnergyStorage *e = NULL;
+  U128 space = 0;
+  if (multiblock) {
+    space = Multiblock_EnergySpace(ctx->world, ctx->x, ctx->y, ctx->z,
+                                   ctx->state);
+  } else {
+    e = MachineCtx_Energy(ctx, storage);
+    if (e == NULL || e->capacity == 0)
+      return 0;
+    space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+  }
   if (space == 0)
     return 0;
   U128 euMilli = baseEu > U128_MAX / PROVIDENCE_MULT_SCALE
@@ -242,7 +253,11 @@ U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu) {
   else
     BlockState_SetInt(ctx->state, MACHINE_PROV_GEN_CARRY_KEY,
                       (int32_t)(uint64_t)(total % PROVIDENCE_MULT_SCALE));
-  e->amount += gen;
+  if (multiblock)
+    gen = Multiblock_AddEnergy(ctx->world, ctx->x, ctx->y, ctx->z, ctx->state,
+                               gen);
+  else
+    e->amount += gen;
   if (gen > 0) {
     Stats_RecordEuProduced(U128_ToU64(gen));
     StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID, false);
@@ -268,17 +283,37 @@ static void Machine_BurnStore(MachineContext *ctx, uint64_t burn) {
 U128 Machine_BurnFluidEu(MachineContext *ctx, int tank, U128 euPerTick) {
   if (ctx == NULL || ctx->state == NULL || euPerTick == 0)
     return 0;
-  if (tank < 0 || tank >= ctx->state->fluidCount)
+  bool multiblock = ctx->def != NULL && ctx->def->multiblock != NULL;
+  if (tank < 0 || (!multiblock && tank >= ctx->state->fluidCount))
     return 0;
   if (euPerTick > U128_FromU64(UINT32_MAX))
     return 0;
-  BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
-  if (e == NULL || e->capacity <= e->amount ||
-      e->capacity - e->amount < euPerTick)
-    return 0;
+  if (ctx->def != NULL && ctx->def->multiblock != NULL) {
+    if (Multiblock_EnergySpace(ctx->world, ctx->x, ctx->y, ctx->z,
+                               ctx->state) < euPerTick)
+      return 0;
+  } else {
+    BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
+    if (e == NULL || e->capacity <= e->amount ||
+        e->capacity - e->amount < euPerTick)
+      return 0;
+  }
   uint64_t need = U128_ToU64(euPerTick) * 1000ull;
   uint64_t burn = Machine_BurnLoad(ctx);
-  BlockFluidTank *t = &ctx->state->fluids[tank];
+  BlockFluidTank *t = NULL;
+  if (multiblock) {
+    BlockFluidTank *refs[64];
+    int n = MachineHatchFluids(ctx, BUS_FLUID_INPUT, refs, 64);
+    if (tank < n && refs[tank]->amount > 0)
+      t = refs[tank];
+    for (int i = 0; i < n && t == NULL; i++)
+      if (refs[i]->amount > 0)
+        t = refs[i];
+  } else if (tank >= 0 && tank < ctx->state->fluidCount) {
+    t = &ctx->state->fluids[tank];
+  }
+  if (t == NULL)
+    return 0;
   if (burn < need) {
     if (t->amount == 0 || t->id == FLUID_NONE)
       return 0;
@@ -777,9 +812,9 @@ int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
 
 static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
                                const int *outputSlots, int outN,
-                               const int *outTanks, int outTankN, bool chanced,
-                               bool commit, uint32_t outMult, int32_t carryIn,
-                               int32_t *carryOut) {
+                               BlockFluidTank **outTanks, int outTankN,
+                               bool chanced, bool commit, uint32_t outMult,
+                               int32_t carryIn, int32_t *carryOut) {
   ItemStack itemTmp[outN > 0 ? outN : 1];
   BlockFluidTank fluidTmp[outTankN > 0 ? outTankN : 1];
   for (int i = 0; i < outN; i++) {
@@ -789,7 +824,7 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
     itemTmp[i] = *s;
   }
   for (int i = 0; i < outTankN; i++)
-    fluidTmp[i] = ctx->state->fluids[outTanks[i]];
+    fluidTmp[i] = *outTanks[i];
 
   for (int o = 0; o < r->outputCount; o++) {
     const Ingredient *ing = &r->outputs[o];
@@ -850,7 +885,7 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
     for (int i = 0; i < outN; i++)
       *MachineCtx_Slot(ctx, outputSlots[i]) = itemTmp[i];
     for (int i = 0; i < outTankN; i++)
-      ctx->state->fluids[outTanks[i]] = fluidTmp[i];
+      *outTanks[i] = fluidTmp[i];
   }
   return true;
 }
@@ -864,8 +899,8 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
                                  const int *inputSlots, int inN,
                                  const int *nonConsumableSlots, int ncN,
                                  const int *outputSlots, int outN,
-                                 const int *inTanks, int inTankN,
-                                 const int *outTanks, int outTankN,
+                                 BlockFluidTank **inTanks, int inTankN,
+                                 BlockFluidTank **outTanks, int outTankN,
                                  ItemStack *fuel, const char *fuelTag) {
   const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
   uint32_t inMult = prov ? prov->inputMult : PROVIDENCE_MULT_SCALE;
@@ -910,7 +945,7 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
       continue;
     uint64_t need = Machine_ScaleAmount(ing->amount, inMult, inCarry, &inCarry);
     for (int t = 0; t < inTankN && need > 0; t++) {
-      BlockFluidTank *tank = &ctx->state->fluids[inTanks[t]];
+      BlockFluidTank *tank = inTanks[t];
       if (tank->id != ing->fluid || tank->amount == 0)
         continue;
       uint32_t take = tank->amount < need ? tank->amount : (uint32_t)need;
@@ -939,6 +974,17 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
 
 bool Machine_PayEu(MachineContext *ctx, U128 eu) {
   const MachineDef *m = ctx->def;
+  if (m->multiblock != NULL) {
+    U128 paid = Multiblock_PayEnergy(ctx->world, ctx->x, ctx->y, ctx->z,
+                                     ctx->state, eu);
+    if (paid < eu)
+      return false;
+    if (eu > 0) {
+      Stats_RecordEuConsumed(U128_ToU64(eu));
+      StatsNoteMachine(ctx, STATS_KIND_EU, STATS_EU_ID, true);
+    }
+    return true;
+  }
   bool anyInput = false;
   for (int i = 0; i < m->energyStorageCount; i++)
     if (m->energyStorages[i].input) {
@@ -1003,6 +1049,9 @@ static U128 MachineInputEnergy(const MachineContext *ctx) {
   if (ctx == NULL || ctx->def == NULL)
     return 0;
   const MachineDef *m = ctx->def;
+  if (m->multiblock != NULL)
+    return Multiblock_EnergyAvailable(ctx->world, ctx->x, ctx->y, ctx->z,
+                                      ctx->state);
   bool anyInput = false;
   for (int i = 0; i < m->energyStorageCount; i++)
     if (m->energyStorages[i].input) {
@@ -1024,6 +1073,9 @@ static U128 MachineInputReceive(const MachineContext *ctx) {
   if (ctx == NULL || ctx->def == NULL)
     return 0;
   const MachineDef *m = ctx->def;
+  if (m->multiblock != NULL)
+    return Multiblock_EnergyReceive(ctx->world, ctx->x, ctx->y, ctx->z,
+                                    ctx->state);
   bool anyInput = false;
   for (int i = 0; i < m->energyStorageCount; i++)
     if (m->energyStorages[i].input) {
@@ -1233,6 +1285,38 @@ static const Recipe *MachineMatchRecipe(MachineContext *ctx,
   return r;
 }
 
+static int MachineHatchFluids(MachineContext *ctx, int busKind,
+                              BlockFluidTank **out, int max) {
+  if (ctx == NULL || ctx->def == NULL || ctx->state == NULL ||
+      ctx->def->multiblock == NULL || out == NULL || max <= 0)
+    return 0;
+  const MachineDef *m = ctx->def;
+  int patternIndex = BlockState_GetInt(ctx->state, BLOCK_MB_PATTERN_KEY, -1);
+  if (patternIndex < 0 || patternIndex >= m->multiblock->patternCount)
+    return 0;
+  const Multiblock *pattern = &m->multiblock->patterns[patternIndex];
+  int rot = BlockState_GetInt(ctx->state, BLOCK_MB_ROT_KEY, -1);
+  int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
+                   ? World_GetBlockFacing(ctx->world, ctx->x, ctx->y, ctx->z)
+                   : INT32_MIN;
+  int n = 0;
+  for (int i = 0; i < pattern->cellCount && n < max; i++) {
+    const MultiblockCell *cell = &pattern->cells[i];
+    int px, py, pz;
+    Multiblock_CellPos(ctx->world, ctx->x, ctx->y, ctx->z, pattern, cell,
+                       facing, rot, &px, &py, &pz);
+    BlockId bid = (BlockId)World_GetBlock(ctx->world, px, py, pz);
+    BlockType *bt = Block_GetType(bid);
+    if (bt == NULL || bt->busKind != busKind)
+      continue;
+    BlockState *st = World_GetBlockState(ctx->world, px, py, pz);
+    if (st == NULL || st->fluidCount <= 0)
+      continue;
+    out[n++] = &st->fluids[0];
+  }
+  return n;
+}
+
 bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
                            const char *fuelTag, uint32_t defaultTime) {
   if (!ctx || !ctx->def || !ctx->state)
@@ -1253,18 +1337,25 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       nonConsumableSlots[ncN++] = i;
   }
 
-  int tankCount = m->fluidTankCount < ctx->state->fluidCount
-                      ? m->fluidTankCount
-                      : ctx->state->fluidCount;
-  int tankCap = tankCount > 0 ? tankCount : 1;
-  int inTanks[tankCap];
-  int outTanks[tankCap];
+  int tankCap = m->multiblock != NULL
+                    ? 64
+                    : (m->fluidTankCount > 0 ? m->fluidTankCount : 1);
+  BlockFluidTank *inTanks[tankCap];
+  BlockFluidTank *outTanks[tankCap];
   int inTankN = 0, outTankN = 0;
-  for (int i = 0; i < tankCount; i++) {
-    if (m->fluidTanks[i].input)
-      inTanks[inTankN++] = i;
-    if (m->fluidTanks[i].output)
-      outTanks[outTankN++] = i;
+  if (m->multiblock != NULL) {
+    inTankN = MachineHatchFluids(ctx, BUS_FLUID_INPUT, inTanks, tankCap);
+    outTankN = MachineHatchFluids(ctx, BUS_FLUID_OUTPUT, outTanks, tankCap);
+  } else {
+    int tankCount = m->fluidTankCount < ctx->state->fluidCount
+                        ? m->fluidTankCount
+                        : ctx->state->fluidCount;
+    for (int i = 0; i < tankCount; i++) {
+      if (m->fluidTanks[i].input)
+        inTanks[inTankN++] = &ctx->state->fluids[i];
+      if (m->fluidTanks[i].output)
+        outTanks[outTankN++] = &ctx->state->fluids[i];
+    }
   }
   if (outN <= 0 && outTankN <= 0)
     return false;
@@ -1281,8 +1372,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
   }
   FluidStack fluids[inTankN > 0 ? inTankN : 1];
   for (int i = 0; i < inTankN; i++)
-    fluids[i] = (FluidStack){ctx->state->fluids[inTanks[i]].id,
-                             ctx->state->fluids[inTanks[i]].amount};
+    fluids[i] = (FluidStack){inTanks[i]->id, inTanks[i]->amount};
 
   const Recipe *r = MachineMatchRecipe(ctx, inputs, matchN, fluids, inTankN);
   if (!r) {

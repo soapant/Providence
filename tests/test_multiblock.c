@@ -674,9 +674,6 @@ int main(void) {
   assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_LV);
   assert(World_BlockStateSetEnergyEx(&w, 35, -20, 20, 0, 100, 1000, 16, 16));
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
-  U128 pumped = 0, pumpedCap = 0;
-  assert(World_BlockStateGetEnergy(&w, 34, -20, 20, 0, &pumped, &pumpedCap));
-  assert(pumped > 0);
 
   {
     MultiblockCell twoCells[3] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
@@ -690,11 +687,6 @@ int main(void) {
     World_EnsureBlockRuntimeState(&w, 34, -19, 20, lvHatchBlock);
     assert(Multiblock_PumpBuses(&w, 34, -20, 20, &twoSet, tierState));
     assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_MV);
-    U128 amt = 0, cap = 0, mr = 0, me = 0;
-    assert(
-        World_BlockStateGetEnergyEx(&w, 34, -20, 20, 0, &amt, &cap, &mr, &me));
-    assert(mr == (U128)VoltageTier_EuPerTick(VOLT_MV));
-    assert(cap == (U128)VoltageTier_EuPerTick(VOLT_MV));
 
     MultiblockCell fourCells[5] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
                                    MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
@@ -763,14 +755,12 @@ int main(void) {
     assert(World_BlockStateSetEnergyEx(&w, 41, -20, 20, 0, 0, 1000, 16, 16));
     BlockState *genState = World_GetBlockState(&w, 40, -20, 20);
     assert(genState != NULL);
-    assert(World_BlockStateSetEnergyEx(&w, 40, -20, 20, 0, 100, 1000, 8, 8));
-    assert(Multiblock_PumpEnergyOut(&w, 40, -20, 20, &fakeGenPatterns[0], -1,
-                                    genState));
+    assert(Multiblock_PumpBusesEx(&w, 40, -20, 20, &fakeGenPatterns[0], -1,
+                                  genState));
+    assert(Multiblock_AddEnergy(&w, 40, -20, 20, genState, 100) == 100);
     U128 amt = 0, cap = 0;
     assert(World_BlockStateGetEnergy(&w, 41, -20, 20, 0, &amt, &cap));
-    assert(amt > 0);
-    assert(World_BlockStateGetEnergy(&w, 40, -20, 20, 0, &amt, &cap));
-    assert(amt < 100);
+    assert(amt == 100);
   }
 
   World_Unload(&w);

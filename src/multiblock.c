@@ -957,126 +957,6 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
   }
 }
 
-static void MultiblockPumpFluidIn(struct World *world, int bx, int by, int bz,
-                                  BlockState *ctrl, const MachineDef *ctrlDef) {
-  FluidStack src = {0};
-  uint32_t srcCap = 0;
-  if (!World_BlockStateGetFluid(world, bx, by, bz, 0, &src, &srcCap) ||
-      src.amount == 0 || src.id == FLUID_NONE)
-    return;
-  for (int ct = 0; ct < ctrlDef->fluidTankCount && ct < ctrl->fluidCount;
-       ct++) {
-    if (!ctrlDef->fluidTanks[ct].input)
-      continue;
-    BlockFluidTank *dst = &ctrl->fluids[ct];
-    if (dst->amount > 0 && dst->id != src.id)
-      continue;
-    uint32_t dstCap =
-        dst->capacity != 0 ? dst->capacity : ctrlDef->fluidTanks[ct].capacity;
-    uint32_t space = dstCap > dst->amount ? dstCap - dst->amount : 0;
-    uint32_t move = src.amount < space ? src.amount : space;
-    if (move == 0)
-      continue;
-    dst->id = src.id;
-    dst->amount += move;
-    src.amount -= move;
-    if (src.amount == 0)
-      src.id = FLUID_NONE;
-    World_BlockStateSetFluid(world, bx, by, bz, 0, src.id, src.amount, srcCap);
-    if (src.amount == 0)
-      break;
-  }
-}
-
-static void MultiblockPumpFluidOut(struct World *world, int bx, int by, int bz,
-                                   BlockState *ctrl,
-                                   const MachineDef *ctrlDef) {
-  FluidStack dst = {0};
-  uint32_t dstCap = 0;
-  if (!World_BlockStateGetFluid(world, bx, by, bz, 0, &dst, &dstCap))
-    return;
-  for (int ct = 0; ct < ctrlDef->fluidTankCount && ct < ctrl->fluidCount;
-       ct++) {
-    if (!ctrlDef->fluidTanks[ct].output)
-      continue;
-    BlockFluidTank *src = &ctrl->fluids[ct];
-    if (src->amount == 0 || src->id == FLUID_NONE)
-      continue;
-    if (dst.amount > 0 && dst.id != src->id)
-      continue;
-    uint32_t space = dstCap > dst.amount ? dstCap - dst.amount : 0;
-    uint32_t move = src->amount < space ? src->amount : space;
-    if (move == 0)
-      continue;
-    dst.id = src->id;
-    dst.amount += move;
-    src->amount -= move;
-    if (src->amount == 0)
-      src->id = FLUID_NONE;
-    World_BlockStateSetFluid(world, bx, by, bz, 0, dst.id, dst.amount, dstCap);
-  }
-}
-
-static void MultiblockPumpEnergyIn(struct World *world, int bx, int by, int bz,
-                                   BlockState *ctrl,
-                                   const MachineDef *ctrlDef) {
-  U128 amount = 0, cap = 0, maxReceive = 0, maxExtract = 0;
-  if (!World_BlockStateGetEnergyEx(world, bx, by, bz, 0, &amount, &cap,
-                                   &maxReceive, &maxExtract) ||
-      amount == 0)
-    return;
-  for (int cs = 0; cs < ctrlDef->energyStorageCount && cs < ctrl->energyCount;
-       cs++) {
-    if (!ctrlDef->energyStorages[cs].input)
-      continue;
-    BlockEnergyStorage *dst = &ctrl->energy[cs];
-    U128 space = dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
-    U128 move = amount < maxExtract ? amount : maxExtract;
-    if (move > space)
-      move = space;
-    if (dst->maxReceive != 0 && move > dst->maxReceive)
-      move = dst->maxReceive;
-    if (move == 0)
-      continue;
-    U128 removed =
-        World_BlockStateRemoveEnergyInternal(world, bx, by, bz, 0, move);
-    dst->amount += removed;
-    amount -= removed;
-    if (amount == 0)
-      break;
-  }
-}
-
-static void MultiblockPumpEnergyOut(struct World *world, int bx, int by, int bz,
-                                    BlockState *ctrl,
-                                    const MachineDef *ctrlDef) {
-  U128 busAmount = 0, busCap = 0, busMaxReceive = 0, busMaxExtract = 0;
-  if (!World_BlockStateGetEnergyEx(world, bx, by, bz, 0, &busAmount, &busCap,
-                                   &busMaxReceive, &busMaxExtract))
-    return;
-  for (int cs = 0; cs < ctrlDef->energyStorageCount && cs < ctrl->energyCount;
-       cs++) {
-    if (!ctrlDef->energyStorages[cs].output)
-      continue;
-    BlockEnergyStorage *src = &ctrl->energy[cs];
-    if (src->amount == 0)
-      continue;
-    U128 space = busCap > busAmount ? busCap - busAmount : 0;
-    U128 move = src->amount < space ? src->amount : space;
-    if (src->maxExtract != 0 && move > src->maxExtract)
-      move = src->maxExtract;
-    if (busMaxReceive != 0 && move > busMaxReceive)
-      move = busMaxReceive;
-    if (move == 0)
-      continue;
-    U128 added = World_BlockStateAddEnergyInternal(world, bx, by, bz, 0, move);
-    src->amount -= added;
-    busAmount += added;
-    if (added == 0)
-      continue;
-  }
-}
-
 bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                             const Multiblock *pattern, int matchedRot,
                             struct BlockState *ctrlState) {
@@ -1086,6 +966,15 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
   if (ctrlDef == NULL)
     return false;
+  int patternIndex = -1;
+  if (ctrlDef->multiblock != NULL)
+    for (int i = 0; i < ctrlDef->multiblock->patternCount; i++)
+      if (&ctrlDef->multiblock->patterns[i] == pattern) {
+        patternIndex = i;
+        break;
+      }
+  BlockState_SetInt(ctrlState, BLOCK_MB_PATTERN_KEY, patternIndex);
+  BlockState_SetInt(ctrlState, BLOCK_MB_ROT_KEY, matchedRot);
   int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
                    ? World_GetBlockFacing(world, x, y, z)
                    : INT32_MIN;
@@ -1110,18 +999,6 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
       break;
     case BUS_ITEM_OUTPUT:
       MultiblockPumpItemsOut(world, px, py, pz, ctrlState, ctrlDef);
-      break;
-    case BUS_FLUID_INPUT:
-      MultiblockPumpFluidIn(world, px, py, pz, ctrlState, ctrlDef);
-      break;
-    case BUS_FLUID_OUTPUT:
-      MultiblockPumpFluidOut(world, px, py, pz, ctrlState, ctrlDef);
-      break;
-    case BUS_ENERGY_INPUT:
-      MultiblockPumpEnergyIn(world, px, py, pz, ctrlState, ctrlDef);
-      break;
-    case BUS_ENERGY_OUTPUT:
-      MultiblockPumpEnergyOut(world, px, py, pz, ctrlState, ctrlDef);
       break;
     case BUS_PARALLEL: {
       const MachineDef *busDef = Block_GetMachineDef(bid);
@@ -1180,22 +1057,6 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   int energyTier = inputTier > outputTier ? inputTier : outputTier;
   BlockState_SetInt(ctrlState, BLOCK_MB_TIER_KEY,
                     energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier);
-  {
-    int effTier = energyTier >= 0 ? energyTier : (int)ctrlDef->voltageTier;
-    U128 v = U128_FromU64(VoltageTier_EuPerTick((VoltageTier)effTier));
-    for (int cs = 0;
-         cs < ctrlDef->energyStorageCount && cs < ctrlState->energyCount;
-         cs++) {
-      BlockEnergyStorage *es = &ctrlState->energy[cs];
-      es->capacity = v;
-      if (es->amount > es->capacity)
-        es->amount = es->capacity;
-      if (ctrlDef->energyStorages[cs].input)
-        es->maxReceive = v;
-      if (ctrlDef->energyStorages[cs].output)
-        es->maxExtract = v;
-    }
-  }
   BlockState_SetInt(ctrlState, BLOCK_MB_PROVIDENCE_KEY, providenceGrade);
   BlockState_SetInt(ctrlState, BLOCK_MB_PARALLEL_KEY, parallelMax);
   BlockState_SetInt(ctrlState, BLOCK_MB_PERFECT_OC_KEY,
@@ -1203,32 +1064,160 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   return true;
 }
 
-bool Multiblock_PumpEnergyOut(struct World *world, int x, int y, int z,
-                              const Multiblock *pattern, int matchedRot,
-                              struct BlockState *ctrlState) {
-  if (world == NULL || pattern == NULL || ctrlState == NULL)
-    return false;
+typedef void (*MultiblockEnergyCellFn)(struct World *world, int x, int y,
+                                       int z, BlockState *state, void *user);
+
+static void MultiblockForEachEnergyCell(struct World *world, int x, int y,
+                                        int z, BlockState *ctrlState,
+                                        int busKind,
+                                        MultiblockEnergyCellFn fn,
+                                        void *user) {
+  if (world == NULL || ctrlState == NULL || fn == NULL)
+    return;
   const MachineDef *ctrlDef =
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
-  if (ctrlDef == NULL)
-    return false;
+  if (ctrlDef == NULL || ctrlDef->multiblock == NULL)
+    return;
+  int patternIndex = BlockState_GetInt(ctrlState, BLOCK_MB_PATTERN_KEY, -1);
+  if (patternIndex < 0 || patternIndex >= ctrlDef->multiblock->patternCount)
+    return;
+  const Multiblock *pattern = &ctrlDef->multiblock->patterns[patternIndex];
+  int rot = BlockState_GetInt(ctrlState, BLOCK_MB_ROT_KEY, -1);
   int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
                    ? World_GetBlockFacing(world, x, y, z)
                    : INT32_MIN;
-  bool pumped = false;
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
-    Multiblock_CellPos(world, x, y, z, pattern, cell, facing, matchedRot, &px,
-                       &py, &pz);
+    Multiblock_CellPos(world, x, y, z, pattern, cell, facing, rot, &px, &py,
+                       &pz);
     BlockId bid = (BlockId)World_GetBlock(world, px, py, pz);
     BlockType *bt = Block_GetType(bid);
-    if (bt == NULL || bt->busKind != BUS_ENERGY_OUTPUT)
+    if (bt == NULL || bt->busKind != busKind)
       continue;
-    MultiblockPumpEnergyOut(world, px, py, pz, ctrlState, ctrlDef);
-    pumped = true;
+    BlockState *st = World_GetBlockState(world, px, py, pz);
+    if (st != NULL)
+      fn(world, px, py, pz, st, user);
   }
-  return pumped;
+}
+
+typedef struct {
+  U128 total;
+  U128 limit;
+} MultiblockEnergyCtx;
+
+static void MultiblockEnergyAvailableCell(struct World *world, int x, int y,
+                                          int z, BlockState *state,
+                                          void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockEnergyCtx *ctx = user;
+  if (state->energyCount > 0)
+    ctx->total = U128_Add(ctx->total, state->energy[0].amount);
+}
+
+static void MultiblockEnergyReceiveCell(struct World *world, int x, int y,
+                                        int z, BlockState *state,
+                                        void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockEnergyCtx *ctx = user;
+  if (state->energyCount > 0)
+    ctx->total = U128_Add(ctx->total, state->energy[0].maxReceive);
+}
+
+static void MultiblockEnergyPayCell(struct World *world, int x, int y, int z,
+                                    BlockState *state, void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockEnergyCtx *ctx = user;
+  if (state->energyCount <= 0 || ctx->limit == 0)
+    return;
+  BlockEnergyStorage *e = &state->energy[0];
+  U128 take = e->amount < ctx->limit ? e->amount : ctx->limit;
+  e->amount -= take;
+  ctx->limit -= take;
+  ctx->total = U128_Add(ctx->total, take);
+}
+
+static void MultiblockEnergyAddCell(struct World *world, int x, int y, int z,
+                                    BlockState *state, void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockEnergyCtx *ctx = user;
+  if (state->energyCount <= 0 || ctx->limit == 0)
+    return;
+  BlockEnergyStorage *e = &state->energy[0];
+  U128 space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+  U128 add = space < ctx->limit ? space : ctx->limit;
+  e->amount += add;
+  ctx->limit -= add;
+  ctx->total = U128_Add(ctx->total, add);
+}
+
+static void MultiblockEnergySpaceCell(struct World *world, int x, int y, int z,
+                                      BlockState *state, void *user) {
+  (void)world;
+  (void)x;
+  (void)y;
+  (void)z;
+  MultiblockEnergyCtx *ctx = user;
+  if (state->energyCount > 0) {
+    BlockEnergyStorage *e = &state->energy[0];
+    U128 space = e->capacity > e->amount ? e->capacity - e->amount : 0;
+    ctx->total = U128_Add(ctx->total, space);
+  }
+}
+
+U128 Multiblock_EnergyAvailable(struct World *world, int x, int y, int z,
+                                BlockState *ctrlState) {
+  MultiblockEnergyCtx ctx = {0};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_ENERGY_INPUT,
+                              MultiblockEnergyAvailableCell, &ctx);
+  return ctx.total;
+}
+
+U128 Multiblock_EnergyReceive(struct World *world, int x, int y, int z,
+                              BlockState *ctrlState) {
+  MultiblockEnergyCtx ctx = {0};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_ENERGY_INPUT,
+                              MultiblockEnergyReceiveCell, &ctx);
+  return ctx.total;
+}
+
+U128 Multiblock_PayEnergy(struct World *world, int x, int y, int z,
+                          BlockState *ctrlState, U128 amount) {
+  U128 available = Multiblock_EnergyAvailable(world, x, y, z, ctrlState);
+  if (available < amount)
+    return 0;
+  MultiblockEnergyCtx ctx = {.limit = amount};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_ENERGY_INPUT,
+                              MultiblockEnergyPayCell, &ctx);
+  return ctx.total;
+}
+
+U128 Multiblock_AddEnergy(struct World *world, int x, int y, int z,
+                          BlockState *ctrlState, U128 amount) {
+  MultiblockEnergyCtx ctx = {.limit = amount};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_ENERGY_OUTPUT,
+                              MultiblockEnergyAddCell, &ctx);
+  return ctx.total;
+}
+
+U128 Multiblock_EnergySpace(struct World *world, int x, int y, int z,
+                            BlockState *ctrlState) {
+  MultiblockEnergyCtx ctx = {0};
+  MultiblockForEachEnergyCell(world, x, y, z, ctrlState, BUS_ENERGY_OUTPUT,
+                              MultiblockEnergySpaceCell, &ctx);
+  return ctx.total;
 }
 
 bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,

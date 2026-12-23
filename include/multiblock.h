@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include "block.h"
 #include "block_keys.h"
+#include "u128.h"
 
 struct World;
 
@@ -127,9 +128,16 @@ bool Multiblock_IsFormed(struct World *world, int x, int y, int z);
 bool Multiblock_PumpBuses(struct World *world, int x, int y, int z,
                           const MultiblockSet *set,
                           struct BlockState *ctrlState);
-bool Multiblock_PumpEnergyOut(struct World *world, int x, int y, int z,
-                              const Multiblock *pattern, int matchedRot,
+U128 Multiblock_EnergyAvailable(struct World *world, int x, int y, int z,
+                                struct BlockState *ctrlState);
+U128 Multiblock_EnergyReceive(struct World *world, int x, int y, int z,
                               struct BlockState *ctrlState);
+U128 Multiblock_PayEnergy(struct World *world, int x, int y, int z,
+                          struct BlockState *ctrlState, U128 amount);
+U128 Multiblock_AddEnergy(struct World *world, int x, int y, int z,
+                          struct BlockState *ctrlState, U128 amount);
+U128 Multiblock_EnergySpace(struct World *world, int x, int y, int z,
+                            struct BlockState *ctrlState);
 bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                             const Multiblock *pattern, int matchedRot,
                             struct BlockState *ctrlState);

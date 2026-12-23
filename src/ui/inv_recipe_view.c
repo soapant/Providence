@@ -368,7 +368,8 @@ void RecipeViewFillSlots(const Recipe *r, const MachineDef *m, ItemStack *slots,
       continue;
     while (ii < r->inputCount &&
            (r->inputs[ii].amount == 0 ||
-            (r->inputs[ii].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)))
+            (r->inputs[ii].kind == INGREDIENT_FLUID &&
+             (m->fluidTankCount > 0 || m->multiblock != NULL))))
       ii++;
     if (ii < r->inputCount) {
       slotIng[si] = ii;
@@ -380,7 +381,8 @@ void RecipeViewFillSlots(const Recipe *r, const MachineDef *m, ItemStack *slots,
       continue;
     while (oi < r->outputCount &&
            (r->outputs[oi].amount == 0 ||
-            (r->outputs[oi].kind == INGREDIENT_FLUID && m->fluidTankCount > 0)))
+            (r->outputs[oi].kind == INGREDIENT_FLUID &&
+             (m->fluidTankCount > 0 || m->multiblock != NULL))))
       oi++;
     if (oi < r->outputCount)
       Ingredient_ToStack(&r->outputs[oi++], &slots[si]);
@@ -510,7 +512,7 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
                                 MachineSlot *outSlots,
                                 MachineFluidTankDef *outTanks,
                                 ItemStack *outStacks) {
-  if (m == NULL || m->slotCount <= 0)
+  if (m == NULL || (m->slotCount <= 0 && m->multiblock == NULL))
     return false;
   int fn = 0;
   for (int i = 0; i < m->slotCount; i++) {
@@ -522,30 +524,52 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
     outStacks[fn] = slots[i];
     fn++;
   }
-  int tn = 0, inIdx = 0, outIdx = 0;
-  for (int t = 0; t < m->fluidTankCount; t++) {
-    bool filled = false;
-    if (m->fluidTanks[t].input) {
-      while (inIdx < r->inputCount &&
-             (r->inputs[inIdx].kind != INGREDIENT_FLUID ||
-              r->inputs[inIdx].amount == 0))
-        inIdx++;
-      if (inIdx < r->inputCount) {
-        filled = true;
-        inIdx++;
-      }
-    } else if (m->fluidTanks[t].output) {
-      while (outIdx < r->outputCount &&
-             (r->outputs[outIdx].kind != INGREDIENT_FLUID ||
-              r->outputs[outIdx].amount == 0))
-        outIdx++;
-      if (outIdx < r->outputCount) {
-        filled = true;
-        outIdx++;
-      }
+  int tn = 0;
+  if (m->multiblock != NULL) {
+    for (int i = 0; i < r->inputCount && tn < BLOCK_FLUID_TANKS_MAX; i++) {
+      const Ingredient *ing = &r->inputs[i];
+      if (ing->kind != INGREDIENT_FLUID || ing->amount == 0)
+        continue;
+      outTanks[tn++] = (MachineFluidTankDef){
+          .input = true,
+          .capacity = ing->amount > UINT32_MAX ? UINT32_MAX
+                                               : (uint32_t)ing->amount};
     }
-    if (filled)
-      outTanks[tn++] = m->fluidTanks[t];
+    for (int i = 0; i < r->outputCount && tn < BLOCK_FLUID_TANKS_MAX; i++) {
+      const Ingredient *ing = &r->outputs[i];
+      if (ing->kind != INGREDIENT_FLUID || ing->amount == 0)
+        continue;
+      outTanks[tn++] = (MachineFluidTankDef){
+          .output = true,
+          .capacity = ing->amount > UINT32_MAX ? UINT32_MAX
+                                               : (uint32_t)ing->amount};
+    }
+  } else {
+    int inIdx = 0, outIdx = 0;
+    for (int t = 0; t < m->fluidTankCount; t++) {
+      bool filled = false;
+      if (m->fluidTanks[t].input) {
+        while (inIdx < r->inputCount &&
+               (r->inputs[inIdx].kind != INGREDIENT_FLUID ||
+                r->inputs[inIdx].amount == 0))
+          inIdx++;
+        if (inIdx < r->inputCount) {
+          filled = true;
+          inIdx++;
+        }
+      } else if (m->fluidTanks[t].output) {
+        while (outIdx < r->outputCount &&
+               (r->outputs[outIdx].kind != INGREDIENT_FLUID ||
+                r->outputs[outIdx].amount == 0))
+          outIdx++;
+        if (outIdx < r->outputCount) {
+          filled = true;
+          outIdx++;
+        }
+      }
+      if (filled)
+        outTanks[tn++] = m->fluidTanks[t];
+    }
   }
   *outDef = *m;
   outDef->slots = outSlots;

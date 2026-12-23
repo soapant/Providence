@@ -32,10 +32,6 @@ static void LargeGasBurnerTick(MachineContext *ctx) {
 static MachineDef largeGasBurnerDef = {
     .id = "large_gas_burner",
     .name = "Large Gas Burner",
-    .fluidTankCount = 1,
-    .fluidTanks = {{.capacity = 16000, .input = true}},
-    .energyStorageCount = 1,
-    .energyStorages[0].output = true,
     .kind = MACHINE_KIND_EU_PRODUCER,
     .voltageTier = VOLT_LV,
     .multiblock = &largeGasBurnerSet,

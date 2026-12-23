@@ -821,7 +821,7 @@ static void CheckCapacity(CheckCtx *c) {
   for (int i = 0; i < count; i++) {
     const Recipe *r = Recipes_Get(i);
     const MachineDef *m = Machine_Find(r->machine);
-    if (m == NULL)
+    if (m == NULL || m->multiblock != NULL)
       continue;
     int itemIn = 0, fluidIn = 0, itemOut = 0, fluidOut = 0;
     for (int k = 0; k < r->inputCount; k++) {
