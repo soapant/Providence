@@ -54,6 +54,24 @@ static const SharedRecipe sharedRecipes[] = {
     {"4 ULV Machine Casing + 2 Steel Pipe + 2 LV Electric Pump + 1 LV Miner + "
      "2 Steel Baffles + 2 LV Electric Motor-> 1 Large Miner | 90s",
      VOLT_LV, VOLT_LV},
+    {"4 Steel Plate + 2 Steel Rod + 2 Steel I Beam + 1 Gasket + "
+     "1 Ceramic Fibre Insulation -> 2 Solid Steel Machine Casing | 20s",
+     VOLT_LV, VOLT_LV},
+    {"2 Chemical Casing + 2 Glass + 1 Graphite Anode + "
+     "1 Copper Cathode Blank + 1 Gasket -> 2 Electrolyzer Casing | 20s",
+     VOLT_LV, VOLT_LV},
+    {"4 Electrolyzer Casing + 4 Graphite Anode + 2 Copper Cathode Blank + "
+     "2 Glass + 2 LV Electric Pump + 1 LV Electrolyzer + 2 Gasket + "
+     "1 LV Circuit -> 1 Large Electrolyzer | 120s",
+     VOLT_LV, VOLT_LV},
+    {"4 Solid Steel Machine Casing + 3 Steel Baffles + 2 Steel Pipe + "
+     "2 LV Electric Pump + 1 Steel Gas Tank + 1 LV Distillation Column + "
+     "2 Steel Ring + 1 LV Circuit -> 1 Distillation Tower | 120s",
+     VOLT_LV, VOLT_LV},
+    {"4 Solid Steel Machine Casing + 2 Steel Gas Tank + "
+     "2 LV Electric Pump + 2 Gasket + 1 LV Gas Burner + 1 Steel Baffles + "
+     "1 Ceramic Fibre Insulation + 1 LV Circuit -> 1 Large Gas Burner | 90s",
+     VOLT_LV, VOLT_LV},
 };
 
 RECIPE_MODULE(SharedOneOffRecipes, "crafting_table", VOLT_ULV) {

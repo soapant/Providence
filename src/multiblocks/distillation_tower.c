@@ -54,7 +54,7 @@ static void DistillationTowerInit(void) {
     return;
   BlockDef b = {0};
   b.name = "Distillation Tower";
-  b.casingBlock = "Chemically Inert Casing";
+  b.casingBlock = "Solid Steel Machine Casing";
   b.overlayTex = "assets/block/machines/distillery_overlay.png";
   b.solid = true;
   b.minTier = VOLT_LV;
