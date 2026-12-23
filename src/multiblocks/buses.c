@@ -343,6 +343,9 @@ static void ParallelHatchRegister(VoltageTier tier) {
   item.maxStack = 64;
   item.type = ITEM_TYPE_BLOCK;
   item.blockId = bid;
+  char tooltip[64];
+  snprintf(tooltip, sizeof(tooltip), "Max %d Parallels", m.parallelCapacity);
+  item.tooltip = tooltip;
   Item_Register(item);
 }
 
