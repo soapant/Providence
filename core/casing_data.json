@@ -487,8 +487,14 @@
   },
   {
     "name": "Chemically Inert Casing",
-    "voltageTier": "ULV",
+    "voltageTier": "LV",
     "hex": "#202020",
+    "base": "smooth"
+  },
+  {
+    "name": "Electrolyzer Casing",
+    "voltageTier": "LV",
+    "hex": "#D9A400",
     "base": "smooth"
   }
 ]
