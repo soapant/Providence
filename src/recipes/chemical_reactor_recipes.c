@@ -6,6 +6,7 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "+ 250 mB Spent Bleach Liquor | 10s");
   recipe("1 Sodium Hydroxide Dust + 250 mB Chlorine + 750 mB Water -> 1000 mB "
          "Bleach Solution | 5s");
+  recipe("1 Sulfur Dust + 1000 mB Oxygen -> 1000 mB Sulfur Dioxide | 5s");
   recipe("1 Soda Ash Dust + 1 Slaked Lime Dust + 4000 mB Raw Brine -> 4 Brine "
          "Sludge Dust + 4000 mB Purified Brine | 10s");
   recipe("1 Slaked Lime Dust + 1000 mB Raw Brine -> 2 Brine Sludge Dust + 500 "
