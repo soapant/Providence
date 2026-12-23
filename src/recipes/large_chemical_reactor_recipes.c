@@ -35,14 +35,4 @@ RECIPE_MODULE(LargeChemicalReactorScienceRecipes, "large_chemical_reactor",
   recipe("2000 mB tetramethylammonium_chloride + 2000 mB Water -> "
          "2000 mB tetramethylammonium_hydroxide + 1000 mB Hydrogen + "
          "1000 mB Chlorine | 20s");
-  recipe("1000 mB Methanol + 500 mB Oxygen -> 1000 mB Formaldehyde + "
-         "1000 mB Water | 10s");
-  recipe("1000 mB Acetylene + 2000 mB Formaldehyde + ~1 Copper Dust -> "
-         "1000 mB butynediol | 10s");
-  recipe("1000 mB butynediol + 3000 mB Hydrogen -> 1000 mB 1_4_butanediol | "
-         "10s");
-  recipe("1000 mB 1_4_butanediol -> 1000 mB gamma_butyrolactone + "
-         "2000 mB Hydrogen | 10s");
-  recipe("1000 mB gamma_butyrolactone + 1000 mB Methylamine -> "
-         "1000 mB n_methyl_2_pyrrolidone + 1000 mB Water | 10s");
 }

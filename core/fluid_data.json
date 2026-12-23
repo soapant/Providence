@@ -22,17 +22,6 @@
     "timeValue": 1.5
   },
   {
-    "name": "1_4_butanediol",
-    "hex": "#d9d6cc",
-    "hue_shift": "45.00",
-    "saturation": "6.00",
-    "brightness": "85.00",
-    "displayName": "1,4-Butanediol",
-    "tooltip": "C4H10O2",
-    "voltageTier": "LV",
-    "timeValue": 1.5
-  },
-  {
     "name": "1_4_dioxane",
     "hex": "#c2c0cf",
     "hue_shift": "248.00",
@@ -318,17 +307,6 @@
     "tooltip": "C4H10",
     "voltageTier": "ULV",
     "timeValue": 1.25
-  },
-  {
-    "name": "butynediol",
-    "hex": "#c9b896",
-    "hue_shift": "40.00",
-    "saturation": "25.00",
-    "brightness": "78.00",
-    "displayName": "2-Butyne-1,4-Diol",
-    "tooltip": "C4H6O2",
-    "voltageTier": "LV",
-    "timeValue": 1.5
   },
   {
     "name": "butyric_acid",
@@ -706,17 +684,6 @@
     "timeValue": 1.75
   },
   {
-    "name": "gamma_butyrolactone",
-    "hex": "#d6cfb2",
-    "hue_shift": "48.00",
-    "saturation": "17.00",
-    "brightness": "84.00",
-    "displayName": "Gamma-Butyrolactone",
-    "tooltip": "C4H6O2",
-    "voltageTier": "LV",
-    "timeValue": 1.75
-  },
-  {
     "name": "formaldehyde",
     "hex": "#cbd1d5",
     "hue_shift": "204.00",
@@ -1069,17 +1036,6 @@
     "tooltip": "CH3NH2",
     "voltageTier": "LV",
     "timeValue": 1.5
-  },
-  {
-    "name": "n_methyl_2_pyrrolidone",
-    "hex": "#c9c3b8",
-    "hue_shift": "36.00",
-    "saturation": "8.00",
-    "brightness": "79.00",
-    "displayName": "N-Methyl-2-Pyrrolidone",
-    "tooltip": "C5H9NO",
-    "voltageTier": "LV",
-    "timeValue": 2.0
   },
   {
     "name": "neon",
