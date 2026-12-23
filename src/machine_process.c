@@ -1641,13 +1641,34 @@ static void MachineAutoFluidPull(World *w, int x, int y, int z,
   uint32_t budget = MACHINE_AUTO_FLUID_RATE;
   int nbTanks = FluidCap_TankCount(&nb);
   for (int t = 0; t < nbTanks && budget > 0; t++) {
-    for (int mt = 0; mt < m->fluidTankCount && budget > 0; mt++) {
+    FluidStack src = {0};
+    uint32_t srcCap = 0;
+    if (!FluidCap_Get(&nb, t, &src, &srcCap) || src.amount == 0 ||
+        src.id == FLUID_NONE)
+      continue;
+    int dest = -1;
+    for (int mt = 0; mt < m->fluidTankCount && dest < 0; mt++) {
       if (!m->fluidTanks[mt].input)
         continue;
-      uint32_t moved =
-          FluidCap_TransferOnSide(&nb, t, &self, mt, budget, nbSide, side);
-      budget -= moved;
+      FluidStack cur = {0};
+      uint32_t curCap = 0;
+      if (FluidCap_Get(&self, mt, &cur, &curCap) && cur.amount > 0 &&
+          cur.id == src.id)
+        dest = mt;
     }
+    for (int mt = 0; mt < m->fluidTankCount && dest < 0; mt++) {
+      if (!m->fluidTanks[mt].input)
+        continue;
+      FluidStack cur = {0};
+      uint32_t curCap = 0;
+      if (FluidCap_Get(&self, mt, &cur, &curCap) && cur.amount == 0)
+        dest = mt;
+    }
+    if (dest < 0)
+      continue;
+    uint32_t moved =
+        FluidCap_TransferOnSide(&nb, t, &self, dest, budget, nbSide, side);
+    budget -= moved;
   }
 }
 
