@@ -10,8 +10,8 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
          "200mB molten_solder -> 1 ULV Circuit | 5s");
 
   recipe_tier_scoped(VOLT_ULV, VOLT_LV,
-                     "1 Advanced Circuit Board + 1 SMD Resistor + "
-                     "1 SMD Capacitor + 1 SMD Inductor -> 1 LV Circuit | 15s");
+                     "1 Advanced Circuit Board + 4 SMD Resistor + "
+                     "1 SMD Capacitor + 2 SMD Inductor + 6 Bismuth Fine Wire -> 1 LV Circuit | 15s");
   recipe_tier_scoped(VOLT_ULV, VOLT_LV,
                      "1 Advanced Circuit Board + 2 SMD Resistor + "
                      "2 SMD Capacitor + 1 SMD Inductor + 1 SMD Transistor + "

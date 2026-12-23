@@ -418,7 +418,8 @@ static void BuildMachineRecipes(bool assembler) {
 
   MachineRecipeRange("Bender",
                      "2 material_channel + 1 Steel I Beam + 1 voltage_piston + "
-                     "1 voltage_motor + 1 Steel Linear Guide",
+                     "1 voltage_motor + 1 Steel Linear Guide + "
+                     "1 voltage_robot_arm",
                      assembler);
 
   MachineRecipeSingle("Water Reservoir",
@@ -457,12 +458,13 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Wiremill",
                      "2 voltage_motor + 1 material_rotor + 1 "
-                     "material_gear + 1 Grease + 2 Steel Linear Guide",
+                     "material_gear + 1 Grease + 2 Steel Linear Guide + "
+                     "1 voltage_robot_arm",
                      assembler);
   MachineRecipeRange(
       "Extruder",
       "1 voltage_motor + 1 material_gear + 1 Steel Leadscrew + 1 material_pipe "
-      "+ 1 material_coil",
+      "+ 1 material_coil + 1 voltage_robot_arm",
       assembler);
   MachineRecipeRange("Fluid Extractor",
                      "1 voltage_piston + 1 Screens + 1 material_plate + 1 "
