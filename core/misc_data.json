@@ -122,5 +122,21 @@
     "tier": "ULV",
     "type": "material",
     "tags": "mordant"
+  },
+  {
+    "name": "Crushed Stone",
+    "texture": "assets/item/ores/crushed_base.png",
+    "hex": "#e8e8e0",
+    "tier": "ULV",
+    "type": "material",
+    "tags": "crushed"
+  },
+  {
+    "name": "Chromite Ore",
+    "texture": "assets/block/ores/1_base.png",
+    "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "block",
+    "tags": "ore"
   }
 ]

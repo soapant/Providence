@@ -1297,6 +1297,11 @@ int main(int argc, char **argv) {
   }
   nob_da_append(&sources, strdup("build/embedded_data.c"));
 
+  if (do_gen_textures) {
+    if (!gen_textures(do_force))
+      return 1;
+  }
+
   uint64_t atlasHash = 0, cookHash = 0;
   input_hashes(&atlasHash, &cookHash);
   bool atlasStampOk = false;
@@ -1657,11 +1662,6 @@ int main(int argc, char **argv) {
     if (!nob_procs_wait_and_reset(&test_procs))
       return 1;
     nob_log(NOB_INFO, "Tests passed.");
-  }
-
-  if (do_gen_textures) {
-    if (!gen_textures(do_force))
-      return 1;
   }
 
   if (do_dump) {
