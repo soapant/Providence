@@ -1,5 +1,6 @@
 #define NOB_IMPLEMENTATION
 #define NOB_EXPERIMENTAL_DELETE_OLD
+#define NOB_NO_ECHO
 #include "nob.h"
 #include <dirent.h>
 #include <sys/stat.h>
@@ -178,7 +179,6 @@ static bool gen_force_clean_dir(const char *dir) {
       continue;
     if (nob_sv_ends_with_cstr(nob_sv_from_cstr(child), "_base.png"))
       continue;
-    nob_log(NOB_INFO, "force: deleting %s", path);
     if (!nob_delete_file(path))
       return false;
   }
@@ -209,7 +209,6 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     nob_da_append(&files, nob_temp_sprintf("%s/%s", step->dir, child));
   }
   if (files.count == 0) {
-    nob_log(NOB_INFO, "gen-textures: no matches in %s", step->dir);
     return true;
   }
   char stampPath[160];
@@ -242,7 +241,6 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     }
     nob_sb_free(stamp);
     if (fresh) {
-      nob_log(NOB_INFO, "gen-textures: up to date %s", step->dir);
       return true;
     }
   }
@@ -840,7 +838,6 @@ static bool gen_textures(bool force) {
 }
 
 static bool build_link_game(Nob_File_Paths *objs) {
-  nob_log(NOB_INFO, "Linking %s...", BIN_OUTPUT);
   Nob_Cmd cmd = {0};
   nob_cc(&cmd);
   nob_cmd_append(&cmd, "-o", BIN_OUTPUT);
@@ -1404,14 +1401,10 @@ int main(int argc, char **argv) {
   if (needs_link) {
     if (!build_link_game(&objs))
       return 1;
-    nob_log(NOB_INFO, "Build successful!");
-  } else {
-    nob_log(NOB_INFO, "Binaries are up to date.");
   }
 
   {
     if (!atlasStampOk) {
-      nob_log(NOB_INFO, "Baking texture atlases into executable...");
       Nob_Cmd bake = {0};
       nob_cmd_append(&bake, BIN_OUTPUT, "--bake-atlas");
       if (!nob_cmd_run(&bake))
@@ -1438,12 +1431,10 @@ int main(int argc, char **argv) {
       if (!nob_write_entire_file("build/atlas_stamp.txt", stampBuf,
                                  strlen(stampBuf)))
         return 1;
-      nob_log(NOB_INFO, "Build successful!");
     }
   }
   {
     if (!cookStampOk) {
-      nob_log(NOB_INFO, "Cooking registries...");
       Nob_Cmd cook = {0};
       nob_cmd_append(&cook, BIN_OUTPUT, "--cook-registries",
                      "build/registry_cook.bin", "build/registry_cook.hash",
@@ -1472,7 +1463,6 @@ int main(int argc, char **argv) {
       if (!nob_write_entire_file("build/registry_cook.stamp", stampBuf,
                                  strlen(stampBuf)))
         return 1;
-      nob_log(NOB_INFO, "Build successful!");
     }
   }
 
@@ -1523,10 +1513,7 @@ int main(int argc, char **argv) {
         Nob_File_Paths changedFilters = {0};
         CollectChangedTestFilters(&test_srcs, &changedFilters);
         if (changedFilters.count == 0) {
-          nob_log(NOB_INFO, "changed: no matching tests, running all tests");
         } else {
-          nob_log(NOB_INFO, "changed: selected %zu test(s)",
-                  changedFilters.count);
           for (size_t f = 0; f < changedFilters.count; f++)
             nob_da_append(&expanded, changedFilters.items[f]);
         }
@@ -1599,7 +1586,6 @@ int main(int argc, char **argv) {
 #endif
         int rebuild = nob_needs_rebuild(checkBin, deps.items, deps.count);
         if (rebuild == 0) {
-          nob_log(NOB_INFO, "Test up to date: %s", bin);
           continue;
         }
         if (rebuild < 0)
@@ -1653,7 +1639,6 @@ int main(int argc, char **argv) {
       name.count -= 2;
       const char *bin =
           nob_temp_sprintf("build/tests/%.*s", (int)name.count, name.data);
-      nob_log(NOB_INFO, "Running %s", bin);
       Nob_Cmd run = {0};
       nob_cmd_append(&run, bin);
       if (!nob_cmd_run(&run, .async = &test_procs, .max_procs = test_max_procs))
@@ -1661,7 +1646,6 @@ int main(int argc, char **argv) {
     }
     if (!nob_procs_wait_and_reset(&test_procs))
       return 1;
-    nob_log(NOB_INFO, "Tests passed.");
   }
 
   if (do_dump) {
@@ -1670,7 +1654,6 @@ int main(int argc, char **argv) {
     if (!nob_cmd_run(&dump_cmd)) {
       return 1;
     }
-    nob_log(NOB_INFO, "Dumped game data to %s", dump_path);
   }
 
   if (multiblock_dump_name != NULL) {
@@ -1700,7 +1683,6 @@ int main(int argc, char **argv) {
     if (!nob_cmd_run(&chain_cmd)) {
       return 1;
     }
-    nob_log(NOB_INFO, "Wrote item chain for %s", chain_name);
   }
 
   if (do_chain_scan) {
@@ -1721,7 +1703,6 @@ int main(int argc, char **argv) {
       nob_log(NOB_ERROR, "Chain check reported failures");
       return 1;
     }
-    nob_log(NOB_INFO, "Chain check passed");
   } else if (do_check) {
     Nob_Cmd check_cmd = {0};
     nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
@@ -1755,7 +1736,6 @@ int main(int argc, char **argv) {
           nob_log(NOB_ERROR, "Could not write %s", DATA_CHECK_BASELINE);
           return 1;
         }
-        nob_log(NOB_INFO, "Updated %s", DATA_CHECK_BASELINE);
       } else {
         Nob_String_Builder expected = {0};
         if (!nob_read_entire_file(DATA_CHECK_BASELINE, &expected)) {
@@ -1780,7 +1760,6 @@ int main(int argc, char **argv) {
         return 1;
       }
     }
-    nob_log(NOB_INFO, "Data check passed");
   }
 
   if (do_find) {

@@ -15,7 +15,6 @@
 #include <string.h>
 
 static int RunCheck(void) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Data Check");
   Game_InitData();
@@ -28,7 +27,6 @@ static int RunCheck(void) {
 }
 
 static int RunDumpMultiblock(const char *name) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Multiblock Dump");
   Game_InitData();
@@ -49,7 +47,6 @@ static int RunDumpMultiblock(const char *name) {
 }
 
 static int RunQuery(const char *kind, const char *name) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "Providence Query");
   Game_InitData();
@@ -60,7 +57,6 @@ static int RunQuery(const char *kind, const char *name) {
 }
 
 static int RunFind(const char *name, bool uses) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "Providence Recipe Find");
   Game_InitData();
@@ -71,7 +67,6 @@ static int RunFind(const char *name, bool uses) {
 
 static int RunCheckChain(const char *tierName, char **targets,
                          int targetCount) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Chain Check");
   Game_InitData();
@@ -88,7 +83,6 @@ static int RunCheckChain(const char *tierName, char **targets,
 }
 
 static int RunCheckRecipes(void) {
-  SetTraceLogLevel(LOG_WARNING);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Recipe Check");
   Game_InitData();
@@ -98,7 +92,6 @@ static int RunCheckRecipes(void) {
 }
 
 static int RunDump(const char *path) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Data Dump");
   Game_InitData();
@@ -114,7 +107,6 @@ static int RunDump(const char *path) {
 
 static int RunItemChain(const char *name, int direction, int maxDepth,
                         const char *outPath) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Item Chain");
   Game_InitData();
@@ -211,7 +203,6 @@ static bool ChainScanWrite(int recipeIndex, const ChainGraph *graph,
 }
 
 static int RunChainScan(int depth, const char *outDir) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Chain Scan");
   Game_InitData();
@@ -246,7 +237,6 @@ static int RunChainScan(int depth, const char *outDir) {
 }
 
 static int RunBakeAtlas(void) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Atlas Bake");
   g_bakeAtlasMode = true;
@@ -257,7 +247,6 @@ static int RunBakeAtlas(void) {
 
 static int RunCookRegistries(const char *outPath, const char *hashPath,
                              uint64_t dataHash) {
-  SetTraceLogLevel(LOG_NONE);
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Cook Registries");
   RegistryCook_Disable();
@@ -279,11 +268,11 @@ static int RunCookRegistries(const char *outPath, const char *hashPath,
     fprintf(stderr, "failed to cook registries: %s\n", outPath);
     return 1;
   }
-  printf("%s\n", outPath);
   return 0;
 }
 
 int main(int argc, char **argv) {
+  SetTraceLogLevel(LOG_WARNING);
   const char *dumpPath = NULL;
   const char *multiblockDumpName = NULL;
   const char *chainName = NULL;
@@ -459,7 +448,6 @@ int main(int argc, char **argv) {
   if (queryKind != NULL && queryName != NULL)
     return RunQuery(queryKind, queryName);
 
-  SetTraceLogLevel(LOG_WARNING);
   GameState game = {0};
   Game_Init(&game);
   DisableCursor();
