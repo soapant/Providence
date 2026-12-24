@@ -745,7 +745,8 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
     dropItem = Item_ForBlock(dropBlock);
   }
   World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
-  if (bt->materialIndex >= 0)
+  OreGenDepositInfo dep;
+  if (bt->materialIndex >= 0 || OreGen_FindDepositForBlock(target, &dep))
     World_ScheduleOreRegrow(&game->world, bx, by, bz, target);
   ItemStack_Wear(held);
   if (dropItem != ITEM_NONE) {
