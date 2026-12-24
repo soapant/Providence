@@ -142,7 +142,7 @@ RECIPE_MODULE(ChromiumRoastLeachRecipes, "chemical_reactor", VOLT_MV) {
          "1 Roasted Chromite Dust + 1000 mB Carbon Dioxide + 1000 mB Steam | 15s");
 
   recipe("1 Roasted Chromite Dust + 1000 mB Water -> "
-         "1000 mB Sodium Chromate Solution + 1 Iron Oxide Tailings Dust | 10s");
+         "1000 mB Sodium Chromate Solution + 1 Tailings Dust | 10s");
 
   recipe("1000 mB Sodium Chromate Solution + 500 mB Sulfuric Acid -> "
          "1000 mB Sodium Dichromate Solution + 1 Sodium Sulfate Dust | 10s");

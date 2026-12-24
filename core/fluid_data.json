@@ -2902,5 +2902,27 @@
     "displayName": "Vanadium Pregnant Leach Solution",
     "tooltip": "Metal-bearing solution",
     "voltageTier": "ZPM"
+  },
+  {
+    "name": "sodium_chromate_solution",
+    "hex": "#d9c338",
+    "hue_shift": "51.80",
+    "saturation": "74.19",
+    "brightness": "85.10",
+    "displayName": "Sodium Chromate Solution",
+    "tooltip": "Aqueous Cr(VI) leach liquor",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "sodium_dichromate_solution",
+    "hex": "#d45a1a",
+    "hue_shift": "20.65",
+    "saturation": "87.74",
+    "brightness": "83.14",
+    "displayName": "Sodium Dichromate Solution",
+    "tooltip": "Acidified dichromate liquor",
+    "voltageTier": "MV",
+    "timeValue": 1.5
   }
 ]

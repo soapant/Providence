@@ -876,5 +876,29 @@
     "saturation": "2.50",
     "brightness": "94.12",
     "tier": "LV"
+  },
+  {
+    "name": "chromium_trioxide_oxide",
+    "hex": "#2d6a3e",
+    "hue_shift": "136.72",
+    "saturation": "57.55",
+    "brightness": "41.57",
+    "tier": "MV"
+  },
+  {
+    "name": "roasted_chromite",
+    "hex": "#5e4338",
+    "hue_shift": "17.37",
+    "saturation": "40.43",
+    "brightness": "36.86",
+    "tier": "MV"
+  },
+  {
+    "name": "chromium_hydroxide",
+    "hex": "#4e7c63",
+    "hue_shift": "147.39",
+    "saturation": "37.10",
+    "brightness": "48.63",
+    "tier": "MV"
   }
 ]
