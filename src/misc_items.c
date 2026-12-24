@@ -60,6 +60,15 @@ static BlockId MiscRegisterBlock(const Json *j, const char *name,
   b.tex[5] = tex;
   b.hardness = (float)Json_Num(Json_Get(j, "hardness"), 3.0);
   b.solid = true;
+  const char *drop = Json_Str(Json_Get(j, "drop"));
+  const char *dropItem = Json_Str(Json_Get(j, "dropItem"));
+  int dropChance = (int)Json_Num(Json_Get(j, "dropChance"), 0);
+  if (drop != NULL && drop[0] != '\0')
+    b.drop = drop;
+  if (dropItem != NULL && dropItem[0] != '\0')
+    b.dropItem = dropItem;
+  if (dropChance > 0)
+    b.dropChance = (uint8_t)dropChance;
 
   BlockId bid = Block_Register(b);
   if (bid == BLOCK_AIR) {

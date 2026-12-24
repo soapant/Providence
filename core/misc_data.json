@@ -137,6 +137,15 @@
     "hex": "#6b6e75",
     "tier": "MV",
     "type": "block",
+    "dropItem": "Raw Chromite Ore",
     "tags": "ore"
+  },
+  {
+    "name": "Raw Chromite Ore",
+    "texture": "assets/item/ores/raw_ore_base.png",
+    "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "material",
+    "tags": "raw_ore"
   }
 ]
