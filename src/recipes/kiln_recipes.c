@@ -20,10 +20,3 @@ RECIPE_MODULE(KilnRecipesLV, "kiln", VOLT_LV) {
   recipe("1 Jarosite Dust -> 1 Hematite Dust + 1000 mB Sulfur Dioxide | 10s");
 }
 
-RECIPE_MODULE(ChromiumAluminothermicRecipes, "kiln", VOLT_MV) {
-  recipe_tier_scoped(VOLT_LV,VOLT_MV,"1 Chromium Trioxide Oxide Dust + 2 Alumina Dust -> "
-         "2 Chromium Ingot| 20s");
-
-  recipe_tier_scoped(VOLT_LV,VOLT_MV,"1 Chromite Dust + 1 Soda Ash Dust + 1 Slaked Lime Dust + 1500 mB Oxygen -> "
-         "1 Roasted Chromite Dust + 1000 mB Carbon Dioxide | 15s");
-}

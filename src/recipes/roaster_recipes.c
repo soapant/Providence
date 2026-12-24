@@ -24,6 +24,3 @@ RECIPE_MODULE(TailingsRoastRecipes, "roaster", VOLT_ULV) {
   recipe("1 Pyrite Dust -> 1 Iron Oxide Dust + 1000 mB Sulfur Dioxide | 10s");
 }
 
-RECIPE_MODULE(ChromiumCalcinationRecipes, "roaster", VOLT_MV) {
-  recipe_tier_scoped(VOLT_LV,VOLT_MV,"2 Chromium Hydroxide Dust -> 1 Chromium Trioxide Oxide Dust + 3000 mB Steam | 10s");
-}
