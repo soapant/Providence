@@ -87,12 +87,21 @@ static uint64_t DepositStableKey(const DepositEntry *e) {
   return OreMix(OreStringHash(buf));
 }
 
+static bool DepositHasBlock(BlockId block) {
+  for (int i = 0; i < depositCount; i++) {
+    if (deposits[i].block == block)
+      return true;
+  }
+  return false;
+}
+
 static void DepositLoadData(void);
 
 void OreGen_LoadData(void) {
   if (oreLoaded)
     return;
 
+  oreEntryCount = 0;
   for (int i = 0; i < MaterialData_Count() && oreEntryCount < ORE_MAX_ENTRIES;
        i++) {
     const MaterialData *mat = MaterialData_Get(i);
@@ -121,6 +130,9 @@ void OreGen_LoadData(void) {
 }
 
 static void DepositLoadData(void) {
+  depositCount = 0;
+  depositTotalWeight = 0;
+
   Json *root = Json_ParseFile("core/worldgen.json");
   if (root != NULL) {
     const Json *arr = Json_Get(root, "deposits");
@@ -137,29 +149,43 @@ static void DepositLoadData(void) {
                 hostName != NULL ? hostName : "?");
         continue;
       }
+      int weight = (int)Json_Num(Json_Get(j, "weight"), 0);
+      if (weight <= 0) {
+        fprintf(stderr, "WARN: worldgen deposit weight <= 0, skipping %s\n",
+                blockName != NULL ? blockName : "?");
+        continue;
+      }
       DepositEntry *e = &deposits[depositCount];
       memset(e, 0, sizeof(*e));
       e->block = block;
       e->host = host;
-      e->weight = (int)Json_Num(Json_Get(j, "weight"), 0);
+      e->weight = weight;
       e->radiusMin = (int)Json_Num(Json_Get(j, "radiusMin"), 1);
       e->radiusMax = (int)Json_Num(Json_Get(j, "radiusMax"), e->radiusMin);
+      if (e->radiusMax < e->radiusMin)
+        e->radiusMax = e->radiusMin;
       e->yMin = (int)Json_Num(Json_Get(j, "yMin"), ORE_MIN_Y);
       e->yMax = (int)Json_Num(Json_Get(j, "yMax"), ORE_MAX_Y);
+      if (e->yMax < e->yMin)
+        e->yMax = e->yMin;
       e->depth = (int)Json_Num(Json_Get(j, "depth"), 1);
+      if (e->depth < 1)
+        e->depth = 1;
       const char *shape = Json_Str(Json_Get(j, "shape"));
       e->patch = shape != NULL && strcmp(shape, "patch") == 0;
+      const Json *surf = Json_Get(j, "surfaceHost");
+      e->surfaceHost = surf != NULL ? (Json_Num(surf, 0) != 0) : e->patch;
       e->key = DepositStableKey(e);
-      if (e->weight > 0) {
-        depositTotalWeight += e->weight;
-        depositCount++;
-      }
+      depositTotalWeight += e->weight;
+      depositCount++;
     }
     Json_Free(root);
   }
 
   BlockId grassId = Block_FromName("Grass");
   for (int i = 0; i < oreEntryCount && depositCount < DEPOSIT_MAX; i++) {
+    if (DepositHasBlock(oreEntries[i].oreBlock))
+      continue;
     const MaterialData *mat = MaterialData_Find(oreEntries[i].name);
     if (mat == NULL)
       continue;
@@ -274,6 +300,9 @@ static void DepositPlacePatch(Chunk *chunk, const DepositEntry *e, int cx,
       if (dx * dx + dz * dz > radius * radius)
         continue;
       for (int ly = WORLD_HEIGHT - 1; ly >= 0; ly--) {
+        int wy = ly + WORLD_HEIGHT_BASE;
+        if (wy < e->yMin || wy > e->yMax)
+          continue;
         BlockId top = chunk->blocks[lx][ly][lz];
         if (top == BLOCK_AIR)
           continue;
@@ -282,8 +311,10 @@ static void DepositPlacePatch(Chunk *chunk, const DepositEntry *e, int cx,
             break;
           continue;
         }
-        for (int k = 0; k < e->depth && ly - k >= 0; k++)
-          chunk->blocks[lx][ly - k][lz] = e->block;
+        for (int k = 0; k < e->depth && ly - k >= 0; k++) {
+          if (chunk->blocks[lx][ly - k][lz] == e->host)
+            chunk->blocks[lx][ly - k][lz] = e->block;
+        }
         break;
       }
     }

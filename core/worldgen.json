@@ -45,6 +45,13 @@
       "radiusMax": 6,
       "yMin": -32,
       "yMax": 8
+    },
+    {
+      "block": "Chromite Ore",
+      "host": "Grass",
+      "weight": 250,
+      "radiusMin": 2,
+      "radiusMax": 5,
+      "shape": "blob"
     }
-  ]
 }
