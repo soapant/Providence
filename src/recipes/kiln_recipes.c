@@ -19,3 +19,8 @@ RECIPE_MODULE(KilnRecipesLV, "kiln", VOLT_LV) {
   recipe("1 Calcite Dust -> 1 Quicklime Dust + 1000 mB Carbon Dioxide | 10s");
   recipe("1 Jarosite Dust -> 1 Hematite Dust + 1000 mB Sulfur Dioxide | 10s");
 }
+
+RECIPE_MODULE(ChromiumAluminothermicRecipes, "kiln", VOLT_MV) {
+  recipe("1 Chromium Trioxide Oxide Dust + 2 Alumina Dust -> "
+         "2 Chromium Ingot + 1 Alumina Slag Dust | 20s");
+}
