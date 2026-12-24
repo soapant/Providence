@@ -15,6 +15,9 @@
 #define BIN_OUTPUT BUILD_FOLDER "/providence"
 #endif
 
+#define CC_COMMON_FLAGS \
+  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-Iinclude","-Wno-format-truncation"
+
 static const char *embedded_stub_c =
     "const unsigned char *providence_items_atlas_png = 0;\n"
     "const unsigned int providence_items_atlas_png_len = 0;\n"
@@ -1130,6 +1133,7 @@ static void CollectChangedTestFilters(Nob_File_Paths *testSrcs,
 int main(int argc, char **argv) {
   NOB_GO_REBUILD_URSELF(argc, argv);
   bool do_run = false;
+  bool do_release = false;
   bool do_dump = false;
   bool do_check = false;
   bool check_update_baseline = false;
@@ -1160,6 +1164,8 @@ int main(int argc, char **argv) {
     const char *arg = argv[i];
     if (strcmp("-r", arg) == 0 || strcmp("--run", arg) == 0)
       do_run = true;
+    else if (strcmp("-R", arg) == 0 || strcmp("--release", arg) == 0)
+      do_release = true;
     else if (strcmp("-d", arg) == 0 || strcmp("--dump", arg) == 0) {
       do_dump = true;
       if (i + 1 < argc && argv[i + 1][0] != '-')
@@ -1369,9 +1375,9 @@ int main(int argc, char **argv) {
     if (nob_needs_rebuild(obj, inputs.items, inputs.count)) {
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3",
-                     "-Wno-missing-field-initializers");
+      nob_cmd_append(&cmd,CC_COMMON_FLAGS);
       nob_cmd_append(&cmd, "-Iinclude");
+      if (do_release) nob_cmd_append(&cmd,"-O3");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
@@ -1413,8 +1419,8 @@ int main(int argc, char **argv) {
         return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
-      nob_cmd_append(&cc, "-Wall", "-Wextra", "-ggdb", "-O3",
-                     "-Wno-missing-field-initializers");
+      nob_cmd_append(&cc,CC_COMMON_FLAGS);
+      if (do_release) nob_cmd_append(&cc,"-O3");
       nob_cmd_append(&cc, "-Iinclude");
 #ifndef _WIN32
       nob_cmd_append(&cc, "-pthread");
@@ -1445,8 +1451,8 @@ int main(int argc, char **argv) {
         return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
-      nob_cmd_append(&cc, "-Wall", "-Wextra", "-ggdb", "-O3",
-                     "-Wno-missing-field-initializers");
+      nob_cmd_append(&cc,CC_COMMON_FLAGS);
+      if (do_release) nob_cmd_append(&cc,"-O3");
       nob_cmd_append(&cc, "-Iinclude");
 #ifndef _WIN32
       nob_cmd_append(&cc, "-pthread");
@@ -1593,8 +1599,8 @@ int main(int argc, char **argv) {
       }
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd, "-Wall", "-Wextra", "-ggdb", "-O3", "-Iinclude",
-                     "-Wno-missing-field-initializers");
+      nob_cmd_append(&cmd,CC_COMMON_FLAGS);
+      if (do_release) nob_cmd_append(&cmd,"-O3");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
