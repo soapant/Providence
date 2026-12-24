@@ -21,6 +21,6 @@ RECIPE_MODULE(KilnRecipesLV, "kiln", VOLT_LV) {
 }
 
 RECIPE_MODULE(ChromiumAluminothermicRecipes, "kiln", VOLT_MV) {
-  recipe("1 Chromium Trioxide Oxide Dust + 2 Alumina Dust -> "
-         "2 Chromium Ingot + 1 Alumina Slag Dust | 20s");
+  recipe_tier_scoped(VOLT_LV,VOLT_MV,"1 Chromium Trioxide Oxide Dust + 2 Alumina Dust -> "
+         "2 Chromium Ingot + 1 Alumina Dust | 20s");
 }

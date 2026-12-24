@@ -282,7 +282,7 @@
     "displayName": "Cesium",
     "maxTier": "IV",
     "euLossPerBlock": "3",
-    "timeValue": 0.5
+    "timeValue": 3.5
   },
   {
     "name": "chromium",
@@ -293,17 +293,6 @@
     "displayName": "Chromium",
     "maxTier": "MV",
     "euLossPerBlock": "2",
-    "hasOre": "yes",
-    "veinWeight": "70",
-    "companions": "nickel:20",
-    "crush_fluid": "water",
-    "crush_chanced_outputs": "serpentine_dust:40;stone_dust:15;iron:14;magnesium:8;platinum:3",
-    "crush_output_fluid": "ore_slurry",
-    "concentration": "gravity",
-    "wash_fluid": "water",
-    "wash_output_fluid": "tailings",
-    "process": "reduce",
-    "purify_fluid": "sulfuric_acid",
     "timeValue": 1.67
   },
   {
