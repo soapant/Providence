@@ -1,8 +1,9 @@
+#include "block.h"
+#include "deps/raylib.h"
 #include "energy_tier.h"
 #include "items.h"
 #include "json.h"
 #include "module_init.h"
-#include "deps/raylib.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
@@ -35,6 +36,39 @@ static ItemType MiscItemType(const char *type) {
   return ITEM_TYPE_MATERIAL;
 }
 
+static BlockId MiscRegisterBlock(const Json *j, const char *name,
+                                const char *fallbackIcon) {
+  const char *blockName = Json_Str(Json_Get(j, "block"));
+  if (blockName == NULL || blockName[0] == '\0')
+    blockName = name;
+
+  BlockId existing = Block_FromName(blockName);
+  if (existing != BLOCK_AIR)
+    return existing;
+
+  const char *tex = Json_Str(Json_Get(j, "texture"));
+  if (tex == NULL || tex[0] == '\0')
+    tex = fallbackIcon;
+
+  BlockDef b = {0};
+  b.name = blockName;
+  b.tex[0] = tex;
+  b.tex[1] = tex;
+  b.tex[2] = tex;
+  b.tex[3] = tex;
+  b.tex[4] = tex;
+  b.tex[5] = tex;
+  b.hardness = (float)Json_Num(Json_Get(j, "hardness"), 3.0);
+  b.solid = true;
+
+  BlockId bid = Block_Register(b);
+  if (bid == BLOCK_AIR) {
+    TraceLog(LOG_WARNING, "[misc] failed to register block '%s'", blockName);
+    return BLOCK_AIR;
+  }
+  return bid;
+}
+
 static void MiscItemsInit(void) {
   Json *root = Json_ParseFile(MISC_DATA_PATH);
   if (root == NULL)
@@ -58,6 +92,7 @@ static void MiscItemsInit(void) {
       TraceLog(LOG_WARNING, "[misc] missing texture %s for '%s'", icon, name);
       continue;
     }
+
     ItemDef def = {0};
     def.name = name;
     const char *display = Json_Str(Json_Get(j, "displayName"));
@@ -65,6 +100,13 @@ static void MiscItemsInit(void) {
     def.icon = icon;
     def.maxStack = (uint32_t)Json_Num(Json_Get(j, "maxStack"), 64);
     def.type = MiscItemType(Json_Str(Json_Get(j, "type")));
+
+    if (def.type == ITEM_TYPE_BLOCK) {
+      BlockId bid = MiscRegisterBlock(j, name, icon);
+      if (bid != BLOCK_AIR)
+        def.blockId = (uint16_t)bid;
+    }
+
     def.tags = Json_Str(Json_Get(j, "tags"));
     def.tooltip = Json_Str(Json_Get(j, "tooltip"));
     const char *tier = Json_Str(Json_Get(j, "tier"));
