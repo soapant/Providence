@@ -147,5 +147,37 @@
     "tier": "MV",
     "type": "material",
     "tags": "raw_ore"
+  },
+  {
+    "name": "Crushed Chromite",
+    "texture": "assets/item/ores/crushed_base.png",
+    "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "material",
+    "tags": "crushed"
+  },
+  {
+    "name": "Washed Chromite",
+    "texture": "assets/item/ores/crushed_purified_base.png",
+    "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "material",
+    "tags": "washed"
+  },
+  {
+    "name": "Purified Chromite",
+    "texture": "assets/item/ores/crushed_refined_base.png",
+    "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "material",
+    "tags": "washed"
+  },
+  {
+    "name": "Chromite Concentrate Dust",
+    "texture": "assets/item/ores/concentrated_base.png",
+    "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "material",
+    "tags": "concentrated"
   }
 ]
