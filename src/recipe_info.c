@@ -1,5 +1,6 @@
 #include "recipe_info.h"
 #include "material_data.h"
+#include "ore_gen.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -72,10 +73,52 @@ static bool OreInfo(GameState *game, ItemId item, FluidId fluid, int mode,
   return true;
 }
 
+static BlockId ItemBlockId(const Item *it) {
+  if (it == NULL)
+    return BLOCK_AIR;
+  if (it->blockId != BLOCK_AIR)
+    return (BlockId)it->blockId;
+  return it->name != NULL ? Block_FromName(it->name) : BLOCK_AIR;
+}
+
+static bool WorldGenInfo(GameState *game, ItemId item, FluidId fluid, int mode,
+                         RecipeInfoPage *out) {
+  (void)game;
+  if (mode != 0 || item == ITEM_NONE || fluid != FLUID_NONE)
+    return false;
+  const Item *it = Item_Get(item);
+  if (it == NULL || OreMaterialForItem(it) != NULL)
+    return false;
+
+  BlockId bid = ItemBlockId(it);
+  OreGenDepositInfo dep;
+  if (bid == BLOCK_AIR || !OreGen_FindDepositForBlock(bid, &dep)) {
+    fprintf(stderr, "[worldgen-info] miss item=%u (%s) bid=%u depCount_hit=0\n",
+            (unsigned)item, it->name ? it->name : "?", (unsigned)bid);
+    return false;
+  }
+
+  snprintf(out->title, sizeof(out->title), "%s",
+           it->displayName ? it->displayName : it->name);
+  snprintf(out->header, sizeof(out->header), "Worldgen Deposit");
+  out->iconItem = item;
+  RecipeInfo_Line(out, "Source: World Generation");
+  if (dep.hostName != NULL && dep.hostName[0] != '\0')
+    RecipeInfo_Line(out, "Host block: %s", dep.hostName);
+  if (dep.weight > 0 && dep.totalWeight > 0) {
+    int pct = (100 * dep.weight + dep.totalWeight / 2) / dep.totalWeight;
+    RecipeInfo_Line(out, "Deposit share: %d%% (weight %d)", pct, dep.weight);
+  } else if (dep.weight > 0) {
+    RecipeInfo_Line(out, "Deposit weight: %d", dep.weight);
+  }
+  return true;
+}
+
 static void RecipeInfoEnsureBuiltins(void) {
   if (!builtinsRegistered) {
     builtinsRegistered = true;
     RecipeInfo_Register(OreInfo);
+    RecipeInfo_Register(WorldGenInfo);
   }
 }
 

@@ -144,6 +144,7 @@ static void DepositLoadData(void) {
       BlockId block = blockName != NULL ? Block_FromName(blockName) : BLOCK_AIR;
       BlockId host = hostName != NULL ? Block_FromName(hostName) : BLOCK_AIR;
       if (block == BLOCK_AIR || host == BLOCK_AIR) {
+
         fprintf(stderr, "WARN: worldgen deposit block/host not found: %s/%s\n",
                 blockName != NULL ? blockName : "?",
                 hostName != NULL ? hostName : "?");
@@ -379,6 +380,22 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
   if (!oreLoaded || chunk == NULL)
     return;
   DepositPlaceInChunk(world, chunk);
+}
+bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out) {
+  if (block == BLOCK_AIR || out == NULL)
+    return false;
+  for (int i = 0; i < depositCount; i++) {
+    if (deposits[i].block == block) {
+      BlockType *ht = Block_GetType(deposits[i].host);
+      out->block = deposits[i].block;
+      out->host = deposits[i].host;
+      out->hostName = (ht != NULL && ht->name != NULL) ? ht->name : "";
+      out->weight = deposits[i].weight;
+      out->totalWeight = depositTotalWeight;
+      return true;
+    }
+  }
+  return false;
 }
 
 static void OreGenModule(void) { OreGen_LoadData(); }
