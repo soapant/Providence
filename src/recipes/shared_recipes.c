@@ -72,6 +72,12 @@ static const SharedRecipe sharedRecipes[] = {
      "2 LV Electric Pump + 2 Gasket + 1 LV Gas Burner + 1 Steel Baffles + "
      "1 Ceramic Fibre Insulation + 1 LV Circuit -> 1 Large Gas Burner | 90s",
      VOLT_LV, VOLT_LV},
+    {"4 Tin 2x Wire + 4 Tin Coil + 2 Tin Frame + 1 LV Machine Hull + 1 Graphite Anode -> 1 LV Energy Input Hatch | 20s",
+     VOLT_LV, VOLT_LV},
+    {"4 Tin 2x Wire + 4 Tin Coil + 2 Tin Frame + 1 LV Machine Hull + 1 Copper Cathode Blank -> 1 LV Energy Output Hatch | 20s",
+     VOLT_LV, VOLT_LV},
+    {"2 LV Energy Input Hatch + 2 LV Energy Output Hatch + 2 LV Input Bus + 2 LV Input Hatch + 2 LV Output Bus + 2 LV Output Hatch -> 1 LV Parallel Hatch | 60s",
+     VOLT_LV, VOLT_LV},
 };
 
 RECIPE_MODULE(SharedOneOffRecipes, "crafting_table", VOLT_ULV) {
@@ -102,9 +108,7 @@ RECIPE_MODULE(SharedMachineHullRecipes, "crafting_table", VOLT_ULV) {
   VOLTAGES_FOR_EACH(td) {
     const char *base =
         "1 voltage_machine_casing + 4 material_bolt + 2 material_plate + "
-        "4 material_screw -> 1 voltage_machine_hull";
-    char assembling[512];
-    snprintf(assembling, sizeof(assembling), "%s | 5s", base);
-    SharedEmitPair(base, assembling, td->tier, td->tier);
+        "4 material_screw -> 1 voltage_machine_hull | 5s";
+    SharedEmitPair(base, base, td->tier, td->tier);
   }
 }
