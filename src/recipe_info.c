@@ -93,8 +93,6 @@ static bool WorldGenInfo(GameState *game, ItemId item, FluidId fluid, int mode,
   BlockId bid = ItemBlockId(it);
   OreGenDepositInfo dep;
   if (bid == BLOCK_AIR || !OreGen_FindDepositForBlock(bid, &dep)) {
-    fprintf(stderr, "[worldgen-info] miss item=%u (%s) bid=%u depCount_hit=0\n",
-            (unsigned)item, it->name ? it->name : "?", (unsigned)bid);
     return false;
   }
 
