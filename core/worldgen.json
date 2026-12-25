@@ -49,7 +49,16 @@
     {
       "block": "Chromite Ore",
       "host": "Grass",
-      "weight": 250,
+      "weight": 650,
+      "radiusMin": 2,
+      "radiusMax": 5,
+      "shape": "blob",
+      "infinite": true
+    },
+    {
+      "block": "Tantalite Ore",
+      "host": "Grass",
+      "weight": 650,
       "radiusMin": 2,
       "radiusMax": 5,
       "shape": "blob",
