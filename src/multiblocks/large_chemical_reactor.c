@@ -10,7 +10,7 @@
 
 static MachineSlot lcrSlots[] = {
     MACHINE_SLOT_IN,  MACHINE_SLOT_IN,MACHINE_SLOT_IN, MACHINE_SLOT_OUT,
-    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
+    MACHINE_SLOT_OUT,MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static const char *const lcrLayers[][3] = {

@@ -893,5 +893,69 @@
     "saturation": "37.10",
     "brightness": "48.63",
     "tier": "MV"
+  },
+  {
+    "name": "pegmatite_tailings",
+    "hex": "#6e655f",
+    "hue_shift": "24.00",
+    "saturation": "13.64",
+    "brightness": "43.14",
+    "tier": "MV"
+  },
+  {
+    "name": "coltan_concentrate",
+    "hex": "#2b2320",
+    "hue_shift": "16.36",
+    "saturation": "25.58",
+    "brightness": "16.86",
+    "tier": "MV"
+  },
+  {
+    "name": "tantalum_powder",
+    "hex": "#5c636e",
+    "hue_shift": "216.67",
+    "saturation": "16.36",
+    "brightness": "43.14",
+    "tier": "MV"
+  },
+  {
+    "name": "raw_tantalum_sponge",
+    "hex": "#3d424a",
+    "hue_shift": "216.92",
+    "saturation": "17.57",
+    "brightness": "29.02",
+    "tier": "MV"
+  },
+  {
+    "name": "potassium_heptafluorotantalate",
+    "hex": "#e4e8ec",
+    "hue_shift": "210.00",
+    "saturation": "3.40",
+    "brightness": "92.55",
+    "tier": "MV"
+  },
+  {
+    "name": "potassium_chloride",
+    "hex": "#edece6",
+    "hue_shift": "51.43",
+    "saturation": "2.95",
+    "brightness": "92.94",
+    "tier": "MV"
+  },
+  {
+    "name": "potassium_fluoride",
+    "hex": "#dfe4e8",
+    "hue_shift": "206.67",
+    "saturation": "3.88",
+    "brightness": "90.98",
+    "tier": "MV"
+  },
+  {
+    "name": "sodium_fluoride",
+    "hex": "#e2e6ea",
+    "hue_shift": "210.00",
+    "saturation": "3.42",
+    "brightness": "91.76",
+    "tier": "MV"
   }
 ]

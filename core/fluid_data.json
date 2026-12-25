@@ -2924,5 +2924,93 @@
     "tooltip": "Acidified dichromate liquor",
     "voltageTier": "MV",
     "timeValue": 1.5
+  },
+  {
+    "name": "hydrofluoric_acid",
+    "hex": "#d8e6e2",
+    "hue_shift": "162.86",
+    "saturation": "6.09",
+    "brightness": "90.20",
+    "displayName": "Hydrofluoric Acid",
+    "tooltip": "Aqueous HF etchant/leachant",
+    "voltageTier": "MV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "mixed_ta_nb_fluoride_liquor",
+    "hex": "#8da89c",
+    "hue_shift": "153.33",
+    "saturation": "16.07",
+    "brightness": "65.88",
+    "displayName": "Mixed Ta-Nb Fluoride Liquor",
+    "tooltip": "HF/H2SO4 Ta/Nb complexes",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "fluorotantalate_liquor",
+    "hex": "#6e989e",
+    "hue_shift": "187.50",
+    "saturation": "30.38",
+    "brightness": "61.96",
+    "displayName": "Fluorotantalate Liquor",
+    "tooltip": "MIBK-extracted Ta fluoride",
+    "voltageTier": "MV",
+    "timeValue": 1.5
+  },
+  {
+    "name": "fluoride_wash_water",
+    "hex": "#8c9c9e",
+    "hue_shift": "186.67",
+    "saturation": "11.39",
+    "brightness": "61.96",
+    "displayName": "Fluoride Wash Water",
+    "tooltip": "Spent sponge rinse liquor",
+    "voltageTier": "MV",
+    "timeValue": 1.0
+  },
+  {
+    "name": "acidic_waste",
+    "hex": "#8c9168",
+    "hue_shift": "67.32",
+    "saturation": "28.28",
+    "brightness": "56.86",
+    "displayName": "Acidic Waste",
+    "tooltip": "Spent HF/H2SO4 leach effluent",
+    "voltageTier": "MV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "mibk_solvent",
+    "hex": "#c9bfa8",
+    "hue_shift": "41.82",
+    "saturation": "16.42",
+    "brightness": "78.82",
+    "displayName": "MIBK Solvent",
+    "tooltip": "Methyl isobutyl ketone extractant",
+    "voltageTier": "MV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "spent_acid_liquor",
+    "hex": "#7a8994",
+    "hue_shift": "205.38",
+    "saturation": "17.57",
+    "brightness": "58.04",
+    "displayName": "Spent Acid Liquor",
+    "tooltip": "Post-precipitation fluoride liquor",
+    "voltageTier": "MV",
+    "timeValue": 1.25
+  },
+  {
+    "name": "fluoroniobate_liquor",
+    "hex": "#8a9cb0",
+    "hue_shift": "211.58",
+    "saturation": "21.59",
+    "brightness": "69.02",
+    "displayName": "Fluoroniobate Liquor",
+    "tooltip": "MIBK-extracted Nb fluoride",
+    "voltageTier": "MV",
+    "timeValue": 1.5
   }
 ]

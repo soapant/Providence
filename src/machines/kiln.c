@@ -21,6 +21,7 @@ static void KilnInit(void) {
       .slots = kilnSlots,
       .fluidTanks =
           {
+              {.input = true},
               {.output = true},
           },
       .defaultTime = 200,

@@ -158,6 +158,14 @@
     "tags": "raw_ore"
   },
   {
+    "name": "Crushed Tantalite",
+    "texture": "assets/item/ores/crushed_base.png",
+    "hex": "#4A403A",
+    "tier": "MV",
+    "type": "material",
+    "tags": "crushed"
+  },
+  {
     "name": "Raw Chromite Ore",
     "texture": "assets/item/ores/raw_ore_base.png",
     "hex": "#6b6e75",
@@ -177,6 +185,14 @@
     "name": "Washed Chromite",
     "texture": "assets/item/ores/crushed_purified_base.png",
     "hex": "#6b6e75",
+    "tier": "MV",
+    "type": "material",
+    "tags": "washed"
+  },
+  {
+    "name": "Washed Tantalite",
+    "texture": "assets/item/ores/crushed_purified_base.png",
+    "hex": "#4A403A",
     "tier": "MV",
     "type": "material",
     "tags": "washed"
