@@ -107,6 +107,10 @@ RECIPE_MODULE(HydrofluoricAcidRecipes, "chemical_reactor", VOLT_MV) {
         "1000 mB Acetone + 1000 mB Phenol | 10s");
 
   recipe_tier_scoped(VOLT_LV, VOLT_MV,
+      "1 Potassium Dust + 1000 mB Chlorine -> "
+      "1 Potassium Chloride Dust | 5s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
       "1 Fluorite Dust + 1000 mB Sulfuric Acid -> "
       "1000 mB Hydrogen Fluoride | 8s");
 
