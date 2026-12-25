@@ -22,14 +22,14 @@ enum { QUEST_PROGRESS_DONE = 1, QUEST_PROGRESS_CLAIMED = 2 };
 typedef struct {
   uint8_t type;
   ItemId item;
-  uint64_t count;
+  double count;
 } QuestTask;
 
 typedef struct {
   uint8_t type;
   int optionCount;
   ItemId options[QUEST_CHOICE_MAX];
-  uint64_t optionCounts[QUEST_CHOICE_MAX];
+  double optionCounts[QUEST_CHOICE_MAX];
 } QuestReward;
 
 typedef struct {
@@ -44,7 +44,7 @@ typedef struct {
   int depIndex[QUEST_MAX_DEPS];
   int taskCount;
   QuestTask tasks[QUEST_MAX_TASKS];
-  int posX, posY;
+  float posX, posY;
   bool hasPos;
   int rewardCount;
   QuestReward rewards[QUEST_MAX_REWARDS];

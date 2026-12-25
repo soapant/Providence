@@ -117,15 +117,23 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
     return;
   }
   uint64_t have = Quests_HaveCount(game->mainInv, INV_SLOTS, task->item);
-  if (have > task->count)
-    have = task->count;
+  uint64_t need = (uint64_t)task->count;
+  if (have > need)
+    have = need;
   ItemStack st = {task->item, 1, {0, 0}};
   DrawStackIcon(&st, x, y - Ui_Scale(4), Ui_Scale(36), false);
   char text[160];
   const Item *it = Item_Get(task->item);
-  snprintf(text, sizeof(text), "%s %llu / %llu", it != NULL ? it->name : "?",
-           (unsigned long long)have, (unsigned long long)task->count);
-  Color col = have >= task->count ? (Color){110, 220, 110, 255} : WHITE;
+  char needBuf[32];
+  if (task->count == (double)need)
+    snprintf(needBuf, sizeof(needBuf), "%llu", (unsigned long long)need);
+  else
+    snprintf(needBuf, sizeof(needBuf), "%g", task->count);
+  snprintf(text, sizeof(text), "%s %llu / %s", it != NULL ? it->name : "?",
+           (unsigned long long)have, needBuf);
+  Color col = Quests_HaveCount(game->mainInv, INV_SLOTS, task->item) >= need
+                  ? (Color){110, 220, 110, 255}
+                  : WHITE;
   DrawTextEx(Ui_Font(), text, (Vector2){x + Ui_Scale(42), y + Ui_Scale(6)},
              Ui_Scale(24), 0, col);
   if (task->type == QUEST_TASK_CONSUME)
@@ -425,8 +433,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
         DrawStackIcon(&st, opt.x + 2, opt.y + 1, 28, false);
         char text[128];
         const Item *it = Item_Get(rw->options[o]);
-        snprintf(text, sizeof(text), "%llu %s",
-                 (unsigned long long)rw->optionCounts[o],
+        snprintf(text, sizeof(text), "%g %s", rw->optionCounts[o],
                  it != NULL ? it->name : "?");
         DrawTextEx(Ui_Font(), text, (Vector2){opt.x + 34, opt.y + 4}, bodyFs, 0,
                    WHITE);
@@ -440,8 +447,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       DrawStackIcon(&st, dx, dy - Ui_Scale(4), Ui_Scale(32), false);
       char text[128];
       const Item *it = Item_Get(rw->options[0]);
-      snprintf(text, sizeof(text), "%llu %s",
-               (unsigned long long)rw->optionCounts[0],
+      snprintf(text, sizeof(text), "%g %s", rw->optionCounts[0],
                it != NULL ? it->name : "?");
       DrawTextEx(Ui_Font(), text, (Vector2){dx + Ui_Scale(38), dy + 2}, bodyFs,
                  0, WHITE);

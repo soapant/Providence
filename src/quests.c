@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 
 typedef struct {
   char *str;
@@ -170,8 +171,8 @@ int Quests_LayoutChapter(int chapter, QuestGraphNode *out, int max) {
     const Quest *q = &quests[out[i].quest];
     if (!q->hasPos)
       continue;
-    out[i].x = (q->posX < 0 ? 0 : q->posX) * 72;
-    out[i].y = (q->posY < 0 ? 0 : q->posY) * 56;
+    out[i].x = (int)lroundf(q->posX * 72.0f);
+    out[i].y = (int)lroundf(q->posY * 56.0f);
   }
   for (int i = 0; i < n; i++) {
     if (quests[out[i].quest].hasPos)
@@ -217,20 +218,20 @@ bool Quests_RegisterQuest(const char *str) {
   return true;
 }
 
-static int ParseCountAndName(char *text, uint64_t *countOut, char **nameOut) {
+static int ParseCountAndName(char *text, double *countOut, char **nameOut) {
   char *p = text;
   while (*p != '\0' && isspace((unsigned char)*p))
     p++;
   char *end = NULL;
-  unsigned long long count = strtoull(p, &end, 10);
-  if (end == p || count == 0)
+  double count = strtod(p, &end);
+  if (end == p || count <= 0.0)
     return 0;
   p = end;
   while (*p != '\0' && isspace((unsigned char)*p))
     p++;
   if (*p == '\0')
     return 0;
-  *countOut = (uint64_t)count;
+  *countOut = count;
   *nameOut = p;
   return 1;
 }
@@ -261,7 +262,7 @@ static void ParseTasks(char *list, Quest *q) {
       type = QUEST_TASK_CONSUME;
     else
       continue;
-    uint64_t count = 0;
+    double count = 0;
     char *name = NULL;
     if (!ParseCountAndName(p, &count, &name))
       continue;
@@ -291,7 +292,7 @@ static void ParseRewards(char *list, Quest *q) {
       for (char *opt = strtok_r(tok + 7, ",", &save2); opt != NULL;
            opt = strtok_r(NULL, ",", &save2)) {
         opt = Trim(opt);
-        uint64_t count = 0;
+        double count = 0;
         char *name = NULL;
         if (!ParseCountAndName(opt, &count, &name))
           continue;
@@ -309,7 +310,7 @@ static void ParseRewards(char *list, Quest *q) {
       if (rw.optionCount > 0)
         q->rewards[q->rewardCount++] = rw;
     } else {
-      uint64_t count = 0;
+      double count = 0;
       char *name = NULL;
       if (!ParseCountAndName(tok, &count, &name))
         continue;
@@ -374,8 +375,8 @@ static void ParseQuest(char *str, int chapter) {
       if (td != NULL)
         q.minTier = (uint8_t)td->tier;
     } else if (strncmp(seg, "pos:", 4) == 0) {
-      int px = 0, py = 0;
-      if (sscanf(seg + 4, "%d,%d", &px, &py) == 2) {
+      float px = 0.0f, py = 0.0f;
+      if (sscanf(seg + 4, "%f,%f", &px, &py) == 2) {
         q.posX = px;
         q.posY = py;
         q.hasPos = true;
@@ -545,7 +546,7 @@ void Quests_Evaluate(GameState *game) {
       }
       if (q->tasks[t].type == QUEST_TASK_CONSUME)
         needsSubmit = true;
-      if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
+      if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) + 1e-9 <
           q->tasks[t].count)
         ok = false;
     }
@@ -603,7 +604,8 @@ bool Quests_Claim(GameState *game, int index, int choice) {
       opt = choice;
     }
     granted[grantedCount++] =
-        (ItemStack){rw->options[opt], rw->optionCounts[opt], {0, 0}};
+        (ItemStack){rw->options[opt], (U128)(uint64_t)rw->optionCounts[opt],
+                    {0, 0}};
   }
   ItemStack tmp[INV_SLOTS];
   memcpy(tmp, game->mainInv, sizeof(tmp));
@@ -636,7 +638,8 @@ bool Quests_CanClaim(GameState *game, int index, int choice) {
         return false;
       opt = choice;
     }
-    ItemStack add = {rw->options[opt], rw->optionCounts[opt], {0, 0}};
+    ItemStack add = {rw->options[opt],
+                     (U128)(uint64_t)rw->optionCounts[opt], {0, 0}};
     if (!Inv_Add(tmp, INV_SLOTS, add))
       return false;
   }
@@ -657,7 +660,7 @@ int Quest_QueryPrint(const char *name) {
   printf("tier: %s\n", VoltageTier_Name((VoltageTier)q->minTier));
   printf("description: %s\n", q->desc);
   if (q->hasPos)
-    printf("position: %d,%d\n", q->posX, q->posY);
+    printf("position: %g,%g\n", q->posX, q->posY);
   printf("deps:");
   for (int d = 0; d < q->depCount; d++)
     printf(" %s", q->depIds[d]);
@@ -669,9 +672,9 @@ int Quest_QueryPrint(const char *name) {
       continue;
     }
     const Item *it = Item_Get(q->tasks[t].item);
-    printf("  %s %llu %s\n",
+    printf("  %s %g %s\n",
            q->tasks[t].type == QUEST_TASK_CONSUME ? "consume" : "have",
-           (unsigned long long)q->tasks[t].count, it != NULL ? it->name : "?");
+           q->tasks[t].count, it != NULL ? it->name : "?");
   }
   printf("rewards:\n");
   for (int r = 0; r < q->rewardCount; r++) {
@@ -679,8 +682,7 @@ int Quest_QueryPrint(const char *name) {
     printf("  %s", rw->type == QUEST_REWARD_CHOICE ? "choice" : "item");
     for (int o = 0; o < rw->optionCount; o++) {
       const Item *it = Item_Get(rw->options[o]);
-      printf(" %llu %s", (unsigned long long)rw->optionCounts[o],
-             it != NULL ? it->name : "?");
+      printf(" %g %s", rw->optionCounts[o], it != NULL ? it->name : "?");
     }
     printf("\n");
   }
