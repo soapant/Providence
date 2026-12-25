@@ -1302,6 +1302,7 @@ static void TerrainJob(World *world, int cx, int cz) {
        (multiblock match cache, mesh staleness checks) can't go stale. */
     target->blockVersion++;
     target->state = CHUNK_TERRAIN_READY;
+    World_ReattachChunkStatesLocked(world, target);
     target->meshQueued = false;
     ChunkTickableRebuild(target);
     QueueMesh(world, target);

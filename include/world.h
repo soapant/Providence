@@ -14,7 +14,7 @@
 
 #define TICK_HZ 20
 #define TICK_DT (1.0f / (float)TICK_HZ)
-#define WORLDGEN_VERSION 1
+#define WORLDGEN_VERSION 2
 
 #define RANDOM_TICK_SPEED 3
 #define MAX_SCHEDULED_PER_TICK 65536
@@ -171,6 +171,7 @@ typedef struct SaveStateRef {
   int32_t x, y, z;
   BlockId id;
   BlockState *state;
+  const PendingBlockState *pending;
 } SaveStateRef;
 
 typedef struct SaveAuxRef {
@@ -282,6 +283,10 @@ typedef struct World {
   PendingBlockState *pendingBlockStates;
   int pendingBlockStateCount;
   int pendingBlockStateCap;
+  PendingFluidState *savePendingFluids;
+  int savePendingFluidCount;
+  PendingEnergyState *savePendingEnergy;
+  int savePendingEnergyCount;
   int pendingApplying;
   DetachedChunk *detachedChunks;
   int detachedChunkCount;

@@ -80,10 +80,10 @@ static uint64_t DepositStableKey(const DepositEntry *e) {
   BlockType *bt = Block_GetType(e->block);
   BlockType *ht = Block_GetType(e->host);
   char buf[256];
-  snprintf(buf, sizeof(buf), "%s|%s|%d|%d|%d|%d|%d|%d",
+  snprintf(buf, sizeof(buf), "%s|%s|%d",
            bt != NULL && bt->name != NULL ? bt->name : "?",
-           ht != NULL && ht->name != NULL ? ht->name : "?", e->yMin, e->yMax,
-           e->radiusMin, e->radiusMax, e->depth, e->patch ? 1 : 0);
+           ht != NULL && ht->name != NULL ? ht->name : "?",
+           e->patch ? 1 : 0);
   return OreMix(OreStringHash(buf));
 }
 
@@ -95,11 +95,15 @@ static bool DepositHasBlock(BlockId block) {
   return false;
 }
 
-static void DepositLoadData(void);
+static void DepositLoadData(const char *path);
 
 void OreGen_LoadData(void) {
   if (oreLoaded)
     return;
+  OreGen_LoadDataFrom("core/worldgen.json");
+}
+
+void OreGen_LoadDataFrom(const char *path) {
 
   oreEntryCount = 0;
   for (int i = 0; i < MaterialData_Count() && oreEntryCount < ORE_MAX_ENTRIES;
@@ -125,15 +129,17 @@ void OreGen_LoadData(void) {
   }
 
   oreStoneId = Block_FromName("Stone");
-  DepositLoadData();
+  DepositLoadData(path);
   oreLoaded = true;
 }
 
-static void DepositLoadData(void) {
+static void DepositLoadData(const char *path) {
   depositCount = 0;
   depositTotalWeight = 0;
 
-  Json *root = Json_ParseFile("core/worldgen.json");
+  Json *root =
+      Json_ParseFile(path != NULL && path[0] != '\0' ? path
+                                                    : "core/worldgen.json");
   if (root != NULL) {
     const Json *arr = Json_Get(root, "deposits");
     int n = Json_Len(arr);
@@ -352,7 +358,7 @@ static void DepositPlaceInChunk(World *world, Chunk *chunk) {
     for (int dsz = -1; dsz <= 1; dsz++) {
       const DepositEntry *e = NULL;
       int cx = 0, cz = 0, cy = 0, radius = 0;
-      bool rolled = world->worldgenVersion >= WORLDGEN_VERSION
+      bool rolled = world->worldgenVersion != 0
                         ? DepositRollChunkStable(world, chunk->chunkX + dsx,
                                                  chunk->chunkZ + dsz, &e, &cx,
                                                  &cz, &cy, &radius)

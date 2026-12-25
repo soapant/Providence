@@ -1,5 +1,6 @@
 #include "world_internal.h"
 #include "machines.h"
+#include "ore_gen.h"
 #include "save_io.h"
 #include "input.h"
 #include "deps/stb_ds.h"
@@ -32,13 +33,15 @@ static void DetachedStatePos(const DetachedChunk *dc,
   *z = dc->cz * CHUNK_SIZE + lz;
 }
 
-static void World_CollectSaveRefs(World *world) {
+static void World_CollectSaveRefs(World *world,
+                                  const PendingBlockState *pendStates,
+                                  int pendStateCount) {
   arrsetlen(world->saveStates, 0);
   arrsetlen(world->saveAuxRefs, 0);
   size_t perChunk = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
   for (int i = 0; i < world->capacity; i++) {
     Chunk *c = world->table[i];
-    if (c == NULL)
+    if (c == NULL || c->state == CHUNK_QUEUED)
       continue;
     if (c->states != NULL) {
       for (size_t k = 0; k < perChunk; k++) {
@@ -50,7 +53,7 @@ static void World_CollectSaveRefs(World *world) {
         int lz = (int)(k % CHUNK_SIZE);
         SaveStateRef ref = {c->chunkX * CHUNK_SIZE + lx, ly + WORLD_HEIGHT_BASE,
                             c->chunkZ * CHUNK_SIZE + lz, c->blocks[lx][ly][lz],
-                            st};
+                            st, NULL};
         arrpush(world->saveStates, ref);
       }
     }
@@ -74,9 +77,14 @@ static void World_CollectSaveRefs(World *world) {
       DetachedBlockState *de = &dc->entries[e];
       int32_t x = 0, y = 0, z = 0;
       DetachedStatePos(dc, de, &x, &y, &z);
-      SaveStateRef ref = {x, y, z, de->id, de->state};
+      SaveStateRef ref = {x, y, z, de->id, de->state, NULL};
       arrpush(world->saveStates, ref);
     }
+  }
+  for (int i = 0; i < pendStateCount; i++) {
+    SaveStateRef ref = {pendStates[i].x, pendStates[i].y, pendStates[i].z,
+                        BLOCK_AIR, NULL, &pendStates[i]};
+    arrpush(world->saveStates, ref);
   }
   world->saveStateCount = (int)arrlen(world->saveStates);
   world->saveAuxCount = (int)arrlen(world->saveAuxRefs);
@@ -383,20 +391,35 @@ static bool SaveReadItemInstances(World *world, const unsigned char *data,
   return true;
 }
 
-static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
-                                    BlockState *st) {
+static bool SaveBuf_WriteFluidTanks(SaveBuf *b, int32_t x, int32_t y, int32_t z,
+                                    const BlockFluidTank *tanks, int count) {
   SaveBuf_I32(b, x);
   SaveBuf_I32(b, y);
   SaveBuf_I32(b, z);
-  SaveBuf_I32(b, (int32_t)st->fluidCount);
-  for (int t = 0; t < st->fluidCount; t++) {
-    Fluid *fl =
-        st->fluids[t].id != FLUID_NONE ? Fluid_Get(st->fluids[t].id) : NULL;
+  SaveBuf_I32(b, (int32_t)count);
+  for (int t = 0; t < count; t++) {
+    Fluid *fl = tanks[t].id != FLUID_NONE ? Fluid_Get(tanks[t].id) : NULL;
     SaveBuf_Str(b, fl != NULL ? fl->name : "");
-    SaveBuf_U32(b, st->fluids[t].amount);
-    SaveBuf_U32(b, st->fluids[t].capacity);
+    SaveBuf_U32(b, tanks[t].amount);
+    SaveBuf_U32(b, tanks[t].capacity);
   }
   return b->ok;
+}
+
+static bool SaveBuf_WriteFluidState(SaveBuf *b, int32_t x, int32_t y, int32_t z,
+                                    BlockState *st) {
+  return SaveBuf_WriteFluidTanks(b, x, y, z, st->fluids, st->fluidCount);
+}
+
+static bool SaveStateRefHasFluidsAt(World *world, int32_t x, int32_t y,
+                                    int32_t z) {
+  for (int i = 0; i < world->saveStateCount; i++) {
+    SaveStateRef *ref = &world->saveStates[i];
+    if (ref->x == x && ref->y == y && ref->z == z && ref->state != NULL &&
+        ref->state->fluidCount > 0)
+      return true;
+  }
+  return false;
 }
 
 static bool SaveWriteBlockFluids(World *world, uint32_t *len,
@@ -410,6 +433,12 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *len,
   for (int i = 0; i < world->saveStateCount; i++)
     if (world->saveStates[i].state->fluidCount > 0)
       fluidStateCount++;
+  for (int i = 0; i < world->savePendingFluidCount; i++) {
+    PendingFluidState *ps = &world->savePendingFluids[i];
+    if (ps->fluidCount > 0 &&
+        !SaveStateRefHasFluidsAt(world, ps->x, ps->y, ps->z))
+      fluidStateCount++;
+  }
   if (fluidStateCount == 0)
     return true;
   SaveBuf_U32(&b, fluidStateCount);
@@ -418,6 +447,14 @@ static bool SaveWriteBlockFluids(World *world, uint32_t *len,
     if (ref->state->fluidCount <= 0)
       continue;
     SaveBuf_WriteFluidState(&b, ref->x, ref->y, ref->z, ref->state);
+  }
+  for (int i = 0; i < world->savePendingFluidCount && b.ok; i++) {
+    PendingFluidState *ps = &world->savePendingFluids[i];
+    if (ps->fluidCount <= 0 ||
+        SaveStateRefHasFluidsAt(world, ps->x, ps->y, ps->z))
+      continue;
+    SaveBuf_WriteFluidTanks(&b, ps->x, ps->y, ps->z, ps->fluids,
+                            ps->fluidCount);
   }
   if (!b.ok) {
     SaveBuf_Free(&b);
@@ -520,26 +557,44 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data,
   return c.ok;
 }
 
-static bool SaveBuf_WriteEnergyState(SaveBuf *b, int32_t x, int32_t y,
-                                     int32_t z, BlockState *st) {
+static bool SaveBuf_WriteEnergyStorages(SaveBuf *b, int32_t x, int32_t y,
+                                        int32_t z,
+                                        const BlockEnergyStorage *storages,
+                                        int count) {
   SaveBuf_I32(b, x);
   SaveBuf_I32(b, y);
   SaveBuf_I32(b, z);
-  SaveBuf_I32(b, (int32_t)st->energyCount);
-  for (int t = 0; t < st->energyCount; t++) {
+  SaveBuf_I32(b, (int32_t)count);
+  for (int t = 0; t < count; t++) {
     if (World_SaveWriteVersion() >= 22) {
-      SaveBuf_U128(b, st->energy[t].amount);
-      SaveBuf_U128(b, st->energy[t].capacity);
-      SaveBuf_U128(b, st->energy[t].maxReceive);
-      SaveBuf_U128(b, st->energy[t].maxExtract);
+      SaveBuf_U128(b, storages[t].amount);
+      SaveBuf_U128(b, storages[t].capacity);
+      SaveBuf_U128(b, storages[t].maxReceive);
+      SaveBuf_U128(b, storages[t].maxExtract);
     } else {
-      SaveBuf_U64(b, U128_ToU64(st->energy[t].amount));
-      SaveBuf_U64(b, U128_ToU64(st->energy[t].capacity));
-      SaveBuf_U64(b, U128_ToU64(st->energy[t].maxReceive));
-      SaveBuf_U64(b, U128_ToU64(st->energy[t].maxExtract));
+      SaveBuf_U64(b, U128_ToU64(storages[t].amount));
+      SaveBuf_U64(b, U128_ToU64(storages[t].capacity));
+      SaveBuf_U64(b, U128_ToU64(storages[t].maxReceive));
+      SaveBuf_U64(b, U128_ToU64(storages[t].maxExtract));
     }
   }
   return b->ok;
+}
+
+static bool SaveBuf_WriteEnergyState(SaveBuf *b, int32_t x, int32_t y,
+                                     int32_t z, BlockState *st) {
+  return SaveBuf_WriteEnergyStorages(b, x, y, z, st->energy, st->energyCount);
+}
+
+static bool SaveStateRefHasEnergyAt(World *world, int32_t x, int32_t y,
+                                    int32_t z) {
+  for (int i = 0; i < world->saveStateCount; i++) {
+    SaveStateRef *ref = &world->saveStates[i];
+    if (ref->x == x && ref->y == y && ref->z == z && ref->state != NULL &&
+        ref->state->energyCount > 0)
+      return true;
+  }
+  return false;
 }
 
 static bool SaveWriteBlockEnergy(World *world, uint32_t *len,
@@ -553,6 +608,12 @@ static bool SaveWriteBlockEnergy(World *world, uint32_t *len,
   for (int i = 0; i < world->saveStateCount; i++)
     if (world->saveStates[i].state->energyCount > 0)
       esc++;
+  for (int i = 0; i < world->savePendingEnergyCount; i++) {
+    PendingEnergyState *ps = &world->savePendingEnergy[i];
+    if (ps->energyCount > 0 &&
+        !SaveStateRefHasEnergyAt(world, ps->x, ps->y, ps->z))
+      esc++;
+  }
   if (esc == 0)
     return true;
   SaveBuf_U32(&b, esc);
@@ -561,6 +622,14 @@ static bool SaveWriteBlockEnergy(World *world, uint32_t *len,
     if (ref->state->energyCount <= 0)
       continue;
     SaveBuf_WriteEnergyState(&b, ref->x, ref->y, ref->z, ref->state);
+  }
+  for (int i = 0; i < world->savePendingEnergyCount && b.ok; i++) {
+    PendingEnergyState *ps = &world->savePendingEnergy[i];
+    if (ps->energyCount <= 0 ||
+        SaveStateRefHasEnergyAt(world, ps->x, ps->y, ps->z))
+      continue;
+    SaveBuf_WriteEnergyStorages(&b, ps->x, ps->y, ps->z, ps->energy,
+                                ps->energyCount);
   }
   if (!b.ok) {
     SaveBuf_Free(&b);
@@ -1218,21 +1287,29 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
 }
 
 static bool SaveWriteStateRecord(FILE *f, int32_t x, int32_t y, int32_t z,
-                                 BlockId saveId, BlockState *st) {
+                                 BlockId saveId, BlockState *st,
+                                 const PendingBlockState *pending) {
   int32_t progress = st->progress;
   int32_t slotCount = st->slotCount;
   int32_t kvCount = st->kvCount;
-  BlockType *saveBt = Block_GetType(saveId);
-  int32_t schemaVersion = saveBt->schemaVersion;
+  BlockType *saveBt = pending != NULL ? NULL : Block_GetType(saveId);
+  int32_t schemaVersion =
+      pending != NULL ? pending->schemaVersion
+                      : (saveBt != NULL ? saveBt->schemaVersion : 0);
   bool ok = fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
             fwrite(&z, 4, 1, f) == 1 && fwrite(&progress, 4, 1, f) == 1 &&
             fwrite(&slotCount, 4, 1, f) == 1;
   {
-    const MachineDef *saveDef = Block_GetMachineDef(saveId);
+    const MachineDef *saveDef =
+        pending != NULL ? NULL : Block_GetMachineDef(saveId);
     for (int s = 0; ok && s < st->slotCount; s++) {
       if (gSaveWriteVersion >= 19) {
         char key[SAVE_SLOT_KEY_MAX];
-        SaveSlotKey(saveDef, s, key, sizeof(key));
+        if (pending != NULL && pending->slotKeys != NULL) {
+          snprintf(key, sizeof(key), "%s", pending->slotKeys[s]);
+        } else {
+          SaveSlotKey(saveDef, s, key, sizeof(key));
+        }
         ok = ok && WriteStr(f, key);
       }
       ok = ok && WriteStack(f, &st->slots[s]);
@@ -1251,12 +1328,158 @@ static bool SaveWriteStateRecord(FILE *f, int32_t x, int32_t y, int32_t z,
   return ok;
 }
 
+static PendingBlockState *CopyPendingBlockStates(World *world, int *outCount) {
+  PendingApplyEnter(world);
+  int count = world->pendingBlockStateCount;
+  PendingBlockState *copy =
+      count > 0 ? calloc((size_t)count, sizeof(PendingBlockState)) : NULL;
+  bool ok = count <= 0 || copy != NULL;
+  for (int i = 0; ok && i < count; i++) {
+    PendingBlockState *src = &world->pendingBlockStates[i];
+    PendingBlockState *dst = &copy[i];
+    *dst = *src;
+    dst->slots = NULL;
+    dst->slotKeys = NULL;
+    dst->kv = NULL;
+    if (src->slotCount > 0 && src->slots != NULL) {
+      dst->slots = malloc((size_t)src->slotCount * sizeof(ItemStack));
+      if (dst->slots == NULL) {
+        ok = false;
+        break;
+      }
+      memcpy(dst->slots, src->slots,
+             (size_t)src->slotCount * sizeof(ItemStack));
+    }
+    if (src->slotCount > 0 && src->slotKeys != NULL) {
+      dst->slotKeys =
+          malloc((size_t)src->slotCount * sizeof(*dst->slotKeys));
+      if (dst->slotKeys == NULL) {
+        ok = false;
+        break;
+      }
+      memcpy(dst->slotKeys, src->slotKeys,
+             (size_t)src->slotCount * sizeof(*dst->slotKeys));
+    }
+    if (src->kvCount > 0 && src->kv != NULL) {
+      dst->kv = malloc((size_t)src->kvCount * sizeof(BlockKV));
+      if (dst->kv == NULL) {
+        ok = false;
+        break;
+      }
+      memcpy(dst->kv, src->kv, (size_t)src->kvCount * sizeof(BlockKV));
+    }
+  }
+  PendingApplyLeave(world);
+  if (!ok) {
+    for (int i = 0; i < count; i++) {
+      free(copy[i].slots);
+      free(copy[i].slotKeys);
+      free(copy[i].kv);
+    }
+    free(copy);
+    *outCount = 0;
+    return NULL;
+  }
+  *outCount = count;
+  return copy;
+}
+
+static PendingFluidState *CopyPendingFluids(World *world, int *outCount) {
+  PendingApplyEnter(world);
+  int count = world->pendingFluidCount;
+  PendingFluidState *copy =
+      count > 0 ? calloc((size_t)count, sizeof(PendingFluidState)) : NULL;
+  bool ok = count <= 0 || copy != NULL;
+  for (int i = 0; ok && i < count; i++) {
+    PendingFluidState *src = &world->pendingFluids[i];
+    PendingFluidState *dst = &copy[i];
+    *dst = *src;
+    dst->fluids = NULL;
+    if (src->fluidCount > 0 && src->fluids != NULL) {
+      dst->fluids =
+          malloc((size_t)src->fluidCount * sizeof(BlockFluidTank));
+      if (dst->fluids == NULL) {
+        ok = false;
+        break;
+      }
+      memcpy(dst->fluids, src->fluids,
+             (size_t)src->fluidCount * sizeof(BlockFluidTank));
+    }
+  }
+  PendingApplyLeave(world);
+  if (!ok) {
+    for (int i = 0; i < count; i++)
+      free(copy[i].fluids);
+    free(copy);
+    *outCount = 0;
+    return NULL;
+  }
+  *outCount = count;
+  return copy;
+}
+
+static PendingEnergyState *CopyPendingEnergy(World *world, int *outCount) {
+  PendingApplyEnter(world);
+  int count = world->pendingEnergyCount;
+  PendingEnergyState *copy =
+      count > 0 ? calloc((size_t)count, sizeof(PendingEnergyState)) : NULL;
+  bool ok = count <= 0 || copy != NULL;
+  for (int i = 0; ok && i < count; i++) {
+    PendingEnergyState *src = &world->pendingEnergy[i];
+    PendingEnergyState *dst = &copy[i];
+    *dst = *src;
+    dst->energy = NULL;
+    if (src->energyCount > 0 && src->energy != NULL) {
+      dst->energy =
+          malloc((size_t)src->energyCount * sizeof(BlockEnergyStorage));
+      if (dst->energy == NULL) {
+        ok = false;
+        break;
+      }
+      memcpy(dst->energy, src->energy,
+             (size_t)src->energyCount * sizeof(BlockEnergyStorage));
+    }
+  }
+  PendingApplyLeave(world);
+  if (!ok) {
+    for (int i = 0; i < count; i++)
+      free(copy[i].energy);
+    free(copy);
+    *outCount = 0;
+    return NULL;
+  }
+  *outCount = count;
+  return copy;
+}
+
+static void FreePendingCopies(PendingBlockState *states, int stateCount,
+                              PendingFluidState *fluids, int fluidCount,
+                              PendingEnergyState *energy, int energyCount) {
+  for (int i = 0; i < stateCount; i++) {
+    free(states[i].slots);
+    free(states[i].slotKeys);
+    free(states[i].kv);
+  }
+  free(states);
+  for (int i = 0; i < fluidCount; i++)
+    free(fluids[i].fluids);
+  free(fluids);
+  for (int i = 0; i < energyCount; i++)
+    free(energy[i].energy);
+  free(energy);
+}
+
 bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
                 const char *path, const ItemStack *mainInv, int mainInvCount,
                 const ItemStack *craftInv, int craftInvCount,
                 const ItemStack *cursor, int hotbarSlot) {
   char tmpPath[512];
   snprintf(tmpPath, sizeof(tmpPath), "%s.tmp", path);
+
+  int pendStateCount = 0, pendFluidCount = 0, pendEnergyCount = 0;
+  PendingBlockState *pendStates = CopyPendingBlockStates(world, &pendStateCount);
+  PendingFluidState *pendFluids = CopyPendingFluids(world, &pendFluidCount);
+  PendingEnergyState *pendEnergy = CopyPendingEnergy(world, &pendEnergyCount);
 
   WORLD_LOCK(world);
   uint32_t version = gSaveWriteVersion;
@@ -1270,7 +1493,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     else
       editCount = 0;
   }
-  World_CollectSaveRefs(world);
+  World_CollectSaveRefs(world, pendStates, pendStateCount);
   BlockState **origStates = NULL;
   BlockState **snapStates = NULL;
   bool snapOk = true;
@@ -1285,7 +1508,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
         SaveStateRef *ref = &world->saveStates[i];
         BlockState *orig = ref->state;
         origStates[i] = orig;
-        if (world->schedulingEnabled) {
+        if (ref->pending == NULL && world->schedulingEnabled) {
           BlockType *bt = Block_GetType(ref->id);
           if (bt != NULL && bt->onSave != NULL)
             bt->onSave(world, ref->x, ref->y, ref->z, ref->id, orig);
@@ -1296,38 +1519,61 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
           break;
         }
         snapStates[i] = snap;
-        snap->progress = orig->progress;
-        if (orig->slotCount > 0) {
-          if (!BlockState_EnsureSlots(snap, orig->slotCount)) {
-            snapOk = false;
-            break;
+        if (ref->pending != NULL) {
+          snap->progress = ref->pending->progress;
+          if (ref->pending->slotCount > 0 && ref->pending->slots != NULL) {
+            if (!BlockState_EnsureSlots(snap, ref->pending->slotCount)) {
+              snapOk = false;
+              break;
+            }
+            snap->slotCount = ref->pending->slotCount;
+            memcpy(snap->slots, ref->pending->slots,
+                   (size_t)ref->pending->slotCount * sizeof(ItemStack));
           }
-          memcpy(snap->slots, orig->slots,
-                 (size_t)orig->slotCount * sizeof(ItemStack));
-        }
-        if (orig->kvCount > 0) {
-          if (!BlockStateEnsureKV(snap, orig->kvCount)) {
-            snapOk = false;
-            break;
+          if (ref->pending->kvCount > 0 && ref->pending->kv != NULL) {
+            if (!BlockStateEnsureKV(snap, ref->pending->kvCount)) {
+              snapOk = false;
+              break;
+            }
+            snap->kvCount = ref->pending->kvCount;
+            memcpy(snap->kv, ref->pending->kv,
+                   (size_t)ref->pending->kvCount * sizeof(BlockKV));
           }
-          snap->kvCount = orig->kvCount;
-          memcpy(snap->kv, orig->kv, (size_t)orig->kvCount * sizeof(BlockKV));
-        }
-        if (orig->fluidCount > 0) {
-          if (!BlockStateEnsureFluids(snap, orig->fluidCount)) {
-            snapOk = false;
-            break;
+        } else {
+          snap->progress = orig->progress;
+          if (orig->slotCount > 0) {
+            if (!BlockState_EnsureSlots(snap, orig->slotCount)) {
+              snapOk = false;
+              break;
+            }
+            memcpy(snap->slots, orig->slots,
+                   (size_t)orig->slotCount * sizeof(ItemStack));
           }
-          memcpy(snap->fluids, orig->fluids,
-                 (size_t)orig->fluidCount * sizeof(BlockFluidTank));
-        }
-        if (orig->energyCount > 0) {
-          if (!BlockStateEnsureEnergy(snap, orig->energyCount)) {
-            snapOk = false;
-            break;
+          if (orig->kvCount > 0) {
+            if (!BlockStateEnsureKV(snap, orig->kvCount)) {
+              snapOk = false;
+              break;
+            }
+            snap->kvCount = orig->kvCount;
+            memcpy(snap->kv, orig->kv,
+                   (size_t)orig->kvCount * sizeof(BlockKV));
           }
-          memcpy(snap->energy, orig->energy,
-                 (size_t)orig->energyCount * sizeof(BlockEnergyStorage));
+          if (orig->fluidCount > 0) {
+            if (!BlockStateEnsureFluids(snap, orig->fluidCount)) {
+              snapOk = false;
+              break;
+            }
+            memcpy(snap->fluids, orig->fluids,
+                   (size_t)orig->fluidCount * sizeof(BlockFluidTank));
+          }
+          if (orig->energyCount > 0) {
+            if (!BlockStateEnsureEnergy(snap, orig->energyCount)) {
+              snapOk = false;
+              break;
+            }
+            memcpy(snap->energy, orig->energy,
+                   (size_t)orig->energyCount * sizeof(BlockEnergyStorage));
+          }
         }
       }
     }
@@ -1339,6 +1585,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     free(snapStates);
     free(origStates);
     free(editsCopy);
+    FreePendingCopies(pendStates, pendStateCount, pendFluids, pendFluidCount,
+                      pendEnergy, pendEnergyCount);
     WORLD_UNLOCK(world);
     return false;
   }
@@ -1358,6 +1606,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
     World_FreeSaveRefs(world);
     WORLD_UNLOCK(world);
     free(editsCopy);
+    FreePendingCopies(pendStates, pendStateCount, pendFluids, pendFluidCount,
+                      pendEnergy, pendEnergyCount);
     return false;
   }
 
@@ -1396,7 +1646,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
 
   for (int i = 0; ok && i < world->saveStateCount; i++) {
     SaveStateRef *ref = &world->saveStates[i];
-    ok = SaveWriteStateRecord(f, ref->x, ref->y, ref->z, ref->id, ref->state);
+    ok = SaveWriteStateRecord(f, ref->x, ref->y, ref->z, ref->id, ref->state,
+                             ref->pending);
   }
 
   uint32_t auxCount = (uint32_t)world->saveAuxCount;
@@ -1413,6 +1664,10 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   int sectionDefs[MAX_SAVE_SECTIONS] = {0};
   uint32_t sectionLens[MAX_SAVE_SECTIONS] = {0};
   if (gSaveWriteVersion >= 12) {
+    world->savePendingFluids = pendFluids;
+    world->savePendingFluidCount = pendFluidCount;
+    world->savePendingEnergy = pendEnergy;
+    world->savePendingEnergyCount = pendEnergyCount;
     for (int i = 0; i < gSaveSectionCount && sectionCount < MAX_SAVE_SECTIONS;
          i++) {
       SaveSectionDef *sd = &gSaveSections[i];
@@ -1433,6 +1688,10 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
         free(sdata);
       }
     }
+    world->savePendingFluids = NULL;
+    world->savePendingFluidCount = 0;
+    world->savePendingEnergy = NULL;
+    world->savePendingEnergyCount = 0;
   }
   ok = ok && fwrite(&sectionCount, 4, 1, f) == 1;
   for (uint32_t si = 0; ok && si < sectionCount; si++) {
@@ -1458,6 +1717,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   World_FreeSaveRefs(world);
   WORLD_UNLOCK(world);
   free(editsCopy);
+  FreePendingCopies(pendStates, pendStateCount, pendFluids, pendFluidCount,
+                    pendEnergy, pendEnergyCount);
 
   if (!ok) {
     remove(tmpPath);
@@ -1951,6 +2212,13 @@ bool World_Load(World *world, Vector3 *playerPos, float *yaw, float *pitch,
   World_ApplyPendingFluids(world);
   World_ApplyPendingEnergy(world);
   World_ApplyPendingBlockStates(world);
+
+  if (world->worldgenVersion < WORLDGEN_VERSION) {
+    world->worldgenVersion = WORLDGEN_VERSION;
+    if (world->depositScale == 0)
+      world->depositScale = OreGen_DefaultDepositScale();
+    world->stateChanges++;
+  }
 
   if (playerPos != NULL)
     *playerPos = (Vector3){pos[0], pos[1], pos[2]};

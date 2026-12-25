@@ -11,5 +11,6 @@ typedef struct {
 
 bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out);
 void OreGen_LoadData(void);
+void OreGen_LoadDataFrom(const char *path);
 void OreGen_PlaceInChunk(World *world, Chunk *chunk);
 uint32_t OreGen_DefaultDepositScale(void);

@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "world.h"
+#include "world_internal.h"
 #include "module_init.h"
 #include "items.h"
 #include "block.h"
@@ -72,6 +73,148 @@ static bool WaitGone(World *w, Vector3 pos, int x, int y, int z, int max) {
     WaitTime(0.002);
   }
   return World_GetBlockState(w, x, y, z) == NULL;
+}
+
+static BlockId SetupPlacedMachine(World *w, int bx, int by, int bz) {
+  BlockId gen = Block_FromName("Burner Generator");
+  assert(gen != BLOCK_AIR);
+  World_SetBlock(w, bx, by, bz, gen);
+  assert(World_GetBlock(w, bx, by, bz) == (int)gen);
+  World_SetBlockFacing(w, bx, by, bz, 3);
+  BlockState *st = World_GetBlockState(w, bx, by, bz);
+  assert(st);
+  BlockState_EnsureSlots(st, 1);
+  *BlockState_Slot(st, 0) = (ItemStack){Item_FromName("Stick"), 7, {0, 0}};
+  BlockState_SetProgress(st, 42);
+
+  EnergyCapability ec = {0};
+  assert(World_GetEnergyCapability(w, bx, by, bz, &ec));
+  assert(EnergyCap_Ensure(&ec, 1));
+  assert(EnergyCap_SetEx(&ec, 0, 123, 2000, 0, 8));
+
+  assert(World_BlockStateEnsureFluids(w, bx, by, bz, 1));
+  assert(World_BlockStateSetFluid(w, bx, by, bz, 0, Fluid_FromName("water"),
+                                  321, 1000));
+  return gen;
+}
+
+static void AssertPlacedMachine(World *w, int bx, int by, int bz, BlockId gen) {
+  assert(World_GetBlock(w, bx, by, bz) == (int)gen);
+  assert(World_GetBlockFacing(w, bx, by, bz) == 3);
+  BlockState *st = World_GetBlockState(w, bx, by, bz);
+  assert(st);
+  assert(BlockState_GetProgress(st) == 42);
+  assert(BlockState_Slot(st, 0)->id == Item_FromName("Stick"));
+  assert(BlockState_Slot(st, 0)->count == 7);
+
+  U128 amount = 0, cap = 0;
+  assert(World_BlockStateGetEnergy(w, bx, by, bz, 0, &amount, &cap));
+  assert(amount == 123);
+  assert(cap == 2000);
+
+  FluidStack fs = {0};
+  uint32_t fcap = 0;
+  assert(World_BlockStateGetFluid(w, bx, by, bz, 0, &fs, &fcap));
+  assert(fs.id == Fluid_FromName("water"));
+  assert(fs.amount == 321);
+  assert(fcap == 1000);
+}
+
+static void SaveWorldNow(World *w, const char *path) {
+  ItemStack mainInv[36];
+  memset(mainInv, 0, sizeof(mainInv));
+  ItemStack craftInv[9];
+  memset(craftInv, 0, sizeof(craftInv));
+  ItemStack cursor = {0};
+  assert(World_Save(w, (Vector3){0, 0, 0}, 0, 0, path, mainInv, 36, craftInv, 9,
+                    &cursor, 0));
+}
+
+static bool LoadWorldNow(World *w, const char *path) {
+  ItemStack mainInv[36];
+  memset(mainInv, 0, sizeof(mainInv));
+  ItemStack craftInv[9];
+  memset(craftInv, 0, sizeof(craftInv));
+  ItemStack cursor = {0};
+  Vector3 pos;
+  float yaw, pitch;
+  int hs = 0;
+  return World_Load(w, &pos, &yaw, &pitch, path, mainInv, 36, craftInv, 9,
+                    &cursor, &hs);
+}
+
+static void RemoveSaveWithBackups(const char *path) {
+  remove(path);
+  for (int i = 1; i <= 3; i++) {
+    char bak[512];
+    snprintf(bak, sizeof(bak), "%s.bak%d", path, i);
+    remove(bak);
+  }
+}
+
+static void PendingSaveRoundTrip(int bx, int bz, const char *path) {
+  const int by = -20;
+  Vector3 far = {(float)bx, 0, (float)bz};
+  Vector3 home = {0, 0, 0};
+  World w;
+  World_Init(&w, 0);
+  w.render_distance = 1;
+  assert(WaitChunk(&w, far, bx, -40, bz, 600));
+  Pump(&w, far, 30);
+  BlockId gen = SetupPlacedMachine(&w, bx, by, bz);
+  SaveWorldNow(&w, path);
+  World_Unload(&w);
+
+  World_InitDeferred(&w, 0);
+  w.render_distance = 1;
+  assert(LoadWorldNow(&w, path));
+  Pump(&w, home, 5);
+  SaveWorldNow(&w, path);
+  World_Unload(&w);
+
+  World_InitDeferred(&w, 0);
+  w.render_distance = 1;
+  assert(LoadWorldNow(&w, path));
+  assert(WaitChunk(&w, far, bx, -40, bz, 600));
+  assert(WaitState(&w, far, bx, by, bz, 600));
+  assert(WaitProgress(&w, far, bx, by, bz, 42, 600));
+  AssertPlacedMachine(&w, bx, by, bz, gen);
+  RemoveSaveWithBackups(path);
+  World_Unload(&w);
+}
+
+static void QueuedSaveRoundTrip(int bx, int bz, const char *path) {
+  const int by = -20;
+  Vector3 far = {(float)bx, 0, (float)bz};
+  Vector3 home = {0, 0, 0};
+  World w;
+  World_Init(&w, 0);
+  w.render_distance = 1;
+  assert(WaitChunk(&w, far, bx, -40, bz, 600));
+  Pump(&w, far, 30);
+  BlockId gen = SetupPlacedMachine(&w, bx, by, bz);
+  assert(WaitGone(&w, home, bx, by, bz, 600));
+
+  WORLD_LOCK(&w);
+  w.stream->stop = true;
+  PlatformCondSignal(&w.stream->cond);
+  WORLD_UNLOCK(&w);
+
+  World_Update(&w, far);
+  Chunk *c = ChunkMap_Find(&w, ChunkCoord(bx), ChunkCoord(bz));
+  assert(c != NULL && c->state == CHUNK_QUEUED);
+  SaveWorldNow(&w, path);
+  World_Unload(&w);
+
+  World_InitDeferred(&w, 0);
+  w.render_distance = 1;
+  assert(LoadWorldNow(&w, path));
+  assert(WaitChunk(&w, far, bx, -40, bz, 600));
+  assert(WaitState(&w, far, bx, by, bz, 600));
+  assert(WaitProgress(&w, far, bx, by, bz, 42, 600));
+  AssertPlacedMachine(&w, bx, by, bz, gen);
+  RemoveSaveWithBackups(path);
+  World_Unload(&w);
 }
 
 int main(void) {
@@ -199,6 +342,10 @@ int main(void) {
     snprintf(key, sizeof(key), "testKv%d", k);
     assert(BlockState_GetInt(st2, key, -1) == k * 3);
   }
+
+  PendingSaveRoundTrip(64, 64, "test_pending_save.save");
+  PendingSaveRoundTrip(-64, -64, "test_pending_save.save");
+  QueuedSaveRoundTrip(64, 64, "test_queued_save.save");
 
   remove(path);
   World_Unload(&w);

@@ -1465,6 +1465,8 @@ void World_ReattachChunkStatesLocked(World *world, Chunk *chunk) {
     DetachedChunk *dc = &world->detachedChunks[i];
     if (dc->cx != chunk->chunkX || dc->cz != chunk->chunkZ)
       continue;
+    if (chunk->state == CHUNK_QUEUED)
+      return;
     size_t per = (size_t)CHUNK_SIZE * WORLD_HEIGHT * CHUNK_SIZE;
     if (chunk->states == NULL)
       chunk->states = calloc(per, sizeof(BlockState *));
