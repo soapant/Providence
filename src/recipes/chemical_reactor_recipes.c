@@ -103,5 +103,20 @@ RECIPE_MODULE(SilicateLeachRecipes, "chemical_reactor", VOLT_LV) {
 
 RECIPE_MODULE(HydrofluoricAcidRecipes, "chemical_reactor", VOLT_MV) {
   recipe_tier_scoped(VOLT_LV, VOLT_MV,
+        "1000 mB Benzene + 1000 mB Propylene -> "
+        "1000 mB Acetone + 1000 mB Phenol | 10s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+      "1 Fluorite Dust + 1000 mB Sulfuric Acid -> "
+      "1000 mB Hydrogen Fluoride | 8s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+        "1000 mB Hydrogen Fluoride + 1000 mB Water -> "
+        "1000 mB Hydrofluoric Acid | 5s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
       "1000 mB Hydrogen + 1000 mB Fluorine -> 1000 mB Hydrofluoric Acid | 20s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+      "2000 mB Acetone + 1000 mB Hydrogen -> "
+      "1000 mB MIBK Solvent + 1000 mB Water | 14s");
 }
