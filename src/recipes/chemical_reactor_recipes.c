@@ -81,11 +81,6 @@ RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {
          "1000 mB Hydrogen Fluoride -> 1000 mB Cryolite + 1000 mB Water");
 }
 
-RECIPE_MODULE(ChemicalReactorRecipesHV, "chemical_reactor", VOLT_HV) {
-  recipe("2 Concentrated Fluorite + 1000 mB Sulfuric Acid -> "
-         "1000 mB Hydrogen Fluoride + 1000 mB Acid Tailings");
-}
-
 RECIPE_MODULE(SilicateLeachRecipes, "chemical_reactor", VOLT_LV) {
   recipe("1 Mixed Feldspar Dust + 1000 mB Sulfuric Acid + 1000 mB Water -> "
          "1 Silica Dust + 1 Gypsum Dust @50% + "
@@ -104,4 +99,9 @@ RECIPE_MODULE(SilicateLeachRecipes, "chemical_reactor", VOLT_LV) {
          "1 Jarosite Dust + 1000 mB Iron Free Solution | 10s");
   recipe("1000 mB Final Brine + 1000 mB Carbon Dioxide -> "
          "1 Calcite Dust + 1000 mB Mother Liquor | 10s");
+}
+
+RECIPE_MODULE(HydrofluoricAcidRecipes, "chemical_reactor", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+      "1000 mB Hydrogen + 1000 mB Fluorine -> 1000 mB Hydrofluoric Acid | 20s");
 }

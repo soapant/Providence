@@ -669,7 +669,7 @@
     "brightness": "78.43",
     "displayName": "Fluorine",
     "tooltip": "Fluorine (F)",
-    "voltageTier": "EV",
+    "voltageTier": "MV",
     "timeValue": 2.0
   },
   {
@@ -857,7 +857,7 @@
     "brightness": "82.35",
     "displayName": "Hydrogen Fluoride",
     "tooltip": "HF",
-    "voltageTier": "HV",
+    "voltageTier": "MV",
     "timeValue": 1.5
   },
   {
