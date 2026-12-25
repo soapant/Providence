@@ -98,7 +98,7 @@ void QuestRegOres(void) {
     char buf[512];
 
     snprintf(buf, sizeof buf,
-             "opt_main | Optional | icon:Iron Ore | pos:%.3f,%.3f | scale:6"
+             "opt_main | Optional | icon:Iron Ore | pos:%.3f,%.3f | scale:6 |" 
              " tasks: check | rewards: 1 ULV Mystery Box |"
              " desc: Optional quests for skipping the tedious parts of the game,"
              " like exploring for ores. Check them off to get starter ores and"
