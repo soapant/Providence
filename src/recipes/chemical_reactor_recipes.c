@@ -64,20 +64,6 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "Raffinate + 500 mB Aromatic Extract | 10s");
   recipe("1000 mB Dewaxed Oil + 250 mB Hydrogen -> 1000 mB Lubricant + 250 mB "
          "Steam | 10s");
-  recipe("500 mB Sulfur Trioxide + 500 mB Hydrochloric Acid -> "
-         "1000 mB Chlorosulfonic Acid | 10s");
-  recipe("1000 mB Aromatic Extract + 1000 mB Chlorosulfonic Acid -> "
-         "1000 mB Aromatic Sulfonyl Chloride + 500 mB Hydrochloric Acid | 15s");
-  recipe("1000 mB Ammonia + 1250 mB Oxygen + ~1 Catalyst -> "
-         "1000 mB Nitrogen Monoxide + 1500 mB Water | 10s");
-  recipe(
-      "1000 mB Aromatic Sulfonyl Chloride + 1000 mB Sodium Nitrite Solution + "
-      "1000 mB Hydrochloric Acid -> 1000 mB Diazonaphthoquinone + "
-      "1000 mB Water + 1 Salt Dust | 15s");
-  recipe("1000 mB Aromatic Extract + 500 mB Sulfuric Acid -> "
-         "1000 mB Aromatic Sulfonic Acid + 250 mB Water | 15s");
-  recipe("1000 mB Aromatic Sulfonic Acid + 1 Soda Ash Dust -> "
-         "1000 mB Sodium Aromatic Sulfonate + 250 mB Carbon Dioxide | 10s");
   recipe("1000 mB Nitrogen + 3000 mB Hydrogen + ~1 Catalyst -> "
          "2000 mB Ammonia | 10s");
   recipe("1000 mB Gasoline + ~1 Catalyst -> 750 mB Reformate + "
@@ -86,16 +72,6 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1500 mB Carbon Monoxide + 3500 mB Hydrogen | 15s");
   recipe("500 mB Carbon Monoxide + 500 mB Steam -> "
          "500 mB Carbon Dioxide + 500 mB Hydrogen | 10s");
-  recipe("1000 mB Xylene + 3000 mB Oxygen + ~1 Catalyst -> "
-         "1000 mB Phthalic Anhydride + 3000 mB Water | 15s");
-  recipe("1000 mB Phthalic Anhydride + 750 mB Benzene + ~1 Catalyst -> "
-         "1000 mB Benzoylbenzoic Acid | 15s");
-  recipe("1000 mB Benzoylbenzoic Acid + 250 mB Sulfuric Acid -> "
-         "1000 mB Anthraquinone + 250 mB Water | 10s");
-  recipe("1000 mB Anthraquinone + 1000 mB Hydrogen + ~1 Catalyst -> "
-         "1000 mB Anthrahydroquinone | 10s");
-  recipe("1000 mB Anthrahydroquinone + 1000 mB Oxygen -> "
-         "1000 mB Anthraquinone + 500 mB Hydrogen Peroxide | 10s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {
@@ -129,11 +105,3 @@ RECIPE_MODULE(SilicateLeachRecipes, "chemical_reactor", VOLT_LV) {
   recipe("1000 mB Final Brine + 1000 mB Carbon Dioxide -> "
          "1 Calcite Dust + 1000 mB Mother Liquor | 10s");
 }
-
-RECIPE_MODULE(AdvancedCircuitChemicalRecipes, "chemical_reactor", VOLT_LV) {
-  recipe_tier_scoped(VOLT_ULV, VOLT_LV,
-                     "1 Circuit Board + 100 mB Photoresist + "
-                     "500 mB ferric_chloride -> 2 Advanced Circuit Board + "
-                     "500 mB acid_tailings | 10s");
-}
-

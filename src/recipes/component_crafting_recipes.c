@@ -147,8 +147,3 @@ RECIPE_MODULE(SiliconCrystalRecipes, "crystal_puller", VOLT_LV) {
 RECIPE_MODULE(SiliconWaferRecipes, "wafer_saw", VOLT_LV) {
   recipe("1 Silicon Boule + 100 mB lubricant -> 16 Silicon Wafer | 40s");
 }
-
-RECIPE_MODULE(SiliconLithographyRecipes, "lithography_machine", VOLT_LV) {
-  recipe("1 Silicon Wafer + 100 mB Photoresist -> "
-         "1 Patterned Silicon Wafer | 5s");
-}
