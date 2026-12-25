@@ -12,8 +12,8 @@
 #endif
 
 #define RING_CELL_ASPECT 1.0
-#define RING_MIN_RADIUS  3.0   
-#define RING_SPACING     1.5   
+#define RING_MIN_RADIUS  1.0   
+#define RING_SPACING     3.0   
 
 typedef struct {
     int count;       
@@ -42,7 +42,7 @@ static OreRing oreRingLayout(void) {
     for (int i = 0; i < MaterialData_Count(); i++)
         if (MaterialData_Get(i)->hasOre) r.count++;
 
-    r.ry = fmax(RING_MIN_RADIUS, r.count * RING_SPACING / (2.0 * M_PI));
+    r.ry = fmax(RING_MIN_RADIUS, r.count * RING_SPACING / (4.0 * M_PI));
     r.rx = r.ry / RING_CELL_ASPECT;
 
     r.cx = r.rx + 1.0;
@@ -55,7 +55,7 @@ void QuestRegOres(void) {
     char buf[512];
 
     snprintf(buf, sizeof buf,
-             "opt_main | Optional | icon:Iron Ore | pos:%.3f,%.3f | scale:4"
+             "opt_main | Optional | icon:Iron Ore | pos:%.3f,%.3f | scale:6"
              " tasks: check | rewards: 1 ULV Mystery Box |"
              " desc: Optional quests for skipping the tedious parts of the game,"
              " like exploring for ores. Check them off to get starter ores and"
@@ -80,7 +80,7 @@ void QuestRegOres(void) {
         titleCase(m->name, display, sizeof display);
 
         snprintf(buf, sizeof buf,
-                 "opt_ore_%s | %s Ore | icon:%s Ore | pos:%.3f,%.3f | scale:2"
+                 "opt_ore_%s | %s Ore | icon:%s Ore | pos:%.3f,%.3f | scale:1.5"
                  " dep:opt_main | tasks: check | rewards: 64 %s Ore",
                  m->name, display, display, x, y, display);
         quest(buf);
