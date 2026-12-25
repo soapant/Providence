@@ -7,6 +7,7 @@ typedef struct {
   const char *hostName;
   int weight;
   int totalWeight;
+  bool infinite;
 } OreGenDepositInfo;
 
 bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out);

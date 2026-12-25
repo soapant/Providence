@@ -30,6 +30,7 @@ typedef struct {
   int depth;
   bool patch;
   bool surfaceHost;
+  bool infinite;
   uint64_t key;
 } DepositEntry;
 
@@ -181,7 +182,9 @@ static void DepositLoadData(const char *path) {
       const char *shape = Json_Str(Json_Get(j, "shape"));
       e->patch = shape != NULL && strcmp(shape, "patch") == 0;
       const Json *surf = Json_Get(j, "surfaceHost");
-      e->surfaceHost = surf != NULL ? (Json_Num(surf, 0) != 0) : e->patch;
+      e->surfaceHost = surf != NULL ? Json_Bool(surf, false) : e->patch;
+      const Json *inf = Json_Get(j, "infinite");
+      e->infinite = inf != NULL ? Json_Bool(inf, false) : false;
       e->key = DepositStableKey(e);
       depositTotalWeight += e->weight;
       depositCount++;
@@ -217,6 +220,7 @@ static void DepositLoadData(const char *path) {
       e->depth = 2;
       e->patch = true;
       e->surfaceHost = true;
+      e->infinite = true;
       e->key = DepositStableKey(e);
       depositTotalWeight += e->weight;
       depositCount++;
@@ -398,6 +402,7 @@ bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out) {
       out->hostName = (ht != NULL && ht->name != NULL) ? ht->name : "";
       out->weight = deposits[i].weight;
       out->totalWeight = depositTotalWeight;
+      out->infinite = deposits[i].infinite;
       return true;
     }
   }
