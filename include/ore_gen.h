@@ -8,6 +8,8 @@ typedef struct {
   int weight;
   int totalWeight;
   bool infinite;
+  bool hasTier;
+  uint8_t tier;
 } OreGenDepositInfo;
 
 bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out);

@@ -31,6 +31,8 @@ typedef struct {
   bool patch;
   bool surfaceHost;
   bool infinite;
+  bool hasTier;
+  uint8_t tier;
   uint64_t key;
 } DepositEntry;
 
@@ -185,6 +187,20 @@ static void DepositLoadData(const char *path) {
       e->surfaceHost = surf != NULL ? Json_Bool(surf, false) : e->patch;
       const Json *inf = Json_Get(j, "infinite");
       e->infinite = inf != NULL ? Json_Bool(inf, false) : false;
+      const char *tierName = Json_Str(Json_Get(j, "tier"));
+      if (tierName != NULL && tierName[0] != '\0') {
+        const VoltageTierDef *td = VoltageTier_Find(tierName);
+        if (td != NULL) {
+          e->hasTier = true;
+          e->tier = (uint8_t)td->tier;
+          BlockType *bt = Block_GetType(e->block);
+          if (bt != NULL && e->tier > bt->minTier)
+            bt->minTier = e->tier;
+        } else {
+          fprintf(stderr, "WARN: unknown worldgen deposit tier '%s' for %s\n",
+                  tierName, blockName != NULL ? blockName : "?");
+        }
+      }
       e->key = DepositStableKey(e);
       depositTotalWeight += e->weight;
       depositCount++;
@@ -408,6 +424,8 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
 bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out) {
   if (block == BLOCK_AIR || out == NULL)
     return false;
+  if (!oreLoaded)
+    OreGen_LoadData();
   for (int i = 0; i < depositCount; i++) {
     if (deposits[i].block == block) {
       BlockType *ht = Block_GetType(deposits[i].host);
@@ -417,6 +435,8 @@ bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out) {
       out->weight = deposits[i].weight;
       out->totalWeight = depositTotalWeight;
       out->infinite = deposits[i].infinite;
+      out->hasTier = deposits[i].hasTier;
+      out->tier = deposits[i].tier;
       return true;
     }
   }

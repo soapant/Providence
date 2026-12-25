@@ -130,10 +130,17 @@ void QuestRegOres(void) {
           double y = ring.cy + ring.ry * sin(angle);
           k++;
 
+          const char *tier = (m->maxTier[0] != '\0') ? m->maxTier : "ULV";
+          OreGenDepositInfo dep = {0};
+          BlockId bid = Block_FromName(blockName);
+          if (bid != BLOCK_AIR && OreGen_FindDepositForBlock(bid, &dep) && dep.hasTier) {
+            const char *dt = VoltageTier_Name((VoltageTier)dep.tier);
+            if (dt) tier = dt;
+          }
           snprintf(buf, sizeof buf,
-                   "opt_ore_%s | %s | icon:%s | pos:%.3f,%.3f | scale:1.5 | repeatable:600s|"
+                   "opt_ore_%s | %s | icon:%s | pos:%.3f,%.3f | scale:1.5 | repeatable:600s | sci:%s |"
                    " dep:opt_main | tasks: check | rewards: 64 %s",
-                   m->name, blockName, blockName, x, y, blockName);
+                   m->name, blockName, blockName, x, y, tier, blockName);
           quest(buf);
         }
       } else {
@@ -152,10 +159,14 @@ void QuestRegOres(void) {
 
           char id[64];
           sanitizeId(name, id, sizeof id);
+          OreGenDepositInfo dep = {0};
+          const char *tier = "ULV";
+          if (OreGen_FindDepositForBlock(b, &dep) && dep.hasTier)
+            tier = VoltageTier_Name((VoltageTier)dep.tier);
           snprintf(buf, sizeof buf,
-                   "opt_ore_%s | %s | icon:%s | pos:%.3f,%.3f | scale:1.5 | repeatable:600s|"
+                   "opt_ore_%s | %s | icon:%s | pos:%.3f,%.3f | scale:1.5 | repeatable:600s | sci:%s |"
                    " dep:opt_main | tasks: check | rewards: 64 %s",
-                   id, name, name, x, y, name);
+                   id, name, name, x, y, tier ? tier : "ULV", name);
           quest(buf);
         }
       }

@@ -377,6 +377,10 @@ static void ParseQuest(char *str, int chapter) {
       const VoltageTierDef *td = VoltageTier_Find(Trim(seg + 5));
       if (td != NULL)
         q.minTier = (uint8_t)td->tier;
+    } else if (strncmp(seg, "sci:", 4) == 0) {
+      const VoltageTierDef *td = VoltageTier_Find(Trim(seg + 4));
+      if (td != NULL)
+        q.minTier = (uint8_t)td->tier;
     } else if (strncmp(seg, "pos:", 4) == 0) {
       float px = 0.0f, py = 0.0f;
       if (sscanf(seg + 4, "%f,%f", &px, &py) == 2) {
