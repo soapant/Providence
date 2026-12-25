@@ -469,14 +469,14 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       needsSubmit = true;
   bool completed = Quests_IsCompleted(&game->world, selectedQuest);
   bool claimed = Quests_IsClaimed(&game->world, selectedQuest);
-  if (needsSubmit && !completed) {
+  if (needsSubmit && (!completed || q->repeatable)) {
     if (Button((Rectangle){dx, dy, 130, 30}, "Submit", true)) {
       Quests_Submit(game, selectedQuest);
       Quests_Evaluate(game);
     }
     dy += 38;
   }
-  if (choiceReward >= 0 && completed && !claimed) {
+  if (choiceReward >= 0 && completed && (!claimed || q->repeatable)) {
     const QuestReward *rw = &q->rewards[choiceReward];
     if (selectedChoice < 0 || selectedChoice >= rw->optionCount)
       selectedChoice = 0;
@@ -486,6 +486,10 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       Quests_Claim(game, selectedQuest, selectedChoice);
       selectedChoice = 0;
     }
+  }
+  if (q->repeatable) {
+    DrawTextEx(Ui_Font(), "Repeatable", (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)},
+               Ui_Scale(20), 0, (Color){180, 210, 255, 255});
   }
 }
 

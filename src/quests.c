@@ -353,6 +353,7 @@ static void ParseQuest(char *str, int chapter) {
   q.minTier = chapters[chapter].minTier;
   q.icon = ITEM_NONE;
   q.scale = 1.0f;
+  q.repeatable = false;
   for (int i = 0; i < QUEST_MAX_DEPS; i++)
     q.depIndex[i] = -1;
   CopyStr(q.id, sizeof(q.id), Trim(segments[0]));
@@ -386,6 +387,10 @@ static void ParseQuest(char *str, int chapter) {
       float sc = 1.0f;
       if (sscanf(seg + 6, "%f", &sc) == 1 && sc > 0.0f)
         q.scale = sc;
+    } else if (strcmp(seg, "repeatable") == 0 ||
+               strcmp(seg, "repeatable:true") == 0 ||
+               strcmp(seg, "repeatable:1") == 0) {
+      q.repeatable = true;
     } else if (strncmp(seg, "tasks:", 6) == 0) {
       ParseTasks(seg + 6, &q);
     } else if (strncmp(seg, "rewards:", 8) == 0) {
@@ -537,7 +542,7 @@ void Quests_Evaluate(GameState *game) {
     return;
   for (int i = 0; i < Quests_Count(); i++) {
     const Quest *q = &quests[i];
-    if (Quests_IsCompleted(&game->world, i))
+    if (Quests_IsCompleted(&game->world, i) && !q->repeatable)
       continue;
     if (!Quests_IsUnlocked(&game->world, i))
       continue;
@@ -567,7 +572,7 @@ bool Quests_Submit(GameState *game, int index) {
   if (game == NULL || index < 0 || index >= Quests_Count())
     return false;
   const Quest *q = &quests[index];
-  if (Quests_IsCompleted(&game->world, index))
+  if (Quests_IsCompleted(&game->world, index) && !q->repeatable)
     return false;
   if (!Quests_IsUnlocked(&game->world, index))
     return false;
@@ -577,7 +582,7 @@ bool Quests_Submit(GameState *game, int index) {
         return false;
       continue;
     }
-    if (Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) <
+    if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) + 1e-9 <
         q->tasks[t].count)
       return false;
   }
@@ -588,6 +593,10 @@ bool Quests_Submit(GameState *game, int index) {
   if (p == NULL)
     return false;
   p->flags |= QUEST_PROGRESS_DONE;
+  if (q->repeatable) {
+    p->flags &= (uint8_t)~QUEST_PROGRESS_CLAIMED;
+    p->checkedMask = 0;
+  }
   return true;
 }
 
@@ -596,7 +605,7 @@ bool Quests_Claim(GameState *game, int index, int choice) {
     return false;
   const Quest *q = &quests[index];
   if (!Quests_IsCompleted(&game->world, index) ||
-      Quests_IsClaimed(&game->world, index))
+      (!q->repeatable && Quests_IsClaimed(&game->world, index)))
     return false;
   ItemStack granted[QUEST_MAX_REWARDS];
   int grantedCount = 0;
@@ -623,6 +632,10 @@ bool Quests_Claim(GameState *game, int index, int choice) {
     return false;
   p->flags |= QUEST_PROGRESS_CLAIMED;
   p->choice = choice >= 0 ? (uint8_t)choice : 0;
+  if (q->repeatable) {
+    p->flags &= (uint8_t)~(QUEST_PROGRESS_DONE | QUEST_PROGRESS_CLAIMED);
+    p->checkedMask = 0;
+  }
   return true;
 }
 
@@ -631,7 +644,7 @@ bool Quests_CanClaim(GameState *game, int index, int choice) {
     return false;
   const Quest *q = &quests[index];
   if (!Quests_IsCompleted(&game->world, index) ||
-      Quests_IsClaimed(&game->world, index))
+      (!q->repeatable && Quests_IsClaimed(&game->world, index)))
     return false;
   ItemStack tmp[INV_SLOTS];
   memcpy(tmp, game->mainInv, sizeof(tmp));
@@ -663,6 +676,7 @@ int Quest_QueryPrint(const char *name) {
   printf("name: %s\n", q->name);
   printf("chapter: %s\n", ch != NULL ? ch->id : "");
   printf("tier: %s\n", VoltageTier_Name((VoltageTier)q->minTier));
+  printf("repeatable: %s\n", q->repeatable ? "yes" : "no");
   printf("description: %s\n", q->desc);
   if (q->hasPos)
     printf("position: %g,%g\n", q->posX, q->posY);
