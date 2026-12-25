@@ -386,6 +386,20 @@ uint32_t OreGen_DefaultDepositScale(void) {
   return (uint32_t)total;
 }
 
+int OreGen_DepositCount(void) {
+  if (!oreLoaded)
+    OreGen_LoadData();
+  return depositCount;
+}
+
+BlockId OreGen_DepositBlock(int index) {
+  if (!oreLoaded)
+    OreGen_LoadData();
+  if (index < 0 || index >= depositCount)
+    return BLOCK_AIR;
+  return deposits[index].block;
+}
+
 void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
   if (!oreLoaded || chunk == NULL)
     return;
