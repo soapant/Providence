@@ -80,7 +80,7 @@ void QuestRegOres(void) {
         titleCase(m->name, display, sizeof display);
 
         snprintf(buf, sizeof buf,
-                 "opt_ore_%s | %s Ore | icon:%s Ore | pos:%.3f,%.3f | scale:1.5 | repeatable |"
+                 "opt_ore_%s | %s Ore | icon:%s Ore | pos:%.3f,%.3f | scale:1.5 | repeatable:600s|"
                  " dep:opt_main | tasks: check | rewards: 64 %s Ore",
                  m->name, display, display, x, y, display);
         quest(buf);

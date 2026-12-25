@@ -354,6 +354,7 @@ static void ParseQuest(char *str, int chapter) {
   q.icon = ITEM_NONE;
   q.scale = 1.0f;
   q.repeatable = false;
+  q.repeatCooldownSec = 0.0f;
   for (int i = 0; i < QUEST_MAX_DEPS; i++)
     q.depIndex[i] = -1;
   CopyStr(q.id, sizeof(q.id), Trim(segments[0]));
@@ -391,6 +392,17 @@ static void ParseQuest(char *str, int chapter) {
                strcmp(seg, "repeatable:true") == 0 ||
                strcmp(seg, "repeatable:1") == 0) {
       q.repeatable = true;
+      if (q.repeatCooldownSec <= 0.0f) q.repeatCooldownSec = 1.0f;
+    } else if (strncmp(seg, "repeatable:", 11) == 0) {
+      q.repeatable = true;
+      q.repeatCooldownSec = 1.0f;
+      float sec = 0.0f;
+      if (sscanf(seg + 11, "%f", &sec) == 1 && sec > 0.0f)
+        q.repeatCooldownSec = sec;
+    } else if (strncmp(seg, "cooldown:", 9) == 0) {
+      float sec = 0.0f;
+      if (sscanf(seg + 9, "%f", &sec) == 1 && sec > 0.0f)
+        q.repeatCooldownSec = sec;
     } else if (strncmp(seg, "tasks:", 6) == 0) {
       ParseTasks(seg + 6, &q);
     } else if (strncmp(seg, "rewards:", 8) == 0) {
@@ -527,6 +539,35 @@ bool Quests_SetTaskChecked(GameState *game, int quest, int task, bool checked) {
   return true;
 }
 
+static uint64_t QuestCooldownTicks(const Quest *q) {
+  if (q == NULL || q->repeatCooldownSec <= 0.0f)
+    return 0;
+  return (uint64_t)(q->repeatCooldownSec * (float)TICK_HZ + 0.5f);
+}
+
+float Quests_RepeatCooldownRemaining(const struct World *world, int index) {
+  if (world == NULL || index < 0 || index >= Quests_Count())
+    return 0.0f;
+  const Quest *q = &quests[index];
+  uint64_t cd = QuestCooldownTicks(q);
+  if (!q->repeatable || cd == 0)
+    return 0.0f;
+  for (int i = 0; i < world->questProgressCount; i++) {
+    if (strcmp(world->questProgress[i].id, q->id) != 0)
+      continue;
+    uint64_t last = world->questProgress[i].lastClaimTick;
+    uint64_t now = world->tickTime;
+    if (now < last + cd)
+      return (float)(last + cd - now) / (float)TICK_HZ;
+    return 0.0f;
+  }
+  return 0.0f;
+}
+
+static bool QuestCooldownReady(const struct World *world, int index) {
+  return Quests_RepeatCooldownRemaining(world, index) <= 0.0f;
+}
+
 uint64_t Quests_HaveCount(const ItemStack *inv, int invCount, ItemId item) {
   if (inv == NULL || item == ITEM_NONE)
     return 0;
@@ -542,9 +583,11 @@ void Quests_Evaluate(GameState *game) {
     return;
   for (int i = 0; i < Quests_Count(); i++) {
     const Quest *q = &quests[i];
-    if (Quests_IsCompleted(&game->world, i) && !q->repeatable)
+    if (Quests_IsCompleted(&game->world, i))
       continue;
     if (!Quests_IsUnlocked(&game->world, i))
+      continue;
+    if (q->repeatable && !QuestCooldownReady(&game->world, i))
       continue;
     bool ok = true;
     bool needsSubmit = false;
@@ -572,9 +615,11 @@ bool Quests_Submit(GameState *game, int index) {
   if (game == NULL || index < 0 || index >= Quests_Count())
     return false;
   const Quest *q = &quests[index];
-  if (Quests_IsCompleted(&game->world, index) && !q->repeatable)
+  if (Quests_IsCompleted(&game->world, index))
     return false;
   if (!Quests_IsUnlocked(&game->world, index))
+    return false;
+  if (q->repeatable && !QuestCooldownReady(&game->world, index))
     return false;
   for (int t = 0; t < q->taskCount; t++) {
     if (q->tasks[t].type == QUEST_TASK_CHECKBOX) {
@@ -605,7 +650,11 @@ bool Quests_Claim(GameState *game, int index, int choice) {
     return false;
   const Quest *q = &quests[index];
   if (!Quests_IsCompleted(&game->world, index) ||
-      (!q->repeatable && Quests_IsClaimed(&game->world, index)))
+      Quests_IsClaimed(&game->world, index))
+    return false;
+  if (q->repeatable && !QuestCooldownReady(&game->world, index))
+    return false;
+  if (q->repeatable && !QuestCooldownReady(&game->world, index))
     return false;
   ItemStack granted[QUEST_MAX_REWARDS];
   int grantedCount = 0;
@@ -635,6 +684,7 @@ bool Quests_Claim(GameState *game, int index, int choice) {
   if (q->repeatable) {
     p->flags &= (uint8_t)~(QUEST_PROGRESS_DONE | QUEST_PROGRESS_CLAIMED);
     p->checkedMask = 0;
+    p->lastClaimTick = game->world.tickTime;
   }
   return true;
 }
@@ -644,7 +694,7 @@ bool Quests_CanClaim(GameState *game, int index, int choice) {
     return false;
   const Quest *q = &quests[index];
   if (!Quests_IsCompleted(&game->world, index) ||
-      (!q->repeatable && Quests_IsClaimed(&game->world, index)))
+      Quests_IsClaimed(&game->world, index))
     return false;
   ItemStack tmp[INV_SLOTS];
   memcpy(tmp, game->mainInv, sizeof(tmp));
@@ -680,6 +730,9 @@ int Quest_QueryPrint(const char *name) {
   printf("description: %s\n", q->desc);
   if (q->hasPos)
     printf("position: %g,%g\n", q->posX, q->posY);
+  printf("repeatable: %s\n", q->repeatable ? "yes" : "no");
+  if (q->repeatable)
+    printf("cooldown: %gs\n", q->repeatCooldownSec);
   printf("deps:");
   for (int d = 0; d < q->depCount; d++)
     printf(" %s", q->depIds[d]);
@@ -717,13 +770,14 @@ bool Quests_SaveWrite(struct World *world, uint32_t *len, unsigned char **data,
     return true;
   SaveBuf b;
   SaveBuf_Init(&b);
-  SaveBuf_U32(&b, 2);
+  SaveBuf_U32(&b, 3);
   SaveBuf_U32(&b, (uint32_t)world->questProgressCount);
   for (int i = 0; i < world->questProgressCount; i++) {
     SaveBuf_Str(&b, world->questProgress[i].id);
     SaveBuf_U8(&b, world->questProgress[i].flags);
     SaveBuf_U8(&b, world->questProgress[i].choice);
     SaveBuf_U8(&b, world->questProgress[i].checkedMask);
+    SaveBuf_U64(&b, world->questProgress[i].lastClaimTick);
   }
   if (!b.ok) {
     SaveBuf_Free(&b);
@@ -741,17 +795,21 @@ bool Quests_SaveRead(struct World *world, const unsigned char *data,
     return false;
   SaveCursor c = SaveCursor_Init(data, len);
   uint32_t version = 0, count = 0;
-  if (!SaveCursor_U32(&c, &version) || (version != 1 && version != 2) ||
+  if (!SaveCursor_U32(&c, &version) ||
+      (version != 1 && version != 2 && version != 3) ||
       !SaveCursor_U32(&c, &count))
     return false;
   world->questProgressCount = 0;
   for (uint32_t i = 0; i < count; i++) {
     char id[QUEST_ID_MAX];
     uint8_t flags = 0, choice = 0, checkedMask = 0;
+    uint64_t lastClaimTick = 0;
     if (!SaveCursor_Str(&c, id, sizeof(id)) || !SaveCursor_U8(&c, &flags) ||
         !SaveCursor_U8(&c, &choice))
       return false;
     if (version >= 2 && !SaveCursor_U8(&c, &checkedMask))
+      return false;
+    if (version >= 3 && !SaveCursor_U64(&c, &lastClaimTick))
       return false;
     struct QuestProgress *p = ProgressEnsure(world, id);
     if (p == NULL)
@@ -759,6 +817,7 @@ bool Quests_SaveRead(struct World *world, const unsigned char *data,
     p->flags = flags;
     p->choice = choice;
     p->checkedMask = checkedMask;
+    p->lastClaimTick = lastClaimTick;
   }
   return true;
 }

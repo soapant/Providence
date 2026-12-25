@@ -488,7 +488,13 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     }
   }
   if (q->repeatable) {
-    DrawTextEx(Ui_Font(), "Repeatable", (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)},
+    float rem = Quests_RepeatCooldownRemaining(&game->world, selectedQuest);
+    char label[64];
+    if (rem > 0.0f)
+      snprintf(label, sizeof(label), "Repeatable (%.0fs)", rem);
+    else
+      snprintf(label, sizeof(label), "Repeatable");
+    DrawTextEx(Ui_Font(), label, (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)},
                Ui_Scale(20), 0, (Color){180, 210, 255, 255});
   }
 }

@@ -48,6 +48,7 @@ typedef struct {
   bool hasPos;
   float scale;
   bool repeatable;
+  float repeatCooldownSec;
   int rewardCount;
   QuestReward rewards[QUEST_MAX_REWARDS];
 } Quest;
@@ -70,6 +71,7 @@ struct QuestProgress {
   uint8_t flags;
   uint8_t choice;
   uint8_t checkedMask;
+  uint64_t lastClaimTick;
 };
 
 void Quests_Init(void);
@@ -95,6 +97,7 @@ bool Quests_IsClaimed(const struct World *world, int quest);
 bool Quests_TaskChecked(const struct World *world, int quest, int task);
 bool Quests_SetTaskChecked(GameState *game, int quest, int task, bool checked);
 bool Quests_CanClaim(GameState *game, int quest, int choice);
+float Quests_RepeatCooldownRemaining(const struct World *world, int quest);
 
 void Quests_Evaluate(GameState *game);
 bool Quests_Submit(GameState *game, int quest);
