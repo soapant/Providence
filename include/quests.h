@@ -46,6 +46,7 @@ typedef struct {
   QuestTask tasks[QUEST_MAX_TASKS];
   float posX, posY;
   bool hasPos;
+  float scale;
   int rewardCount;
   QuestReward rewards[QUEST_MAX_REWARDS];
 } Quest;

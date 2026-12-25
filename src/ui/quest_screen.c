@@ -251,15 +251,16 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     graphPanY = (canvas.height - ((float)maxY + 40.0f)) * 0.5f;
   }
 
-  float nodeSize = floorf(40.0f * graphZoom);
-  if (nodeSize < 4.0f)
-    nodeSize = 4.0f;
+  float baseSize = 40.0f * graphZoom;
   Rectangle nodeRects[QUEST_GRAPH_MAX];
-  for (int i = 0; i < nodeCount; i++)
-    nodeRects[i] = (Rectangle){
-        floorf(canvas.x + graphPanX + (float)nodes[i].x * graphZoom),
-        floorf(canvas.y + graphPanY + (float)nodes[i].y * graphZoom), nodeSize,
-        nodeSize};
+  for (int i = 0; i < nodeCount; i++) {
+    float ns = floorf(baseSize * Quests_ByIndex(nodes[i].quest)->scale);
+    if (ns < 4.0f)
+      ns = 4.0f;
+    float cx = canvas.x + graphPanX + (float)nodes[i].x * graphZoom + baseSize * 0.5f;
+    float cy = canvas.y + graphPanY + (float)nodes[i].y * graphZoom + baseSize * 0.5f;
+    nodeRects[i] = (Rectangle){floorf(cx - ns * 0.5f), floorf(cy - ns * 0.5f), ns, ns};
+  }
   int hovered = -1;
   if (inCanvas && !chapterClick && !game->guiSearchActive)
     for (int i = 0; i < nodeCount; i++)
@@ -277,8 +278,14 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     graphPanX += mouse.x - graphLastMouse.x;
     graphPanY += mouse.y - graphLastMouse.y;
     for (int i = 0; i < nodeCount; i++) {
-      nodeRects[i].x = canvas.x + graphPanX + (float)nodes[i].x * graphZoom;
-      nodeRects[i].y = canvas.y + graphPanY + (float)nodes[i].y * graphZoom;
+      float ns = floorf(baseSize * Quests_ByIndex(nodes[i].quest)->scale);
+      if (ns < 4.0f) ns = 4.0f;
+      float cx = canvas.x + graphPanX + (float)nodes[i].x * graphZoom + baseSize * 0.5f;
+      float cy = canvas.y + graphPanY + (float)nodes[i].y * graphZoom + baseSize * 0.5f;
+      nodeRects[i].x = floorf(cx - ns * 0.5f);
+      nodeRects[i].y = floorf(cy - ns * 0.5f);
+      nodeRects[i].width = ns;
+      nodeRects[i].height = ns;
     }
   }
   graphLastMouse = mouse;
@@ -303,10 +310,10 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
           continue;
         if (nodes[i].quest != hovered && nodes[di].quest != hovered)
           continue;
-        Vector2 from = {nodeRects[di].x + nodeSize * 0.5f,
-                        nodeRects[di].y + nodeSize * 0.5f};
-        Vector2 to = {nodeRects[i].x + nodeSize * 0.5f,
-                      nodeRects[i].y + nodeSize * 0.5f};
+        Vector2 from = {nodeRects[di].x + nodeRects[di].width * 0.5f,
+                        nodeRects[di].y + nodeRects[di].height * 0.5f};
+        Vector2 to = {nodeRects[i].x + nodeRects[i].width * 0.5f,
+                      nodeRects[i].y + nodeRects[i].height * 0.5f};
         Vector2 dir = {to.x - from.x, to.y - from.y};
         float len = sqrtf(dir.x * dir.x + dir.y * dir.y);
         if (len < 1.0f)

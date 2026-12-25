@@ -352,6 +352,7 @@ static void ParseQuest(char *str, int chapter) {
   q.chapter = chapter;
   q.minTier = chapters[chapter].minTier;
   q.icon = ITEM_NONE;
+  q.scale = 1.0f;
   for (int i = 0; i < QUEST_MAX_DEPS; i++)
     q.depIndex[i] = -1;
   CopyStr(q.id, sizeof(q.id), Trim(segments[0]));
@@ -381,6 +382,10 @@ static void ParseQuest(char *str, int chapter) {
         q.posY = py;
         q.hasPos = true;
       }
+    } else if (strncmp(seg, "scale:", 6) == 0) {
+      float sc = 1.0f;
+      if (sscanf(seg + 6, "%f", &sc) == 1 && sc > 0.0f)
+        q.scale = sc;
     } else if (strncmp(seg, "tasks:", 6) == 0) {
       ParseTasks(seg + 6, &q);
     } else if (strncmp(seg, "rewards:", 8) == 0) {
