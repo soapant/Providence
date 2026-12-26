@@ -77,9 +77,32 @@ RECIPE_MODULE(TantalumReactorRecipes, "chemical_reactor", VOLT_MV) {
   recipe_tier_scoped(VOLT_LV, VOLT_MV,
                      "4 Iron Oxide Dust + 1 Manganese Dioxide Dust + "
                      "1 Zinc Oxide Dust -> 6 Ferrite Dust | 10s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "2 Copper Clad Laminate + 1 Cupric Chloride Dust -> "
+                     "2 Etched Copper Core | 8s");
 }
 
 RECIPE_MODULE(TantalumCompRecipes, "assembler", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                   "1 Patterned Silicon Wafer + 1 Tantalum Dust + "
+                   "2 Molding Compound + 2 Tin Foil -> "
+                   "4 Tantalum Transistor | 8s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "2 Glass Fibre + 1 Resin -> 2 Prepreg | 8s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "2 Etched Copper Core + 2 Prepreg -> 1 Laminated Board | 15s");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Plated Laminated Board + 2 Prepreg + "
+                     "2 Copper Clad Laminate -> 1 HDI Board");
+
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Patterned Silicon Wafer + 2 Lead Frame + "
+                     "2 Gold Fine Wire + 2 Molding Compound + 1 Tantalum Dust -> "
+                     "2 Microcontroller | 15s");
+
   recipe_tier_scoped(VOLT_LV, VOLT_MV,
                      "4 Coated Tantalum Anode + 2 Carbon Dust + 1 Silver Dust + "
                      "2 Tin Foil + 1 Molding Compound -> "
@@ -94,4 +117,16 @@ RECIPE_MODULE(TantalumCompRecipes, "assembler", VOLT_MV) {
                      "1 Patterned Silicon Wafer + 1 Tantalum Dust + "
                      "1 Molding Compound + 1 Tin Foil -> "
                      "4 Tantalum Diode | 10s");
+}
+
+RECIPE_MODULE(MvBoardExtruderRecipes, "extruder", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "3 Silica Dust + 1 Calcite Dust -> "
+                     "4 Glass Fibre | 12s");
+}
+
+RECIPE_MODULE(MvBoardElectrolyzerRecipes, "electrolyzer", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Laminated Board + 1 Copper Plate + 200 mB Water -> "
+                     "1 Plated Laminated Board | 15s");
 }

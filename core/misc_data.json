@@ -300,5 +300,53 @@
   "tier": "MV",
   "type": "material",
   "tags": "chip"
+  },
+  {
+    "name": "Glass Fibre",
+    "texture": "assets/item/carbon_fibers.png",
+    "hex": "#dfe8ea",
+    "tier": "MV",
+    "type": "material",
+    "tags": "fibre"
+  },
+  {
+    "name": "Etched Copper Core",
+    "texture": "assets/item/smc_core.png",
+    "hex": "#b87333",
+    "tier": "MV",
+    "type": "material",
+    "tags": "core"
+  },
+  {
+    "name": "Laminated Board",
+    "texture": "assets/item/circuit_board.png",
+    "hex": "#6f8a4a",
+    "tier": "MV",
+    "type": "material",
+    "tags": "board"
+  },
+  {
+    "name": "Plated Laminated Board",
+    "texture": "assets/item/circuit_board.png",
+    "hex": "#a0803f",
+    "tier": "MV",
+    "type": "material",
+    "tags": "board"
+  },
+  {
+    "name": "Lead Frame",
+    "texture": "assets/item/voltage_materials/frame_base.png",
+    "hex": "#5b6577",
+    "tier": "MV",
+    "type": "material",
+    "tags": "frame"
+  },
+  {
+  "name": "Prepreg",
+  "texture": "assets/item/carbon_fibers.png",
+  "hex": "#d9b45a",
+  "tier": "MV",
+  "type": "material",
+  "tags": "board"
   }
 ]

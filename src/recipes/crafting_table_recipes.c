@@ -63,6 +63,9 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("2 Solid Core + 1 Circuit Board -> 1 SMC Core");
   recipe("1 Circuit Board + 2 Tin Case + 3 Steel Plate -> 1 Plc");
   recipe("5 Resin + 2 Silica Dust -> 2 Molding Compound");
+  recipe_tier_scoped(VOLT_LV,VOLT_MV,
+              "1 Lead Rod + 1 Lead Plate + 1 Lead Bolt + 1 "
+              "Cotter Pin -> 1 Lead Frame");
 
   VOLTAGES_FOR_EACH(td) {
     char outBuf[256], keyBuf[256];

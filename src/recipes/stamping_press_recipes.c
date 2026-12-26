@@ -26,6 +26,9 @@ RECIPE_MODULE(StampingPressRelationRecipes, "stamping_press", VOLT_ULV) {
     recipe_tier(td->tier, "1 material_foil + 1 material_pipe + 1 Ceramic Fibre "
                           "Insulation -> 1 material_sheath");
   }
+  recipe_tier_scoped(VOLT_LV,VOLT_MV,
+              "1 Lead Rod + 1 Lead Plate + 1 Lead Bolt + 1 "
+              "Cotter Pin -> 1 Lead Frame");
   recipe("1 Steel Plate -> 1 Steel Retainer");
   recipe("1 Tin Plate -> 1 Tin Case");
   recipe("1 Steel Plate -> 1 Screens | mode:1");
