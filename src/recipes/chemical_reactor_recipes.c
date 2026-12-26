@@ -72,6 +72,9 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
          "1500 mB Carbon Monoxide + 3500 mB Hydrogen | 15s");
   recipe("500 mB Carbon Monoxide + 500 mB Steam -> "
          "500 mB Carbon Dioxide + 500 mB Hydrogen | 10s");
+  recipe(
+                     "1 Potassium Carbonate Dust + 2 Carbon Dust -> "
+                     "2 Potassium Dust + 300 mB Carbon Monoxide | 15s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

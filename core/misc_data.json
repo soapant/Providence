@@ -356,5 +356,13 @@
   "tier": "ULV",
   "type": "material",
   "tags": "dust"
-  }
+  },
+  {
+  "name": "Potassium Carbonate Dust",
+  "texture": "assets/item/dusts/dust_base.png",
+  "hex": "#ebe9e2",
+  "tier": "ULV",
+  "type": "material",
+  "tags": "dust"
+}
 ]
