@@ -383,10 +383,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     GuiLayout l = hd.l;
     RecipeInfoPage *info = &infos[nav.index];
     DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
-    Ui_DrawPanelTex(Ui_TexMainPanel(),
-                    (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
-                                (float)l.panelW, (float)hd.drawPanelH},
-                    WHITE);
+    Ui_DrawPanel(UI_PANEL_MAIN,
+                 (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
+                             (float)l.panelW, (float)hd.drawPanelH},
+                 WHITE);
     RecipeViewHeaderDraw(&hd, title, icons, tabCount, tab, nav.page,
                          nav.pageCount);
     GuiScreen preview = {0};
@@ -483,10 +483,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   }
   GuiLayout l = hd.l;
   DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
-  Ui_DrawPanelTex(Ui_TexMainPanel(),
-                  (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
-                              (float)l.panelW, (float)hd.drawPanelH},
-                  WHITE);
+  Ui_DrawPanel(UI_PANEL_MAIN,
+               (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
+                           (float)l.panelW, (float)hd.drawPanelH},
+               WHITE);
   if (nav.index < infoCount) {
     RecipeInfoPage *info = &infos[nav.index];
     RecipeViewHeaderDraw(&hd, info->header, icons, tabCount, tab, 0, 1);
@@ -734,16 +734,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     }
     if (fillMatches) {
       bool canFillNow = RecipeView_CanFill(game, r, NULL, 0);
-      Texture2D slotTex = Ui_TexSlot();
-      if (slotTex.id != 0)
-        Ui_DrawPanelTex(slotTex, fillBtn,
-                        canFillNow ? Ui_Tint(hot) : (Color){255, 90, 90, 255});
-      else {
-        DrawRectangleRec(fillBtn,
-                         canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
-        DrawRectangleLinesEx(fillBtn, 2,
-                             canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
-      }
+      Ui_DrawPanel(UI_PANEL_SLOT, fillBtn,
+                   canFillNow ? Ui_Tint(hot) : (Color){255, 90, 90, 255});
+      DrawRectangleLinesEx(fillBtn, 2,
+                           canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
       DrawTextEx(Ui_Font(), "+", (Vector2){fillBtn.x + 6, fillBtn.y - 6},
                  Ui_Scale(36), 0, hot ? YELLOW : WHITE);
       if (hot) {

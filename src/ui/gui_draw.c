@@ -618,7 +618,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   bool rightItemList = (screen->screenKind == GUI_SCREEN_KIND_ITEMS ||
                         screen->screenKind == GUI_SCREEN_KIND_BOOKMARKS);
   if (!rightItemList)
-    Ui_DrawPanelTex(Ui_TexMainPanel(), panel, WHITE);
+    Ui_DrawPanel(UI_PANEL_MAIN, panel, WHITE);
   Vector2 mouse = GetMousePosition();
 
   for (int i = 0; i < screen->slotCount; i++) {
@@ -646,16 +646,12 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
             ? s->fluidEntry != FLUID_NONE
             : drawStack.id != ITEM_NONE && drawStack.count > 0;
     if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || (hot && hasContent)) {
-      Texture2D slotTex = Ui_TexSlot();
       Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
-      if (slotTex.id != 0) {
-        Ui_DrawPanelTex(slotTex, view, tint);
-      } else {
-        Color bg = (s->flags & GUI_SLOT_FLAG_OUTPUT) ? (Color){60, 70, 60, 220}
-                                                     : (Color){40, 40, 40, 200};
-        DrawRectangle(x, y, w, h, bg);
-        DrawRectangleLines(x, y, w, h, hot ? YELLOW : LIGHTGRAY);
-      }
+      Ui_DrawPanel(UI_PANEL_SLOT, view, tint);
+      if ((s->flags & GUI_SLOT_FLAG_OUTPUT) != 0)
+        DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){60, 70, 60, 90});
+      if (hot)
+        DrawRectangleLinesEx(view, 1.0f, YELLOW);
     }
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
@@ -885,16 +881,11 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   if (screen->showSearch) {
     Rectangle sr = screen->searchRect;
-    int boxX = (int)sr.x, boxY = (int)sr.y, boxW = (int)sr.width,
-        boxH = (int)sr.height;
+    int boxX = (int)sr.x, boxY = (int)sr.y, boxH = (int)sr.height;
     Color tint = Ui_Tint(screen->searchActive);
-    if (uiSearchBoxTex.id != 0)
-      Ui_DrawPanelTex(uiSearchBoxTex, sr, tint);
-    else {
-      DrawRectangle(boxX, boxY, boxW, boxH, (Color){20, 20, 20, 220});
-      DrawRectangleLines(boxX, boxY, boxW, boxH,
-                         screen->searchActive ? YELLOW : LIGHTGRAY);
-    }
+    Ui_DrawPanel(UI_PANEL_SEARCH, sr, tint);
+    if (screen->searchActive)
+      DrawRectangleLinesEx(sr, 2.0f, YELLOW);
     const char *placeholder =
         screen->searchPlaceholder != NULL ? screen->searchPlaceholder : "";
     const char *txt = screen->search[0] ? screen->search : placeholder;

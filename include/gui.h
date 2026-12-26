@@ -8,8 +8,14 @@ struct MachineDef;
 struct BlockState;
 struct World;
 
+typedef enum UiPanelKind {
+  UI_PANEL_MAIN = 0,
+  UI_PANEL_SLOT,
+  UI_PANEL_TARGET_INFO,
+  UI_PANEL_SEARCH,
+} UiPanelKind;
+
 Font Ui_Font(void);
-Texture2D Ui_TexTooltip(void);
 void Ui_DrawTooltipPanel(Rectangle r);
 void Gui_QueueTooltip(Rectangle rect, const char *const *lines,
                       const Color *colors, int count);
@@ -23,10 +29,7 @@ void Ui_WheelFrameReset(void);
 void Ui_InitFont(void);
 void Ui_UnloadFont(void);
 int Search_MatchRank(const char *hay, const char *needle);
-Texture2D Ui_TexSlot(void);
-Texture2D Ui_TexMainPanel(void);
-Texture2D Ui_TexTargetInfoPanel(void);
-void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint);
+void Ui_DrawPanel(UiPanelKind kind, Rectangle dst, Color tint);
 Color Ui_Tint(bool highlighted);
 
 #define GUI_TITLE_MAX 64

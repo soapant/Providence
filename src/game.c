@@ -1687,18 +1687,12 @@ void Game_DrawHotbar(GameState *game) {
   for (int i = 0; i < count; i++) {
     int x = startX + i * (slotSize + padding);
     bool selected = (i == game->hotbarSlot);
-    Texture2D slotTex = Ui_TexSlot();
     Color tint = Ui_Tint(selected);
-    if (slotTex.id != 0) {
-      Ui_DrawPanelTex(
-          slotTex,
-          (Rectangle){(float)x, (float)y, (float)slotSize, (float)slotSize},
-          tint);
-    } else {
-      DrawRectangle(x, y, slotSize, slotSize, (Color){0, 0, 0, 120});
-      if (selected)
-        DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
-    }
+    Ui_DrawPanel(UI_PANEL_SLOT,
+                 (Rectangle){(float)x, (float)y, (float)slotSize, (float)slotSize},
+                 tint);
+    if (selected)
+      DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
 
     ItemStack *st = &game->mainInv[MAIN_INV_SLOTS + i];
     if (st->count > 0) {
@@ -1889,8 +1883,7 @@ static void DrawTargetInfo(GameState *game) {
     h = pad + iconSize + pad;
   int x = game->w / 2 - (int)(w / 2);
   int y = 18;
-  Texture2D bg = Ui_TexTargetInfoPanel();
-  Ui_DrawPanelTex(bg, (Rectangle){(float)x, (float)y, w, h}, WHITE);
+  Ui_DrawPanel(UI_PANEL_TARGET_INFO, (Rectangle){(float)x, (float)y, w, h}, WHITE);
 
   ItemId iconItem = Item_ForBlock(bid);
   if (iconItem != ITEM_NONE) {
@@ -1926,7 +1919,7 @@ static void Game_DrawSettingsMenu(GameState *game) {
   SettingsLayout_Make(game, &sl);
   SettingsClampScroll(game, &sl);
   DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 180});
-  Ui_DrawPanelTex(Ui_TexMainPanel(), sl.panel, WHITE);
+  Ui_DrawPanel(UI_PANEL_MAIN, sl.panel, WHITE);
 
   const char *title = "Controls";
   float titleFs = Ui_Scale(30);
@@ -1996,9 +1989,9 @@ static void Game_DrawPauseMenu(GameState *game) {
   DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 140});
   int pw = 420, ph = 330;
   int px = game->w / 2 - pw / 2, py = game->h / 2 - ph / 2;
-  Ui_DrawPanelTex(Ui_TexMainPanel(),
-                  (Rectangle){(float)px, (float)py, (float)pw, (float)ph},
-                  WHITE);
+  Ui_DrawPanel(UI_PANEL_MAIN,
+               (Rectangle){(float)px, (float)py, (float)pw, (float)ph},
+               WHITE);
   const char *title = "Paused";
   Vector2 ts = MeasureTextEx(Ui_Font(), title, Ui_Scale(32), 0);
   DrawTextEx(Ui_Font(), title,

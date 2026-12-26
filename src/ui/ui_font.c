@@ -6,20 +6,52 @@
 #include <ctype.h>
 
 Font uiFont;
-Texture2D uiSlotTex;
-Texture2D uiMainPanelTex;
-Texture2D uiTargetInfoPanelTex;
-Texture2D uiSearchBoxTex;
-Texture2D uiTooltipTex;
-bool uiTexLoaded = false;
 
 Font Ui_Font(void) { return uiFont; }
 
-Texture2D Ui_TexTooltip(void) { return uiTooltipTex; }
+static void DrawPanelRect(Rectangle r, Color fill, Color border, float borderW) {
+  DrawRectangleRec(r, fill);
+  DrawRectangleLinesEx(r, borderW, border);
+}
 
 void Ui_DrawTooltipPanel(Rectangle r) {
-  DrawRectangleRec(r, (Color){81, 82, 104, 255});
-  DrawRectangleLinesEx(r, 2.0f, (Color){39, 40, 59, 255});
+  DrawPanelRect(r, (Color){70, 71, 92, 255}, (Color){39, 40, 59, 255}, 2.0f);
+}
+
+void Ui_DrawPanel(UiPanelKind kind, Rectangle dst, Color tint) {
+  Color fill = (Color){70, 71, 92, 255};
+  Color border = (Color){39, 40, 59, 255};
+  float borderW = 2.0f;
+  bool highlighted = (tint.r != 255 || tint.g != 255 || tint.b != 255 || tint.a != 255);
+  switch (kind) {
+  case UI_PANEL_SLOT:
+    if (highlighted) {
+      fill = (Color){22, 22, 38, 255};
+      border = (Color){96, 76, 136, 255};
+    } else {
+      fill = (Color){39, 40, 59, 255};
+      border = (Color){84, 85, 107, 255};
+    }
+    borderW = 1.0f;
+    break;
+  case UI_PANEL_SEARCH:
+    fill = (Color){70, 71, 92, 255};
+    border = (Color){39, 40, 59, 255};
+    borderW = 2.0f;
+    if (highlighted) {
+      fill = (Color){66, 54, 98, 255};
+      border = (Color){96, 76, 136, 255};
+    }
+    break;
+  case UI_PANEL_MAIN:
+  case UI_PANEL_TARGET_INFO:
+  default:
+    fill = (Color){70, 71, 92, 255};
+    border = (Color){39, 40, 59, 255};
+    borderW = 2.0f;
+    break;
+  }
+  DrawPanelRect(dst, fill, border, borderW);
 }
 
 float Ui_Scale(int size) { return (float)size; }
@@ -37,13 +69,6 @@ float Ui_WheelMove(void) {
 
 void Ui_WheelFrameReset(void) { uiWheelRead = false; }
 
-static Texture2D UiLoadTex(const char *path) {
-  Texture2D t = LoadTexture(path);
-  if (t.id != 0)
-    SetTextureFilter(t, TEXTURE_FILTER_POINT);
-  return t;
-}
-
 void Ui_InitFont(void) {
   static int uiCodepoints[96];
   for (int i = 0; i < 95; i++)
@@ -53,55 +78,14 @@ void Ui_InitFont(void) {
                       uiCodepoints, 96);
   GenTextureMipmaps(&uiFont.texture);
   SetTextureFilter(uiFont.texture, TEXTURE_FILTER_TRILINEAR);
-  if (!uiTexLoaded) {
-    uiSlotTex = UiLoadTex("assets/ui/slot.png");
-    uiMainPanelTex = UiLoadTex("assets/ui/main_panel.png");
-    uiTargetInfoPanelTex = UiLoadTex("assets/ui/target_info_panel.png");
-    uiSearchBoxTex = UiLoadTex("assets/ui/item_panel_search_box.png");
-    uiTooltipTex = UiLoadTex("assets/ui/tooltip.png");
-    uiTexLoaded = true;
-  }
 }
 
 void Ui_UnloadFont(void) {
   UnloadFont(uiFont);
-  if (uiTexLoaded) {
-    if (uiSlotTex.id)
-      UnloadTexture(uiSlotTex);
-    if (uiMainPanelTex.id)
-      UnloadTexture(uiMainPanelTex);
-    if (uiTargetInfoPanelTex.id)
-      UnloadTexture(uiTargetInfoPanelTex);
-    if (uiSearchBoxTex.id)
-      UnloadTexture(uiSearchBoxTex);
-    if (uiTooltipTex.id)
-      UnloadTexture(uiTooltipTex);
-    uiSlotTex = (Texture2D){0};
-    uiMainPanelTex = (Texture2D){0};
-    uiTargetInfoPanelTex = (Texture2D){0};
-    uiSearchBoxTex = (Texture2D){0};
-    uiTooltipTex = (Texture2D){0};
-    uiTexLoaded = false;
-  }
-}
-
-Texture2D Ui_TexSlot(void) { return uiSlotTex; }
-
-Texture2D Ui_TexMainPanel(void) { return uiMainPanelTex; }
-
-Texture2D Ui_TexTargetInfoPanel(void) { return uiTargetInfoPanelTex; }
-
-void Ui_DrawPanelTex(Texture2D tex, Rectangle dst, Color tint) {
-  if (tex.id == 0) {
-    DrawRectangleRec(dst, (Color){0, 0, 0, 150});
-    return;
-  }
-  Rectangle src = {0, 0, (float)tex.width, (float)tex.height};
-  DrawTexturePro(tex, src, dst, (Vector2){0, 0}, 0, tint);
 }
 
 Color Ui_Tint(bool highlighted) {
-  return highlighted ? (Color){105, 105, 105, 255} : WHITE;
+  return highlighted ? (Color){70, 60, 110, 255} : WHITE;
 }
 
 static int Ui_HexNibble(char c) {

@@ -16,14 +16,7 @@ typedef struct {
 } PullGroup;
 
 void DrawPullButton(Rectangle r, bool hot) {
-  Texture2D slotTex = Ui_TexSlot();
-  if (slotTex.id != 0)
-    Ui_DrawPanelTex(slotTex, r, Ui_Tint(hot));
-  else {
-    DrawRectangleRec(r,
-                     hot ? (Color){90, 90, 60, 230} : (Color){40, 40, 50, 230});
-    DrawRectangleLinesEx(r, 2, hot ? YELLOW : GRAY);
-  }
+  Ui_DrawPanel(UI_PANEL_SLOT, r, Ui_Tint(hot));
   Font font = Ui_Font();
   const char *icon = "\xEF\x81\xA3";
   float fs = Ui_Scale(28);

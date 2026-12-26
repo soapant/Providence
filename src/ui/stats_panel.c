@@ -394,7 +394,7 @@ static void DrawEuIcon(Rectangle r) {
 }
 
 static void DrawSeriesIcon(uint16_t id, Rectangle icon) {
-  Ui_DrawPanelTex(Ui_TexSlot(), icon, WHITE);
+  Ui_DrawPanel(UI_PANEL_SLOT, icon, WHITE);
   if (gKind == STATS_KIND_EU) {
     DrawEuIcon(icon);
     return;
@@ -443,7 +443,7 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
                                      gWindow, consumed, &machineIndex);
     if (active > 0) {
       Rectangle machineSlot = {row.x + 4.0f, row.y + 3.0f, 52.0f, 52.0f};
-      Ui_DrawPanelTex(Ui_TexSlot(), machineSlot, WHITE);
+      Ui_DrawPanel(UI_PANEL_SLOT, machineSlot, WHITE);
       ItemId mi = MachineIcon(machineIndex);
       if (mi != ITEM_NONE) {
         ItemStack st = {0};
@@ -574,7 +574,7 @@ void StatsPanel_Draw(GameState *game) {
   }
   PanelLayout l = MakeLayout(game);
   DrawRectangle(0, 0, game->w, game->h, (Color){0, 0, 0, 140});
-  Ui_DrawPanelTex(Ui_TexMainPanel(), l.panel, WHITE);
+  Ui_DrawPanel(UI_PANEL_MAIN, l.panel, WHITE);
   DrawTextEx(Ui_Font(), "Production statistics",
              (Vector2){l.panel.x + 16.0f, l.panel.y + 14.0f}, 40, 0, WHITE);
 
