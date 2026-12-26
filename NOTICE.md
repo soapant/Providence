@@ -1,23 +1,33 @@
 Third-party assets and licenses
 
-- assets/ (subset, including files from GregTech Refreshed):
+Providence is not affiliated with or endorsed by Mojang, Microsoft,
+GregTech, GregTech: New Horizons, Pyanodons, Wube (Factorio) or Weft.
+Names are used for reference only.
+
+- assets/ (subset): GregTech Refreshed
   Source: https://github.com/ULSTICK/GregTechRefreshed
   Copyright (c) 2023 ULSTICK
-  Licensed under the MIT License. See assets/GREGTECH_REFRESHED_LICENSE.txt.
-  Note: GregTechRefreshed README states some textures were taken/edited from
-  Create and Farmer's Delight, and some ideas came from ZedTech. Per-file
-  upstream provenance for included textures should be verified before
-  redistribution.
+  Licensed under the MIT License.
+  See assets/GREGTECH_REFRESHED_LICENSE.txt.
 
-- assets/ (subset, original Providence/Weft-derived assets where applicable):
+- assets/ (subset): Weft
   Source: https://github.com/Weft-Rust/Weft
   Author: VortexSo4
   Licensed under the Mozilla Public License 2.0.
+  These files keep their original notices.
 
-- include/deps/stb_ds.h (dynamic arrays and hash tables):
-  Source: https://github.com/nothings/stb
-  Author: Sean Barrett
-  License: Public Domain / MIT. See include/deps/stb_ds.h header.
+- assets/fonts/: 0xProto Nerd Font
+  0xProto: https://github.com/0xType/0xProto
+  Copyright (c) 2023, 0xType Project Authors
+  Licensed under the SIL Open Font License 1.1.
+  See assets/fonts/LICENSE.
+  Patched with Nerd Fonts (https://github.com/ryanoasis/nerd-fonts).
+  The added icon glyphs come from other projects under their own
+  licenses, listed in the Nerd Fonts license audit:
+  https://github.com/ryanoasis/nerd-fonts/blob/master/license-audit.md
 
-All other project code and original assets are licensed under MPL-2.0 unless
-otherwise noted. See LICENSE.md.
+- include/deps/stb_ds.h: Sean Barrett, public domain / MIT
+  (https://github.com/nothings/stb). See the header for details.
+
+All other code and original assets are licensed under MPL-2.0
+(LICENSE.md).
