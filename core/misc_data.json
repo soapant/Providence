@@ -284,5 +284,21 @@
     "tier": "MV",
     "type": "material",
     "tags": "dust"
+  },
+  {
+  "name": "HDI Board",
+  "texture": "assets/item/hdi_circuit_board.png",
+  "hex": "#2f4f8a",
+  "tier": "MV",
+  "type": "material",
+  "tags": "circuit_board"
+  },
+  {
+  "name": "Microcontroller",
+  "texture": "assets/item/microcontroller.png",
+  "hex": "#c8ccd6",
+  "tier": "MV",
+  "type": "material",
+  "tags": "chip"
   }
 ]
