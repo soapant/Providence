@@ -45,7 +45,7 @@
     "name": "Heat Proof Invar Machine Casing",
     "voltageTier": "HV",
     "hex": "#c7c4a7",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Frost Proof Aluminium Machine Casing",
@@ -87,37 +87,37 @@
     "name": "Sturdy HSS-E Machine Casing",
     "voltageTier": "IV",
     "hex": "#8b8b6b",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Palladium Substation Casing",
     "voltageTier": "ZPM",
     "hex": "#67818f",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Bronze Hull",
     "voltageTier": "MV",
     "hex": "#c28a5d",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Bricked Bronze Hull",
     "voltageTier": "MV",
     "hex": "#b06a3a",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Steel Hull",
     "voltageTier": "ULV",
     "hex": "#7e8b99",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Bricked Wrought Iron Hull",
     "voltageTier": "LV",
     "hex": "#bdb2a0",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Pump Deck",
@@ -159,13 +159,13 @@
     "name": "Bronze Gearbox Casing",
     "voltageTier": "MV",
     "hex": "#c28a5d",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Bronze Turbine Casing",
     "voltageTier": "MV",
     "hex": "#c28a5d",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Bronze Pipe Casing",
@@ -177,13 +177,13 @@
     "name": "Steel Gearbox Casing",
     "voltageTier": "ULV",
     "hex": "#7e8b99",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Steel Turbine Casing",
     "voltageTier": "ULV",
     "hex": "#7e8b99",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Steel Pipe Casing",
@@ -201,13 +201,13 @@
     "name": "Stainless Steel Gearbox Casing",
     "voltageTier": "HV",
     "hex": "#b4c4ce",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Stainless Steel Turbine Casing",
     "voltageTier": "HV",
     "hex": "#b4c4ce",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Stainless Steel Pipe Casing",
@@ -219,13 +219,13 @@
     "name": "Titanium Gearbox Casing",
     "voltageTier": "UV",
     "hex": "#a8a2b8",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Titanium Turbine Casing",
     "voltageTier": "UV",
     "hex": "#a8a2b8",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Titanium Pipe Casing",
@@ -237,13 +237,13 @@
     "name": "Tungstensteel Gearbox Casing",
     "voltageTier": "LuV",
     "hex": "#6b5b8a",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Tungstensteel Turbine Casing",
     "voltageTier": "LuV",
     "hex": "#6b5b8a",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Tungstensteel Pipe Casing",
@@ -357,13 +357,13 @@
     "name": "Engine Intake Casing",
     "voltageTier": "MV",
     "hex": "#2196F3",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Extreme Engine Intake Casing",
     "voltageTier": "EV",
     "hex": "#8A2BE2",
-    "base": "textured"
+    "base": "smooth"
   },
   {
     "name": "Filter Casing",
@@ -387,7 +387,7 @@
     "name": "Computer Casing",
     "voltageTier": "MV",
     "hex": "#7e8b99",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Computer Heat Vent",
@@ -399,67 +399,67 @@
     "name": "High Power Casing",
     "voltageTier": "HV",
     "hex": "#FF9800",
-    "base": "lighty_textured"
+    "base": "light_bolted"
   },
   {
     "name": "Advanced Computer Casing",
     "voltageTier": "EV",
     "hex": "#8A2BE2",
-    "base": "scattery"
+    "base": "smooth"
   },
   {
     "name": "Hermetic Casing I",
     "voltageTier": "LV",
     "hex": "#808080",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing II",
     "voltageTier": "MV",
     "hex": "#2196F3",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing III",
     "voltageTier": "HV",
     "hex": "#FF9800",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing IV",
     "voltageTier": "EV",
     "hex": "#8A2BE2",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing V",
     "voltageTier": "IV",
     "hex": "#1E88E5",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing VI",
     "voltageTier": "LuV",
     "hex": "#F48FB1",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing VII",
     "voltageTier": "ZPM",
     "hex": "#E53935",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing VIII",
     "voltageTier": "UV",
     "hex": "#1B5E20",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Hermetic Casing IX",
     "voltageTier": "UHV",
     "hex": "#FF6B6B",
-    "base": "clumps"
+    "base": "bolted"
   },
   {
     "name": "Bronze Bolted Casing",
@@ -496,5 +496,338 @@
     "voltageTier": "LV",
     "hex": "#D9A400",
     "base": "smooth"
+  },
+  {
+    "name": "Magnetic Casing",
+    "voltageTier": "LV",
+    "hex": "#5c768d",
+    "hue_shift": "208.16",
+    "saturation": "34.75",
+    "brightness": "55.29",
+    "base": "bolted"
+  },
+  {
+    "name": "Precision Casing",
+    "voltageTier": "LV",
+    "hex": "#90a4ae",
+    "hue_shift": "200.00",
+    "saturation": "17.24",
+    "brightness": "68.24",
+    "base": "light_bared"
+  },
+  {
+    "name": "Quenching Casing",
+    "voltageTier": "LV",
+    "hex": "#4fc3f7",
+    "hue_shift": "198.57",
+    "saturation": "68.02",
+    "brightness": "96.86",
+    "base": "bolted"
+  },
+  {
+    "name": "Dryer Casing",
+    "voltageTier": "LV",
+    "hex": "#d4a359",
+    "hue_shift": "36.10",
+    "saturation": "58.02",
+    "brightness": "83.14",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Filter Press Casing",
+    "voltageTier": "LV",
+    "hex": "#78909c",
+    "hue_shift": "200.00",
+    "saturation": "23.08",
+    "brightness": "61.18",
+    "base": "bolted"
+  },
+  {
+    "name": "Lathe Casing",
+    "voltageTier": "LV",
+    "hex": "#8d99ae",
+    "hue_shift": "218.18",
+    "saturation": "18.97",
+    "brightness": "68.24",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Purifing Casing",
+    "voltageTier": "LV",
+    "hex": "#80cbc4",
+    "hue_shift": "174.40",
+    "saturation": "36.95",
+    "brightness": "79.61",
+    "base": "smooth"
+  },
+  {
+    "name": "Centrifuge Casing",
+    "voltageTier": "LV",
+    "hex": "#5c6bc0",
+    "hue_shift": "231.00",
+    "saturation": "52.08",
+    "brightness": "75.29",
+    "base": "smooth"
+  },
+  {
+    "name": "Flotation Casing",
+    "voltageTier": "LV",
+    "hex": "#4dd0e1",
+    "hue_shift": "186.89",
+    "saturation": "65.78",
+    "brightness": "88.24",
+    "base": "smooth"
+  },
+    {
+    "name": "Stamping Press Casing",
+    "voltageTier": "LV",
+    "hex": "#90a4ae",
+    "hue_shift": "200.00",
+    "saturation": "17.24",
+    "brightness": "68.24",
+    "base": "bolted"
+  },
+  {
+    "name": "Precipitation Casing",
+    "voltageTier": "LV",
+    "hex": "#64b5f6",
+    "hue_shift": "206.71",
+    "saturation": "59.35",
+    "brightness": "96.47",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Condensing Casing",
+    "voltageTier": "LV",
+    "hex": "#4dd0e1",
+    "hue_shift": "186.89",
+    "saturation": "65.78",
+    "brightness": "88.24",
+    "base": "light_bared"
+  },
+  {
+    "name": "Winding Casing",
+    "voltageTier": "LV",
+    "hex": "#c89d66",
+    "hue_shift": "33.67",
+    "saturation": "49.00",
+    "brightness": "78.43",
+    "base": "bolted"
+  },
+  {
+    "name": "Washing Casing",
+    "voltageTier": "LV",
+    "hex": "#42a5f5",
+    "hue_shift": "206.82",
+    "saturation": "73.06",
+    "brightness": "96.08",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Extracting Casing",
+    "voltageTier": "LV",
+    "hex": "#7b8d93",
+    "hue_shift": "195.00",
+    "saturation": "16.33",
+    "brightness": "57.65",
+    "base": "bolted"
+  },
+  {
+    "name": "Extruding Casing",
+    "voltageTier": "LV",
+    "hex": "#8d6e63",
+    "hue_shift": "15.71",
+    "saturation": "29.79",
+    "brightness": "55.29",
+    "base": "bolted"
+  },
+  {
+    "name": "Hydraulic Casing",
+    "voltageTier": "LV",
+    "hex": "#546e7a",
+    "hue_shift": "198.95",
+    "saturation": "31.15",
+    "brightness": "47.84",
+    "base": "bolted"
+  },
+  {
+    "name": "Milling Casing",
+    "voltageTier": "LV",
+    "hex": "#8d877a",
+    "hue_shift": "41.05",
+    "saturation": "13.48",
+    "brightness": "55.29",
+    "base": "bolted"
+  },
+  {
+    "name": "Acidic Casing",
+    "voltageTier": "LV",
+    "hex": "#9ccc65",
+    "hue_shift": "87.96",
+    "saturation": "50.49",
+    "brightness": "80.00",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Neutralizing Casing",
+    "voltageTier": "LV",
+    "hex": "#81c784",
+    "hue_shift": "122.57",
+    "saturation": "35.18",
+    "brightness": "78.04",
+    "base": "shaded_block"
+  },
+  {
+    "name": "Heated Casing",
+    "voltageTier": "LV",
+    "hex": "#d87a4a",
+    "hue_shift": "20.28",
+    "saturation": "65.74",
+    "brightness": "84.71",
+    "base": "bolted"
+  },
+  {
+    "name": "Compressing Casing",
+    "voltageTier": "LV",
+    "hex": "#607d8b",
+    "hue_shift": "199.53",
+    "saturation": "30.94",
+    "brightness": "54.51",
+    "base": "bolted"
+  },
+  {
+    "name": "Chipping Casing",
+    "voltageTier": "LV",
+    "hex": "#8d7b68",
+    "hue_shift": "30.81",
+    "saturation": "26.24",
+    "brightness": "55.29",
+    "base": "bolted"
+  },
+  {
+    "name": "Crystallizing Casing",
+    "voltageTier": "LV",
+    "hex": "#26a69a",
+    "hue_shift": "174.38",
+    "saturation": "77.11",
+    "brightness": "65.10",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Solidifing Casing",
+    "voltageTier": "LV",
+    "hex": "#5c9ead",
+    "hue_shift": "191.11",
+    "saturation": "46.82",
+    "brightness": "67.84",
+    "base": "bolted"
+  },
+  {
+    "name": "Smelting Casing",
+    "voltageTier": "LV",
+    "hex": "#c06c47",
+    "hue_shift": "18.35",
+    "saturation": "63.02",
+    "brightness": "75.29",
+    "base": "bolted"
+  },
+  {
+    "name": "Mixing Casing",
+    "voltageTier": "LV",
+    "hex": "#6d8a96",
+    "hue_shift": "197.56",
+    "saturation": "27.33",
+    "brightness": "58.82",
+    "base": "bolted"
+  },
+  {
+    "name": "Processing Casing",
+    "voltageTier": "LV",
+    "hex": "#4e4a47",
+    "hue_shift": "25.71",
+    "saturation": "8.97",
+    "brightness": "30.59",
+    "base": "smooth"
+  },
+  {
+    "name": "Bending Casing",
+    "voltageTier": "LV",
+    "hex": "#7c8c99",
+    "hue_shift": "206.90",
+    "saturation": "18.95",
+    "brightness": "60.00",
+    "base": "bolted"
+  },
+  {
+    "name": "Washing Casing",
+    "voltageTier": "LV",
+    "hex": "#4f8fa8",
+    "hue_shift": "196.85",
+    "saturation": "52.98",
+    "brightness": "65.88",
+    "base": "smooth"
+  },
+  {
+    "name": "Grinding Casing",
+    "voltageTier": "LV",
+    "hex": "#7a7d80",
+    "hue_shift": "210.00",
+    "saturation": "4.69",
+    "brightness": "50.20",
+    "base": "bolted"
+  },
+  {
+    "name": "Casting Casing",
+    "voltageTier": "LV",
+    "hex": "#a66d4f",
+    "hue_shift": "20.69",
+    "saturation": "52.41",
+    "brightness": "65.10",
+    "base": "bolted"
+  },
+  {
+    "name": "Roasting Casing",
+    "voltageTier": "LV",
+    "hex": "#b85d3b",
+    "hue_shift": "16.32",
+    "saturation": "67.93",
+    "brightness": "72.16",
+    "base": "smooth"
+  },
+  {
+    "name": "Crushing Casing",
+    "voltageTier": "LV",
+    "hex": "#6f7378",
+    "hue_shift": "213.33",
+    "saturation": "7.50",
+    "brightness": "47.06",
+    "base": "smooth"
+  },
+  {
+    "name": "Wiremilling Casing",
+    "voltageTier": "LV",
+    "hex": "#8c96a0",
+    "hue_shift": "210.00",
+    "saturation": "12.50",
+    "brightness": "62.75",
+    "base": "light_bolted"
+  },
+  {
+    "name": "Evaporating Casing",
+    "voltageTier": "LV",
+    "hex": "#64b5f6",
+    "hue_shift": "206.71",
+    "saturation": "59.35",
+    "brightness": "96.47",
+    "base": "light_bared"
+  },
+  {
+    "name": "Assembling Casing",
+    "voltageTier": "LV",
+    "hex": "#5c7cfa",
+    "hue_shift": "227.85",
+    "saturation": "63.20",
+    "brightness": "98.04",
+    "base": "light_bolted"
   }
 ]
