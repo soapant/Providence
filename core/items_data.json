@@ -803,6 +803,46 @@
       "displayName": "Advanced Circuit Board"
     },
     {
+      "name": "Tantalum Capacitor",
+      "icon": "assets/item/tantalum_capacitor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tier": "MV",
+      "displayName": "Tantalum Capacitor"
+    },
+    {
+      "name": "Tantalum Diode",
+      "icon": "assets/item/tantalum_diode.png",
+      "maxStack": 64,
+      "type": "material",
+      "tier": "MV",
+      "displayName": "Tantalum Diode"
+    },
+    {
+      "name": "Tantalum Inductor",
+      "icon": "assets/item/tantalum_inductor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tier": "MV",
+      "displayName": "Tantalum Inductor"
+    },
+    {
+      "name": "Tantalum Resistor",
+      "icon": "assets/item/tantalum_resistor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tier": "MV",
+      "displayName": "Tantalum Resistor"
+    },
+    {
+      "name": "Tantalum Transistor",
+      "icon": "assets/item/tantalum_transistor.png",
+      "maxStack": 64,
+      "type": "material",
+      "tier": "MV",
+      "displayName": "Tantalum Transistor"
+    },
+    {
       "name": "Silicon Boule",
       "icon": "assets/item/silicon_boule.png",
       "maxStack": 64,
