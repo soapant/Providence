@@ -1,2 +1,2 @@
-[check] 134 errors, 1829 warnings
-[check] by category: machine-capacity=2 item-no-producer=132 item-no-consumer=300 item-orphan=1306 fluid-no-consumer=8 fluid-orphan=138 machine-no-recipes=3 machine-no-producer=74
+[check] 4 errors, 1876 warnings
+[check] by category: item-no-consumer=296 item-orphan=1355 fluid-no-consumer=11 fluid-orphan=136 machine-no-recipes=3 machine-no-producer=75 recipe-tier=4

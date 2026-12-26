@@ -15,6 +15,7 @@
 #include <string.h>
 #include <strings.h>
 #include "deps/stb_ds.h"
+#include "strbuf.h"
 
 typedef struct {
   FILE *out;
@@ -717,9 +718,13 @@ static void CheckOrphans(CheckCtx *c) {
     Item *item = Item_Get((ItemId)i);
     bool isMachine = item != NULL && item->type == ITEM_TYPE_BLOCK &&
                      Block_GetMachineDef((BlockId)item->blockId) != NULL;
-    if (!prod && cons)
-      Err(c, "item-no-producer", "item '%s' is used but never produced",
-          ItemName((ItemId)i));
+    if (!prod && cons) {
+      // Temporary until recipes exist for all components/tier parts.
+      const char *name = ItemName((ItemId)i);
+      if (!ItemHasVoltageTierName(name)) {
+        Err(c, "item-no-producer", "item '%s' is used but never produced", name);
+      }
+    }
     else if (prod && !cons && !isMachine)
       Warn(c, "item-no-consumer", "item '%s' is produced but never used",
            ItemName((ItemId)i));

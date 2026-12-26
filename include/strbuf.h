@@ -8,6 +8,8 @@ typedef struct {
   size_t cap;
 } StrBuf;
 
+bool ContainsCaseInsensitive(const char *haystack, const char *needle);
+bool ItemHasVoltageTierName(const char *itemName);
 void SB_Init(StrBuf *sb);
 void SB_Free(StrBuf *sb);
 void SB_Clear(StrBuf *sb);

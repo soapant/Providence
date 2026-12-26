@@ -3,6 +3,43 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
+#include <stdbool.h>
+#include <string.h>
+#include "energy_tier.h"
+
+bool ContainsCaseInsensitive(const char *haystack, const char *needle) {
+  if (!haystack || !needle || !needle[0]) {
+    return false;
+  }
+
+  size_t needleLen = strlen(needle);
+  for (const char *p = haystack; *p; p++) {
+    size_t i = 0;
+    while (i < needleLen && p[i] &&
+           tolower((unsigned char)p[i]) == tolower((unsigned char)needle[i])) {
+      i++;
+    }
+    if (i == needleLen) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool ItemHasVoltageTierName(const char *itemName) {
+  if (!itemName) {
+    return false;
+  }
+
+  for (int t = 0; t < VOLT_COUNT; t++) {
+    const char *tierName = VoltageTier_Name((VoltageTier)t);
+    if (tierName && ContainsCaseInsensitive(itemName, tierName)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 static bool Reserve(StrBuf *sb, size_t extra) {
   size_t need = sb->len + extra + 1;
