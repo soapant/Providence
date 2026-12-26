@@ -33,6 +33,9 @@ RECIPE_MODULE(CrusherMillRecipes, "crusher", VOLT_ULV) {
 
 RECIPE_MODULE(SilicateCrushRecipes, "crusher", VOLT_LV) {
   recipe("10 Granite Dust -> 4 Silicate Rock Dust | mode:3 | 40s");
+  recipe(
+                     "4 Ash Dust -> 2 Silica Dust + 1 Alumina Dust + "
+                     "1 Iron Oxide Dust | 10s");
 }
 
 RECIPE_MODULE(SilicateLiberationRecipes, "ore_mill", VOLT_LV) {
