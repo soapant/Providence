@@ -353,7 +353,7 @@
   "name": "Sodium Chloride Dust",
   "texture": "assets/item/dusts/dust_base.png",
   "hex": "#f4f1ea",
-  "tier": "ULV",
+  "tier": "MV",
   "type": "material",
   "tags": "dust"
   },
