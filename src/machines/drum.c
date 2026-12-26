@@ -15,8 +15,8 @@ static void DrumInit(void) {
   };
   BlockDef b = {
       .name = "Drum",
-      .tex = BLOCK_TEX_TB("assets/block/storage/drums/drum/top.png",
-                          "assets/block/storage/drums/drum/side.png"),
+      .tex = BLOCK_TEX_TB("assets/block/drum_top.png",
+                          "assets/block/drum_side.png"),
       .solid = true,
       .transparent = true,
       .drop = "Drum",
