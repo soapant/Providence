@@ -17,7 +17,7 @@ static void CentrifugeInit(void) {
       .baseName = "Centrifuge",
       .overlayTex = "assets/block/machines/centrifuge_overlay.png",
       .recipeId = CENT_RECIPE_ID,
-      .minTier = VOLT_MV,
+      .minTier = VOLT_LV,
       .slots = slots,
       .fluidTanks =
           {

@@ -1,7 +1,7 @@
 #include "recipes.h"
 #include "module_init.h"
 
-RECIPE_MODULE(CentrifugeRecipes, "centrifuge", VOLT_MV) {
+RECIPE_MODULE(CentrifugeRecycling, "centrifuge", VOLT_LV) {
   recipe("15 Tailings Dust -> 5 Coal Dust + 1 Raw Copper Ore + 1 Raw Tin Ore");
   recipe("15 Tailings Dust -> 5 Coal Dust + 2 Rich Dust | mode:2");
   recipe("25 Rich Dust -> 2 Iron Oxide Dust + 3 Chromite Sand Dust");
@@ -14,6 +14,7 @@ RECIPE_MODULE(CentrifugeRecipes, "centrifuge", VOLT_MV) {
   recipe("10 Soot Dust -> 8 Raw Zinc Ore | 30s | mode:3");
   recipe("10 Soot Dust -> 8 Raw Lead Ore | 30s | mode:4");
   recipe("10 Soot Dust -> 10 Raw Tin Ore | 30s | mode:5");
+
   recipe("10 Soot Dust -> 1 Gold Dust @5% | 30s | mode:6");
   recipe("10 Soot Dust -> 1 Silver Dust @3% | 30s | mode:7");
 }
