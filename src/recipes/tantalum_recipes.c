@@ -127,6 +127,9 @@ RECIPE_MODULE(MvBoardExtruderRecipes, "extruder", VOLT_MV) {
 
 RECIPE_MODULE(MvBoardElectrolyzerRecipes, "electrolyzer", VOLT_MV) {
   recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                   "1 Manganese Dust + 200 mB Sulfuric Acid -> "
+                   "1 Manganese Dioxide Dust + 200 mB Sulfuric Acid | 12s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
                      "1 Laminated Board + 1 Copper Plate + 200 mB Water -> "
                      "1 Plated Laminated Board | 15s");
 }

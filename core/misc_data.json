@@ -348,5 +348,13 @@
   "tier": "MV",
   "type": "material",
   "tags": "board"
+  },
+  {
+  "name": "Sodium Chloride Dust",
+  "texture": "assets/item/dusts/dust_base.png",
+  "hex": "#f4f1ea",
+  "tier": "ULV",
+  "type": "material",
+  "tags": "dust"
   }
 ]

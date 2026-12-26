@@ -24,3 +24,8 @@ RECIPE_MODULE(TailingsRoastRecipes, "roaster", VOLT_ULV) {
   recipe("1 Pyrite Dust -> 1 Iron Oxide Dust + 1000 mB Sulfur Dioxide | 10s");
 }
 
+RECIPE_MODULE(MvOxideRoasterRecipes, "roaster", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Zinc Dust + 500 mB Air -> 1 Zinc Oxide Dust | 8s");
+}
+
