@@ -147,6 +147,28 @@ static void gen_stamp_path(const GenTextureStep *step, char *out, size_t cap) {
            (unsigned long long)gen_fnv64(key));
 }
 
+static bool gen_name_excluded(const char *name, const char *csv) {
+  if (csv == NULL || csv[0] == '\0')
+    return false;
+  const char *p = csv;
+  while (*p != '\0') {
+    while (*p == ' ' || *p == ',')
+      p++;
+    if (*p == '\0')
+      break;
+    const char *e = p;
+    while (*e != '\0' && *e != ',')
+      e++;
+    size_t n = (size_t)(e - p);
+    while (n > 0 && p[n - 1] == ' ')
+      n--;
+    if (strlen(name) == n && memcmp(name, p, n) == 0)
+      return true;
+    p = e;
+  }
+  return false;
+}
+
 static int gen_count_outputs(const GenTextureStep *step) {
   Nob_File_Paths children = {0};
   int n = 0;
@@ -182,6 +204,9 @@ static bool gen_force_clean_dir(const char *dir) {
       continue;
     if (nob_sv_ends_with_cstr(nob_sv_from_cstr(child), "_base.png"))
       continue;
+    if (strcmp(dir, "assets/block/ores") == 0 &&
+        nob_sv_ends_with_cstr(nob_sv_from_cstr(child), "_ore.png"))
+      continue;
     if (!nob_delete_file(path))
       return false;
   }
@@ -205,7 +230,7 @@ static bool gen_textures_run_step(const GenTextureStep *step, bool force) {
     } else if (step->name) {
       match = strcmp(child, step->name) == 0;
     }
-    if (step->exclude_name && strcmp(child, step->exclude_name) == 0)
+    if (step->exclude_name && gen_name_excluded(child, step->exclude_name))
       match = false;
     if (!match)
       continue;
@@ -769,7 +794,7 @@ static bool gen_textures(bool force) {
       {.dir = "assets/block/ores",
        .suffix = "_base.png",
        .data = "core/material_data.json",
-       .override = true,
+       .override = false,
        .variant_group = true,
        .name_template = "{color}_ore",
        .require_flag = true,
@@ -790,7 +815,8 @@ static bool gen_textures(bool force) {
        .data = "core/voltage_data.json",
        .override = true,
        .name_template = "{color}_{form}",
-       .lower_names = true},
+       .lower_names = true,
+       .exclude_name = "coil_base.png,fusion_base.png"},
       {.dir = "assets/item/sciences",
        .suffix = "_base.png",
        .data = "core/voltage_data.json",
@@ -816,7 +842,7 @@ static bool gen_textures(bool force) {
   }
   Nob_Cmd cmd = {0};
   static const char *gen_skip[] = {"apply_colors.py", "common.py",
-                                   "material_data.py","gen_multiblock.py"};
+                                   "material_data.py","gen_multiblock.py","gen_machine.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;
