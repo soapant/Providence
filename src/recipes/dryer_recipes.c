@@ -9,3 +9,9 @@ RECIPE_MODULE(DryerRecipes, "dryer", VOLT_ULV) {
   recipe("2 Kaolin Concentrate + 500 mB Hot Air -> 2 Kaolin Dust + "
          "250 mB Water Vapour");
 }
+
+RECIPE_MODULE(MvBrineDryerRecipes, "dryer", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1000 mB Brine -> "
+                     "2 Sodium Chloride Dust + 250 mB Water Vapour | 10s");
+}
