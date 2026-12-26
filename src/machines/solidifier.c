@@ -25,7 +25,9 @@ static void SolidifierInit(void) {
               {.input = true},
           },
       .defaultTime = 120,
-  };
+        .multiblockCasing = "Solidifing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

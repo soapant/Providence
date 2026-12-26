@@ -6,8 +6,10 @@
 #include <ctype.h>
 #include "gui.h"
 #include "items.h"
+#include "multiblock.h"
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct {
@@ -273,5 +275,48 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.machine.drawOverride = d->drawOverride;
   def.machine.buildGuiSlots = d->buildGuiSlots;
   def.machine.buildGuiExtras = d->buildGuiExtras;
+
+  if (d->multiblockCasing != NULL) {
+    char mbName[128];
+    snprintf(mbName, sizeof(mbName), "Large %s", d->baseName);
+    char mbId[128];
+    snprintf(mbId, sizeof(mbId), "large_%s", d->recipeId != NULL ? d->recipeId : "machine");
+
+    MachineDef mbDef = def.machine;
+    snprintf(mbDef.id, sizeof(mbDef.id), "%s", mbId);
+    snprintf(mbDef.name, sizeof(mbDef.name), "%s", mbName);
+    mbDef.voltageTier = d->minTier;
+    mbDef.noRecipeOverlay = true;
+    mbDef.onDraw = Gui_DrawMultiblockControllerInfo;
+
+    static const char *const defaultLayers[][3] = {
+        {"CCC", "CCC", "CCC"},
+        {"CCC", "C C", "CMC"},
+        {"CCC", "CCC", "CCC"},
+    };
+    MbLegendEntry legend[] = {
+        MB_MAP('C', .name = d->multiblockCasing),
+        MB_MAP('M', .name = mbName, .controller = true),
+    };
+    Multiblock *pat = calloc(1, sizeof(Multiblock));
+    MultiblockSet *set = calloc(1, sizeof(MultiblockSet));
+    if (Multiblock_FromLayers(&defaultLayers[0][0], 3, 3, legend, 2, pat)) {
+      pat->perfectOverclock = d->perfectOverclock;
+      set->patterns = pat;
+      set->patternCount = 1;
+      mbDef.multiblock = set;
+    }
+
+    BlockDef b = {0};
+    b.name = mbName;
+    b.casingBlock = (char *)d->multiblockCasing;
+    b.overlayTex = d->overlayTex;
+    b.solid = true;
+    b.minTier = d->minTier;
+    b.drop = strdup(mbName);
+    b.onInteract = MachineInteractDefault;
+    Machine_RegisterBlock(&mbDef, &b, NULL);
+  }
+
   return MachineTiers_Register(&def);
 }

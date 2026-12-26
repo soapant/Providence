@@ -26,7 +26,9 @@ static void PurifierInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Purifing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

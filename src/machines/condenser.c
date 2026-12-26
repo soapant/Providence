@@ -25,7 +25,9 @@ static void CondenserInit(void) {
               {.output = true},
           },
       .defaultTime = 100,
-  };
+        .multiblockCasing = "Condensing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

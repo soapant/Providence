@@ -29,7 +29,9 @@ static void ElectrolyzerInit(void) {
               {.output = true},
           },
       .defaultTime = 400,
-  };
+        .multiblockCasing = "Electrolyzer Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

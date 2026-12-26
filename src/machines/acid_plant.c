@@ -28,7 +28,9 @@ static void AcidPlantInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Acidic Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

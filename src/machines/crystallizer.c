@@ -26,7 +26,9 @@ static void CrystallizerInit(void) {
               {.output = true},
           },
       .defaultTime = 600,
-  };
+        .multiblockCasing = "Crystallizing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

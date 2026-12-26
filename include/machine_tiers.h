@@ -35,6 +35,8 @@ typedef struct SimpleMachineDef {
   MachineBuildGuiSlotsFn buildGuiExtras;
   uint32_t defaultTime;
   bool energyOutput;
+  const char *multiblockCasing;
+  bool perfectOverclock;
 } SimpleMachineDef;
 
 bool Machine_RegisterSimple(const SimpleMachineDef *def);

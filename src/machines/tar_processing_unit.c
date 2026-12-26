@@ -30,7 +30,9 @@ static void TarProcessingUnitInit(void) {
               {.output = true},
           },
       .defaultTime = 300,
-  };
+        .multiblockCasing = "Chemical Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

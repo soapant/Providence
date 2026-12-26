@@ -20,7 +20,9 @@ static void HydraulicPressInit(void) {
       .minTier = VOLT_ULV,
       .slots = hydraulicPressSlots,
       .defaultTime = 120,
-  };
+        .multiblockCasing = "Hydraulic Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

@@ -22,7 +22,9 @@ static void DyeVatInit(void) {
       .minTier = VOLT_ULV,
       .slots = dyeVatSlots,
       .defaultTime = 100,
-  };
+        .multiblockCasing = "Chemical Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

@@ -27,7 +27,9 @@ static void ResearcherInit(void) {
               {.input = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Precision Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

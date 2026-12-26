@@ -21,7 +21,9 @@ static void ChipperInit(void) {
       .minTier = VOLT_ULV,
       .slots = slots,
       .defaultTime = 600,
-  };
+        .multiblockCasing = "Chipping Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

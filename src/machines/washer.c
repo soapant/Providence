@@ -25,7 +25,9 @@ static void WasherInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Washing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

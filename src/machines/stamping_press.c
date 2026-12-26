@@ -20,7 +20,9 @@ static void StampingPressInit(void) {
       .minTier = VOLT_ULV,
       .slots = stampingPressSlots,
       .defaultTime = 40,
-  };
+        .multiblockCasing = "Stamping Press Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

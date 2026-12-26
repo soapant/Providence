@@ -25,7 +25,9 @@ static void CentrifugeInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Centrifuge Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

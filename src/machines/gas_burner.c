@@ -47,6 +47,8 @@ static void GasBurnerInit(void) {
       .fluidTanks = {{.input = true}},
       .tickFn = GasBurnerTick,
       .energyOutput = true,
+      .multiblockCasing = "Heated Casing",
+      .perfectOverclock = true,
   };
   Machine_RegisterSimple(&def);
   RecipeInfo_Register(GasBurnerInfo);

@@ -25,7 +25,9 @@ static void KilnInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Roasting Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

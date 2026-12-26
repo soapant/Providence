@@ -24,7 +24,9 @@ static void WindingMachineInit(void) {
               {.input = true},
           },
       .defaultTime = 100,
-  };
+        .multiblockCasing = "Winding Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

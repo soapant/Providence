@@ -27,7 +27,9 @@ static void LithographyMachineInit(void) {
               {.input = true},
           },
       .defaultTime = 1200,
-  };
+        .multiblockCasing = "Precision Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

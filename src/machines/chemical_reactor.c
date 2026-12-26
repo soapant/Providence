@@ -29,7 +29,9 @@ static void ChemicalReactorInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-  };
+        .multiblockCasing = "Chemical Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

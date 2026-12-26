@@ -21,7 +21,9 @@ static void BenderInit(void) {
       .minTier = VOLT_ULV,
       .slots = benderSlots,
       .defaultTime = 60,
-  };
+        .multiblockCasing = "Bending Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

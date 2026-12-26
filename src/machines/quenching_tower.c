@@ -28,7 +28,9 @@ static void QuenchingTowerInit(void) {
               {.output = true},
           },
       .defaultTime = 150,
-  };
+        .multiblockCasing = "Quenching Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

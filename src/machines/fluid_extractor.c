@@ -25,7 +25,9 @@ static void FluidExtractorInit(void) {
               {.output = true},
           },
       .defaultTime = 100,
-  };
+        .multiblockCasing = "Extracting Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

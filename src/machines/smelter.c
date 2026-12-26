@@ -25,7 +25,9 @@ static void SmelterInit(void) {
               {.output = true},
           },
       .defaultTime = 240,
-  };
+        .multiblockCasing = "Smelting Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

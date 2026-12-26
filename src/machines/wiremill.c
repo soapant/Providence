@@ -21,7 +21,9 @@ static void WiremillInit(void) {
       .minTier = VOLT_ULV,
       .slots = wiremillSlots,
       .defaultTime = 80,
-  };
+        .multiblockCasing = "Wiremilling Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

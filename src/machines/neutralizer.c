@@ -26,7 +26,9 @@ static void NeutralizerInit(void) {
               {.output = true},
           },
       .defaultTime = 150,
-  };
+        .multiblockCasing = "Neutralizing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

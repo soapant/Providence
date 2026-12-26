@@ -22,7 +22,9 @@ static void ExtruderInit(void) {
       .minTier = VOLT_ULV,
       .slots = extruderSlots,
       .defaultTime = 80,
-  };
+        .multiblockCasing = "Extruding Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

@@ -26,7 +26,9 @@ static void CrystalPullerInit(void) {
               {.input = true},
           },
       .defaultTime = 1200,
-  };
+        .multiblockCasing = "Crystallizing Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 

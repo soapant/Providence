@@ -27,7 +27,9 @@ static void AssemblerInit(void) {
               {.input = true},
           },
       .defaultTime = 140,
-  };
+        .multiblockCasing = "Assembling Casing",
+      .perfectOverclock = true,
+};
   Machine_RegisterSimple(&def);
 }
 
