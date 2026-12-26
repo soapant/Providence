@@ -42,8 +42,14 @@ static const SharedRecipe sharedRecipes[] = {
     {"1 Advanced Circuit Board + 4 SMD Resistor + 1 SMD Capacitor + 2 SMD "
      "Inductor + 6 Bismuth Fine Wire -> 1 LV Circuit | 15s",
      VOLT_ULV, VOLT_LV},
+    {"1 HDI Board + 1 Microcontroller + 4 Tantalum Resistor + 1 Tantalum Capacitor + 2 Tantalum "
+     "Inductor + 6 Tantalum Fine Wire -> 1 MV Circuit | 35s",
+     VOLT_ULV, VOLT_LV},
     {"1 Advanced Circuit Board + 2 SMD Resistor + 2 SMD Capacitor + 1 SMD "
      "Inductor + 1 SMD Transistor + 1 SMD Diode -> 2 LV Circuit | 5s",
+     VOLT_ULV, VOLT_LV},
+    {"1 HDI Board + 1 Microcontroller + 2 Tantalum Resistor + 2 Tantalum Capacitor + 1 Tantalum "
+     "Inductor + 1 Tantalum Transistor + 1 Tantalum Diode -> 2 MV Circuit | 10s",
      VOLT_ULV, VOLT_LV},
     {"2 Steel Plate + 2 PVC Sheet + 1 Gasket -> 2 Chemical Casing | 20s",
      VOLT_LV, VOLT_LV},

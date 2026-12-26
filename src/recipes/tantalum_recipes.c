@@ -47,3 +47,51 @@ RECIPE_MODULE(TantalumSinteringRecipes, "kiln", VOLT_MV) {
       "2 Tantalum Powder Dust + 1000 mB Argon -> "
       "2 Tantalum Ingot + 1000 mB Argon | 15s");
 }
+
+RECIPE_MODULE(TantalumPressRecipes, "compressor", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Tantalum Dust -> 4 Tantalum Pellet | 4s");
+}
+
+RECIPE_MODULE(TantalumKilnRecipes, "kiln", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "4 Tantalum Pellet + 4 Tantalum Fine Wire -> "
+                     "4 Sintered Tantalum Anode | 20s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "2 Ferrite Dust -> 4 Ferrite Core | 15s");
+}
+
+RECIPE_MODULE(TantalumElectrolyzerRecipes, "electrolyzer", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "4 Sintered Tantalum Anode + 200 mB Sulfuric Acid -> "
+                     "4 Anodized Tantalum Anode + 200 mB Sulfuric Acid | 10s");
+}
+
+RECIPE_MODULE(TantalumReactorRecipes, "chemical_reactor", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "4 Anodized Tantalum Anode + 1 Manganese Dioxide Dust -> "
+                     "4 Coated Tantalum Anode | 10s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Ceramic Tube + 1 Tantalum Dust + 500 mB Nitrogen -> "
+                     "1 Tantalum Film Tube | 10s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "4 Iron Oxide Dust + 1 Manganese Dioxide Dust + "
+                     "1 Zinc Oxide Dust -> 6 Ferrite Dust | 10s");
+}
+
+RECIPE_MODULE(TantalumCompRecipes, "assembler", VOLT_MV) {
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "4 Coated Tantalum Anode + 2 Carbon Dust + 1 Silver Dust + "
+                     "2 Tin Foil + 1 Molding Compound -> "
+                     "4 Tantalum Capacitor | 10s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Tantalum Film Tube + 2 Tin Foil + 1 Molding Compound -> "
+                     "4 Tantalum Resistor | 10s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Ferrite Core + 4 Tin Fine Wire + 1 Molding Compound -> "
+                     "4 Tantalum Inductor | 10s");
+  recipe_tier_scoped(VOLT_LV, VOLT_MV,
+                     "1 Patterned Silicon Wafer + 1 Tantalum Dust + "
+                     "1 Molding Compound + 1 Tin Foil -> "
+                     "4 Tantalum Diode | 10s");
+}

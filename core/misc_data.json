@@ -212,5 +212,77 @@
     "tier": "MV",
     "type": "material",
     "tags": "concentrated"
+  },
+  {
+    "name": "Tantalum Pellet",
+    "texture": "assets/item/misc/nugget_base.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "pellet"
+  },
+  {
+    "name": "Sintered Tantalum Anode",
+    "texture": "assets/item/misc/anode_base.png",
+    "hex": "#666d7a",
+    "tier": "MV",
+    "type": "material",
+    "tags": "anode"
+  },
+  {
+    "name": "Anodized Tantalum Anode",
+    "texture": "assets/item/misc/anode_base.png",
+    "hex": "#5b5ea6",
+    "tier": "MV",
+    "type": "material",
+    "tags": "anode"
+  },
+  {
+    "name": "Coated Tantalum Anode",
+    "texture": "assets/item/misc/anode_base.png",
+    "hex": "#2b2523",
+    "tier": "MV",
+    "type": "material",
+    "tags": "anode"
+  },
+  {
+    "name": "Tantalum Film Tube",
+    "texture": "assets/item/misc/pipe_base.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "tube"
+  },
+  {
+    "name": "Ferrite Dust",
+    "texture": "assets/item/dusts/dust_base.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "dust"
+  },
+  {
+    "name": "Ferrite Core",
+    "texture": "assets/item/smc_core.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "core"
+  },
+  {
+    "name": "Manganese Dioxide Dust",
+    "texture": "assets/item/dusts/dust_base.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "dust"
+  },
+  {
+    "name": "Zinc Oxide Dust",
+    "texture": "assets/item/dusts/dust_base.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "dust"
   }
 ]
