@@ -282,10 +282,11 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
     char mbId[128];
     snprintf(mbId, sizeof(mbId), "large_%s", d->recipeId != NULL ? d->recipeId : "machine");
 
+    VoltageTier mbTier = d->minTier < VOLT_LV ? VOLT_LV : d->minTier;
     MachineDef mbDef = def.machine;
     snprintf(mbDef.id, sizeof(mbDef.id), "%s", mbId);
     snprintf(mbDef.name, sizeof(mbDef.name), "%s", mbName);
-    mbDef.voltageTier = d->minTier;
+    mbDef.voltageTier = mbTier;
     mbDef.noRecipeOverlay = true;
     mbDef.onDraw = Gui_DrawMultiblockControllerInfo;
 
@@ -312,7 +313,7 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
     b.casingBlock = (char *)d->multiblockCasing;
     b.overlayTex = d->overlayTex;
     b.solid = true;
-    b.minTier = d->minTier;
+    b.minTier = mbTier;
     b.drop = strdup(mbName);
     b.onInteract = MachineInteractDefault;
     Machine_RegisterBlock(&mbDef, &b, NULL);
