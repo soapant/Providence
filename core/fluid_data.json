@@ -2880,12 +2880,6 @@
     "voltageTier": "ZPM"
   },
   {
-    "name": "tantalum_pregnant_leach_solution",
-    "displayName": "Tantalum Pregnant Leach Solution",
-    "tooltip": "Metal-bearing solution",
-    "voltageTier": "ZPM"
-  },
-  {
     "name": "thorium_pregnant_leach_solution",
     "displayName": "Thorium Pregnant Leach Solution",
     "tooltip": "Metal-bearing solution",
