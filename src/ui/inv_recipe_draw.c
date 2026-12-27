@@ -738,7 +738,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
                    canFillNow ? Ui_Tint(hot) : (Color){255, 90, 90, 255});
       DrawRectangleLinesEx(fillBtn, 2,
                            canFillNow ? (hot ? YELLOW : LIGHTGRAY) : RED);
-      DrawTextEx(Ui_Font(), "+", (Vector2){fillBtn.x + 6, fillBtn.y - 6},
+      DrawTextEx(Ui_Font(), "+", (Vector2){fillBtn.x + 7, fillBtn.y - 6},
                  Ui_Scale(36), 0, hot ? YELLOW : WHITE);
       if (hot) {
         bool shift = Input_ModDown(INPUT_MOD_SHIFT);
