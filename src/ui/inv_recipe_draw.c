@@ -144,6 +144,124 @@ static int RecipeViewNavIndexFor(const RecipeViewNav *nav, int recipeIdx) {
   return nav->index;
 }
 
+static bool RecipeMachineSupportsRecipeId(const char *machineId,
+                                          const char *recipeId) {
+  if (machineId == NULL || recipeId == NULL)
+    return false;
+  if (strcmp(machineId, recipeId) == 0)
+    return true;
+  const MachineDef *md = Machine_Find(machineId);
+  if (md == NULL)
+    return false;
+  for (int j = 0; j < Machine_RecipeIdCount(md); j++) {
+    const char *id = Machine_RecipeIdAt(md, j);
+    if (id != NULL && strcmp(id, recipeId) == 0)
+      return true;
+  }
+  return false;
+}
+
+static int RecipeView_CollectProcessors(const char *recipeId, const char **out,
+                                        int maxOut) {
+  int count = 0;
+  if (recipeId == NULL || recipeId[0] == '\0' || out == NULL || maxOut <= 0)
+    return 0;
+  if (strcmp(recipeId, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
+    out[count++] = RECIPE_MACHINE_CRAFTING_TABLE;
+    return count;
+  }
+  int machineCount = Machine_Count();
+  for (int i = 0; i < machineCount && count < maxOut; i++) {
+    const MachineDef *m = Machine_Get(i);
+    if (m == NULL || !RecipeMachineSupportsRecipeId(m->id, recipeId))
+      continue;
+    bool dup = false;
+    for (int j = 0; j < count; j++) {
+      if (strcmp(out[j], m->id) == 0) {
+        dup = true;
+        break;
+      }
+    }
+    if (!dup)
+      out[count++] = m->id;
+  }
+  int minTier = VOLT_COUNT;
+  for (int i = 0; i < count; i++) {
+    const MachineDef *m = Machine_Find(out[i]);
+    if (m != NULL && m->multiblock == NULL && (int)m->voltageTier < minTier)
+      minTier = (int)m->voltageTier;
+  }
+  int write = 0;
+  for (int i = 0; i < count; i++) {
+    const MachineDef *m = Machine_Find(out[i]);
+    if (m != NULL && m->multiblock == NULL && (int)m->voltageTier <= minTier)
+      continue;
+    out[write++] = out[i];
+  }
+  count = write;
+  for (int i = 1; i < count; i++) {
+    const char *keep = out[i];
+    const MachineDef *km = Machine_Find(keep);
+    int kmMb = (km != NULL && km->multiblock != NULL) ? 1 : 0;
+    int kmTier = km != NULL ? (int)km->voltageTier : 255;
+    int j = i - 1;
+    while (j >= 0) {
+      const MachineDef *jm = Machine_Find(out[j]);
+      int jmMb = (jm != NULL && jm->multiblock != NULL) ? 1 : 0;
+      int jmTier = jm != NULL ? (int)jm->voltageTier : 255;
+      bool swap = false;
+      if (jmMb != kmMb)
+        swap = jmMb > kmMb;
+      else if (jmTier != kmTier)
+        swap = jmTier > kmTier;
+      if (!swap)
+        break;
+      out[j + 1] = out[j];
+      j--;
+    }
+    out[j + 1] = keep;
+  }
+  return count;
+}
+
+typedef struct {
+  Rectangle panel;
+  float icon;
+  float pad;
+  int rows;
+  float startY;
+} RecipeMachineStrip;
+
+static RecipeMachineStrip RecipeMachineStrip_Make(Rectangle panel) {
+  RecipeMachineStrip s = {0};
+  s.panel = panel;
+  s.icon = 48.0f;
+  s.pad = 6.0f;
+  s.startY = panel.y + 4.0f;
+  float avail = (panel.y + panel.height) - s.startY - 8.0f;
+  int rows = (int)((avail + s.pad) / (s.icon + s.pad));
+  s.rows = rows < 1 ? 1 : rows;
+  return s;
+}
+
+static Rectangle RecipeMachineStrip_Rect(const RecipeMachineStrip *s,
+                                         int index) {
+  int col = index / s->rows;
+  int row = index % s->rows;
+  float x = s->panel.x - s->pad - (float)(col + 1) * (s->icon + s->pad) + s->pad;
+  float y = s->startY + (float)row * (s->icon + s->pad);
+  return (Rectangle){x, y, s->icon, s->icon};
+}
+
+static int RecipeMachineStrip_Hit(const RecipeMachineStrip *s, int count,
+                                  Vector2 mouse) {
+  for (int i = 0; i < count; i++) {
+    if (CheckCollisionPointRec(mouse, RecipeMachineStrip_Rect(s, i)))
+      return i;
+  }
+  return -1;
+}
+
 static void RecipeViewNavClick(const RecipeHeader *hd, RecipeViewNav *nav) {
   Vector2 mouse = GetMousePosition();
   int tab = RecipeViewNavTab(nav);
@@ -267,6 +385,36 @@ static void RecipeViewHeaderDraw(const RecipeHeader *hd, const char *title,
   Vector2 ts = MeasureTextEx(Ui_Font(), pt, Ui_Scale(28), 0);
   DrawTextEx(Ui_Font(), pt, (Vector2){hd->cx - ts.x * 0.5f, hd->pageY - 5.0f},
              Ui_Scale(28), 0, WHITE);
+}
+
+static void RecipeView_DrawMachineStrip(const RecipeMachineStrip *s,
+                                        const ItemId *icons, int count,
+                                        int selected) {
+  Vector2 mouse = GetMousePosition();
+  for (int i = 0; i < count; i++) {
+    Rectangle br = RecipeMachineStrip_Rect(s, i);
+    bool hot = CheckCollisionPointRec(mouse, br);
+    if (icons[i] != ITEM_NONE) {
+      ItemStack st = {0};
+      st.id = icons[i];
+      st.count = 1;
+      DrawStackIcon(&st, br.x, br.y, br.width, false);
+    }
+    if (i == selected)
+      DrawRectangleLinesEx(br, 3, YELLOW);
+    else if (hot)
+      DrawRectangleLinesEx(br, 2, WHITE);
+    if (hot && icons[i] != ITEM_NONE) {
+      Item *it = Item_Get(icons[i]);
+      const char *name = (it != NULL && it->displayName && it->displayName[0])
+                             ? it->displayName
+                             : (it != NULL && it->name[0] ? it->name : "?");
+      int boxW = (int)Ui_MeasureTextMarkup(name, Ui_Scale(20)) + 8;
+      Color tipColor = WHITE;
+      Gui_QueueTooltip((Rectangle){mouse.x + 14, mouse.y - 10, (float)boxW, 26},
+                       &name, &tipColor, 1);
+    }
+  }
 }
 
 void RecipeView_Draw(GameState *game, int w, int h) {
@@ -482,11 +630,29 @@ void RecipeView_Draw(GameState *game, int w, int h) {
     return;
   }
   GuiLayout l = hd.l;
+  const char *procMachines[256];
+  int procMachineCount = 0;
+  ItemId procIcons[256];
+  int procSelected = -1;
+  if (r != NULL) {
+    procMachineCount = RecipeView_CollectProcessors(
+        r->machine, procMachines, (int)(sizeof(procMachines) / sizeof(procMachines[0])));
+    for (int i = 0; i < procMachineCount; i++) {
+      procIcons[i] = RecipeView_MachineBlockItem(procMachines[i]);
+      const char *sel = nav.machineCount > 0 ? nav.machines[nav.machineIndex] : r->machine;
+      if (procSelected < 0 &&
+          (strcmp(procMachines[i], sel) == 0 ||
+           RecipeMachineSupportsRecipeId(procMachines[i], sel) ||
+           RecipeMachineSupportsRecipeId(sel, procMachines[i])))
+        procSelected = i;
+    }
+  }
+  Rectangle panel = {(float)l.panelX, (float)hd.drawPanelY, (float)l.panelW,
+                     (float)hd.drawPanelH};
+  RecipeMachineStrip vstrip = RecipeMachineStrip_Make(panel);
   DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
-  Ui_DrawPanel(UI_PANEL_MAIN,
-               (Rectangle){(float)l.panelX, (float)hd.drawPanelY,
-                           (float)l.panelW, (float)hd.drawPanelH},
-               WHITE);
+  Ui_DrawPanel(UI_PANEL_MAIN, panel, WHITE);
+  RecipeView_DrawMachineStrip(&vstrip, procIcons, procMachineCount, procSelected);
   if (nav.index < infoCount) {
     RecipeInfoPage *info = &infos[nav.index];
     RecipeViewHeaderDraw(&hd, info->header, icons, tabCount, tab, 0, 1);
@@ -630,16 +796,21 @@ void RecipeView_Draw(GameState *game, int w, int h) {
                                 &hoverRecipeFluid))
         break;
     }
-    if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE &&
-        (Input_ActionPressed(INPUT_RECIPE) || Input_ActionPressed(INPUT_USES) ||
-         Input_ActionDown(INPUT_BOOKMARK))) {
-      int vis = Gui_MachineStripVisibleCount(&l, tabCount);
-      for (int k = 0; k < vis; k++) {
-        Rectangle br = Gui_MachineStripBlockRect(&l, hd.stripY, k);
-        if (!CheckCollisionPointRec(mouse, br))
-          continue;
-        hoverRecipeItem = icons[k];
-        break;
+    if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE) {
+      int hit = RecipeMachineStrip_Hit(&vstrip, procMachineCount, mouse);
+      if (hit >= 0 && hit < procMachineCount) {
+        hoverRecipeItem = procIcons[hit];
+      } else if (Input_ActionPressed(INPUT_RECIPE) ||
+                 Input_ActionPressed(INPUT_USES) ||
+                 Input_ActionDown(INPUT_BOOKMARK)) {
+        int vis = Gui_MachineStripVisibleCount(&l, tabCount);
+        for (int k = 0; k < vis; k++) {
+          Rectangle br = Gui_MachineStripBlockRect(&l, hd.stripY, k);
+          if (!CheckCollisionPointRec(mouse, br))
+            continue;
+          hoverRecipeItem = icons[k];
+          break;
+        }
       }
     }
   }
