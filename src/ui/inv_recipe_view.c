@@ -485,12 +485,15 @@ void RecipeViewFillTanks(const Recipe *r, const MachineDef *m,
 ItemId RecipeView_MachineBlockItem(const char *machineId) {
   if (machineId == NULL || machineId[0] == '\0')
     return ITEM_NONE;
+  ItemId fallback = ITEM_NONE;
   for (BlockId b = 1; b < Block_Count(); b++) {
     const MachineDef *md = Block_GetMachineDef(b);
     if (md == NULL)
       continue;
-    if (strcmp(md->id, machineId) != 0 &&
-        !(md->recipeId != NULL && strcmp(md->recipeId, machineId) == 0))
+    bool idMatch = strcmp(md->id, machineId) == 0;
+    bool recipeMatch =
+        md->recipeId != NULL && strcmp(md->recipeId, machineId) == 0;
+    if (!idMatch && !recipeMatch)
       continue;
     ItemId item = Item_ForBlock(b);
     if (item == ITEM_NONE) {
@@ -498,9 +501,15 @@ ItemId RecipeView_MachineBlockItem(const char *machineId) {
       if (bt != NULL && bt->drop != BLOCK_AIR)
         item = Item_ForBlock(bt->drop);
     }
-    if (item != ITEM_NONE)
+    if (item == ITEM_NONE)
+      continue;
+    if (idMatch || md->multiblock == NULL)
       return item;
+    if (fallback == ITEM_NONE)
+      fallback = item;
   }
+  if (fallback != ITEM_NONE)
+    return fallback;
   const MachineDef *m = Machine_Find(machineId);
   if (m != NULL && m->name[0] != '\0')
     return Item_FromName(m->name);
