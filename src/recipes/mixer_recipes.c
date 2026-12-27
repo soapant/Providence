@@ -26,3 +26,7 @@ RECIPE_MODULE(MixerRecipesLV, "mixer", VOLT_LV) {
   recipe("250 mB Spent Bleach Liquor + 1000 mB Weak Black Liquor -> "
          "1250 mB Weak Black Liquor | 10s");
 }
+
+RECIPE_MODULE(MixerRecipesMV, "mixer", VOLT_MV) {
+  recipe("1 Chromium Trioxide Oxide Dust + 2 Alumina Dust + 1 Manganese Dioxide Dust -> 2 Chromia Reference Paste | 10s");
+}

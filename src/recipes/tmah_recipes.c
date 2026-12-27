@@ -20,6 +20,3 @@ RECIPE_MODULE(TmahChainRecipes, "large_chemical_reactor", VOLT_LV) {
          "1000 mB Chlorine | 20s");
 }
 
-RECIPE_MODULE(TmahResearcherRecipes, "researcher", VOLT_LV) {
-  recipe("1 LV Science + 3 LV Circuit + 3 PVC Sheet + 16 SMD Transistor + 16 SMD Diode + 1b TMAH Solution -> 1 MV Science | 60s");
-}

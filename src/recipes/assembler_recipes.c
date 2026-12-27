@@ -31,3 +31,9 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
                 "4 material_plate -> 1 voltage_machine_casing | mode:8 | 8s");
   }
 }
+
+RECIPE_MODULE(AssemblerRecipesMV, "assembler", VOLT_MV) {
+  recipe("1 Sintered Tantalum Contact + 1 Gold Fine Wire + 1 Molding Compound + 1 Lead Frame -> 1 Tantalum Sense Element | 10s");
+  recipe("1 Small Steel Gear + 1 Chromium Rod + 2 Copper Fine Wire -> 1 Servo Armature | 8s");
+  recipe("1 Servo Armature + 2 Ferrite Core + 2 Steel Bolt + 1 Molding Compound -> 1 Ferrite Servo Assembly | 10s");
+}
