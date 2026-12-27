@@ -374,6 +374,30 @@
     "tags": "dust"
   },
   {
+    "name": "Chromia Reference Pellet",
+    "texture": "assets/item/misc/nugget_base.png",
+    "hex": "#7a8c63",
+    "tier": "MV",
+    "type": "material",
+    "tags": "pellet"
+  },
+  {
+    "name": "Chromia Reference Plate",
+    "texture": "assets/item/ceramic_tiles.png",
+    "hex": "#7d8f66",
+    "tier": "MV",
+    "type": "material",
+    "tags": "component"
+  },
+  {
+    "name": "Chromia Sensor Plate",
+    "texture": "assets/item/misc/plate_base.png",
+    "hex": "#7a8a60",
+    "tier": "MV",
+    "type": "material",
+    "tags": "component"
+  },
+  {
     "name": "Chromia Reference Cell",
     "texture": "assets/item/ceramic_tube.png",
     "hex": "#7a8f63",
@@ -390,6 +414,22 @@
     "tags": "component"
   },
   {
+    "name": "Tantalum Signal Contact",
+    "texture": "assets/item/contact_pin.png",
+    "hex": "#99a4b8",
+    "tier": "MV",
+    "type": "material",
+    "tags": "component"
+  },
+  {
+    "name": "Tantalum Sense Housing",
+    "texture": "assets/item/misc/pipe_base.png",
+    "hex": "#8f97a6",
+    "tier": "MV",
+    "type": "material",
+    "tags": "component"
+  },
+  {
     "name": "Tantalum Sense Element",
     "texture": "assets/item/pressure_sensor.png",
     "hex": "#8a95a8",
@@ -401,6 +441,22 @@
     "name": "Servo Armature",
     "texture": "assets/item/misc/steel_rod.png",
     "hex": "#8a8f96",
+    "tier": "MV",
+    "type": "material",
+    "tags": "component"
+  },
+  {
+    "name": "Servo Coil Pack",
+    "texture": "assets/item/inductor.png",
+    "hex": "#a07a52",
+    "tier": "MV",
+    "type": "material",
+    "tags": "component"
+  },
+  {
+    "name": "Wound Servo Rotor",
+    "texture": "assets/item/misc/steel_rotor.png",
+    "hex": "#8a8680",
     "tier": "MV",
     "type": "material",
     "tags": "component"

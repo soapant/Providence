@@ -33,7 +33,11 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
 }
 
 RECIPE_MODULE(AssemblerRecipesMV, "assembler", VOLT_MV) {
-  recipe("1 Sintered Tantalum Contact + 1 Gold Fine Wire + 1 Molding Compound + 1 Lead Frame -> 1 Tantalum Sense Element | 10s");
+  recipe("1 Sintered Tantalum Contact + 2 Tantalum Fine Wire + 1 Molding Compound -> 1 Tantalum Signal Contact | 8s");
+  recipe("1 Tantalum Signal Contact + 1 Alumina Dust + 1 Steel Foil -> 1 Tantalum Sense Housing | 8s");
+  recipe("1 Tantalum Sense Housing + 1 Gold Fine Wire + 1 Lead Frame + 1 Molding Compound -> 1 Tantalum Sense Element | 10s");
   recipe("1 Small Steel Gear + 1 Chromium Rod + 2 Copper Fine Wire -> 1 Servo Armature | 8s");
-  recipe("1 Servo Armature + 2 Ferrite Core + 2 Steel Bolt + 1 Molding Compound -> 1 Ferrite Servo Assembly | 10s");
+  recipe("2 Ferrite Core + 2 Copper Fine Wire + 1 Molding Compound -> 1 Servo Coil Pack | 8s");
+  recipe("1 Servo Armature + 1 Servo Coil Pack + 2 Steel Fine Wire -> 1 Wound Servo Rotor | 10s");
+  recipe("1 Wound Servo Rotor + 1 Small Steel Gear + 2 Steel Bolt + 1 Molding Compound -> 1 Ferrite Servo Assembly | 10s");
 }

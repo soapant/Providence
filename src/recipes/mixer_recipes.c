@@ -28,5 +28,5 @@ RECIPE_MODULE(MixerRecipesLV, "mixer", VOLT_LV) {
 }
 
 RECIPE_MODULE(MixerRecipesMV, "mixer", VOLT_MV) {
-  recipe("1 Chromium Trioxide Oxide Dust + 2 Alumina Dust + 1 Manganese Dioxide Dust -> 2 Chromia Reference Paste | 10s");
+  recipe("1 Chromium Trioxide Oxide Dust + 2 Alumina Dust + 1 Manganese Dioxide Dust + 100 mB Water -> 2 Chromia Reference Paste | 10s");
 }
