@@ -15,6 +15,7 @@ static BlockRegion preview;
 static bool hasPreview;
 static bool clickMode;
 static bool clickLocked;
+static bool clickIgnoreRight;
 
 BlockRegion Region_FromCorners(int ax, int ay, int az, int bx, int by, int bz) {
   BlockRegion r = {ax < bx ? ax : bx, ay < by ? ay : by, az < bz ? az : bz,
@@ -88,6 +89,7 @@ bool Region_SelectStartClick(RegionSelectFn onDone, void *user, int x, int y,
   dragging = false;
   clickMode = true;
   clickLocked = false;
+  clickIgnoreRight = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
   cornerX = x;
   cornerY = y;
   cornerZ = z;
@@ -139,25 +141,20 @@ void Region_SelectUpdate(GameState *game) {
       Region_SelectCancel();
       return;
     }
-    bool right = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
-    bool ctrl = Input_ModDown(INPUT_MOD_CTRL);
-    if (ctrl && right) {
-      Region_SelectCancel();
-      return;
-    }
+    bool rightPressed = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT);
+    bool rightDown = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+    if (clickIgnoreRight && !rightDown)
+      clickIgnoreRight = false;
     if (!game->hasTarget)
       return;
     int bx, by, bz;
     RegionTargetPoint(game, &bx, &by, &bz);
-    if (!clickLocked) {
-      current = Region_FromCorners(cornerX, cornerY, cornerZ, bx, by, bz);
-      hasCurrent = true;
-      if (right)
-        clickLocked = true;
-      return;
+    current = Region_FromCorners(cornerX, cornerY, cornerZ, bx, by, bz);
+    hasCurrent = true;
+    if (rightPressed && !clickIgnoreRight) {
+      if (doneFn != NULL && doneFn(&current, doneUser))
+        Region_SelectCancel();
     }
-    if (right && doneFn != NULL && doneFn(&current, doneUser))
-      Region_SelectCancel();
     return;
   }
   if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||

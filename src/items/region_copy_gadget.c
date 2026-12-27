@@ -277,10 +277,17 @@ static bool GadgetUse(Item *item, ItemStack *stack, GameState *game, int button,
       return true;
     }
     if (!clipboard.valid) {
-      if (game->hasTarget)
-        Region_SelectStartClick(
-            GadgetRegionDone, game, (int)game->targetBlock.x,
-            (int)game->targetBlock.y, (int)game->targetBlock.z);
+      if (game->hasTarget) {
+        int sx = (int)game->targetBlock.x;
+        int sy = (int)game->targetBlock.y;
+        int sz = (int)game->targetBlock.z;
+        if (!Input_ModDown(INPUT_MOD_CTRL)) {
+          sx += (int)game->targetNormal.x;
+          sy += (int)game->targetNormal.y;
+          sz += (int)game->targetNormal.z;
+        }
+        Region_SelectStartClick(GadgetRegionDone, game, sx, sy, sz);
+      }
       return true;
     }
     if (!game->hasTarget)
