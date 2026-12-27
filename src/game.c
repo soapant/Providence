@@ -1610,6 +1610,49 @@ void Game_Draw3D(GameState *game) {
                       boxes[bi].max.z - boxes[bi].min.z + 0.01f, WHITE);
       }
     }
+    {
+      ItemStack *held = Game_HeldStack(game);
+      Item *heldItem = (held != NULL && held->count > 0) ? Item_Get(held->id) : NULL;
+      int radius = heldItem != NULL ? heldItem->breakRadius : 0;
+      int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y,
+          bz = (int)game->targetBlock.z;
+      bool breakingThis = game->breakProgress > 0.0f && bx == game->breakX &&
+                          by == game->breakY && bz == game->breakZ;
+      if (radius > 0 && !breakingThis) {
+        Vector3 nrm = game->targetNormal;
+        int ux = 0, uy = 0, uz = 0, vx = 0, vy = 0, vz = 0;
+        if (fabsf(nrm.x) > 0.5f) {
+          uy = 1;
+          vz = 1;
+        } else if (fabsf(nrm.y) > 0.5f) {
+          ux = 1;
+          vz = 1;
+        } else {
+          ux = 1;
+          vy = 1;
+        }
+        for (int oa = -radius; oa <= radius; oa++) {
+          for (int ob = -radius; ob <= radius; ob++) {
+            if (oa == 0 && ob == 0)
+              continue;
+            int cx2 = bx + oa * ux + ob * vx;
+            int cy2 = by + oa * uy + ob * vy;
+            int cz2 = bz + oa * uz + ob * vz;
+            BlockId nid = (BlockId)World_GetBlock(&game->world, cx2, cy2, cz2);
+            if (nid == BLOCK_AIR)
+              continue;
+            BlockType *nt = Block_GetType(nid);
+            if (nt == NULL || nt->hardness <= 0.0f || nt->machine != NULL ||
+                nt->machineIndex >= 0 ||
+                !World_TechUnlocked(&game->world, nt->minTier))
+              continue;
+            DrawCubeWires((Vector3){(float)cx2 + 0.5f, (float)cy2 + 0.5f,
+                                    (float)cz2 + 0.5f},
+                          1.02f, 1.02f, 1.02f, WHITE);
+          }
+        }
+      }
+    }
     if (game->breakProgress > 0.0f) {
       int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y,
           bz = (int)game->targetBlock.z;
