@@ -85,6 +85,7 @@ static const char *const genericRelations[] = {
     "Diode",
     "8 Copper 1x Wire + 1 Steel Rod -> 1 Inductor",
     "4 Graphite Dust + 1 Resin -> 1 Graphite Anode",
+    "4 Lead Dust + 1 Resin -> 1 Lead Anode",
     "2 Steel Plate + 1 Steel Rod -> 1 Steel Flotation Rotor",
     "1 Steel Pipe + 2 Steel Plate + 1 Rubber -> 1 Steel Froth Launder",
     "1 Rubber -> 1 Gasket",
