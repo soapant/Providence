@@ -897,22 +897,11 @@ static uint64_t hashAccAtlas;
 static uint64_t hashAccCook;
 static bool hashAtlasActive;
 
-static uint64_t hash_file(uint64_t h, const char *path, const struct stat *st) {
-  uint64_t fh = 1469598103934665603ULL;
-  for (const char *p = path; *p; p++) {
-    fh ^= (unsigned char)*p;
-    fh *= 1099511628211ULL;
-  }
-  if (st != NULL) {
-    fh ^= (uint64_t)st->st_size + 0x9e3779b97f4a7c15ULL + (fh << 6) + (fh >> 2);
-    fh ^= (uint64_t)st->st_mtime * 1099511628211ULL;
-#if !defined(_WIN32)
-    fh ^= (uint64_t)st->st_mtim.tv_nsec * 0x9e3779b97f4a7c15ULL;
-#endif
-  } else {
-    fh ^= 0xdeadbeefULL;
-  }
-  return h + fh;
+static int64_t nob_file_mtime(const char *path) {
+  struct stat st;
+  if (stat(path, &st) != 0)
+    return -1;
+  return (int64_t)st.st_mtime;
 }
 
 static uint64_t hash_file_contents(uint64_t h, const char *path) {
@@ -936,18 +925,15 @@ static uint64_t hash_file_contents(uint64_t h, const char *path) {
 }
 
 static uint64_t atlas_hash_add(uint64_t h, const char *path) {
-  struct stat st;
-  return hash_file(h, path, stat(path, &st) == 0 ? &st : NULL);
+  return hash_file_contents(h, path);
 }
 
 static bool hash_collect_file(Nob_Walk_Entry entry) {
   if (entry.type != NOB_FILE_REGULAR)
     return true;
-  struct stat st;
-  const struct stat *stp = stat(entry.path, &st) == 0 ? &st : NULL;
   if (hashAtlasActive)
     hashAccAtlas = hash_file_contents(hashAccAtlas, entry.path);
-  hashAccCook = hash_file(hashAccCook, entry.path, stp);
+  hashAccCook = hash_file_contents(hashAccCook, entry.path);
   return true;
 }
 
@@ -959,7 +945,7 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
     hashAccAtlas = atlas_hash_add(hashAccAtlas, atlasFiles[i]);
   const char *cookFiles[] = {"include/registry_cook.h", "nob.c"};
   for (size_t i = 0; i < sizeof(cookFiles) / sizeof(cookFiles[0]); i++)
-    hashAccCook = atlas_hash_add(hashAccCook, cookFiles[i]);
+    hashAccCook = hash_file_contents(hashAccCook, cookFiles[i]);
   hashAtlasActive = true;
   nob_walk_dir("assets", hash_collect_file);
   nob_walk_dir("core", hash_collect_file);
@@ -1396,6 +1382,14 @@ int main(int argc, char **argv) {
         cookStampOk = false;
       }
       nob_sb_free(cooked);
+    }
+    if (cookStampOk) {
+      int64_t binMtime = nob_file_mtime("build/registry_cook.bin");
+      int64_t srcMtime = nob_file_mtime("build/embedded_data.c");
+      int64_t objMtime = nob_file_mtime(OBJ_FOLDER "/embedded_data.c.o");
+      if (binMtime < 0 || srcMtime < 0 || objMtime < 0 ||
+          srcMtime < binMtime || objMtime < srcMtime)
+        cookStampOk = false;
     }
   }
   if (!atlasStampOk || !cookStampOk) {
