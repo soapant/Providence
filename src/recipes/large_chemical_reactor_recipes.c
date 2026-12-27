@@ -10,3 +10,4 @@ RECIPE_MODULE(LargeChemicalReactorRecipes, "large_chemical_reactor",
   recipe("1 Sodium Sulfate Dust + 1 Limestone Dust -> "
          "1 Soda Ash Dust + 1 Tailings Dust + 500 mB Carbon Dioxide | 15s");
 }
+

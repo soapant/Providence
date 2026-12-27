@@ -413,8 +413,7 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeRange(
       "Electric Furnace",
       "1 Steel Furnace Shell + 1 Graphite Coil + 1 Ceramic Tiles + 1 Ceramic "
-      "Fibre Insulation + 1 voltage_contactor + 1 material_busbar + 1 "
-      "voltage_circuit + 1 voltage_machine_hull + 1 ULV Fuse",assembler);
+      "Fibre Insulation + 1 voltage_contactor + 1 material_busbar + 1 ULV Fuse",assembler);
 
   MachineRecipeRange("Bender",
                      "2 material_channel + 1 Steel I Beam + 1 voltage_piston + "

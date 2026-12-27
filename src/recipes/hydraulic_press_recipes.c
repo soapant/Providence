@@ -16,3 +16,4 @@ RECIPE_MODULE(HydraulicPressRelationRecipes, "hydraulic_press", VOLT_ULV) {
          "1 Stainless Steel Gas Tank");
   recipe("2 Kaolin Dust + 1 Silica Dust -> 1 Unfired Ceramic Tile");
 }
+

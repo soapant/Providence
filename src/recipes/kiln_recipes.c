@@ -20,3 +20,8 @@ RECIPE_MODULE(KilnRecipesLV, "kiln", VOLT_LV) {
   recipe("1 Jarosite Dust -> 1 Hematite Dust + 1000 mB Sulfur Dioxide | 10s");
 }
 
+RECIPE_MODULE(KilnRecipesMV, "kiln", VOLT_MV) {
+  recipe("5 Alumina Dust + 1 Silica Dust + 500mb Water -> 1 Ceramic Tube | 10s");
+  recipe("4 Alumina Dust + 2 Silica Dust + 1 Calcite Dust + 500mb Water -> 1 Ceramic Tiles | 10s");
+}
+
