@@ -407,9 +407,9 @@ static void BuildMachineRecipes(bool assembler) {
 
   MachineRecipeSingle(
       "Burner Miner",
-      "4 Iron Plate + 4 Cobblestone + 1 Furnace + 1 Iron Pipe + "
+      "4 Iron Plate + 1 Iron Pipe + "
       "2 Iron Rod + 2 Iron Gear + 2 Plain Bushing + "
-      "1 Cotter Pin + ULV Circuit");
+      "1 Cotter Pin + 1 ULV Circuit");
   MachineRecipeRange(
       "Electric Furnace",
       "1 Steel Furnace Shell + 1 Graphite Coil + 1 Ceramic Tiles + 1 Ceramic "
