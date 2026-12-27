@@ -131,6 +131,15 @@ static void RegionTargetPoint(GameState *game, int *x, int *y, int *z) {
   }
 }
 
+bool Region_SelectStartAtTarget(GameState *game, RegionSelectFn onDone,
+                                void *user) {
+  if (game == NULL || !game->hasTarget)
+    return false;
+  int x, y, z;
+  RegionTargetPoint(game, &x, &y, &z);
+  return Region_SelectStartClick(onDone, user, x, y, z);
+}
+
 void Region_SelectUpdate(GameState *game) {
   if (!selectActive || game == NULL)
     return;

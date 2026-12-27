@@ -214,22 +214,14 @@ static bool MbHelperUse(Item *item, ItemStack *stack, GameState *game,
       ClearRegion();
       return true;
     }
-    if (!game->hasTarget)
-      return true;
-    int sx = (int)game->targetBlock.x;
-    int sy = (int)game->targetBlock.y;
-    int sz = (int)game->targetBlock.z;
-    if (!Input_ModDown(INPUT_MOD_CTRL)) {
-      sx += (int)game->targetNormal.x;
-      sy += (int)game->targetNormal.y;
-      sz += (int)game->targetNormal.z;
-    }
-    Region_SelectStartClick(RegionDone, game, sx, sy, sz);
+    Region_SelectStartAtTarget(game, RegionDone, game);
     return true;
   }
   if (button == ITEM_USE_LEFT) {
-    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       CopyMultiblock(game);
+      ClearRegion();
+    }
     return true;
   }
   return false;
