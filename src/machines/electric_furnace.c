@@ -1,43 +1,28 @@
-#include "block.h"
 #include "machines.h"
 #include "machine_tiers.h"
 #include "module_init.h"
 #include "energy_tier.h"
 #include <stdbool.h>
-#include <stddef.h>
 #include <stdint.h>
 
-static void ElectricFurnaceTick(MachineContext *ctx) {
-  Machine_ProcessRecipe(ctx, -1, NULL, 220);
-}
+#define ELECTRIC_FURNACE_RECIPE_ID "electric_furnace"
+
+static MachineSlot slots[] = {
+    MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT,
+    MACHINE_SLOT_END,
+};
 
 static void ElectricFurnaceInit(void) {
-  static MachineSlot slots[] = {
-      MACHINE_SLOT_IN,
-      MACHINE_SLOT_OUT,
-      MACHINE_SLOT_END,
-  };
-  MachineDef m = {
-      .id = "electric_furnace",
-      .name = "Electric Furnace",
+  static SimpleMachineDef def = {
+      .baseName = "Electric Furnace",
+      .overlayTex = "assets/block/machines/electric_furnace_overlay.png",
+      .recipeId = ELECTRIC_FURNACE_RECIPE_ID,
+      .minTier = VOLT_ULV,
       .slots = slots,
-      .kind = MACHINE_KIND_EU_CONSUMER,
-      .voltageTier = VOLT_ULV,
-      .defaultTime = 220,
-      .energyStorageCount = 1,
-      .energyStorages = {{.input = true}},
-      .tickFn = ElectricFurnaceTick,
+      .defaultTime = 200,
   };
-  BlockDef b = {
-      .name = "Electric Furnace",
-      .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
-                           "assets/block/furnace_side.png",
-                           "assets/block/furnace_front.png"),
-      .solid = true,
-      .drop = "Electric Furnace",
-      .onInteract = MachineInteractDefault,
-  };
-  Machine_RegisterBlock(&m, &b, NULL);
+  Machine_RegisterSimple(&def);
 }
 
 REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ElectricFurnaceInit);
