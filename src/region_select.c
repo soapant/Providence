@@ -118,6 +118,17 @@ bool Region_SelectCurrent(BlockRegion *out) {
   return true;
 }
 
+static void RegionTargetPoint(GameState *game, int *x, int *y, int *z) {
+  *x = (int)game->targetBlock.x;
+  *y = (int)game->targetBlock.y;
+  *z = (int)game->targetBlock.z;
+  if (!Input_ModDown(INPUT_MOD_CTRL)) {
+    *x += (int)game->targetNormal.x;
+    *y += (int)game->targetNormal.y;
+    *z += (int)game->targetNormal.z;
+  }
+}
+
 void Region_SelectUpdate(GameState *game) {
   if (!selectActive || game == NULL)
     return;
@@ -136,9 +147,8 @@ void Region_SelectUpdate(GameState *game) {
     }
     if (!game->hasTarget)
       return;
-    int bx = (int)game->targetBlock.x;
-    int by = (int)game->targetBlock.y;
-    int bz = (int)game->targetBlock.z;
+    int bx, by, bz;
+    RegionTargetPoint(game, &bx, &by, &bz);
     if (!clickLocked) {
       current = Region_FromCorners(cornerX, cornerY, cornerZ, bx, by, bz);
       hasCurrent = true;
@@ -155,9 +165,9 @@ void Region_SelectUpdate(GameState *game) {
     Region_SelectCancel();
     return;
   }
-  int bx = (int)game->targetBlock.x;
-  int by = (int)game->targetBlock.y;
-  int bz = (int)game->targetBlock.z;
+  int bx = 0, by = 0, bz = 0;
+  if (game->hasTarget)
+    RegionTargetPoint(game, &bx, &by, &bz);
   if (game->hasTarget && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     cornerX = bx;
     cornerY = by;
