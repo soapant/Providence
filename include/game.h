@@ -115,7 +115,33 @@ typedef struct {
 
 const GameInitDataStats *Game_GetInitDataStats(void);
 void Game_Init(GameState *game);
+typedef struct {
+  const char *path;
+  const char *mode;
+  const char *kind;
+  const char *tier;
+  const char *only;
+  const char *name;
+  const char *tag;
+  const char *machine;
+  const char *producedBy;
+  const char *consumedBy;
+  const char *format;
+  const char *sort;
+  bool desc;
+  bool summary;
+  bool includeExempt;
+  bool recipeIds;
+  int usesRecipes;
+  int producerRecipes;
+  int consumerRecipes;
+  int minUses;
+  int maxUses;
+  int limit;
+} GameDumpOptions;
+
 bool Game_DumpData(const char *path);
+bool Game_DumpDataFiltered(const GameDumpOptions *opts);
 int Game_CheckData(FILE *out);
 int Game_CheckSelfInput(FILE *out);
 int Game_CheckChainTier(FILE *out, int targetTier, char **targets,

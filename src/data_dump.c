@@ -3,7 +3,11 @@
 #include "quests.h"
 #include "recipes.h"
 #include "energy_tier.h"
+#include "gas_gen.h"
+#include <ctype.h>
+#include <stdbool.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 static void Indent(FILE *f, int n) {
@@ -446,6 +450,500 @@ static void DumpBlocks(FILE *f) {
     fputs("]}", f);
   }
   fputs("\n  ]\n", f);
+}
+
+typedef struct {
+  int producerRecipes;
+  int consumerRecipes;
+  int usesRecipes;
+  bool exempt;
+} DumpUseStats;
+
+static bool DumpStrEqI(const char *a, const char *b) {
+  if (a == NULL || b == NULL)
+    return false;
+  while (*a && *b) {
+    if (tolower((unsigned char)*a) != tolower((unsigned char)*b))
+      return false;
+    a++;
+    b++;
+  }
+  return *a == '\0' && *b == '\0';
+}
+
+static bool DumpContainsI(const char *hay, const char *needle) {
+  if (hay == NULL || needle == NULL)
+    return false;
+  size_t nlen = strlen(needle);
+  if (nlen == 0)
+    return true;
+  for (const char *p = hay; *p; p++) {
+    size_t i = 0;
+    while (i < nlen && p[i] &&
+           tolower((unsigned char)p[i]) == tolower((unsigned char)needle[i]))
+      i++;
+    if (i == nlen)
+      return true;
+  }
+  return false;
+}
+
+static bool DumpHasOnly(const GameDumpOptions *opts, const char *name) {
+  if (opts == NULL || opts->only == NULL || opts->only[0] == '\0')
+    return false;
+  const char *p = opts->only;
+  while (*p) {
+    while (*p == ',' || *p == ' ' || *p == '|')
+      p++;
+    while (*p == '-')
+      p++;
+    if (*p == '\0')
+      break;
+    const char *e = p;
+    while (*e && *e != ',' && *e != ' ' && *e != '|')
+      e++;
+    size_t n = (size_t)(e - p);
+    if (strlen(name) == n && strncasecmp(p, name, n) == 0)
+      return true;
+    p = e;
+  }
+  return false;
+}
+
+static int DumpTierIndex(const char *name) {
+  if (name == NULL || name[0] == '\0')
+    return -1;
+  char *end = NULL;
+  long v = strtol(name, &end, 10);
+  if (end != name && *end == '\0')
+    return (int)v;
+  const VoltageTierDef *def = VoltageTier_Find(name);
+  if (def != NULL)
+    return (int)def->tier;
+  return -1;
+}
+
+static bool DumpMatchTier(int tierIndex, const char *filter) {
+  int want = DumpTierIndex(filter);
+  if (want < 0)
+    return filter == NULL || filter[0] == '\0';
+  return tierIndex == want;
+}
+
+static bool DumpRecipeMentionsMachine(const Recipe *r, const char *machine) {
+  if (r == NULL || machine == NULL || machine[0] == '\0')
+    return true;
+  if (DumpContainsI(r->machine, machine))
+    return true;
+  const MachineDef *m = Machine_Find(machine);
+  if (m == NULL)
+    return false;
+  if (strcmp(r->machine, m->id) == 0)
+    return true;
+  for (int i = 0; i < m->extraRecipeIdCount && i < MACHINE_RECIPE_IDS_MAX; i++) {
+    if (m->extraRecipeIds[i] != NULL &&
+        strcmp(r->machine, m->extraRecipeIds[i]) == 0)
+      return true;
+  }
+  return false;
+}
+
+static bool DumpItemProducedByMachine(ItemId id, const char *machine) {
+  if (machine == NULL || machine[0] == '\0')
+    return true;
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (!DumpRecipeMentionsMachine(r, machine))
+      continue;
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->kind == INGREDIENT_ITEM && ing->amount > 0 && ing->item == id)
+        return true;
+    }
+  }
+  return false;
+}
+
+static bool DumpItemConsumedByMachine(ItemId id, const char *machine) {
+  if (machine == NULL || machine[0] == '\0')
+    return true;
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (!DumpRecipeMentionsMachine(r, machine))
+      continue;
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->kind == INGREDIENT_ITEM && ing->amount > 0 && ing->item == id)
+        return true;
+      if (ing->kind == INGREDIENT_TAG && ing->amount > 0) {
+        for (int t = 0; t < ing->tagCount; t++) {
+          int n = 0;
+          const ItemId *ids = Item_TagItems(ing->tags[t], &n);
+          for (int j = 0; j < n; j++)
+            if (ids[j] == id)
+              return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
+static bool DumpFluidProducedByMachine(FluidId id, const char *machine) {
+  if (machine == NULL || machine[0] == '\0')
+    return true;
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (!DumpRecipeMentionsMachine(r, machine))
+      continue;
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->kind == INGREDIENT_FLUID && ing->amount > 0 && ing->fluid == id)
+        return true;
+    }
+  }
+  return false;
+}
+
+static bool DumpFluidConsumedByMachine(FluidId id, const char *machine) {
+  if (machine == NULL || machine[0] == '\0')
+    return true;
+  int count = Recipes_Count();
+  for (int i = 0; i < count; i++) {
+    const Recipe *r = Recipes_Get(i);
+    if (!DumpRecipeMentionsMachine(r, machine))
+      continue;
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->kind == INGREDIENT_FLUID && ing->amount > 0 && ing->fluid == id)
+        return true;
+    }
+  }
+  return false;
+}
+
+static void DumpBuildItemStats(DumpUseStats *stats, int itemCount) {
+  for (int i = 0; i < itemCount; i++) {
+    stats[i].producerRecipes = 0;
+    stats[i].consumerRecipes = 0;
+    stats[i].usesRecipes = 0;
+    stats[i].exempt = false;
+  }
+  static const char *const exemptTags[] = {"worldgen", "raw", "raw_ore",
+                                           "voltage_part:circuit",
+                                           "voltage_part:mystery_box"};
+  for (size_t e = 0; e < sizeof(exemptTags) / sizeof(exemptTags[0]); e++) {
+    int n = 0;
+    const ItemId *ids = Item_TagItems(exemptTags[e], &n);
+    for (int k = 0; k < n; k++)
+      if ((int)ids[k] < itemCount)
+        stats[ids[k]].exempt = true;
+  }
+  int rcount = Recipes_Count();
+  unsigned char *seenP = calloc((size_t)itemCount, 1);
+  unsigned char *seenC = calloc((size_t)itemCount, 1);
+  unsigned char *seenU = calloc((size_t)itemCount, 1);
+  if (seenP == NULL || seenC == NULL || seenU == NULL) {
+    free(seenP);
+    free(seenC);
+    free(seenU);
+    return;
+  }
+  for (int i = 0; i < rcount; i++) {
+    const Recipe *r = Recipes_Get(i);
+    int pN = 0, cN = 0, uN = 0;
+    int pIds[64], cIds[64], uIds[128];
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->amount == 0)
+        continue;
+      if (ing->kind == INGREDIENT_ITEM) {
+        int id = (int)ing->item;
+        if (id > 0 && id < itemCount) {
+          if (!seenC[id] && cN < 64) { seenC[id] = 1; cIds[cN++] = id; }
+          if (!seenU[id] && uN < 128) { seenU[id] = 1; uIds[uN++] = id; }
+        }
+      } else if (ing->kind == INGREDIENT_TAG) {
+        for (int t = 0; t < ing->tagCount; t++) {
+          int n = 0;
+          const ItemId *ids = Item_TagItems(ing->tags[t], &n);
+          for (int j = 0; j < n; j++) {
+            int id = (int)ids[j];
+            if (id > 0 && id < itemCount) {
+              if (!seenC[id] && cN < 64) { seenC[id] = 1; cIds[cN++] = id; }
+              if (!seenU[id] && uN < 128) { seenU[id] = 1; uIds[uN++] = id; }
+            }
+          }
+        }
+      }
+    }
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->amount == 0 || (r->outputChance != NULL && r->outputChance[k] == 0))
+        continue;
+      if (ing->kind == INGREDIENT_ITEM) {
+        int id = (int)ing->item;
+        if (id > 0 && id < itemCount) {
+          if (!seenP[id] && pN < 64) { seenP[id] = 1; pIds[pN++] = id; }
+          if (!seenU[id] && uN < 128) { seenU[id] = 1; uIds[uN++] = id; }
+        }
+      }
+    }
+    for (int j = 0; j < pN; j++) { stats[pIds[j]].producerRecipes++; seenP[pIds[j]] = 0; }
+    for (int j = 0; j < cN; j++) { stats[cIds[j]].consumerRecipes++; seenC[cIds[j]] = 0; }
+    for (int j = 0; j < uN; j++) { stats[uIds[j]].usesRecipes++; seenU[uIds[j]] = 0; }
+  }
+  free(seenP); free(seenC); free(seenU);
+}
+
+static void DumpBuildFluidStats(DumpUseStats *stats, int fluidCount) {
+  for (int i = 0; i < fluidCount; i++) {
+    stats[i].producerRecipes = 0;
+    stats[i].consumerRecipes = 0;
+    stats[i].usesRecipes = 0;
+    stats[i].exempt = GasGen_IsCollectedFluid((FluidId)i);
+  }
+  int rcount = Recipes_Count();
+  unsigned char *seenP = calloc((size_t)fluidCount, 1);
+  unsigned char *seenC = calloc((size_t)fluidCount, 1);
+  unsigned char *seenU = calloc((size_t)fluidCount, 1);
+  if (seenP == NULL || seenC == NULL || seenU == NULL) { free(seenP); free(seenC); free(seenU); return; }
+  for (int i = 0; i < rcount; i++) {
+    const Recipe *r = Recipes_Get(i);
+    int pN = 0, cN = 0, uN = 0;
+    int pIds[64], cIds[64], uIds[128];
+    for (int k = 0; k < r->inputCount; k++) {
+      const Ingredient *ing = &r->inputs[k];
+      if (ing->kind != INGREDIENT_FLUID || ing->amount == 0) continue;
+      int id = (int)ing->fluid;
+      if (id > 0 && id < fluidCount) {
+        if (!seenC[id] && cN < 64) { seenC[id] = 1; cIds[cN++] = id; }
+        if (!seenU[id] && uN < 128) { seenU[id] = 1; uIds[uN++] = id; }
+      }
+    }
+    for (int k = 0; k < r->outputCount; k++) {
+      const Ingredient *ing = &r->outputs[k];
+      if (ing->kind != INGREDIENT_FLUID || ing->amount == 0 || (r->outputChance != NULL && r->outputChance[k] == 0)) continue;
+      int id = (int)ing->fluid;
+      if (id > 0 && id < fluidCount) {
+        if (!seenP[id] && pN < 64) { seenP[id] = 1; pIds[pN++] = id; }
+        if (!seenU[id] && uN < 128) { seenU[id] = 1; uIds[uN++] = id; }
+      }
+    }
+    for (int j = 0; j < pN; j++) { stats[pIds[j]].producerRecipes++; seenP[pIds[j]] = 0; }
+    for (int j = 0; j < cN; j++) { stats[cIds[j]].consumerRecipes++; seenC[cIds[j]] = 0; }
+    for (int j = 0; j < uN; j++) { stats[uIds[j]].usesRecipes++; seenU[uIds[j]] = 0; }
+  }
+  free(seenP); free(seenC); free(seenU);
+}
+
+static bool DumpItemPass(const GameDumpOptions *opts, ItemId id, const Item *it, const DumpUseStats *st) {
+  if (opts == NULL || it == NULL || st == NULL) return false;
+  if (opts->tier != NULL && opts->tier[0] != '\0' && !DumpMatchTier((int)it->scienceTier, opts->tier)) return false;
+  if (opts->name != NULL && opts->name[0] != '\0' && !DumpContainsI(it->name, opts->name) && !DumpContainsI(it->displayName, opts->name)) return false;
+  if (opts->tag != NULL && opts->tag[0] != '\0' && !Item_HasTag(id, opts->tag)) return false;
+  bool missing = !st->exempt || opts->includeExempt;
+  if (DumpHasOnly(opts, "no-recipe") || DumpHasOnly(opts, "orphan")) { if (!(st->usesRecipes == 0 && missing)) return false; }
+  if (DumpHasOnly(opts, "no-producer")) { if (!(st->producerRecipes == 0 && missing)) return false; }
+  if (DumpHasOnly(opts, "no-consumer")) { if (!(st->consumerRecipes == 0 && missing)) return false; }
+  if (DumpHasOnly(opts, "has-recipe")) { if (!(st->usesRecipes > 0)) return false; }
+  if (DumpHasOnly(opts, "has-producer")) { if (!(st->producerRecipes > 0)) return false; }
+  if (DumpHasOnly(opts, "has-consumer")) { if (!(st->consumerRecipes > 0)) return false; }
+  if (opts->usesRecipes >= 0 && st->usesRecipes != opts->usesRecipes) return false;
+  if (opts->producerRecipes >= 0 && st->producerRecipes != opts->producerRecipes) return false;
+  if (opts->consumerRecipes >= 0 && st->consumerRecipes != opts->consumerRecipes) return false;
+  if (opts->minUses >= 0 && st->usesRecipes < opts->minUses) return false;
+  if (opts->maxUses >= 0 && st->usesRecipes > opts->maxUses) return false;
+  if (opts->producedBy != NULL && opts->producedBy[0] != '\0' && !DumpItemProducedByMachine(id, opts->producedBy)) return false;
+  if (opts->consumedBy != NULL && opts->consumedBy[0] != '\0' && !DumpItemConsumedByMachine(id, opts->consumedBy)) return false;
+  if (opts->machine != NULL && opts->machine[0] != '\0' && !DumpItemProducedByMachine(id, opts->machine) && !DumpItemConsumedByMachine(id, opts->machine)) return false;
+  return true;
+}
+
+static bool DumpFluidPass(const GameDumpOptions *opts, FluidId id, const Fluid *fl, const DumpUseStats *st) {
+  if (opts == NULL || fl == NULL || st == NULL) return false;
+  if (opts->tier != NULL && opts->tier[0] != '\0' && !DumpMatchTier((int)fl->scienceTier, opts->tier)) return false;
+  if (opts->name != NULL && opts->name[0] != '\0' && !DumpContainsI(fl->name, opts->name) && !DumpContainsI(fl->displayName, opts->name)) return false;
+  bool missing = !st->exempt || opts->includeExempt;
+  if (DumpHasOnly(opts, "no-recipe") || DumpHasOnly(opts, "orphan")) { if (!(st->usesRecipes == 0 && missing)) return false; }
+  if (DumpHasOnly(opts, "no-producer")) { if (!(st->producerRecipes == 0 && missing)) return false; }
+  if (DumpHasOnly(opts, "no-consumer")) { if (!(st->consumerRecipes == 0 && missing)) return false; }
+  if (DumpHasOnly(opts, "has-recipe")) { if (!(st->usesRecipes > 0)) return false; }
+  if (DumpHasOnly(opts, "has-producer")) { if (!(st->producerRecipes > 0)) return false; }
+  if (DumpHasOnly(opts, "has-consumer")) { if (!(st->consumerRecipes > 0)) return false; }
+  if (opts->usesRecipes >= 0 && st->usesRecipes != opts->usesRecipes) return false;
+  if (opts->producerRecipes >= 0 && st->producerRecipes != opts->producerRecipes) return false;
+  if (opts->consumerRecipes >= 0 && st->consumerRecipes != opts->consumerRecipes) return false;
+  if (opts->minUses >= 0 && st->usesRecipes < opts->minUses) return false;
+  if (opts->maxUses >= 0 && st->usesRecipes > opts->maxUses) return false;
+  if (opts->producedBy != NULL && opts->producedBy[0] != '\0' && !DumpFluidProducedByMachine(id, opts->producedBy)) return false;
+  if (opts->consumedBy != NULL && opts->consumedBy[0] != '\0' && !DumpFluidConsumedByMachine(id, opts->consumedBy)) return false;
+  if (opts->machine != NULL && opts->machine[0] != '\0' && !DumpFluidProducedByMachine(id, opts->machine) && !DumpFluidConsumedByMachine(id, opts->machine)) return false;
+  return true;
+}
+
+
+static bool DumpOptsWantsItems(const GameDumpOptions *opts) {
+  if (opts == NULL || opts->kind == NULL || opts->kind[0] == '\0') return true;
+  return DumpStrEqI(opts->kind, "item") || DumpStrEqI(opts->kind, "both") || DumpStrEqI(opts->kind, "items");
+}
+static bool DumpOptsWantsFluids(const GameDumpOptions *opts) {
+  if (opts == NULL || opts->kind == NULL || opts->kind[0] == '\0') return true;
+  return DumpStrEqI(opts->kind, "fluid") || DumpStrEqI(opts->kind, "both") || DumpStrEqI(opts->kind, "fluids");
+}
+
+static void DumpItemJSON(FILE *f, ItemId id, const Item *it, const DumpUseStats *st) {
+  Indent(f, 2);
+  fputs("{\"id\": ", f); fprintf(f, "%d", (int)id);
+  fputs(", \"name\": ", f); JStr(f, it->name);
+  fputs(", \"displayName\": ", f); JStr(f, it->displayName);
+  fputs(", \"type\": ", f); JStr(f, ItemTypeName(it->type));
+  fputs(", \"tags\": ", f); JStr(f, it->tags);
+  fprintf(f, ", \"tierIndex\": %u, \"tier\": ", (unsigned)it->scienceTier);
+  JStr(f, TierName(it->scienceTier));
+  fprintf(f, ", \"durability\": %u", (unsigned)it->durability);
+  fputs(", \"tooltip\": ", f); JStr(f, it->tooltip);
+  fprintf(f, ", \"producerRecipes\": %d, \"consumerRecipes\": %d, \"usesRecipes\": %d, \"exempt\": %s, \"hasProducer\": %s, \"hasConsumer\": %s, \"orphan\": %s}",
+          st->producerRecipes, st->consumerRecipes, st->usesRecipes,
+          st->exempt ? "true" : "false",
+          st->producerRecipes > 0 ? "true" : "false",
+          st->consumerRecipes > 0 ? "true" : "false",
+          (st->producerRecipes == 0 && st->consumerRecipes == 0) ? "true" : "false");
+}
+
+static void DumpFluidJSON(FILE *f, FluidId id, const Fluid *fl, const DumpUseStats *st) {
+  Indent(f, 2);
+  fputs("{\"id\": ", f); fprintf(f, "%d", (int)id);
+  fputs(", \"name\": ", f); JStr(f, fl->name);
+  fputs(", \"displayName\": ", f); JStr(f, fl->displayName);
+  fprintf(f, ", \"tierIndex\": %u, \"tier\": ", (unsigned)fl->scienceTier);
+  JStr(f, TierName(fl->scienceTier));
+  fprintf(f, ", \"fuelValue\": %u", (unsigned)fl->fuelValue);
+  fprintf(f, ", \"producerRecipes\": %d, \"consumerRecipes\": %d, \"usesRecipes\": %d, \"exempt\": %s, \"hasProducer\": %s, \"hasConsumer\": %s, \"orphan\": %s}",
+          st->producerRecipes, st->consumerRecipes, st->usesRecipes,
+          st->exempt ? "true" : "false",
+          st->producerRecipes > 0 ? "true" : "false",
+          st->consumerRecipes > 0 ? "true" : "false",
+          (st->producerRecipes == 0 && st->consumerRecipes == 0) ? "true" : "false");
+}
+
+static bool DumpFiltered(const GameDumpOptions *opts) {
+  const char *path = (opts && opts->path) ? opts->path : "build/game_dump.json";
+  FILE *f = fopen(path, "wb");
+  if (f == NULL) return false;
+  int itemCount = (int)Item_Count();
+  int fluidCount = (int)Fluid_Count();
+  DumpUseStats *itemStats = calloc((size_t)(itemCount > 0 ? itemCount : 1), sizeof(DumpUseStats));
+  DumpUseStats *fluidStats = calloc((size_t)(fluidCount > 0 ? fluidCount : 1), sizeof(DumpUseStats));
+  if (!itemStats || !fluidStats) { free(itemStats); free(fluidStats); fclose(f); return false; }
+  DumpBuildItemStats(itemStats, itemCount);
+  DumpBuildFluidStats(fluidStats, fluidCount);
+
+  bool text = opts && opts->format && DumpStrEqI(opts->format, "txt");
+  bool wantItems = DumpOptsWantsItems(opts);
+  bool wantFluids = DumpOptsWantsFluids(opts);
+
+  if (text) {
+    if (wantItems) {
+      int printed = 0;
+      for (int i = 1; i < itemCount; i++) {
+        const Item *it = Item_Get((ItemId)i); if (!it) continue;
+        if (!DumpItemPass(opts, (ItemId)i, it, &itemStats[i])) continue;
+        if (opts->limit > 0 && printed >= opts->limit) break;
+        fprintf(f, "item\t%s\t%s\tprod=%d\tcons=%d\tuses=%d%s\n", it->name, TierName(it->scienceTier) ? TierName(it->scienceTier) : "", itemStats[i].producerRecipes, itemStats[i].consumerRecipes, itemStats[i].usesRecipes, itemStats[i].exempt?"\texempt":"");
+        printed++;
+      }
+    }
+    if (wantFluids) {
+      int printed = 0;
+      for (int i = 1; i < fluidCount; i++) {
+        const Fluid *fl = Fluid_Get((FluidId)i); if (!fl) continue;
+        if (!DumpFluidPass(opts, (FluidId)i, fl, &fluidStats[i])) continue;
+        if (opts->limit > 0 && printed >= opts->limit) break;
+        fprintf(f, "fluid\t%s\t%s\tprod=%d\tcons=%d\tuses=%d%s\n", fl->name, TierName(fl->scienceTier) ? TierName(fl->scienceTier) : "", fluidStats[i].producerRecipes, fluidStats[i].consumerRecipes, fluidStats[i].usesRecipes, fluidStats[i].exempt?"\texempt":"");
+        printed++;
+      }
+    }
+  } else {
+    fputs("{\n", f);
+    fputs("  \"filters\": {", f);
+    fputs("\"kind\": ", f); JStr(f, opts && opts->kind ? opts->kind : "both");
+    fputs(", \"tier\": ", f); JStr(f, opts ? opts->tier : NULL);
+    fputs(", \"only\": ", f); JStr(f, opts ? opts->only : NULL);
+    fputs(", \"name\": ", f); JStr(f, opts ? opts->name : NULL);
+    fputs(", \"tag\": ", f); JStr(f, opts ? opts->tag : NULL);
+    fputs(", \"machine\": ", f); JStr(f, opts ? opts->machine : NULL);
+    fprintf(f, ", \"usesRecipes\": %d, \"producerRecipes\": %d, \"consumerRecipes\": %d, \"minUses\": %d, \"maxUses\": %d, \"includeExempt\": %s}",
+            opts?opts->usesRecipes:-1, opts?opts->producerRecipes:-1, opts?opts->consumerRecipes:-1, opts?opts->minUses:-1, opts?opts->maxUses:-1, (opts&&opts->includeExempt)?"true":"false");
+    fputs(",\n", f);
+    bool sectionFirst = true;
+    if (wantItems) {
+      fputs("  \"items\": [\n", f);
+      bool first = true; int printed = 0;
+      for (int i = 1; i < itemCount; i++) {
+        const Item *it = Item_Get((ItemId)i); if (!it) continue;
+        if (!DumpItemPass(opts, (ItemId)i, it, &itemStats[i])) continue;
+        if (opts->limit > 0 && printed >= opts->limit) break;
+        if (!first) fputs(",\n", f);
+        first = false;
+        DumpItemJSON(f, (ItemId)i, it, &itemStats[i]);
+        printed++;
+      }
+      fputs("\n  ]", f);
+      sectionFirst = false;
+      (void)sectionFirst;
+    }
+    if (wantFluids) {
+      if (wantItems) fputs(",\n", f);
+      fputs("  \"fluids\": [\n", f);
+      bool first = true; int printed = 0;
+      for (int i = 1; i < fluidCount; i++) {
+        const Fluid *fl = Fluid_Get((FluidId)i); if (!fl) continue;
+        if (!DumpFluidPass(opts, (FluidId)i, fl, &fluidStats[i])) continue;
+        if (opts->limit > 0 && printed >= opts->limit) break;
+        if (!first) fputs(",\n", f);
+        first = false;
+        DumpFluidJSON(f, (FluidId)i, fl, &fluidStats[i]);
+        printed++;
+      }
+      fputs("\n  ]", f);
+    }
+    fputs("\n}\n", f);
+  }
+
+  bool ok = ferror(f) == 0;
+  if (fclose(f) != 0) ok = false;
+  free(itemStats); free(fluidStats);
+  return ok;
+}
+
+static bool DumpOptsIsDefault(const GameDumpOptions *opts) {
+  if (opts == NULL) return true;
+  if (opts->mode && !DumpStrEqI(opts->mode, "full")) return false;
+  if (opts->kind && !DumpStrEqI(opts->kind, "both")) return false;
+  if (opts->format && !DumpStrEqI(opts->format, "json")) return false;
+  if (opts->tier && opts->tier[0]) return false;
+  if (opts->only && opts->only[0]) return false;
+  if (opts->name && opts->name[0]) return false;
+  if (opts->tag && opts->tag[0]) return false;
+  if (opts->machine && opts->machine[0]) return false;
+  if (opts->producedBy && opts->producedBy[0]) return false;
+  if (opts->consumedBy && opts->consumedBy[0]) return false;
+  if (opts->summary || opts->desc || opts->includeExempt || opts->recipeIds) return false;
+  if (opts->usesRecipes >= 0 || opts->producerRecipes >= 0 || opts->consumerRecipes >= 0) return false;
+  if (opts->minUses >= 0 || opts->maxUses >= 0 || opts->limit > 0) return false;
+  if (opts->sort && opts->sort[0] && !DumpStrEqI(opts->sort, "name")) return false;
+  return true;
+}
+
+bool Game_DumpDataFiltered(const GameDumpOptions *opts) {
+  if (DumpOptsIsDefault(opts)) {
+    return Game_DumpData(opts ? opts->path : NULL);
+  }
+  return DumpFiltered(opts);
 }
 
 bool Game_DumpData(const char *path) {

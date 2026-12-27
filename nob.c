@@ -973,9 +973,11 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
 static void print_usage(const char *prog) {
   printf("Usage: %s [options] \n", prog);
   printf("  -r, --run           Build and run \n");
-  printf("  -d, --dump [path]   Build and dump all registered game data to "
-         "JSON \n");
-  printf("  --dump-multiblock <name>  Print a multiblock's pattern layers \n");
+  printf("  -d, --dump [path]   Build and dump all registered game data to JSON\n");
+  printf("      Dump filters: --kind item|fluid|both --tier <tier> --only no-recipe|no-producer|no-consumer|has-recipe|has-producer|has-consumer\n");
+  printf("                    --name <substr> --tag <tag> --machine <id> --produced-by <id> --consumed-by <id>\n");
+  printf("                    --uses-recipes N --producer-recipes N --consumer-recipes N --min-uses N --max-uses N --limit N --format json|txt --include-exempt --summary\n");
+  printf("  --dump-multiblock <name>  Print a multiblock's pattern layers\n");
   printf("  --query <kind> <name>  Query item/fluid/machine/block/recipe \n");
   printf(
       "  -c, --check         Build and validate all registered game data \n");
@@ -1168,6 +1170,7 @@ int main(int argc, char **argv) {
   bool chain_args_open = false;
   Nob_File_Paths check_filters = {0};
   Nob_File_Paths chain_args = {0};
+  Nob_File_Paths dump_args = {0};
   const char *dump_path = "build/game_dump.json";
   const char *multiblock_dump_name = NULL;
   const char *query_kind = NULL;
@@ -1194,8 +1197,26 @@ int main(int argc, char **argv) {
       do_release = true;
     else if (strcmp("-d", arg) == 0 || strcmp("--dump", arg) == 0) {
       do_dump = true;
-      if (i + 1 < argc && argv[i + 1][0] != '-')
+      if (i + 1 < argc && argv[i + 1][0] != '-') {
         dump_path = argv[++i];
+      }
+    } else if (strcmp("--dump-mode", arg) == 0 || strcmp("--kind", arg) == 0 ||
+               strcmp("--tier", arg) == 0 || strcmp("--only", arg) == 0 ||
+               strcmp("--name", arg) == 0 || strcmp("--tag", arg) == 0 ||
+               strcmp("--machine", arg) == 0 || strcmp("--produced-by", arg) == 0 ||
+               strcmp("--consumed-by", arg) == 0 || strcmp("--format", arg) == 0 ||
+               strcmp("--sort", arg) == 0 || strcmp("--uses-recipes", arg) == 0 ||
+               strcmp("--producer-recipes", arg) == 0 || strcmp("--consumer-recipes", arg) == 0 ||
+               strcmp("--min-uses", arg) == 0 || strcmp("--max-uses", arg) == 0 ||
+               strcmp("--limit", arg) == 0) {
+      if (i + 1 >= argc) { nob_log(NOB_ERROR, "%s requires a value", arg); return 1; }
+      do_dump = true;
+      nob_da_append(&dump_args, strdup(arg));
+      nob_da_append(&dump_args, strdup(argv[++i]));
+    } else if (strcmp("--desc", arg) == 0 || strcmp("--summary", arg) == 0 ||
+               strcmp("--include-exempt", arg) == 0 || strcmp("--recipe-ids", arg) == 0) {
+      do_dump = true;
+      nob_da_append(&dump_args, strdup(arg));
     } else if (strcmp("--find", arg) == 0 || strcmp("--find-use", arg) == 0) {
       if (i + 1 >= argc) {
         nob_log(NOB_ERROR, "%s requires an item or fluid name", arg);
@@ -1683,6 +1704,8 @@ int main(int argc, char **argv) {
   if (do_dump) {
     Nob_Cmd dump_cmd = {0};
     nob_cmd_append(&dump_cmd, BIN_OUTPUT, "--dump", dump_path);
+    for (size_t i = 0; i < dump_args.count; i++)
+      nob_cmd_append(&dump_cmd, dump_args.items[i]);
     if (!nob_cmd_run(&dump_cmd)) {
       return 1;
     }

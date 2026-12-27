@@ -92,16 +92,43 @@ static int RunCheckRecipes(void) {
 }
 
 static int RunDump(const char *path) {
+  GameDumpOptions opts = {0};
+  opts.path = path;
+  opts.mode = "full";
+  opts.kind = "both";
+  opts.format = "json";
+  opts.sort = "name";
+  opts.usesRecipes = -1;
+  opts.producerRecipes = -1;
+  opts.consumerRecipes = -1;
+  opts.minUses = -1;
+  opts.maxUses = -1;
+  opts.limit = -1;
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Data Dump");
   Game_InitData();
-  bool ok = Game_DumpData(path);
+  bool ok = Game_DumpDataFiltered(&opts);
   CloseWindow();
   if (!ok) {
     fprintf(stderr, "failed to write dump: %s\n", path);
     return 1;
   }
   printf("%s\n", path);
+  return 0;
+}
+
+static int RunDumpFiltered(const GameDumpOptions *opts) {
+  SetConfigFlags(FLAG_WINDOW_HIDDEN);
+  InitWindow(1, 1, "VoxelGame Data Dump");
+  Game_InitData();
+  bool ok = Game_DumpDataFiltered(opts);
+  CloseWindow();
+  if (!ok) {
+    fprintf(stderr, "failed to write dump: %s\n", opts && opts->path ? opts->path : "build/game_dump.json");
+    return 1;
+  }
+  if (opts && opts->path)
+    printf("%s\n", opts->path);
   return 0;
 }
 
@@ -274,6 +301,18 @@ static int RunCookRegistries(const char *outPath, const char *hashPath,
 int main(int argc, char **argv) {
   SetTraceLogLevel(LOG_WARNING);
   const char *dumpPath = NULL;
+  GameDumpOptions dumpOpts = {0};
+  bool dumpOptsUsed = false;
+  dumpOpts.mode = "full";
+  dumpOpts.kind = "both";
+  dumpOpts.format = "json";
+  dumpOpts.sort = "name";
+  dumpOpts.usesRecipes = -1;
+  dumpOpts.producerRecipes = -1;
+  dumpOpts.consumerRecipes = -1;
+  dumpOpts.minUses = -1;
+  dumpOpts.maxUses = -1;
+  dumpOpts.limit = -1;
   const char *multiblockDumpName = NULL;
   const char *chainName = NULL;
   const char *chainOut = NULL;
@@ -333,8 +372,53 @@ int main(int argc, char **argv) {
         cookHash = strtoull(argv[++i], NULL, 16);
     } else if (strcmp(argv[i], "--dump") == 0) {
       dumpPath = "build/game_dump.json";
-      if (i + 1 < argc && argv[i + 1][0] != '-')
+      dumpOpts.path = dumpPath;
+      if (i + 1 < argc && argv[i + 1][0] != '-') {
         dumpPath = argv[++i];
+        dumpOpts.path = dumpPath;
+      }
+    } else if (strcmp(argv[i], "--dump-mode") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.mode = argv[++i];
+    } else if (strcmp(argv[i], "--kind") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.kind = argv[++i];
+    } else if (strcmp(argv[i], "--tier") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.tier = argv[++i];
+    } else if (strcmp(argv[i], "--only") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.only = argv[++i];
+    } else if (strcmp(argv[i], "--name") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.name = argv[++i];
+    } else if (strcmp(argv[i], "--tag") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.tag = argv[++i];
+    } else if (strcmp(argv[i], "--machine") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.machine = argv[++i];
+    } else if (strcmp(argv[i], "--produced-by") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.producedBy = argv[++i];
+    } else if (strcmp(argv[i], "--consumed-by") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.consumedBy = argv[++i];
+    } else if (strcmp(argv[i], "--format") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.format = argv[++i];
+    } else if (strcmp(argv[i], "--sort") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.sort = argv[++i];
+    } else if (strcmp(argv[i], "--desc") == 0) {
+      dumpOptsUsed = true; dumpOpts.desc = true;
+    } else if (strcmp(argv[i], "--summary") == 0) {
+      dumpOptsUsed = true; dumpOpts.summary = true;
+    } else if (strcmp(argv[i], "--include-exempt") == 0) {
+      dumpOptsUsed = true; dumpOpts.includeExempt = true;
+    } else if (strcmp(argv[i], "--recipe-ids") == 0) {
+      dumpOptsUsed = true; dumpOpts.recipeIds = true;
+    } else if (strcmp(argv[i], "--uses-recipes") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.usesRecipes = atoi(argv[++i]);
+    } else if (strcmp(argv[i], "--producer-recipes") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.producerRecipes = atoi(argv[++i]);
+    } else if (strcmp(argv[i], "--consumer-recipes") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.consumerRecipes = atoi(argv[++i]);
+    } else if (strcmp(argv[i], "--min-uses") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.minUses = atoi(argv[++i]);
+    } else if (strcmp(argv[i], "--max-uses") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.maxUses = atoi(argv[++i]);
+    } else if (strcmp(argv[i], "--limit") == 0 && i + 1 < argc) {
+      dumpOptsUsed = true; dumpOpts.limit = atoi(argv[++i]);
     } else if (strcmp(argv[i], "--dump-multiblock") == 0) {
       if (i + 1 >= argc) {
         fprintf(stderr, "--dump-multiblock requires a machine or block name\n");
@@ -435,8 +519,10 @@ int main(int argc, char **argv) {
   if (doCookRegistries)
     return RunCookRegistries(cookOut ? cookOut : "build/registry_cook.bin",
                              cookHashOut, cookHash);
-  if (dumpPath != NULL)
-    return RunDump(dumpPath);
+  if (dumpPath != NULL || dumpOptsUsed) {
+    if (dumpOpts.path == NULL) dumpOpts.path = dumpPath != NULL ? dumpPath : "build/game_dump.json";
+    return RunDumpFiltered(&dumpOpts);
+  }
   if (multiblockDumpName != NULL)
     return RunDumpMultiblock(multiblockDumpName);
   if (chainScan)
