@@ -103,6 +103,7 @@ static Rectangle isSortBtn;
 
 static void IS_BuildTerminalSlots(GuiScreen *s);
 
+static void IS_InvAdd(GameState *game, ItemStack *stack);
 static ISTerminalCtx termCtx;
 
 static ISKey IS_MakeKey(int x, int y, int z) {
@@ -770,6 +771,36 @@ bool IS_TerminalGridHit(GameState *game, float x, float y) {
   return CheckCollisionPointRec(p, termCtx.gridViewport);
 }
 
+bool IS_TerminalExtractToInv(GameState *game, GuiSlot *slot) {
+  if (game == NULL || slot == NULL) return false;
+  if ((slot->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0) return false;
+  int vidx = slot->index;
+  if (vidx < 0 || vidx >= arrlen(isTerminalView)) return false;
+  ISTerminalEntry *e = &isTerminalView[vidx];
+  if (e->fluid) return false;
+  ISContext ctx;
+  if (!IS_Open(&ctx, &game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ))
+    return false;
+  U128 max = ItemStack_Max(e->id);
+  U128 moved = IS_RemoveItemKey(&ctx, IS_ItemKeyOf(&e->stack), max);
+  bool changed = false;
+  if (moved > 0) {
+    ItemStack got = e->stack;
+    got.count = moved;
+    U128 requested = moved;
+    IS_InvAdd(game, &got);
+    U128 remaining = got.count;
+    if (remaining > 0) {
+      IS_AddItemKey(&ctx, IS_ItemKeyOf(&e->stack), remaining);
+    }
+    changed = remaining < requested;
+  }
+  IS_RebuildTerminalView(&ctx);
+  IS_Close(&ctx);
+  if (changed) IS_RefreshTerminalGui(game);
+  return changed;
+}
+
 bool IS_InsertHeldButton(GameState *game, int button) {
   if (game == NULL || game->cursorStack.count == 0)
     return false;
@@ -792,43 +823,34 @@ bool IS_InsertHeldButton(GameState *game, int button) {
       U128 full = moved / perCell;
       U128 partial = moved % perCell;
       if (partial == 0) {
-        /* all moved (or whole cells moved): keep empty cells */
-        cur->fluid = (FluidStack){FLUID_NONE, 0};
-        /* cur->count stays same (now empty cells) */
-        if (full < cur->count) {
-          /* only some full cells drained - split: drained become empty, rest keep fluid */
-          U128 drained = full;
-          U128 remain = cur->count - drained;
-          /* keep remain filled cells in cursor, return drained empty cells to inv */
-          ItemStack empties = {cur->id, drained, {FLUID_NONE, 0}};
-          if (drained > 0) {
-            Inv_Add(game->mainInv, INV_SLOTS, empties);
-            if (empties.count > 0)
-              World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
-          }
-          cur->count = remain;
-          cur->fluid = (FluidStack){beforeFid, perCell};
-        } else {
+        U128 remain = cur->count - full;
+        if (remain == 0) {
           cur->fluid = (FluidStack){FLUID_NONE, 0};
+        } else {
+          ItemStack empties = {cur->id, full, {FLUID_NONE, 0}};
+          if (full > 0) IS_InvAdd(game, &empties);
+          if (empties.count > 0)
+            World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
+          cur->count = remain;
         }
       } else {
-        /* partial cell drained: make one partially-filled cell, rest handled */
         U128 drainedFull = full;
         U128 remainFull = cur->count - drainedFull - 1;
-        ItemStack empties = {cur->id, drainedFull, {FLUID_NONE, 0}};
         if (drainedFull > 0) {
-          Inv_Add(game->mainInv, INV_SLOTS, empties);
+          ItemStack empties = {cur->id, drainedFull, {FLUID_NONE, 0}};
+          IS_InvAdd(game, &empties);
           if (empties.count > 0)
             World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
         }
         if (remainFull > 0) {
           ItemStack stillFull = {cur->id, remainFull, {beforeFid, perCell}};
-          Inv_Add(game->mainInv, INV_SLOTS, stillFull);
+          IS_InvAdd(game, &stillFull);
           if (stillFull.count > 0)
             World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(stillFull.count));
         }
         cur->count = 1;
-        cur->fluid = (FluidStack){beforeFid, perCell - partial};
+        cur->fluid.amount = perCell - partial;
+        if (cur->fluid.amount == 0) cur->fluid.id = FLUID_NONE;
       }
     }
   } else {
@@ -880,6 +902,32 @@ bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
   return changed;
 }
 
+void IS_InvAdd(GameState *game, ItemStack *stack) {
+  if (game == NULL || stack == NULL || stack->count == 0) return;
+  /* Inv_Add takes by value; use InvTransferInto pattern manually */
+  ItemStack *inv = game->mainInv;
+  int n = INV_SLOTS;
+  uint64_t maxs = (uint64_t)ItemStack_Max(stack->id);
+  for (int i = 0; i < n && stack->count > 0; i++) {
+    ItemStack *dst = &inv[i];
+    if (dst->count == 0 || dst->id != stack->id || dst->fluid.id != stack->fluid.id ||
+        dst->fluid.amount != stack->fluid.amount || dst->instanceId != stack->instanceId ||
+        dst->count >= maxs)
+      continue;
+    U128 take = (U128)maxs - dst->count < stack->count ? (U128)maxs - dst->count : stack->count;
+    dst->count += take;
+    stack->count -= take;
+  }
+  for (int i = 0; i < n && stack->count > 0; i++) {
+    ItemStack *dst = &inv[i];
+    if (dst->count != 0) continue;
+    U128 place = (U128)maxs < stack->count ? (U128)maxs : stack->count;
+    *dst = *stack;
+    dst->count = place;
+    stack->count -= place;
+  }
+}
+
 static bool IS_TakeEmptyCellFromMain(GameState *game, ItemStack *out) {
   for (int i = 0; i < INV_SLOTS && game != NULL; i++) {
     ItemStack *sl = &game->mainInv[i];
@@ -928,7 +976,7 @@ static void IS_GiveToCursorOrInv(GameState *game, ItemStack stack) {
       return;
     }
   }
-  Inv_Add(game->mainInv, INV_SLOTS, stack);
+  IS_InvAdd(game, &stack);
   if (stack.count > 0)
     World_SpawnDrop(&game->world, game->player.camera.position, stack.id,
                     U128_ToInt(stack.count));
@@ -1056,7 +1104,7 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
             } else {
               /* keep some filled, return drained empties */
               ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
-              if (full > 0) Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+              if (full > 0) IS_InvAdd(t->game, &empties);
               if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
               cursor->count = remain;
               /* fluid stays same per cell */
@@ -1067,12 +1115,12 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
             U128 remainFull = cursor->count - drainedFull - 1;
             if (drainedFull > 0) {
               ItemStack empties = {cursor->id, drainedFull, {FLUID_NONE, 0}};
-              Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+              IS_InvAdd(t->game, &empties);
               if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
             }
             if (remainFull > 0) {
               ItemStack stillFull = {cursor->id, remainFull, {cursor->fluid.id, perCell}};
-              Inv_Add(t->game->mainInv, INV_SLOTS, stillFull);
+              IS_InvAdd(t->game, &stillFull);
               if (stillFull.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(stillFull.count));
             }
             cursor->count = 1;
@@ -1101,7 +1149,7 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
           if (remain == 0) cursor->fluid = (FluidStack){FLUID_NONE, 0};
           else {
             ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
-            if (full > 0) Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+            if (full > 0) IS_InvAdd(t->game, &empties);
             if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
             cursor->count = remain;
           }
@@ -1110,12 +1158,12 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
           U128 remainFull = cursor->count - drainedFull - 1;
           if (drainedFull > 0) {
             ItemStack empties = {cursor->id, drainedFull, {FLUID_NONE, 0}};
-            Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+            IS_InvAdd(t->game, &empties);
             if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
           }
           if (remainFull > 0) {
             ItemStack stillFull = {cursor->id, remainFull, {cursor->fluid.id, perCell}};
-            Inv_Add(t->game->mainInv, INV_SLOTS, stillFull);
+            IS_InvAdd(t->game, &stillFull);
             if (stillFull.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(stillFull.count));
           }
           cursor->count = 1;

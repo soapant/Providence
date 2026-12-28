@@ -5,6 +5,7 @@ bool IS_InsertHeld(GameState *game);
 bool IS_InsertHeldButton(GameState *game, int button);
 bool IS_QuickDeposit(GameState *game, GuiSlot *slot);
 bool IS_TerminalGridHit(GameState *game, float x, float y);
+bool IS_TerminalExtractToInv(GameState *game, GuiSlot *slot);
 #include "colorful.h"
 #include "stats.h"
 #include <math.h>
@@ -426,17 +427,7 @@ void UiInventory_Update(GameState *game) {
 
   bool isRmbFluidHandled = false;
   if (game->guiOpen && game->gui.screenKind == 110) {
-    if (rightPressed && game->cursorStack.count > 0) {
-      Item *cit = Item_Get(game->cursorStack.id);
-      if (cit != NULL && cit->fluidCapacity > 0 &&
-          game->cursorStack.fluid.id != FLUID_NONE &&
-          game->cursorStack.fluid.amount > 0) {
-        if (IS_InsertHeldButton(game, 1)) {
-          isRmbFluidHandled = true;
-          sl = NULL;
-        }
-      }
-    }
+    /* RMB fluid deposit handled on edge/hold timing in dedicated IS block below */
   } else {
     if (InvFluidCellClick(game, sl, leftPressed, rightPressed))
       sl = NULL;
@@ -507,16 +498,18 @@ void UiInventory_Update(GameState *game) {
       }
     } else if (shift && leftHeld && game->guiOpen && game->gui.screenKind == 110 &&
                (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->onClick != NULL) {
-      /* Shift-click on IS terminal rows: extract/move to player inventory */
-      sl->onClick(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen, sl->user);
-      /* If we pulled into cursor, push to inventory */
-      if (game->cursorStack.count > 0) {
-        ItemStack moved = game->cursorStack;
-        Inv_Add(game->mainInv, INV_SLOTS, moved);
-        if (moved.count == 0)
-          game->cursorStack = (ItemStack){0};
+      static double isShiftNext = 0.0;
+      static int isShiftSlot = -1;
+      double now = GetTime();
+      if (leftPressed || isShiftSlot != sl->index) {
+        isShiftSlot = sl->index;
+        isShiftNext = now + 0.35;
+        IS_TerminalExtractToInv(game, sl);
+      } else if (now >= isShiftNext) {
+        if (IS_TerminalExtractToInv(game, sl))
+          isShiftNext = now + 0.09;
         else
-          game->cursorStack = moved;
+          isShiftNext = now + 0.35;
       }
     } else if (game->dragBtn == 2 && rightHeld && !rightPressed) {
       if (sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY) &&
@@ -641,19 +634,44 @@ void UiInventory_Update(GameState *game) {
           }
         }
       } else if (rightPressed && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY)) {
-        U128 cursorBefore = game->cursorStack.count;
-        GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
-        if (game->cursorStack.count > 0) {
-          game->dragBtn = 2;
-          game->dragCount = 0;
-          game->dragOrigin = NULL;
-          if (cursorBefore > 0 && sl->stack != NULL &&
-              !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST))
-            game->dragStacks[game->dragCount++] = sl->stack;
+        if (game->guiOpen && game->gui.screenKind == 110) {
+          Item *cit = Item_Get(game->cursorStack.id);
+          bool heldFluidCell = cit != NULL && cit->fluidCapacity > 0 &&
+                               game->cursorStack.fluid.id != FLUID_NONE &&
+                               game->cursorStack.fluid.amount > 0;
+          if (heldFluidCell) {
+            /* handled by timed IS RMB path */
+          } else {
+            U128 cursorBefore = game->cursorStack.count;
+            GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
+            if (game->cursorStack.count > 0) {
+              game->dragBtn = 2;
+              game->dragCount = 0;
+              game->dragOrigin = NULL;
+              if (cursorBefore > 0 && sl->stack != NULL &&
+                  !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST))
+                game->dragStacks[game->dragCount++] = sl->stack;
+            } else {
+              game->dragBtn = 0;
+              game->dragCount = 0;
+              game->dragOrigin = NULL;
+            }
+          }
         } else {
-          game->dragBtn = 0;
-          game->dragCount = 0;
-          game->dragOrigin = NULL;
+          U128 cursorBefore = game->cursorStack.count;
+          GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
+          if (game->cursorStack.count > 0) {
+            game->dragBtn = 2;
+            game->dragCount = 0;
+            game->dragOrigin = NULL;
+            if (cursorBefore > 0 && sl->stack != NULL &&
+                !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST))
+              game->dragStacks[game->dragCount++] = sl->stack;
+          } else {
+            game->dragBtn = 0;
+            game->dragCount = 0;
+            game->dragOrigin = NULL;
+          }
         }
       }
     }
@@ -668,11 +686,16 @@ void UiInventory_Update(GameState *game) {
     if (!handled)
       Game_DropGuiStack(game, &game->cursorStack, true);
   }
-  if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && !clickedWidget &&
-      game->cursorStack.count > 0 && sl == NULL && !game->recipeView.open &&
-      game->guiOpen && game->gui.screenKind == 110 &&
-      IS_TerminalGridHit(game, m.x, m.y)) {
-    (void)IS_InsertHeldButton(game, 1);
+  if (game->guiOpen && game->gui.screenKind == 110 && !clickedWidget &&
+      game->cursorStack.count > 0 && !game->recipeView.open) {
+    Item *cit = Item_Get(game->cursorStack.id);
+    bool heldFluidCell = cit != NULL && cit->fluidCapacity > 0 &&
+                         game->cursorStack.fluid.id != FLUID_NONE &&
+                         game->cursorStack.fluid.amount > 0;
+    if (heldFluidCell && IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) &&
+        (IS_TerminalGridHit(game, m.x, m.y) || sl != NULL)) {
+      (void)IS_InsertHeldButton(game, 1);
+    }
   }
 
   if (!game->guiOpen)
