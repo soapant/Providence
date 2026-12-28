@@ -19,8 +19,8 @@ typedef struct {
   CapabilityKind kind;
   uint32_t connectMask;
   bool voids;
-  uint32_t capacity;
-  uint32_t rate;
+  U128 capacity;
+  U128 rate;
   bool buffer;
 } ConduitDef;
 
@@ -180,7 +180,7 @@ static U128 RouteConduit(World *world, int x, int y, int z,
   bool fluid = def->kind == CAP_FLUID;
   ItemStack ownItem = {0};
   FluidStack ownFluid = {0};
-  uint32_t ownCap = 0;
+  U128 ownCap = 0;
   FluidId filterId = FLUID_NONE;
   if (fluid) {
     if (!FluidCap_Get(fluidCap, 0, &ownFluid, &ownCap) ||
@@ -212,7 +212,7 @@ static U128 RouteConduit(World *world, int x, int y, int z,
         moved = FluidCap_TransferOnSide(fluidCap, 0, &mcap, t, def->rate,
                                         (BlockDir)sk->hop, (BlockDir)sk->mside);
         FluidStack ds = {0};
-        uint32_t dcap = 0;
+        U128 dcap = 0;
         if (moved == 0 && FluidCap_Get(&mcap, t, &ds, &dcap) && ds.amount > 0 &&
             ds.id == ownFluid.id && ds.amount >= dcap)
           break;
@@ -255,7 +255,7 @@ static void ConduitPull(World *world, int x, int y, int z,
       return;
     FluidCap_Ensure(&selfFluid, 1);
     FluidStack cur = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     if (!FluidCap_Get(&selfFluid, 0, &cur, &cap))
       return;
     if (cap == 0) {
@@ -283,7 +283,7 @@ static void ConduitPull(World *world, int x, int y, int z,
       int tanks = FluidCap_TankCount(&nb);
       for (int t = 0; t < tanks; t++) {
         FluidStack src = {0};
-        uint32_t srcCap = 0;
+        U128 srcCap = 0;
         if (!FluidCap_Get(&nb, t, &src, &srcCap) || src.amount == 0)
           continue;
         if (!BlockState_FilterAllows(st, true, (uint32_t)src.id))
@@ -324,7 +324,7 @@ static void VoidConduitTick(World *world, int x, int y, int z,
       !World_GetFluidCapability(world, x, y, z, &selfFluid))
     return;
   FluidStack selfStack = {0};
-  uint32_t selfCap = 0;
+  U128 selfCap = 0;
   if (!FluidCap_Get(&selfFluid, 0, &selfStack, &selfCap) || selfCap == 0) {
     selfCap = def->capacity > 0 ? def->capacity : 16000u;
     FluidCap_Set(&selfFluid, 0, selfStack.id, selfStack.amount, selfCap);
@@ -354,11 +354,11 @@ static void VoidConduitTick(World *world, int x, int y, int z,
     if (World_GetFluidCapabilityOnSide(world, nx, ny, nz, nbSide, &nbFluid)) {
       int tanks = FluidCap_TankCount(&nbFluid);
       for (int i = 0; i < tanks; i++) {
-        uint32_t moved = FluidCap_TransferOnSide(
+        U128 moved = FluidCap_TransferOnSide(
             &nbFluid, i, &selfFluid, 0, def->rate, nbSide, face);
         if (moved > 0) {
           FluidStack cur = {0};
-          uint32_t cap = 0;
+          U128 cap = 0;
           FluidCap_Get(&selfFluid, 0, &cur, &cap);
           FluidCap_Set(&selfFluid, 0, FLUID_NONE, 0, cap);
         }

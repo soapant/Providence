@@ -103,7 +103,7 @@ static BlockId Place(int x, int y, int z, const char *name) {
 
 static uint32_t FluidAt(int x, int y, int z, int tank) {
   FluidStack fs = {0};
-  uint32_t cap = 0;
+  U128 cap = 0;
   if (!World_BlockStateGetFluid(&w, x, y, z, tank, &fs, &cap))
     return 0;
   return fs.amount;
@@ -214,7 +214,7 @@ int main(void) {
     for (int t = 0; t < 120; t++)
       World_Tick(&w);
     FluidStack got = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 0, &got, &cap));
     assert(got.id == water && got.amount > 0);
     assert(World_BlockStateGetFluid(&w, x0, y, z0, 0, &got, &cap));
@@ -239,7 +239,7 @@ int main(void) {
     for (int t = 0; t < 120; t++)
       World_Tick(&w);
     FluidStack got = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     uint32_t sum = 0;
     for (int i = 0; i <= 4; i++) {
       assert(World_BlockStateGetFluid(&w, x0 + i, y, z0, 0, &got, &cap));
@@ -266,7 +266,7 @@ int main(void) {
     for (int t = 0; t < 240; t++)
       World_Tick(&w);
     FluidStack got = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 0, &got, &cap));
     assert(got.id == water && got.amount == cap && cap > 0);
     assert(World_BlockStateGetFluid(&w, x0 + 2, y, z0, 1, &got, &cap));
@@ -290,7 +290,7 @@ int main(void) {
     assert(BlockState_SetFluid(kst2, "filter0", steam));
     assert(World_BlockStateSetFluid(&w, x0, y, z0, 0, water, 2000, 8000));
     FluidStack got = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     {
       FluidCapability dstCap = {0};
       assert(World_GetFluidCapabilityOnSide(&w, x0 + 1, y, z0, BLOCK_DIR_NEG_X,

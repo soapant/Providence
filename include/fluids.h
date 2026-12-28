@@ -1,6 +1,7 @@
 #pragma once
 #include "deps/raylib.h"
 #include <stdint.h>
+#include "u128.h"
 #include <stdbool.h>
 #include <stddef.h>
 
@@ -8,7 +9,7 @@ typedef uint16_t FluidId;
 
 typedef struct {
   FluidId id;
-  uint32_t amount;
+  U128 amount;
 } FluidStack;
 
 typedef struct {

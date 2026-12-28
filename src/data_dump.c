@@ -181,9 +181,11 @@ static void DumpMachines(FILE *f) {
       const MachineFluidTankDef *tank = &m->fluidTanks[t];
       if (t > 0)
         fputc(',', f);
+      char capbuf[48];
+      U128_Format(capbuf, sizeof(capbuf), tank->capacity);
       fprintf(
-          f, "{\"capacity\": %u, \"input\": %s, \"output\": %s, \"fluidTag\": ",
-          tank->capacity, tank->input ? "true" : "false",
+          f, "{\"capacity\": %s, \"input\": %s, \"output\": %s, \"fluidTag\": ",
+          capbuf, tank->input ? "true" : "false",
           tank->output ? "true" : "false");
       JStr(f, tank->fluidTag);
       fprintf(f, ", \"sides\": %u}", (unsigned)tank->sides);

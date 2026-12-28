@@ -72,22 +72,22 @@ bool EnergyCap_StorageSideChecks(const EnergyCapability *cap, int storage,
 int FluidCap_TankCount(const FluidCapability *cap);
 bool FluidCap_Ensure(const FluidCapability *cap, int count);
 bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out,
-                  uint32_t *capacity);
+                  U128 *capacity);
 bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
-                  uint32_t amount, uint32_t capacity);
-uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
-                      uint32_t amount);
-uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
-                         uint32_t amount);
-uint32_t FluidCap_DrainInto(const FluidCapability *cap, int tank,
-                            FluidStack *dst, uint32_t dstCapacity,
-                            uint32_t max);
-uint32_t FluidCap_FillFrom(const FluidCapability *cap, int tank,
-                           FluidStack *src, uint32_t max);
-uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
-                                 const FluidCapability *dst, int dstTank,
-                                 uint32_t amount, BlockDir srcSide,
-                                 BlockDir dstSide);
+                  U128 amount, U128 capacity);
+U128 FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
+                  U128 amount);
+U128 FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
+                     U128 amount);
+U128 FluidCap_DrainInto(const FluidCapability *cap, int tank,
+                        FluidStack *dst, U128 dstCapacity,
+                        U128 max);
+U128 FluidCap_FillFrom(const FluidCapability *cap, int tank,
+                       FluidStack *src, U128 max);
+U128 FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
+                             const FluidCapability *dst, int dstTank,
+                             U128 amount, BlockDir srcSide,
+                             BlockDir dstSide);
 
 int ItemCap_SlotCount(const ItemCapability *cap);
 bool ItemSlotExtractable(struct World *world, int x, int y, int z, int slot);
@@ -121,5 +121,5 @@ U128 EnergyCap_TransferOnSideBurst(const EnergyCapability *src, int srcStorage,
                                    uint32_t dstBurst);
 U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
                                U128 amount);
-uint32_t FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
-                                  uint32_t amount);
+U128 FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
+                              U128 amount);

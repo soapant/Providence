@@ -31,7 +31,7 @@ int main(void) {
   assert(World_BlockStateSetFluid(&w, x, y, z, 0, FLUID_NONE, 0, 1000));
   assert(World_BlockStateAddFluid(&w, x, y, z, 0, water, 400) == 400);
   FluidStack fs;
-  uint32_t cap = 0;
+  U128 cap = 0;
   assert(World_BlockStateGetFluid(&w, x, y, z, 0, &fs, &cap));
   assert(fs.id == water && fs.amount == 400 && cap == 1000);
   assert(World_BlockStateRemoveFluid(&w, x, y, z, 0, water, 150) == 150);

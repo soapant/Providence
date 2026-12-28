@@ -6,7 +6,7 @@
 #include "deps/stb_ds.h"
 
 static const char SAVE_MAGIC[8] = {'R', 'V', 'G', 'W', 'S', 'A', 'V', 'E'};
-#define SAVE_VERSION 22
+#define SAVE_VERSION 23
 #define SAVE_LEGACY_FLUID_TANKS_MAX 9
 #define SAVE_BACKUP_COUNT 3
 #define KEYBIND_SAVE_MAGIC 0x4B425631u
@@ -400,8 +400,13 @@ static bool SaveBuf_WriteFluidTanks(SaveBuf *b, int32_t x, int32_t y, int32_t z,
   for (int t = 0; t < count; t++) {
     Fluid *fl = tanks[t].id != FLUID_NONE ? Fluid_Get(tanks[t].id) : NULL;
     SaveBuf_Str(b, fl != NULL ? fl->name : "");
-    SaveBuf_U32(b, tanks[t].amount);
-    SaveBuf_U32(b, tanks[t].capacity);
+    if (World_SaveWriteVersion() >= 23) {
+      SaveBuf_U128(b, tanks[t].amount);
+      SaveBuf_U128(b, tanks[t].capacity);
+    } else {
+      SaveBuf_U32(b, (uint32_t)tanks[t].amount);
+      SaveBuf_U32(b, (uint32_t)tanks[t].capacity);
+    }
   }
   return b->ok;
 }
@@ -504,18 +509,37 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data,
     for (int t = 0; t < stored; t++) {
       if (gSaveLoadVersion >= 14) {
         char fname[64];
-        if (!SaveCursor_Str(&c, fname, sizeof(fname)) ||
-            !SaveCursor_U32(&c, &tanks[t].amount) ||
-            !SaveCursor_U32(&c, &tanks[t].capacity)) {
+        if (!SaveCursor_Str(&c, fname, sizeof(fname))) {
           free(tanks);
           return false;
         }
+        if (gSaveLoadVersion >= 23) {
+          if (!SaveCursor_U128(&c, &tanks[t].amount) ||
+              !SaveCursor_U128(&c, &tanks[t].capacity)) {
+            free(tanks);
+            return false;
+          }
+        } else {
+          uint32_t amt = 0, cap = 0;
+          if (!SaveCursor_U32(&c, &amt) || !SaveCursor_U32(&c, &cap)) {
+            free(tanks);
+            return false;
+          }
+          tanks[t].amount = amt;
+          tanks[t].capacity = cap;
+        }
         tanks[t].id = fname[0] != '\0' ? Fluid_FromName(fname) : FLUID_NONE;
-      } else if (!SaveCursor_U16(&c, &tanks[t].id) ||
-                 !SaveCursor_U32(&c, &tanks[t].amount) ||
-                 !SaveCursor_U32(&c, &tanks[t].capacity)) {
-        free(tanks);
-        return false;
+      } else {
+        uint16_t fid = 0;
+        uint32_t amt = 0, cap = 0;
+        if (!SaveCursor_U16(&c, &fid) || !SaveCursor_U32(&c, &amt) ||
+            !SaveCursor_U32(&c, &cap)) {
+          free(tanks);
+          return false;
+        }
+        tanks[t].id = fid;
+        tanks[t].amount = amt;
+        tanks[t].capacity = cap;
       }
     }
     BlockState *fst = World_EnsureBlockState(world, x, y, z);
@@ -1133,7 +1157,7 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
   U128 count = (s != NULL) ? s->count : 0;
   const char *fname =
       (s && s->fluid.id != 0) ? Fluid_Get(s->fluid.id)->name : "";
-  uint64_t famt = s ? s->fluid.amount : 0;
+  U128 famt = s ? s->fluid.amount : 0;
   uint16_t dur = s ? s->durability : 0;
   uint32_t inst = s ? s->instanceId : 0;
   bool ok = WriteStr(f, name);
@@ -1148,7 +1172,16 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
       ok = fwrite(&legacy, sizeof(legacy), 1, f) == 1;
     }
   }
-  ok = ok && WriteStr(f, fname) && fwrite(&famt, sizeof(famt), 1, f) == 1;
+  if (gSaveWriteVersion >= 23) {
+    uint64_t lo = (uint64_t)famt;
+    uint64_t hi = (uint64_t)(famt >> 64);
+    ok = ok && WriteStr(f, fname) && fwrite(&lo, sizeof(lo), 1, f) == 1 &&
+         fwrite(&hi, sizeof(hi), 1, f) == 1;
+  } else {
+    uint64_t legacy = U128_ToU64(famt);
+    ok = ok && WriteStr(f, fname) &&
+         fwrite(&legacy, sizeof(legacy), 1, f) == 1;
+  }
   if (ok && gSaveWriteVersion >= 15)
     ok = fwrite(&dur, sizeof(dur), 1, f) == 1;
   if (ok && gSaveWriteVersion >= 18)
@@ -1254,9 +1287,22 @@ static bool ReadStackV11(const unsigned char **pp, const unsigned char *end,
     return false;
   if ((size_t)(end - *pp) < sizeof(uint64_t))
     return false;
-  uint64_t famt = 0;
-  memcpy(&famt, *pp, sizeof(famt));
-  (*pp) += sizeof(famt);
+  U128 famt = 0;
+  if (gSaveLoadVersion >= 23) {
+    if ((size_t)(end - *pp) < 16)
+      return false;
+    uint64_t lo = 0, hi = 0;
+    memcpy(&lo, *pp, 8);
+    *pp += 8;
+    memcpy(&hi, *pp, 8);
+    *pp += 8;
+    famt = ((U128)hi << 64) | (U128)lo;
+  } else {
+    uint64_t legacy = 0;
+    memcpy(&legacy, *pp, sizeof(legacy));
+    (*pp) += sizeof(legacy);
+    famt = legacy;
+  }
   s->id = name[0] ? Item_FromName(name) : ITEM_NONE;
   s->count = (s->id == ITEM_NONE) ? 0 : count;
   s->fluid.id = (fname[0] && s->id != ITEM_NONE) ? Fluid_FromName(fname) : 0;

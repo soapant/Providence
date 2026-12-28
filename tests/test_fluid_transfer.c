@@ -30,11 +30,11 @@ int main(void) {
   World_BlockStateSetFluid(&w, 0, -20, 0, 0, water, 500, 1000);
   World_BlockStateEnsureFluids(&w, 1, -20, 0, 1);
   World_BlockStateSetFluid(&w, 1, -20, 0, 0, FLUID_NONE, 0, 1000);
-  uint32_t tankMoved =
+  U128 tankMoved =
       World_BlockStateTransferFluid(&w, 0, -20, 0, 0, 1, -20, 0, 0, 300);
   assert(tankMoved == 300);
   FluidStack a, b;
-  uint32_t ca, cb;
+  U128 ca, cb;
   World_BlockStateGetFluid(&w, 0, -20, 0, 0, &a, &ca);
   World_BlockStateGetFluid(&w, 1, -20, 0, 0, &b, &cb);
   assert(a.amount == 200 && b.amount == 300 && b.id == water);
@@ -54,7 +54,7 @@ int main(void) {
   assert(cells.count == 0);
   assert(out.id == cell && out.count == 2 && out.fluid.id == FLUID_NONE);
   FluidStack tank = {0};
-  uint32_t tankCap = 0;
+  U128 tankCap = 0;
   assert(World_BlockStateGetFluid(&w, 2, -20, 0, 0, &tank, &tankCap));
   assert(tank.id == water && tank.amount == 2000);
 

@@ -444,11 +444,11 @@ void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
   }
 }
 
-bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
+bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, U128 *capacity) {
   if (slot == NULL)
     return false;
   FluidStack fs = {0, 0};
-  uint32_t cap = slot->fluidCapacity;
+  U128 cap = slot->fluidCapacity;
   if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
     if (slot->fluidEntry == FLUID_NONE) {
       if (out)
@@ -585,7 +585,7 @@ static bool GuiSlotMatchesSearch(GuiSlot *s, const char *needle) {
     return false;
   if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
     FluidStack fs = {0, 0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     GuiSlot_Fluid(s, &fs, &cap);
     if (fs.id == FLUID_NONE || fs.amount == 0)
       return false;
@@ -662,7 +662,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
     if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
       FluidStack fs = {0, 0};
-      uint32_t cap = 0;
+      U128 cap = 0;
       GuiSlot_Fluid(s, &fs, &cap);
       if (fs.amount > 0) {
         Fluid *fl = Fluid_Get(fs.id);
@@ -672,11 +672,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
           DrawFluidTexture(fs.id, dst);
         else
           DrawRectangleRec(dst, (Color){60, 120, 200, 220});
-        char amt[24];
-        if (fs.amount % 1000 == 0)
-          snprintf(amt, sizeof(amt), "%ub", (unsigned)(fs.amount / 1000));
-        else
-          snprintf(amt, sizeof(amt), "%umb", (unsigned)fs.amount);
+        char amt[64];
+        if (fs.amount % 1000 == 0) {
+          char num[48];
+          U128_Format(num, sizeof(num), fs.amount / 1000);
+          snprintf(amt, sizeof(amt), "%sb", num);
+        } else {
+          U128_Format(amt, sizeof(amt), fs.amount);
+          strncat(amt, "mb", sizeof(amt) - strlen(amt) - 1);
+        }
         float fsiz = Ui_Scale(20);
         Vector2 ts = MeasureTextEx(Ui_Font(), amt, fsiz, 0);
         DrawTextEx(Ui_Font(), amt,
@@ -757,7 +761,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
     FluidStack fs = {0, 0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     GuiSlot_Fluid(hotSlot, &fs, &cap);
     const char *name = "Empty";
     char amtBuf[64];

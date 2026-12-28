@@ -128,7 +128,7 @@ static bool RecipeView_FillMachine(GameState *game, const Recipe *r, bool all,
       if (tank < 0)
         continue;
       FluidStack cur = {0, 0};
-      uint32_t cap = 0;
+      U128 cap = 0;
       FluidCap_Get(&mfc, tank, &cur, &cap);
       uint64_t need = ing->amount * craftRuns;
       uint64_t existing = cur.id == ing->fluid ? cur.amount : 0;
@@ -363,7 +363,7 @@ bool RecipeView_CanFill(GameState *game, const Recipe *r, char *missing,
           if (!m->fluidTanks[t].input)
             continue;
           FluidStack cur = {0};
-          uint32_t cap = 0;
+          U128 cap = 0;
           if (FluidCap_Get(&fc, t, &cur, &cap) && cur.id == ing->fluid)
             have += cur.amount;
         }
@@ -449,7 +449,7 @@ bool RecipeView_FillBack(GameState *game, const Recipe *r, bool all,
   memcpy(saveCraft, game->craftInv, sizeof(saveCraft));
   ItemStack saveSlots[128];
   FluidStack saveTanks[BLOCK_FLUID_TANKS_MAX];
-  uint32_t saveTankCaps[BLOCK_FLUID_TANKS_MAX];
+  U128 saveTankCaps[BLOCK_FLUID_TANKS_MAX];
   int saveSlotCount = 0;
   int saveTankCount = 0;
   memset(saveSlots, 0, sizeof(saveSlots));

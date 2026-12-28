@@ -410,14 +410,14 @@ bool FluidCap_Ensure(const FluidCapability *cap, int count) {
 }
 
 bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out,
-                  uint32_t *capacity) {
+                  U128 *capacity) {
   return cap && cap->world &&
          World_BlockStateGetFluid(cap->world, cap->x, cap->y, cap->z, tank, out,
                                   capacity);
 }
 
 bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
-                  uint32_t amount, uint32_t capacity) {
+                  U128 amount, U128 capacity) {
   return cap && cap->world &&
          World_BlockStateSetFluid(cap->world, cap->x, cap->y, cap->z, tank, id,
                                   amount, capacity);
@@ -425,8 +425,8 @@ bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
 
 static bool FluidTankAccepts(const CapCtx *ctx, int tank, FluidId id);
 
-uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
-                      uint32_t amount) {
+U128 FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
+                  U128 amount) {
   if (!cap || !cap->world)
     return 0;
   CapCtx ctx;
@@ -438,8 +438,8 @@ uint32_t FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
                                   amount);
 }
 
-uint32_t FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
-                         uint32_t amount) {
+U128 FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
+                     U128 amount) {
   return cap && cap->world
              ? World_BlockStateRemoveFluid(cap->world, cap->x, cap->y, cap->z,
                                            tank, id, amount)
@@ -490,12 +490,12 @@ static const char *FluidTankTag(const CapCtx *ctx, int tank) {
   return port != NULL ? port->fluidTag : NULL;
 }
 
-static uint32_t FluidTransferWithCtx(const CapCtx *srcCtx,
-                                     const FluidCapability *src, int srcTank,
-                                     const CapCtx *dstCtx,
-                                     const FluidCapability *dst, int dstTank,
-                                     uint32_t amount, BlockDir srcSide,
-                                     BlockDir dstSide) {
+static U128 FluidTransferWithCtx(const CapCtx *srcCtx,
+                                const FluidCapability *src, int srcTank,
+                                const CapCtx *dstCtx,
+                                const FluidCapability *dst, int dstTank,
+                                U128 amount, BlockDir srcSide,
+                                BlockDir dstSide) {
   if (!FluidPortAllowsSide(srcCtx, srcTank, srcSide))
     return 0;
   if (!FluidPortAllowsSide(dstCtx, dstTank, dstSide))
@@ -505,7 +505,7 @@ static uint32_t FluidTransferWithCtx(const CapCtx *srcCtx,
   if (!FluidTankCanFill(dstCtx, dstTank))
     return 0;
   FluidStack ss = {0};
-  uint32_t scap = 0;
+  U128 scap = 0;
   if (!FluidCap_Get(src, srcTank, &ss, &scap) || ss.amount == 0 ||
       ss.id == FLUID_NONE)
     return 0;
@@ -518,42 +518,42 @@ static uint32_t FluidTransferWithCtx(const CapCtx *srcCtx,
       return 0;
   }
   FluidStack ds = {0};
-  uint32_t dcap = 0;
+  U128 dcap = 0;
   if (!FluidCap_Get(dst, dstTank, &ds, &dcap) || dcap == 0)
     return 0;
   if (ds.amount > 0 && ds.id != ss.id)
     return 0;
-  uint32_t space = dcap > ds.amount ? dcap - ds.amount : 0;
-  uint32_t move = amount < ss.amount ? amount : ss.amount;
+  U128 space = dcap > ds.amount ? dcap - ds.amount : 0;
+  U128 move = amount < ss.amount ? amount : ss.amount;
   if (move > space)
     move = space;
   if (move == 0)
     return 0;
-  uint32_t removed = FluidCap_Remove(src, srcTank, ss.id, move);
-  uint32_t added = FluidCap_Add(dst, dstTank, ss.id, removed);
+  U128 removed = FluidCap_Remove(src, srcTank, ss.id, move);
+  U128 added = FluidCap_Add(dst, dstTank, ss.id, removed);
   if (added < removed)
     FluidCap_Add(src, srcTank, ss.id, removed - added);
   return added;
 }
 
-uint32_t FluidCap_DrainInto(const FluidCapability *cap, int tank,
-                            FluidStack *dst, uint32_t dstCapacity,
-                            uint32_t max) {
+U128 FluidCap_DrainInto(const FluidCapability *cap, int tank,
+                      FluidStack *dst, U128 dstCapacity,
+                      U128 max) {
   if (cap == NULL || dst == NULL || max == 0)
     return 0;
   FluidStack cur = {0};
-  uint32_t tankCap = 0;
+  U128 tankCap = 0;
   if (!FluidCap_Get(cap, tank, &cur, &tankCap) || cur.id == FLUID_NONE ||
       cur.amount == 0)
     return 0;
   if (dst->id != FLUID_NONE && dst->id != cur.id)
     return 0;
-  uint32_t space = dstCapacity > dst->amount ? dstCapacity - dst->amount : 0;
+  U128 space = dstCapacity > dst->amount ? dstCapacity - dst->amount : 0;
   if (space > max)
     space = max;
   if (space == 0)
     return 0;
-  uint32_t moved = FluidCap_Remove(cap, tank, cur.id, space);
+  U128 moved = FluidCap_Remove(cap, tank, cur.id, space);
   if (moved > 0) {
     dst->id = cur.id;
     dst->amount += moved;
@@ -561,13 +561,13 @@ uint32_t FluidCap_DrainInto(const FluidCapability *cap, int tank,
   return moved;
 }
 
-uint32_t FluidCap_FillFrom(const FluidCapability *cap, int tank,
-                           FluidStack *src, uint32_t max) {
+U128 FluidCap_FillFrom(const FluidCapability *cap, int tank,
+                     FluidStack *src, U128 max) {
   if (cap == NULL || src == NULL || src->id == FLUID_NONE || src->amount == 0 ||
       max == 0)
     return 0;
-  uint32_t want = src->amount < max ? src->amount : max;
-  uint32_t moved = FluidCap_Add(cap, tank, src->id, want);
+  U128 want = src->amount < max ? src->amount : max;
+  U128 moved = FluidCap_Add(cap, tank, src->id, want);
   if (moved > 0) {
     src->amount -= moved;
     if (src->amount == 0)
@@ -576,17 +576,17 @@ uint32_t FluidCap_FillFrom(const FluidCapability *cap, int tank,
   return moved;
 }
 
-uint32_t FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
-                                 const FluidCapability *dst, int dstTank,
-                                 uint32_t amount, BlockDir srcSide,
-                                 BlockDir dstSide) {
+U128 FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
+                           const FluidCapability *dst, int dstTank,
+                           U128 amount, BlockDir srcSide,
+                           BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world || amount == 0)
     return 0;
   if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
       dstSide >= BLOCK_DIR_COUNT)
     return 0;
   FluidStack peek = {0};
-  uint32_t peekCap = 0;
+  U128 peekCap = 0;
   if (!FluidCap_Get(src, srcTank, &peek, &peekCap) || peek.amount == 0 ||
       peek.id == FLUID_NONE)
     return 0;
@@ -843,14 +843,14 @@ U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
   return total;
 }
 
-uint32_t FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
-                                  uint32_t amount) {
+U128 FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
+                            U128 amount) {
   if (!src || !src->world || amount == 0)
     return 0;
   CapCtx srcCtx;
   if (!CapCtx_Init(src->world, src->x, src->y, src->z, &srcCtx))
     return 0;
-  uint32_t total = 0;
+  U128 total = 0;
   for (BlockDir dir = BLOCK_DIR_NEG_Y; dir < BLOCK_DIR_COUNT; dir++) {
     int dx, dy, dz;
     BlockDir_Delta(dir, &dx, &dy, &dz);

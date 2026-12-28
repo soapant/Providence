@@ -113,7 +113,7 @@ static void AssertPlacedMachine(World *w, int bx, int by, int bz, BlockId gen) {
   assert(cap == 2000);
 
   FluidStack fs = {0};
-  uint32_t fcap = 0;
+  U128 fcap = 0;
   assert(World_BlockStateGetFluid(w, bx, by, bz, 0, &fs, &fcap));
   assert(fs.id == Fluid_FromName("water"));
   assert(fs.amount == 321);
@@ -314,7 +314,7 @@ int main(void) {
   assert(cap == 2000);
 
   FluidStack fs = {0};
-  uint32_t fcap = 0;
+  U128 fcap = 0;
   assert(World_BlockStateGetFluid(&w, bx, by, bz, 0, &fs, &fcap));
   assert(fs.id == Fluid_FromName("water"));
   assert(fs.amount == 321);
@@ -325,7 +325,7 @@ int main(void) {
   assert(st2->kvCount >= 40);
   for (int t = 1; t < 10; t++) {
     FluidStack fs2 = {0};
-    uint32_t fc2 = 0;
+    U128 fc2 = 0;
     assert(World_BlockStateGetFluid(&w, bx, by, bz, t, &fs2, &fc2));
     assert(fs2.id == Fluid_FromName("water"));
     assert(fs2.amount == (uint32_t)(100 + t));

@@ -120,7 +120,7 @@ typedef bool (*BlockFluidAcceptFn)(struct World *world, int x, int y, int z,
 
 typedef struct {
   int tank;
-  uint32_t capacity;
+  U128 capacity;
   bool canFill;
   bool canDrain;
   const char *fluidTag;

@@ -232,7 +232,7 @@ int main(void) {
     FluidCapability fc = {0};
     assert(World_GetFluidCapability(&game.world, bx, by, bz, &fc));
     FluidStack fs = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
 
     game.cursorStack = (ItemStack){cell, 1, {water, 400}};
     assert(InvFluidCellClick(&game, &tank, true, false));

@@ -1854,14 +1854,16 @@ static void DrawTargetInfo(GameState *game) {
     }
     for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
       FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};
-      uint32_t cap = st->fluids[i].capacity;
+      U128 cap = st->fluids[i].capacity;
       if (cap == 0 && fs.amount == 0 && fs.id == 0)
         continue;
       Fluid *fl = Fluid_Get(fs.id);
       const char *fn =
           (fl && fl->name) ? fl->name : (fs.id == 0 ? "Empty" : "fluid");
-      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %u/%u", fn, fs.amount,
-               cap);
+      char abuf[48], cbuf[48];
+      U128_Format(abuf, sizeof(abuf), fs.amount);
+      U128_Format(cbuf, sizeof(cbuf), cap);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %s/%s", fn, abuf, cbuf);
     }
     if (recipeTime > 0 && lineCount < 16) {
       int pct = (int)((long long)st->progress * 100 / recipeTime);

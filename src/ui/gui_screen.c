@@ -160,7 +160,7 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
 }
 
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect, int tank,
-                        uint32_t capacity) {
+                        U128 capacity) {
   int idx = Gui_AddSlotEx(screen, rect, NULL,
                           GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK,
                           tank, NULL);
