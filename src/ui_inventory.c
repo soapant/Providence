@@ -1,5 +1,8 @@
 #include "ui/inv_internal.h"
 #include "module_init.h"
+
+bool IS_InsertHeld(GameState *game);
+bool IS_QuickDeposit(GameState *game, GuiSlot *slot);
 #include "colorful.h"
 #include "stats.h"
 #include <math.h>
@@ -477,7 +480,10 @@ void UiInventory_Update(GameState *game) {
         if (!seen && game->dragCount < 128) {
           game->dragStacks[game->dragCount++] = seenPtr;
           game->dragBtn = 3;
-          QuickMove(game, sl, screen);
+          if (game->guiOpen && game->gui.screenKind == 110) {
+            (void)IS_QuickDeposit(game, sl);
+          } else
+            QuickMove(game, sl, screen);
         }
       }
     } else if (game->dragBtn == 2 && rightHeld && !rightPressed) {
