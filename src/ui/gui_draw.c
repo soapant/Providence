@@ -717,7 +717,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawFluidTexture(s->fluidEntry,
                          (Rectangle){(float)x + 4, (float)y + 4, (float)(w - 8),
                                      (float)(h - 8)});
-        if (draw->count > 0) {
+        if (draw->count > 0 && screen->screenKind == 110) {
           char amt[64];
           if (draw->count % 1000 == 0) {
             char num[48];
