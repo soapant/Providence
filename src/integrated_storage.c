@@ -40,7 +40,15 @@ typedef struct {
 } ISNode;
 
 typedef struct {
-  uint64_t key;
+  ItemId id;
+  uint32_t instanceId;
+  FluidId fluidId;
+  uint64_t fluidLo;
+  uint64_t fluidHi;
+} ISItemKey;
+
+typedef struct {
+  ISItemKey key;
   U128 value;
 } ISItemEntry;
 
@@ -67,6 +75,7 @@ typedef struct {
   ItemId id;
   uint32_t instanceId;
   U128 amount;
+  ItemStack stack;
 } ISTerminalEntry;
 
 typedef struct {
@@ -104,14 +113,28 @@ static ISKey IS_MakeKey(int x, int y, int z) {
   return k;
 }
 
-static uint64_t IS_ItemKey(ItemId id, uint32_t instanceId) {
-  return ((uint64_t)instanceId << 32) | (uint64_t)id;
+static ISItemKey IS_ItemKey(ItemId id, uint32_t instanceId, FluidId fluidId,
+                            U128 fluidAmount) {
+  ISItemKey k = {0};
+  k.id = id;
+  k.instanceId = instanceId;
+  k.fluidId = fluidId;
+  k.fluidLo = (uint64_t)fluidAmount;
+  k.fluidHi = (uint64_t)(fluidAmount >> 64);
+  return k;
 }
 
-static ItemId IS_ItemKeyId(uint64_t key) { return (ItemId)(uint32_t)key; }
+static ISItemKey IS_ItemKeySimple(ItemId id, uint32_t instanceId) {
+  return IS_ItemKey(id, instanceId, FLUID_NONE, 0);
+}
 
-static uint32_t IS_ItemKeyInst(uint64_t key) {
-  return (uint32_t)(key >> 32);
+static ISItemKey IS_ItemKeyOf(const ItemStack *s) {
+  if (!s) return IS_ItemKeySimple(ITEM_NONE, 0);
+  return IS_ItemKey(s->id, s->instanceId, s->fluid.id, s->fluid.amount);
+}
+
+static U128 IS_ItemKeyFluidAmount(ISItemKey k) {
+  return ((U128)k.fluidHi << 64) | (U128)k.fluidLo;
 }
 
 static bool IS_IsRole(BlockId id, BlockId role) {
@@ -167,12 +190,6 @@ static ISNode *IS_CollectNodes(World *w, int sx, int sy, int sz) {
   return q;
 }
 
-static bool IS_ControllerHasPower(World *w, int x, int y, int z) {
-  EnergyCapability cap = {w, x, y, z, 0};
-  U128 amount = 0, capacity = 0;
-  return World_GetEnergyCapability(w, x, y, z, &cap) &&
-         EnergyCap_Get(&cap, 0, &amount, &capacity) && amount > 0;
-}
 
 ISNetSlot *IS_GetOrCreateNet(int ax, int ay, int az) {
   ISKey k = IS_MakeKey(ax, ay, az);
@@ -197,18 +214,17 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   if (arrlen(ctx->nodes) == 0)
     return false;
   ISNode anchor = ctx->nodes[0];
-  bool powered = false;
+  bool hasController = false;
   for (int i = 0; i < arrlen(ctx->nodes); i++) {
     ISNode n = ctx->nodes[i];
     if (n.x < anchor.x ||
         (n.x == anchor.x &&
          (n.y < anchor.y || (n.y == anchor.y && n.z < anchor.z))))
       anchor = n;
-    if (IS_IsRole((BlockId)World_GetBlock(w, n.x, n.y, n.z), isController) &&
-        IS_ControllerHasPower(w, n.x, n.y, n.z))
-      powered = true;
+    if (IS_IsRole((BlockId)World_GetBlock(w, n.x, n.y, n.z), isController))
+      hasController = true;
   }
-  if (!powered)
+  if (!hasController)
     return false;
   ctx->net = IS_GetOrCreateNet(anchor.x, anchor.y, anchor.z);
   ctx->online = ctx->net != NULL;
@@ -228,10 +244,9 @@ U128 IS_StoreFluid(ISContext *ctx, FluidId id) {
 }
 
 
-U128 IS_AddItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 amount) {
-  if (ctx == NULL || ctx->net == NULL || id == ITEM_NONE || amount == 0)
+static U128 IS_AddItemKey(ISContext *ctx, ISItemKey key, U128 amount) {
+  if (ctx == NULL || ctx->net == NULL || key.id == ITEM_NONE || amount == 0)
     return 0;
-  uint64_t key = IS_ItemKey(id, instanceId);
   ptrdiff_t idx = hmgeti(ctx->net->items, key);
   if (idx >= 0)
     ctx->net->items[idx].value += amount;
@@ -241,10 +256,13 @@ U128 IS_AddItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 amount) {
   return amount;
 }
 
-U128 IS_RemoveItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 max) {
-  if (ctx == NULL || ctx->net == NULL || id == ITEM_NONE || max == 0)
+U128 IS_AddItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 amount) {
+  return IS_AddItemKey(ctx, IS_ItemKeySimple(id, instanceId), amount);
+}
+
+static U128 IS_RemoveItemKey(ISContext *ctx, ISItemKey key, U128 max) {
+  if (ctx == NULL || ctx->net == NULL || key.id == ITEM_NONE || max == 0)
     return 0;
-  uint64_t key = IS_ItemKey(id, instanceId);
   ptrdiff_t idx = hmgeti(ctx->net->items, key);
   if (idx < 0)
     return 0;
@@ -258,6 +276,10 @@ U128 IS_RemoveItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 max) {
     ctx->net->items[idx].value = have - moved;
   ctx->world->stateChanges++;
   return moved;
+}
+
+U128 IS_RemoveItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 max) {
+  return IS_RemoveItemKey(ctx, IS_ItemKeySimple(id, instanceId), max);
 }
 
 U128 IS_AddFluid(ISContext *ctx, FluidId id, U128 amount) {
@@ -292,14 +314,12 @@ U128 IS_RemoveFluid(ISContext *ctx, FluidId id, U128 max) {
 
 void IS_StoreInsertItem(ISContext *ctx, ItemStack *stack) {
   if (ctx == NULL || stack == NULL || stack->count == 0 ||
-      stack->id == ITEM_NONE || stack->fluid.id != FLUID_NONE)
+      stack->id == ITEM_NONE)
     return;
-  U128 added = IS_AddItem(ctx, stack->id, stack->instanceId, stack->count);
+  U128 added = IS_AddItemKey(ctx, IS_ItemKeyOf(stack), stack->count);
   stack->count -= added;
-  if (stack->count == 0) {
+  if (stack->count == 0)
     ItemStack_Clear(stack);
-    stack->instanceId = 0;
-  }
 }
 
 static bool IS_BusMode(World *w, int x, int y, int z) {
@@ -379,16 +399,16 @@ static void IS_ItemBusTick(World *w, int x, int y, int z, BlockId id,
     if (exportMode) {
       for (int i = 0; i < arrlen(ctx.net->items); i++) {
         ISItemEntry e = ctx.net->items[i];
-        ItemId iid = IS_ItemKeyId(e.key);
-        uint32_t iinst = IS_ItemKeyInst(e.key);
-        if (iinst != 0)
+        ItemId iid = e.key.id;
+        uint32_t iinst = e.key.instanceId;
+        if (iinst != 0 || e.key.fluidId != FLUID_NONE || e.key.fluidLo != 0 || e.key.fluidHi != 0)
           continue;
         if (!World_FilterAllows(w, x, y, z, false, (uint32_t)iid))
           continue;
         U128 moved =
             IS_InsertIntoCap(w, &nb, iid, e.value < 64 ? e.value : 64);
         if (moved > 0)
-          IS_RemoveItem(&ctx, iid, iinst, moved);
+          IS_RemoveItemKey(&ctx, e.key, moved);
       }
     } else {
       for (int s = 0; s < slots; s++) {
@@ -401,14 +421,14 @@ static void IS_ItemBusTick(World *w, int x, int y, int z, BlockId id,
           continue;
         if (!World_FilterAllows(w, x, y, z, false, (uint32_t)cur.id))
           continue;
-        ItemId takenId = cur.id;
-        U128 take = cur.count < 64 ? cur.count : 64;
-        cur.count -= take;
+        ItemStack got = cur;
+        got.count = cur.count < 64 ? cur.count : 64;
+        cur.count -= got.count;
         if (cur.count == 0)
           ItemStack_Clear(&cur);
         if (!ItemCap_Set(&nb, s, cur))
           continue;
-        IS_AddItem(&ctx, takenId, 0, take);
+        IS_AddItemKey(&ctx, IS_ItemKeyOf(&got), got.count);
       }
     }
   }
@@ -547,8 +567,6 @@ static bool IS_FluidBusInteract(World *world, int x, int y, int z,
   return IS_BusInteract(world, x, y, z, game, true);
 }
 
-static ISTerminalCtx termCtx;
-
 static int IS_CompareNames(const void *a, const void *b) {
   const ISTerminalEntry *ea = a, *eb = b;
   const char *na = "", *nb = "";
@@ -591,14 +609,17 @@ void IS_RebuildTerminalView(ISContext *ctx) {
     ISItemEntry e = ctx->net->items[i];
     if (e.value == 0)
       continue;
-    ISTerminalEntry te = {false, IS_ItemKeyId(e.key), IS_ItemKeyInst(e.key), e.value};
+    ItemStack st = {e.key.id, e.value, {e.key.fluidId, IS_ItemKeyFluidAmount(e.key)}};
+    st.instanceId = e.key.instanceId;
+    ISTerminalEntry te = {false, st.id, st.instanceId, st.count, st};
     arrput(isTerminalView, te);
   }
   for (int i = 0; i < hmlen(ctx->net->fluids); i++) {
     ISFluidEntry e = ctx->net->fluids[i];
     if (e.value == 0)
       continue;
-    ISTerminalEntry te = {true, (ItemId)e.key, 0, e.value};
+    ItemStack fst = {0};
+    ISTerminalEntry te = {true, (ItemId)e.key, 0, e.value, fst};
     arrput(isTerminalView, te);
   }
   qsort(isTerminalView, (size_t)arrlen(isTerminalView),
@@ -659,8 +680,10 @@ bool IS_AutoFillCraft(ISContext *ctx, ItemStack craft[9]) {
       ItemId found = ITEM_NONE;
       for (int i = 0; i < hmlen(ctx->net->items); i++) {
         ISItemEntry e = ctx->net->items[i];
-        if (IS_IngredientMatches(ing, IS_ItemKeyId(e.key)) && IS_ItemKeyInst(e.key) == 0) {
-          found = IS_ItemKeyId(e.key);
+        if (e.key.instanceId == 0 && e.key.fluidId == FLUID_NONE &&
+            e.key.fluidLo == 0 && e.key.fluidHi == 0 &&
+            IS_IngredientMatches(ing, e.key.id)) {
+          found = e.key.id;
           have = e.value;
           break;
         }
@@ -715,20 +738,11 @@ static void IS_CraftResultClick(GuiSlot *slot, ItemStack *cursor, int button,
   IS_Close(&ctx);
 }
 
+
 static void IS_InsertFromCursor(ISContext *ctx, ItemStack *cursor) {
   if (cursor == NULL || cursor->count == 0)
     return;
-  if (cursor->fluid.id != FLUID_NONE && cursor->fluid.amount > 0) {
-    if (cursor->count > 1)
-      return;
-    U128 moved = IS_AddFluid(ctx, cursor->fluid.id, cursor->fluid.amount);
-    cursor->fluid.amount -= moved;
-    if (cursor->fluid.amount == 0) {
-      cursor->fluid.id = FLUID_NONE;
-      ItemStack_Clear(cursor);
-    }
-    return;
-  }
+  /* Always store the stack as an item (including filled fluid cells). */
   IS_StoreInsertItem(ctx, cursor);
 }
 
@@ -756,20 +770,80 @@ bool IS_TerminalGridHit(GameState *game, float x, float y) {
   return CheckCollisionPointRec(p, termCtx.gridViewport);
 }
 
-bool IS_InsertHeld(GameState *game) {
+bool IS_InsertHeldButton(GameState *game, int button) {
   if (game == NULL || game->cursorStack.count == 0)
     return false;
   ISContext ctx;
   if (!IS_Open(&ctx, &game->world, game->guiBlockX, game->guiBlockY,
                game->guiBlockZ))
     return false;
-  U128 before = game->cursorStack.count;
-  IS_InsertFromCursor(&ctx, &game->cursorStack);
-  bool changed = game->cursorStack.count != before;
+  ItemStack *cur = &game->cursorStack;
+  U128 beforeCount = cur->count;
+  U128 beforeFluid = cur->fluid.amount;
+  FluidId beforeFid = cur->fluid.id;
+  bool right = button == GUI_MOUSE_RIGHT;
+  Item *it = Item_Get(cur->id);
+  bool cell = it != NULL && it->fluidCapacity > 0;
+  if (right && cell && cur->fluid.id != FLUID_NONE && cur->fluid.amount > 0) {
+    U128 perCell = cur->fluid.amount;
+    U128 total = perCell * cur->count;
+    U128 moved = IS_AddFluid(&ctx, cur->fluid.id, total);
+    if (moved > 0) {
+      U128 full = moved / perCell;
+      U128 partial = moved % perCell;
+      if (partial == 0) {
+        /* all moved (or whole cells moved): keep empty cells */
+        cur->fluid = (FluidStack){FLUID_NONE, 0};
+        /* cur->count stays same (now empty cells) */
+        if (full < cur->count) {
+          /* only some full cells drained - split: drained become empty, rest keep fluid */
+          U128 drained = full;
+          U128 remain = cur->count - drained;
+          /* keep remain filled cells in cursor, return drained empty cells to inv */
+          ItemStack empties = {cur->id, drained, {FLUID_NONE, 0}};
+          if (drained > 0) {
+            Inv_Add(game->mainInv, INV_SLOTS, empties);
+            if (empties.count > 0)
+              World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
+          }
+          cur->count = remain;
+          cur->fluid = (FluidStack){beforeFid, perCell};
+        } else {
+          cur->fluid = (FluidStack){FLUID_NONE, 0};
+        }
+      } else {
+        /* partial cell drained: make one partially-filled cell, rest handled */
+        U128 drainedFull = full;
+        U128 remainFull = cur->count - drainedFull - 1;
+        ItemStack empties = {cur->id, drainedFull, {FLUID_NONE, 0}};
+        if (drainedFull > 0) {
+          Inv_Add(game->mainInv, INV_SLOTS, empties);
+          if (empties.count > 0)
+            World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
+        }
+        if (remainFull > 0) {
+          ItemStack stillFull = {cur->id, remainFull, {beforeFid, perCell}};
+          Inv_Add(game->mainInv, INV_SLOTS, stillFull);
+          if (stillFull.count > 0)
+            World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(stillFull.count));
+        }
+        cur->count = 1;
+        cur->fluid = (FluidStack){beforeFid, perCell - partial};
+      }
+    }
+  } else {
+    IS_InsertFromCursor(&ctx, cur);
+  }
+  bool changed = cur->count != beforeCount || cur->fluid.amount != beforeFluid || cur->fluid.id != beforeFid;
   IS_Close(&ctx);
   if (changed)
     IS_RefreshTerminalGui(game);
   return changed;
+}
+
+bool IS_InsertHeld(GameState *game) {
+  bool right = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+  return IS_InsertHeldButton(game, right ? GUI_MOUSE_RIGHT : GUI_MOUSE_LEFT);
 }
 
 bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
@@ -806,84 +880,137 @@ bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
   return changed;
 }
 
-static void IS_ReturnEmptyCells(GameState *game, ItemId id, U128 count) {
-  if (game == NULL || id == ITEM_NONE || count == 0)
+static bool IS_TakeEmptyCellFromMain(GameState *game, ItemStack *out) {
+  for (int i = 0; i < INV_SLOTS && game != NULL; i++) {
+    ItemStack *sl = &game->mainInv[i];
+    Item *it = Item_Get(sl->id);
+    if (it == NULL || it->fluidCapacity == 0 || sl->count == 0)
+      continue;
+    if (sl->fluid.id != FLUID_NONE && sl->fluid.amount > 0)
+      continue;
+    *out = *sl;
+    out->count = 1;
+    if (sl->count > 1) sl->count--;
+    else ItemStack_Clear(sl);
+    return true;
+  }
+  return false;
+}
+
+static bool IS_TakeEmptyCellFromStore(ISContext *ctx, ItemStack *out) {
+  if (ctx == NULL || ctx->net == NULL) return false;
+  for (int i = 0; i < hmlen(ctx->net->items); i++) {
+    ISItemEntry e = ctx->net->items[i];
+    if (e.key.instanceId != 0 || e.key.fluidId != FLUID_NONE ||
+        e.key.fluidLo != 0 || e.key.fluidHi != 0)
+      continue;
+    Item *it = Item_Get(e.key.id);
+    if (it == NULL || it->fluidCapacity == 0 || e.value == 0)
+      continue;
+    if (IS_RemoveItemKey(ctx, e.key, 1) == 0) continue;
+    *out = (ItemStack){e.key.id, 1, {FLUID_NONE, 0}};
+    return true;
+  }
+  return false;
+}
+
+static void IS_GiveToCursorOrInv(GameState *game, ItemStack stack) {
+  ItemStack *cur = &game->cursorStack;
+  if (ItemStack_IsEmpty(cur)) {
+    *cur = stack;
     return;
-  ItemStack back = {id, count, {FLUID_NONE, 0}};
-  Inv_Add(game->mainInv, INV_SLOTS, back);
-  if (back.count > 0)
-    World_SpawnDrop(&game->world, game->player.camera.position, id,
-                    U128_ToInt(back.count));
+  }
+  if (cur->id == stack.id && cur->fluid.id == stack.fluid.id &&
+      cur->fluid.amount == stack.fluid.amount && cur->instanceId == stack.instanceId) {
+    U128 max = (U128)ItemStack_Max(stack.id);
+    if (cur->count + stack.count <= max) {
+      cur->count += stack.count;
+      return;
+    }
+  }
+  Inv_Add(game->mainInv, INV_SLOTS, stack);
+  if (stack.count > 0)
+    World_SpawnDrop(&game->world, game->player.camera.position, stack.id,
+                    U128_ToInt(stack.count));
 }
 
 static void IS_FluidCellStoreClick(ISContext *ctx, GameState *game,
                                    GuiSlot *slot, bool left, bool right) {
   (void)slot;
-  ItemStack *held = &game->cursorStack;
-  if (ItemStack_IsEmpty(held)) {
-    held = Game_HeldStack(game);
-    if (held == NULL || ItemStack_IsEmpty(held))
-      return;
-  }
-  Item *cell = Item_Get(held->id);
-  if (cell == NULL || cell->fluidCapacity == 0)
-    return;
   FluidId fid = (FluidId)slot->fluidEntry;
+  ItemStack *held = &game->cursorStack;
+  Item *cell = Item_Get(held->id);
+  bool heldCell = cell != NULL && cell->fluidCapacity > 0 && held->count > 0;
+  bool shift = Input_ModDown(INPUT_MOD_SHIFT);
+
+  /* LMB on fluid in IS with no held cell: pull empty cell (inv/IS), fill from IS fluid */
+  if (left && fid != FLUID_NONE && !heldCell) {
+    ItemStack src = {0};
+    bool fromInv = IS_TakeEmptyCellFromMain(game, &src);
+    if (!fromInv && !IS_TakeEmptyCellFromStore(ctx, &src))
+      return;
+    Item *srcItem = Item_Get(src.id);
+    U128 cap = U128_FromU64(srcItem ? srcItem->fluidCapacity : 0);
+    U128 move = IS_RemoveFluid(ctx, fid, cap);
+    if (move == 0) {
+      if (fromInv)
+        IS_GiveToCursorOrInv(game, src);
+      else
+        IS_AddItem(ctx, src.id, 0, 1);
+      return;
+    }
+    src.fluid = (FluidStack){fid, move};
+    IS_GiveToCursorOrInv(game, src);
+    return;
+  }
+
+  if (!heldCell)
+    return;
   U128 cap = U128_FromU64(cell->fluidCapacity);
+
+  /* Shift+LMB: put cell itself into IS */
+  if (shift && left) {
+    IS_StoreInsertItem(ctx, held);
+    return;
+  }
+
+  /* Shift+RMB: deposit fluid from cell into IS, keep cell */
+  if (shift && right) {
+    if (held->fluid.id != FLUID_NONE && held->fluid.amount > 0) {
+      U128 moved = IS_AddFluid(ctx, held->fluid.id, held->fluid.amount);
+      held->fluid.amount -= moved;
+      if (held->fluid.amount == 0)
+        held->fluid.id = FLUID_NONE;
+    }
+    return;
+  }
+
+  /* RMB: deposit fluid from held cell into IS, keep cell */
+  if (right && held->fluid.id != FLUID_NONE && held->fluid.amount > 0) {
+    U128 moved = IS_AddFluid(ctx, held->fluid.id, held->fluid.amount);
+    held->fluid.amount -= moved;
+    if (held->fluid.amount == 0)
+      held->fluid.id = FLUID_NONE;
+    return;
+  }
+
+  /* RMB on empty cell over matching fluid row: fill cell from IS */
   if (right && fid != FLUID_NONE &&
-      (held->fluid.id == FLUID_NONE || held->fluid.id == fid)) {
-    if (held->count > 1 && held->fluid.amount != 0)
+      (held->fluid.id == FLUID_NONE || held->fluid.amount == 0)) {
+    if (held->count > 1)
       return;
     U128 space = cap > held->fluid.amount ? cap - held->fluid.amount : 0;
-    U128 have = IS_StoreFluid(ctx, fid);
-    U128 move = space < have ? space : have;
+    U128 move = IS_RemoveFluid(ctx, fid, space);
     if (move == 0)
       return;
-    IS_RemoveFluid(ctx, fid, move);
-    if (held->count > 1) {
-      ItemStack one = *held;
-      one.count = 1;
-      one.fluid = (FluidStack){fid, move};
-      if (!CanAddToInventory(game->mainInv, INV_SLOTS, one)) {
-        IS_AddFluid(ctx, fid, move);
-        return;
-      }
-      Inv_Add(game->mainInv, INV_SLOTS, one);
-      held->count--;
-    } else {
-      held->fluid = (FluidStack){fid, held->fluid.amount + move};
-    }
+    held->fluid = (FluidStack){fid, held->fluid.amount + move};
     return;
   }
-  if (left && held->fluid.id != FLUID_NONE && held->fluid.amount > 0 &&
-      (fid == FLUID_NONE || fid == held->fluid.id)) {
-    U128 perCell = held->fluid.amount;
-    U128 cells = held->count;
-    U128 want = perCell * cells;
-    U128 have = IS_StoreFluid(ctx, held->fluid.id);
-    U128 move = want < have ? want : have;
-    if (move == 0 || perCell == 0)
-      return;
-    IS_AddFluid(ctx, held->fluid.id, move);
-    U128 full = move / perCell;
-    U128 partial = move % perCell;
-    if (full > 0) {
-      IS_ReturnEmptyCells(game, held->id, full);
-      cells -= full;
-    }
-    if (cells == 0 && partial == 0) {
-      held->count = 0;
-      held->fluid = (FluidStack){FLUID_NONE, 0};
-      return;
-    }
-    if (partial == 0) {
-      held->count = cells;
-    } else {
-      if (cells > 1)
-        IS_ReturnEmptyCells(game, held->id, cells - 1);
-      held->count = 1;
-      held->fluid.amount = perCell - partial;
-    }
+
+  /* LMB with held cell: put fluid cell itself into IS */
+  if (left) {
+    IS_StoreInsertItem(ctx, held);
+    return;
   }
 }
 
@@ -902,22 +1029,102 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
     ISTerminalEntry *e = &isTerminalView[vidx];
     Item *heldItem = Item_Get(cursor->id);
     bool heldCell = heldItem != NULL && heldItem->fluidCapacity > 0;
-    if (e->fluid && (cursor->count == 0 || heldCell)) {
+    if (e->fluid) {
       IS_FluidCellStoreClick(&ctx, t->game, slot, button == MOUSE_BUTTON_LEFT,
                              button == MOUSE_BUTTON_RIGHT);
-    } else if (!e->fluid && cursor->count == 0) {
+    } else if (cursor->count == 0) {
       U128 max = ItemStack_Max(e->id);
       U128 want = (button == MOUSE_BUTTON_RIGHT) ? 1 : max;
-      U128 moved = IS_RemoveItem(&ctx, e->id, e->instanceId, want);
+      U128 moved = IS_RemoveItemKey(&ctx, IS_ItemKeyOf(&e->stack), want);
       if (moved > 0) {
-        *cursor = (ItemStack){e->id, moved, {FLUID_NONE, 0}};
-        cursor->instanceId = e->instanceId;
+        *cursor = e->stack;
+        cursor->count = moved;
+      }
+    } else if (heldCell) {
+      if (button == MOUSE_BUTTON_RIGHT && cursor->fluid.id != FLUID_NONE && cursor->fluid.amount > 0) {
+        /* RMB: deposit fluid from cell(s) into IS, keep cell(s) */
+        U128 perCell = cursor->fluid.amount;
+        U128 total = perCell * cursor->count;
+        U128 moved = IS_AddFluid(&ctx, cursor->fluid.id, total);
+        if (moved > 0) {
+          U128 full = moved / perCell;
+          U128 partial = moved % perCell;
+          if (partial == 0) {
+            U128 remain = cursor->count - full;
+            if (remain == 0) {
+              cursor->fluid = (FluidStack){FLUID_NONE, 0};
+            } else {
+              /* keep some filled, return drained empties */
+              ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
+              if (full > 0) Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+              if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+              cursor->count = remain;
+              /* fluid stays same per cell */
+            }
+          } else {
+            /* partial: simplify to one partial cell + return others appropriately */
+            U128 drainedFull = full;
+            U128 remainFull = cursor->count - drainedFull - 1;
+            if (drainedFull > 0) {
+              ItemStack empties = {cursor->id, drainedFull, {FLUID_NONE, 0}};
+              Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+              if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+            }
+            if (remainFull > 0) {
+              ItemStack stillFull = {cursor->id, remainFull, {cursor->fluid.id, perCell}};
+              Inv_Add(t->game->mainInv, INV_SLOTS, stillFull);
+              if (stillFull.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(stillFull.count));
+            }
+            cursor->count = 1;
+            cursor->fluid.amount = perCell - partial;
+          }
+        }
+      } else {
+        IS_StoreInsertItem(&ctx, cursor);
       }
     } else {
       IS_InsertFromCursor(&ctx, cursor);
     }
   } else {
-    IS_InsertFromCursor(&ctx, cursor);
+    Item *heldItem = Item_Get(cursor->id);
+    bool heldCell = heldItem != NULL && heldItem->fluidCapacity > 0;
+    if (heldCell && button == MOUSE_BUTTON_RIGHT &&
+        cursor->fluid.id != FLUID_NONE && cursor->fluid.amount > 0) {
+      U128 perCell = cursor->fluid.amount;
+      U128 total = perCell * cursor->count;
+      U128 moved = IS_AddFluid(&ctx, cursor->fluid.id, total);
+      if (moved > 0) {
+        U128 full = moved / perCell;
+        U128 partial = moved % perCell;
+        if (partial == 0) {
+          U128 remain = cursor->count - full;
+          if (remain == 0) cursor->fluid = (FluidStack){FLUID_NONE, 0};
+          else {
+            ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
+            if (full > 0) Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+            if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+            cursor->count = remain;
+          }
+        } else {
+          U128 drainedFull = full;
+          U128 remainFull = cursor->count - drainedFull - 1;
+          if (drainedFull > 0) {
+            ItemStack empties = {cursor->id, drainedFull, {FLUID_NONE, 0}};
+            Inv_Add(t->game->mainInv, INV_SLOTS, empties);
+            if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+          }
+          if (remainFull > 0) {
+            ItemStack stillFull = {cursor->id, remainFull, {cursor->fluid.id, perCell}};
+            Inv_Add(t->game->mainInv, INV_SLOTS, stillFull);
+            if (stillFull.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(stillFull.count));
+          }
+          cursor->count = 1;
+          cursor->fluid.amount = perCell - partial;
+        }
+      }
+    } else {
+      IS_InsertFromCursor(&ctx, cursor);
+    }
   }
   IS_RebuildTerminalView(&ctx);
   IS_Close(&ctx);
@@ -939,8 +1146,10 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     ISTerminalEntry *e = &isTerminalView[i];
     if (!IS_MatchSearch(e, s->search))
       continue;
-    ItemStack display = {e->id, e->amount, {FLUID_NONE, 0}};
-    display.instanceId = e->instanceId;
+    ItemStack display = e->stack.id != ITEM_NONE ? e->stack
+                       : (ItemStack){e->id, e->amount, {FLUID_NONE, 0}};
+    if (display.id == ITEM_NONE && e->fluid)
+      display = (ItemStack){ITEM_NONE, e->amount, {FLUID_NONE, 0}};
     arrput(t->viewStacks, display);
   }
   Gui_BeginScrollArea(s, t->gridViewport);
@@ -1171,7 +1380,7 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
   SaveBuf_Init(&b);
   uint32_t sort = (uint32_t)(isTerminalSort != 0 ? 1 : 0);
   SaveBuf_U32(&b, IS_SAVE_MAGIC);
-  SaveBuf_U32(&b, 2);
+  SaveBuf_U32(&b, 3);
   SaveBuf_U32(&b, (uint32_t)hmlen(isNetworks));
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISNetSlot *net = &isNetworks[i];
@@ -1180,9 +1389,11 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
     SaveBuf_I32(&b, net->key.z);
     SaveBuf_U32(&b, (uint32_t)hmlen(net->items));
     for (int j = 0; j < hmlen(net->items); j++) {
-      SaveBuf_U32(&b, (uint32_t)IS_ItemKeyId(net->items[j].key));
-      SaveBuf_U32(&b, IS_ItemKeyInst(net->items[j].key));
+      SaveBuf_U32(&b, (uint32_t)net->items[j].key.id);
+      SaveBuf_U32(&b, net->items[j].key.instanceId);
       SaveBuf_U128(&b, net->items[j].value);
+      SaveBuf_U32(&b, (uint32_t)net->items[j].key.fluidId);
+      SaveBuf_U128(&b, IS_ItemKeyFluidAmount(net->items[j].key));
     }
     SaveBuf_U32(&b, (uint32_t)hmlen(net->fluids));
     for (int j = 0; j < hmlen(net->fluids); j++) {
@@ -1229,6 +1440,8 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
     for (uint32_t j = 0; j < itemCount; j++) {
       uint32_t id = 0;
       uint32_t inst = 0;
+      uint32_t fluidId = 0;
+      U128 fluidAmt = 0;
       U128 count = 0;
       if (!SaveCursor_U32(&c, &id) ||
           (version >= 2 && !SaveCursor_U32(&c, &inst)) ||
@@ -1238,8 +1451,16 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
         IS_FreeNetSlots(nets);
         return false;
       }
+      if (version >= 3) {
+        if (!SaveCursor_U32(&c, &fluidId) || !SaveCursor_U128(&c, &fluidAmt)) {
+          hmfree(slot.items);
+          hmfree(slot.fluids);
+          IS_FreeNetSlots(nets);
+          return false;
+        }
+      }
       if (id != ITEM_NONE && count > 0)
-        hmput(slot.items, IS_ItemKey((ItemId)id, inst), count);
+        hmput(slot.items, IS_ItemKey((ItemId)id, inst, (FluidId)fluidId, fluidAmt), count);
     }
     if (!SaveCursor_U32(&c, &fluidCount)) {
       hmfree(slot.items);
@@ -1293,6 +1514,8 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
     if (!IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 1, netCount, true,
                             &nets, &sort) &&
         !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 2, netCount, true,
+                            &nets, &sort) &&
+        !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 3, netCount, true,
                             &nets, &sort)) {
       return false;
     }

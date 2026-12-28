@@ -2,6 +2,7 @@
 #include "module_init.h"
 
 bool IS_InsertHeld(GameState *game);
+bool IS_InsertHeldButton(GameState *game, int button);
 bool IS_QuickDeposit(GameState *game, GuiSlot *slot);
 bool IS_TerminalGridHit(GameState *game, float x, float y);
 #include "colorful.h"
@@ -423,7 +424,24 @@ void UiInventory_Update(GameState *game) {
       sl = NULL;
   }
 
-  if (InvFluidCellClick(game, sl, leftPressed, rightPressed))
+  bool isRmbFluidHandled = false;
+  if (game->guiOpen && game->gui.screenKind == 110) {
+    if (rightPressed && game->cursorStack.count > 0) {
+      Item *cit = Item_Get(game->cursorStack.id);
+      if (cit != NULL && cit->fluidCapacity > 0 &&
+          game->cursorStack.fluid.id != FLUID_NONE &&
+          game->cursorStack.fluid.amount > 0) {
+        if (IS_InsertHeldButton(game, 1)) {
+          isRmbFluidHandled = true;
+          sl = NULL;
+        }
+      }
+    }
+  } else {
+    if (InvFluidCellClick(game, sl, leftPressed, rightPressed))
+      sl = NULL;
+  }
+  if (isRmbFluidHandled)
     sl = NULL;
   if (sl != NULL) {
     bool isCraftOut = (!game->guiOpen) && (sl->flags & GUI_SLOT_FLAG_GHOST) &&
@@ -486,6 +504,19 @@ void UiInventory_Update(GameState *game) {
           } else
             QuickMove(game, sl, screen);
         }
+      }
+    } else if (shift && leftHeld && game->guiOpen && game->gui.screenKind == 110 &&
+               (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->onClick != NULL) {
+      /* Shift-click on IS terminal rows: extract/move to player inventory */
+      sl->onClick(sl, &game->cursorStack, GUI_MOUSE_LEFT, slScreen, sl->user);
+      /* If we pulled into cursor, push to inventory */
+      if (game->cursorStack.count > 0) {
+        ItemStack moved = game->cursorStack;
+        Inv_Add(game->mainInv, INV_SLOTS, moved);
+        if (moved.count == 0)
+          game->cursorStack = (ItemStack){0};
+        else
+          game->cursorStack = moved;
       }
     } else if (game->dragBtn == 2 && rightHeld && !rightPressed) {
       if (sl->stack != NULL && !(sl->flags & GUI_SLOT_FLAG_TAKE_ONLY) &&
@@ -636,6 +667,12 @@ void UiInventory_Update(GameState *game) {
       handled = IS_InsertHeld(game);
     if (!handled)
       Game_DropGuiStack(game, &game->cursorStack, true);
+  }
+  if (IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) && !clickedWidget &&
+      game->cursorStack.count > 0 && sl == NULL && !game->recipeView.open &&
+      game->guiOpen && game->gui.screenKind == 110 &&
+      IS_TerminalGridHit(game, m.x, m.y)) {
+    (void)IS_InsertHeldButton(game, 1);
   }
 
   if (!game->guiOpen)

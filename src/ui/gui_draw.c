@@ -694,6 +694,21 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawFluidTexture(s->fluidEntry,
                          (Rectangle){(float)x + 4, (float)y + 4, (float)(w - 8),
                                      (float)(h - 8)});
+        if (draw->count > 0) {
+          char amt[64];
+          if (draw->count % 1000 == 0) {
+            char num[48];
+            U128_Format(num, sizeof(num), draw->count / 1000);
+            snprintf(amt, sizeof(amt), "%sB", num);
+          } else {
+            U128_Format(amt, sizeof(amt), draw->count);
+            strncat(amt, "mB", sizeof(amt) - strlen(amt) - 1);
+          }
+          float tw = MeasureTextEx(Ui_Font(), amt, Ui_Scale(18), 0).x;
+          DrawTextEx(Ui_Font(), amt,
+                     (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},
+                     Ui_Scale(18), 0, WHITE);
+        }
       } else {
         DrawStackIcon(
             draw, (float)x + 4, (float)y + 4, (float)(w - 8),
