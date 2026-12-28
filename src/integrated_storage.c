@@ -40,7 +40,7 @@ typedef struct {
 } ISNode;
 
 typedef struct {
-  ItemId key;
+  uint64_t key;
   U128 value;
 } ISItemEntry;
 
@@ -65,6 +65,7 @@ typedef struct {
 typedef struct {
   bool fluid;
   ItemId id;
+  uint32_t instanceId;
   U128 amount;
 } ISTerminalEntry;
 
@@ -101,6 +102,16 @@ static ISKey IS_MakeKey(int x, int y, int z) {
   k.y = y;
   k.z = z;
   return k;
+}
+
+static uint64_t IS_ItemKey(ItemId id, uint32_t instanceId) {
+  return ((uint64_t)instanceId << 32) | (uint64_t)id;
+}
+
+static ItemId IS_ItemKeyId(uint64_t key) { return (ItemId)(uint32_t)key; }
+
+static uint32_t IS_ItemKeyInst(uint64_t key) {
+  return (uint32_t)(key >> 32);
 }
 
 static bool IS_IsRole(BlockId id, BlockId role) {
@@ -212,22 +223,25 @@ U128 IS_StoreFluid(ISContext *ctx, FluidId id) {
   return idx >= 0 ? ctx->net->fluids[idx].value : 0;
 }
 
-U128 IS_AddItem(ISContext *ctx, ItemId id, U128 amount) {
+
+U128 IS_AddItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 amount) {
   if (ctx == NULL || ctx->net == NULL || id == ITEM_NONE || amount == 0)
     return 0;
-  ptrdiff_t idx = hmgeti(ctx->net->items, id);
+  uint64_t key = IS_ItemKey(id, instanceId);
+  ptrdiff_t idx = hmgeti(ctx->net->items, key);
   if (idx >= 0)
     ctx->net->items[idx].value += amount;
   else
-    hmput(ctx->net->items, id, amount);
+    hmput(ctx->net->items, key, amount);
   ctx->world->stateChanges++;
   return amount;
 }
 
-U128 IS_RemoveItem(ISContext *ctx, ItemId id, U128 max) {
+U128 IS_RemoveItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 max) {
   if (ctx == NULL || ctx->net == NULL || id == ITEM_NONE || max == 0)
     return 0;
-  ptrdiff_t idx = hmgeti(ctx->net->items, id);
+  uint64_t key = IS_ItemKey(id, instanceId);
+  ptrdiff_t idx = hmgeti(ctx->net->items, key);
   if (idx < 0)
     return 0;
   U128 have = ctx->net->items[idx].value;
@@ -235,7 +249,7 @@ U128 IS_RemoveItem(ISContext *ctx, ItemId id, U128 max) {
   if (moved == 0)
     return 0;
   if (have == moved)
-    (void)hmdel(ctx->net->items, id);
+    (void)hmdel(ctx->net->items, key);
   else
     ctx->net->items[idx].value = have - moved;
   ctx->world->stateChanges++;
@@ -274,13 +288,14 @@ U128 IS_RemoveFluid(ISContext *ctx, FluidId id, U128 max) {
 
 void IS_StoreInsertItem(ISContext *ctx, ItemStack *stack) {
   if (ctx == NULL || stack == NULL || stack->count == 0 ||
-      stack->id == ITEM_NONE || stack->instanceId != 0 ||
-      stack->fluid.id != FLUID_NONE)
+      stack->id == ITEM_NONE || stack->fluid.id != FLUID_NONE)
     return;
-  U128 added = IS_AddItem(ctx, stack->id, stack->count);
+  U128 added = IS_AddItem(ctx, stack->id, stack->instanceId, stack->count);
   stack->count -= added;
-  if (stack->count == 0)
+  if (stack->count == 0) {
     ItemStack_Clear(stack);
+    stack->instanceId = 0;
+  }
 }
 
 static bool IS_BusMode(World *w, int x, int y, int z) {
@@ -360,12 +375,16 @@ static void IS_ItemBusTick(World *w, int x, int y, int z, BlockId id,
     if (exportMode) {
       for (int i = 0; i < arrlen(ctx.net->items); i++) {
         ISItemEntry e = ctx.net->items[i];
-        if (!World_FilterAllows(w, x, y, z, false, (uint32_t)e.key))
+        ItemId iid = IS_ItemKeyId(e.key);
+        uint32_t iinst = IS_ItemKeyInst(e.key);
+        if (iinst != 0)
+          continue;
+        if (!World_FilterAllows(w, x, y, z, false, (uint32_t)iid))
           continue;
         U128 moved =
-            IS_InsertIntoCap(w, &nb, e.key, e.value < 64 ? e.value : 64);
+            IS_InsertIntoCap(w, &nb, iid, e.value < 64 ? e.value : 64);
         if (moved > 0)
-          IS_RemoveItem(&ctx, e.key, moved);
+          IS_RemoveItem(&ctx, iid, iinst, moved);
       }
     } else {
       for (int s = 0; s < slots; s++) {
@@ -385,7 +404,7 @@ static void IS_ItemBusTick(World *w, int x, int y, int z, BlockId id,
           ItemStack_Clear(&cur);
         if (!ItemCap_Set(&nb, s, cur))
           continue;
-        IS_AddItem(&ctx, takenId, take);
+        IS_AddItem(&ctx, takenId, 0, take);
       }
     }
   }
@@ -568,14 +587,14 @@ void IS_RebuildTerminalView(ISContext *ctx) {
     ISItemEntry e = ctx->net->items[i];
     if (e.value == 0)
       continue;
-    ISTerminalEntry te = {false, e.key, e.value};
+    ISTerminalEntry te = {false, IS_ItemKeyId(e.key), IS_ItemKeyInst(e.key), e.value};
     arrput(isTerminalView, te);
   }
   for (int i = 0; i < hmlen(ctx->net->fluids); i++) {
     ISFluidEntry e = ctx->net->fluids[i];
     if (e.value == 0)
       continue;
-    ISTerminalEntry te = {true, (ItemId)e.key, e.value};
+    ISTerminalEntry te = {true, (ItemId)e.key, 0, e.value};
     arrput(isTerminalView, te);
   }
   qsort(isTerminalView, (size_t)arrlen(isTerminalView),
@@ -636,8 +655,8 @@ bool IS_AutoFillCraft(ISContext *ctx, ItemStack craft[9]) {
       ItemId found = ITEM_NONE;
       for (int i = 0; i < hmlen(ctx->net->items); i++) {
         ISItemEntry e = ctx->net->items[i];
-        if (IS_IngredientMatches(ing, e.key)) {
-          found = e.key;
+        if (IS_IngredientMatches(ing, IS_ItemKeyId(e.key)) && IS_ItemKeyInst(e.key) == 0) {
+          found = IS_ItemKeyId(e.key);
           have = e.value;
           break;
         }
@@ -652,7 +671,7 @@ bool IS_AutoFillCraft(ISContext *ctx, ItemStack craft[9]) {
       continue;
     for (int c = 0; c < 9; c++) {
       if (craft[c].count == 0 && fill[c].count > 0)
-        IS_RemoveItem(ctx, fill[c].id, fill[c].count);
+        IS_RemoveItem(ctx, fill[c].id, fill[c].instanceId, (U128)fill[c].count);
       craft[c] = fill[c];
     }
     return true;
@@ -724,6 +743,13 @@ static void IS_RefreshTerminalGui(GameState *game) {
   game->gui.scrollY = termCtx.savedScroll;
   if (game->gui.scrollY > game->gui.scrollMax)
     game->gui.scrollY = game->gui.scrollMax;
+}
+
+bool IS_TerminalGridHit(GameState *game, float x, float y) {
+  if (game == NULL || !game->guiOpen || game->gui.screenKind != IS_TERMINAL_SCREEN_KIND)
+    return false;
+  Vector2 p = {x, y};
+  return CheckCollisionPointRec(p, termCtx.gridViewport);
 }
 
 bool IS_InsertHeld(GameState *game) {
@@ -878,9 +904,11 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
     } else if (!e->fluid && cursor->count == 0) {
       U128 max = ItemStack_Max(e->id);
       U128 want = (button == MOUSE_BUTTON_RIGHT) ? 1 : max;
-      U128 moved = IS_RemoveItem(&ctx, e->id, want);
-      if (moved > 0)
+      U128 moved = IS_RemoveItem(&ctx, e->id, e->instanceId, want);
+      if (moved > 0) {
         *cursor = (ItemStack){e->id, moved, {FLUID_NONE, 0}};
+        cursor->instanceId = e->instanceId;
+      }
     } else {
       IS_InsertFromCursor(&ctx, cursor);
     }
@@ -908,6 +936,7 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     if (!IS_MatchSearch(e, s->search))
       continue;
     ItemStack display = {e->id, e->amount, {FLUID_NONE, 0}};
+    display.instanceId = e->instanceId;
     arrput(t->viewStacks, display);
   }
   Gui_BeginScrollArea(s, t->gridViewport);
@@ -1031,7 +1060,7 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
   s->showItemList = true;
   s->searchPlaceholder = "search...";
   s->searchRect = (Rectangle){(float)termCtx.cx, 24.0f, (float)gridW, 36.0f};
-  isSortBtn = (Rectangle){s->panelX - 126.0f, s->panelY + 28.0f, 120.0f, 28.0f};
+  isSortBtn = (Rectangle){s->panelX - 126.0f, s->searchRect.y + 4.0f, 120.0f, 28.0f};
 
   termCtx.invY = (int)s->panelY + (int)s->panelH - IS_PAD - 6 * step - 14;
   termCtx.craftY = termCtx.invY - 3 * step - 8;
@@ -1114,7 +1143,8 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
     SaveBuf_I32(&b, net->key.z);
     SaveBuf_U32(&b, (uint32_t)hmlen(net->items));
     for (int j = 0; j < hmlen(net->items); j++) {
-      SaveBuf_U32(&b, (uint32_t)net->items[j].key);
+      SaveBuf_U32(&b, (uint32_t)IS_ItemKeyId(net->items[j].key));
+      SaveBuf_U32(&b, IS_ItemKeyInst(net->items[j].key));
       SaveBuf_U128(&b, net->items[j].value);
     }
     SaveBuf_U32(&b, (uint32_t)hmlen(net->fluids));
@@ -1155,11 +1185,13 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
     slot.fluids = NULL;
     for (uint32_t j = 0; j < itemCount; j++) {
       uint32_t id = 0;
+      uint32_t inst = 0;
       U128 count = 0;
-      if (!SaveCursor_U32(&c, &id) || !SaveCursor_U128(&c, &count))
+      if (!SaveCursor_U32(&c, &id) || !SaveCursor_U32(&c, &inst) ||
+          !SaveCursor_U128(&c, &count))
         return false;
       if (id != ITEM_NONE && count > 0)
-        hmput(slot.items, (ItemId)id, count);
+        hmput(slot.items, IS_ItemKey((ItemId)id, inst), count);
     }
     if (!SaveCursor_U32(&c, &fluidCount))
       return false;

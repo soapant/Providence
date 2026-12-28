@@ -3,6 +3,7 @@
 
 bool IS_InsertHeld(GameState *game);
 bool IS_QuickDeposit(GameState *game, GuiSlot *slot);
+bool IS_TerminalGridHit(GameState *game, float x, float y);
 #include "colorful.h"
 #include "stats.h"
 #include <math.h>
@@ -628,8 +629,14 @@ void UiInventory_Update(GameState *game) {
   }
 
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) && !clickedWidget &&
-      game->cursorStack.count > 0 && sl == NULL && !game->recipeView.open)
-    Game_DropGuiStack(game, &game->cursorStack, true);
+      game->cursorStack.count > 0 && sl == NULL && !game->recipeView.open) {
+    bool handled = false;
+    if (game->guiOpen && game->gui.screenKind == 110 &&
+        IS_TerminalGridHit(game, m.x, m.y))
+      handled = IS_InsertHeld(game);
+    if (!handled)
+      Game_DropGuiStack(game, &game->cursorStack, true);
+  }
 
   if (!game->guiOpen)
     GuiScreen_Free(&tmp);

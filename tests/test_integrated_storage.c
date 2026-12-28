@@ -15,8 +15,8 @@
 
 bool IS_Open(void *ctx, World *w, int x, int y, int z);
 void IS_Close(void *ctx);
-U128 IS_AddItem(void *ctx, ItemId id, U128 amount);
-U128 IS_RemoveItem(void *ctx, ItemId id, U128 max);
+U128 IS_AddItem(void *ctx, ItemId id, uint32_t instanceId, U128 amount);
+U128 IS_RemoveItem(void *ctx, ItemId id, uint32_t instanceId, U128 max);
 U128 IS_AddFluid(void *ctx, FluidId id, U128 amount);
 U128 IS_RemoveFluid(void *ctx, FluidId id, U128 max);
 
@@ -65,8 +65,8 @@ int main(void) {
   struct { unsigned char pad[256]; } ctx;
   memset(&ctx, 0, sizeof(ctx));
   assert(IS_Open(&ctx, &w, 2, -20, 0));
-  assert(IS_AddItem(&ctx, iron, 1000) == 1000);
-  assert(IS_RemoveItem(&ctx, iron, 250) == 250);
+  assert(IS_AddItem(&ctx, iron, 0, 1000) == 1000);
+  assert(IS_RemoveItem(&ctx, iron, 0, 250) == 250);
   assert(IS_AddFluid(&ctx, water, 5000) == 5000);
   assert(IS_RemoveFluid(&ctx, water, 1000) == 1000);
   IS_Close(&ctx);
@@ -82,9 +82,9 @@ int main(void) {
     World_Tick(&w);
 
   assert(IS_Open(&ctx, &w, 1, -20, 0));
-  assert(IS_RemoveItem(&ctx, iron, 10000) == 750 + 16);
+  assert(IS_RemoveItem(&ctx, iron, 0, 10000) == 750 + 16);
   assert(IS_RemoveFluid(&ctx, water, 10000) == 4000 + 2000);
-  assert(IS_AddItem(&ctx, copper, 10) == 10);
+  assert(IS_AddItem(&ctx, copper, 0, 10) == 10);
   IS_Close(&ctx);
 
   World_SetBlock(&w, 1, -20, 0, BLOCK_AIR);
@@ -107,7 +107,7 @@ int main(void) {
   if (World_GetEnergyCapability(&w, 0, -20, 0, &e2))
     EnergyCap_Add(&e2, 0, 1000);
   assert(IS_Open(&ctx, &w, 2, -20, 0));
-  assert(IS_RemoveItem(&ctx, copper, 100) == 10);
+  assert(IS_RemoveItem(&ctx, copper, 0, 100) == 10);
   IS_Close(&ctx);
 
   unlink(path);
