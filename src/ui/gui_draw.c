@@ -612,6 +612,29 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
                   (float)l->panelY + (float)l->pad, w, h};
 }
 
+
+static void FormatCount(char *buf, int cap, U128 v) {
+  static const char suffixes[] = "kMBTqQsS";
+  if (cap <= 0) return;
+  if (v < 1000) { U128_Format(buf, cap, v); return; }
+  U128 div = 1000;
+  int si = 0;
+  while (si < (int)sizeof(suffixes) - 2 && v >= div * 1000) {
+    div *= 1000;
+    si++;
+  }
+  U128 whole = v / div;
+  U128 rem = v % div;
+  if (whole >= 100) {
+    snprintf(buf, (size_t)cap, "%llu%c", (unsigned long long)whole, suffixes[si]);
+  } else if (whole >= 10) {
+    U128 d1 = (rem * 10) / div;
+    snprintf(buf, (size_t)cap, "%llu.%llu%c", (unsigned long long)whole, (unsigned long long)d1, suffixes[si]);
+  } else {
+    U128 d2 = (rem * 100) / div;
+    snprintf(buf, (size_t)cap, "%llu.%02llu%c", (unsigned long long)whole, (unsigned long long)d2, suffixes[si]);
+  }
+}
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   Rectangle panel = {(float)screen->panelX, (float)screen->panelY,
                      (float)screen->panelW, (float)screen->panelH};
@@ -718,7 +741,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
           DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
         if (draw->count > 1) {
           char countText[48];
-          U128_Format(countText, sizeof(countText), draw->count);
+          FormatCount(countText, sizeof(countText), draw->count);
           float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
           DrawTextEx(Ui_Font(), countText,
                      (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},
@@ -933,7 +956,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                   false);
     if (cursor->count > 1) {
       char countText[48];
-      U128_Format(countText, sizeof(countText), cursor->count);
+      FormatCount(countText, sizeof(countText), cursor->count);
       float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
       DrawTextEx(Ui_Font(), countText,
                  (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 21) - tw,
