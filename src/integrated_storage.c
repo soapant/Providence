@@ -1128,6 +1128,8 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
   }
 }
 
+#define IS_SAVE_MAGIC 0x49535632u
+
 static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
                          void *ud) {
   (void)w;
@@ -1135,6 +1137,8 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
   SaveBuf b;
   SaveBuf_Init(&b);
   uint32_t sort = (uint32_t)(isTerminalSort != 0 ? 1 : 0);
+  SaveBuf_U32(&b, IS_SAVE_MAGIC);
+  SaveBuf_U32(&b, 2);
   SaveBuf_U32(&b, (uint32_t)hmlen(isNetworks));
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISNetSlot *net = &isNetworks[i];
@@ -1163,22 +1167,28 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
   return true;
 }
 
-static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
-                        void *ud) {
-  (void)w;
-  (void)ud;
+static void IS_FreeNetSlots(ISNetSlot *nets) {
+  for (int n = 0; n < hmlen(nets); n++) {
+    hmfree(nets[n].items);
+    hmfree(nets[n].fluids);
+  }
+  hmfree(nets);
+}
+
+static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
+                               uint32_t version, uint32_t netCount,
+                               bool exactLen, ISNetSlot **outNets,
+                               uint32_t *outSort) {
   SaveCursor c = {data, data + len, true};
-  uint32_t netCount = 0;
-  if (!SaveCursor_U32(&c, &netCount))
-    return false;
-  hmfree(isNetworks);
-  isNetworks = NULL;
+  ISNetSlot *nets = NULL;
   for (uint32_t i = 0; i < netCount; i++) {
     int32_t ax = 0, ay = 0, az = 0;
     uint32_t itemCount = 0, fluidCount = 0;
     if (!SaveCursor_I32(&c, &ax) || !SaveCursor_I32(&c, &ay) ||
-        !SaveCursor_I32(&c, &az) || !SaveCursor_U32(&c, &itemCount))
+        !SaveCursor_I32(&c, &az) || !SaveCursor_U32(&c, &itemCount)) {
+      IS_FreeNetSlots(nets);
       return false;
+    }
     ISNetSlot slot = {0};
     slot.key = IS_MakeKey(ax, ay, az);
     slot.items = NULL;
@@ -1187,27 +1197,76 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
       uint32_t id = 0;
       uint32_t inst = 0;
       U128 count = 0;
-      if (!SaveCursor_U32(&c, &id) || !SaveCursor_U32(&c, &inst) ||
-          !SaveCursor_U128(&c, &count))
+      if (!SaveCursor_U32(&c, &id) ||
+          (version >= 2 && !SaveCursor_U32(&c, &inst)) ||
+          !SaveCursor_U128(&c, &count)) {
+        hmfree(slot.items);
+        hmfree(slot.fluids);
+        IS_FreeNetSlots(nets);
         return false;
+      }
       if (id != ITEM_NONE && count > 0)
         hmput(slot.items, IS_ItemKey((ItemId)id, inst), count);
     }
-    if (!SaveCursor_U32(&c, &fluidCount))
+    if (!SaveCursor_U32(&c, &fluidCount)) {
+      hmfree(slot.items);
+      hmfree(slot.fluids);
+      IS_FreeNetSlots(nets);
       return false;
+    }
     for (uint32_t j = 0; j < fluidCount; j++) {
       uint32_t id = 0;
       U128 amount = 0;
-      if (!SaveCursor_U32(&c, &id) || !SaveCursor_U128(&c, &amount))
+      if (!SaveCursor_U32(&c, &id) || !SaveCursor_U128(&c, &amount)) {
+        hmfree(slot.items);
+        hmfree(slot.fluids);
+        IS_FreeNetSlots(nets);
         return false;
+      }
       if (id != FLUID_NONE && amount > 0)
         hmput(slot.fluids, (FluidId)id, amount);
     }
-    hmputs(isNetworks, slot);
+    hmputs(nets, slot);
   }
   uint32_t sort = 0;
-  if (SaveCursor_U32(&c, &sort))
-    isTerminalSort = sort ? 1 : 0;
+  (void)SaveCursor_U32(&c, &sort);
+  if (!c.ok || (exactLen && c.p != c.end)) {
+    IS_FreeNetSlots(nets);
+    return false;
+  }
+  *outNets = nets;
+  *outSort = sort;
+  return true;
+}
+
+static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
+                        void *ud) {
+  (void)w;
+  (void)ud;
+  SaveCursor c = {data, data + len, true};
+  uint32_t netCount = 0;
+  uint32_t version = 1;
+  uint32_t sort = 0;
+  ISNetSlot *nets = NULL;
+  if (!SaveCursor_U32(&c, &netCount))
+    return false;
+  if (netCount == IS_SAVE_MAGIC) {
+    if (!SaveCursor_U32(&c, &version) || !SaveCursor_U32(&c, &netCount))
+      return false;
+    if (!IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), version, netCount,
+                            true, &nets, &sort))
+      return false;
+  } else {
+    if (!IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 1, netCount, true,
+                            &nets, &sort) &&
+        !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 2, netCount, true,
+                            &nets, &sort)) {
+      return false;
+    }
+  }
+  hmfree(isNetworks);
+  isNetworks = nets;
+  isTerminalSort = sort ? 1 : 0;
   return true;
 }
 
