@@ -138,6 +138,99 @@ static void BenchVariant(const char *label, const char *blockName,
   World_Unload(&w);
 }
 
+
+static double benchIsMs = 0.0;
+static long benchIsTicks = 0;
+
+static void BenchIntegratedStorage(void) {
+  World w;
+  InitBenchWorld(&w);
+  BlockId ctrl = Block_FromName("Integrated Storage Controller");
+  BlockId cable = Block_FromName("Integrated Storage Cable");
+  BlockId terminal = Block_FromName("Integrated Storage Terminal");
+  BlockId itemBus = Block_FromName("Integrated Storage Item Bus");
+  BlockId fluidBus = Block_FromName("Integrated Storage Fluid Bus");
+  BlockId chest = Block_FromName("Chest");
+  BlockId drum = Block_FromName("Drum");
+  assert(ctrl != BLOCK_AIR && cable != BLOCK_AIR && terminal != BLOCK_AIR &&
+         itemBus != BLOCK_AIR && fluidBus != BLOCK_AIR && chest != BLOCK_AIR &&
+         drum != BLOCK_AIR);
+  ItemId sand = Item_FromName("Sand");
+  ItemId stone = Item_FromName("Stone");
+  FluidId water = Fluid_FromName("water");
+  assert(sand != ITEM_NONE && stone != ITEM_NONE && water != FLUID_NONE);
+
+  int x = 0, y = -20, z = 0;
+  World_SetBlock(&w, x, y, z, ctrl);
+  World_SetBlock(&w, x + 1, y, z, cable);
+  World_SetBlock(&w, x + 2, y, z, terminal);
+  World_SetBlock(&w, x + 1, y - 1, z, itemBus);
+  World_SetBlock(&w, x + 2, y - 1, z, chest);
+  World_SetBlock(&w, x + 1, y + 1, z, fluidBus);
+  World_SetBlock(&w, x + 2, y + 1, z, drum);
+  for (int i = 0; i < 20; i++) World_Update(&w, (Vector3){0, 0, 0});
+  World_EnsureBlockRuntimeState(&w, x, y, z, ctrl);
+  World_EnsureBlockRuntimeState(&w, x + 1, y - 1, z, itemBus);
+  World_EnsureBlockRuntimeState(&w, x + 1, y + 1, z, fluidBus);
+  World_EnsureBlockRuntimeState(&w, x + 2, y - 1, z, chest);
+  World_EnsureBlockRuntimeState(&w, x + 2, y + 1, z, drum);
+  World_BlockStateSetInt(&w, x + 1, y - 1, z, "is_bus_mode", 0);
+  World_BlockStateSetInt(&w, x + 1, y + 1, z, "is_bus_mode", 0);
+  World_FilterSet(&w, x + 1, y - 1, z, true, 0, (uint32_t)sand);
+  World_FilterSet(&w, x + 1, y + 1, z, true, 0, (uint32_t)water);
+  U128 ecap = 0;
+  U128 eam = 0, emr = 0, eme = 0;
+  assert(World_BlockStateGetEnergyEx(&w, x, y, z, 0, &eam, &ecap, &emr, &eme));
+  assert(World_BlockStateSetEnergyEx(&w, x, y, z, 0, ecap, ecap, emr, eme));
+
+  typedef struct { unsigned char pad[256]; } ISCtx;
+  ISCtx ctx;
+  memset(&ctx, 0, sizeof(ctx));
+  extern bool IS_Open(void *ctx, World *w, int x, int y, int z);
+  extern void IS_Close(void *ctx);
+  extern U128 IS_AddItem(void *ctx, ItemId id, uint32_t instanceId, U128 amount);
+  extern U128 IS_AddFluid(void *ctx, FluidId id, U128 amount);
+  assert(IS_Open(&ctx, &w, x + 2, y, z));
+  for (int i = 1; i < 2000; i++)
+    IS_AddItem(&ctx, (ItemId)i, 0, 1000000);
+  IS_AddFluid(&ctx, water, (U128)1000000 * 1000);
+  IS_Close(&ctx);
+
+  World_BlockStateSetSlot(&w, x + 2, y - 1, z, 0, (ItemStack){sand, 64});
+  World_BlockStateSetFluid(&w, x + 2, y + 1, z, 0, water, 8000, 8000);
+  U128 eBefore = 0;
+  World_BlockStateGetEnergyEx(&w, x, y, z, 0, &eBefore, &ecap, &emr, &eme);
+
+  uint64_t t0 = Platform_NowMicros();
+  int ticks = 500;
+  for (int t = 0; t < ticks; t++) {
+    if ((t % 20) == 0) {
+      World_BlockStateSetSlot(&w, x + 2, y - 1, z, 0, (ItemStack){sand, 64});
+      World_BlockStateSetFluid(&w, x + 2, y + 1, z, 0, water, 8000, 8000);
+    }
+    World_Tick(&w);
+  }
+  uint64_t total = Platform_NowMicros() - t0;
+  U128 eAfter = 0;
+  World_BlockStateGetEnergyEx(&w, x, y, z, 0, &eAfter, &ecap, &emr, &eme);
+  ItemStack chestStack = {0};
+  World_BlockStateGetSlot(&w, x + 2, y - 1, z, 0, &chestStack);
+  FluidStack drumFs = {0};
+  U128 drumCap = 0;
+  World_BlockStateGetFluid(&w, x + 2, y + 1, z, 0, &drumFs, &drumCap);
+  U128 euUsed = eBefore > eAfter ? eBefore - eAfter : 0;
+  double totalMs = (double)total / 1000.0;
+  benchIsMs = totalMs;
+  benchIsTicks = ticks;
+  printf("%-28s %d ticks, 2000 item types, 1 fluid, 2 buses: %.2f ms total (%.4g ms/tick), eu_before=%llu eu_after=%llu eu_used=%llu chest_rem=%llu drum_rem=%llu\n",
+         "integrated storage net", ticks, totalMs, totalMs / (double)ticks,
+         (unsigned long long)U128_ToU64(eBefore),
+         (unsigned long long)U128_ToU64(eAfter),
+         (unsigned long long)U128_ToU64(euUsed),
+         (unsigned long long)U128_ToU64(chestStack.count),
+         (unsigned long long)U128_ToU64(drumFs.amount));
+  World_Unload(&w);
+}
 static MultiblockCell dummySmallCells[] = {
     MB_CELL(0, 0, 0, 0), MB_CELL(1, 0, 0, 0),  MB_CELL(-1, 0, 0, 0),
     MB_CELL(0, 0, 1, 0), MB_CELL(0, 0, -1, 0),
@@ -153,7 +246,7 @@ static MultiblockCell dummyLargeCells[] = {
 static void BenchMultiblock(const char *label, MultiblockCell *cells,
                             int cellCount, int spacing, int structures,
                             int iters, bool anyOrientation, bool ignoreFacing) {
-  BlockId ctrlId = Block_FromName("Electric Furnace");
+  BlockId ctrlId = Block_FromName("ULV Electric Furnace");
   BlockId stoneId = Block_FromName("Stone");
   assert(ctrlId != BLOCK_AIR && stoneId != BLOCK_AIR);
   for (int i = 0; i < cellCount; i++)
@@ -347,7 +440,7 @@ static void BenchCables(const char *label, int grid) {
   InitBenchWorld(&w);
   BlockId cableId = BenchCableId();
   BlockId sourceId = Block_FromName("ULV Infinite Source");
-  BlockId sinkId = Block_FromName("Electric Furnace");
+  BlockId sinkId = Block_FromName("ULV Electric Furnace");
   ItemId sand = Item_FromName("Sand");
   assert(cableId != BLOCK_AIR && sourceId != BLOCK_AIR && sinkId != BLOCK_AIR &&
          sand != ITEM_NONE);
@@ -705,9 +798,9 @@ int main(void) {
          (double)ds->itemsUs / 1000.0, (double)ds->fluidsUs / 1000.0,
          (double)ds->recipesUs / 1000.0, (double)ds->techUs / 1000.0,
          (double)ds->totalUs / 1000.0);
-  BenchVariant("electric furnace (idle)", "Electric Furnace", 3, 0, NULL);
-  BenchVariant("electric furnace (sand+fuel)", "Electric Furnace", 3, 1, NULL);
-  BenchVariant("electric furnace (+core)", "Electric Furnace", 3, 1,
+  BenchVariant("electric furnace (idle)", "ULV Electric Furnace", 3, 0, NULL);
+  BenchVariant("electric furnace (sand+fuel)", "ULV Electric Furnace", 3, 1, NULL);
+  BenchVariant("electric furnace (+core)", "ULV Electric Furnace", 3, 1,
                "Providence 1 Core");
   BenchVariant("uv smelter (idle)", "UV Smelter", 5, 0, NULL);
   BenchVariant("lv ore mill (idle)", "LV Ore Mill", 8, 0, NULL);
@@ -741,6 +834,7 @@ int main(void) {
                  MB_BENCH_STRUCTURES, MB_BENCH_ITERS);
   BenchMbMachine("mb machine huge (344c)", mbBenchHugeCells,
                  MakeMbBenchPattern(mbBenchHugeCells, 1), 12, 36, 100);
+  BenchIntegratedStorage();
   printf("--- bench summary ---\n");
   printf("machines:    %ld machine-ticks in %.2f ms (avg %.4g "
          "ms/machine-tick)\n",
@@ -761,9 +855,12 @@ int main(void) {
          "ms/machine-tick)\n",
          benchMbMachineTicks, benchMbMachineMs,
          benchMbMachineMs / (double)benchMbMachineTicks);
+  printf("integrated storage: %ld ticks in %.2f ms (avg %.4g ms/tick)\n",
+         benchIsTicks, benchIsMs,
+         benchIsTicks > 0 ? benchIsMs / (double)benchIsTicks : 0.0);
   printf("timed sections total: %.2f ms\n", benchMachineMs + benchMbMs +
                                                 benchConduitMs + benchCableMs +
-                                                benchMbMachineMs);
+                                                benchMbMachineMs + benchIsMs);
   CloseWindow();
   printf("ok\n");
   return 0;
