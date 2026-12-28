@@ -119,7 +119,11 @@ static bool IS_IsRole(BlockId id, BlockId role) {
 }
 
 static bool IS_IsNetworkBlock(BlockType *bt) {
-  return bt != NULL && Block_HasTag(bt, IS_TAG);
+  if (bt == NULL)
+    return false;
+  if (Block_HasTag(bt, IS_TAG))
+    return true;
+  return false;
 }
 
 static bool IS_FaceOpen(World *w, int x, int y, int z, int face) {
@@ -1094,7 +1098,7 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
 
 static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
                              BlockTickFn tick, BlockInteractFn interact,
-                             bool controller, const char *tooltip) {
+                             bool controller, bool cableShape, const char *tooltip) {
   BlockDef b = {0};
   b.name = name;
   for (int f = 0; f < 6; f++)
@@ -1106,6 +1110,12 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
   b.tickInterval = 1;
   b.tickOnPlace = tick != NULL;
   b.onInteract = interact;
+  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) | CONNECT_KIND_MASK(CAP_FLUID) |
+                      CONNECT_KIND_MASK(CAP_ENERGY);
+  if (cableShape) {
+    b.connectThickness = 6.0f / 16.0f;
+    b.boxSize = b.connectThickness;
+  }
   if (controller) {
     b.energyPortCount = 1;
     b.energyPorts[0].storage = 0;
@@ -1118,8 +1128,31 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
     b.energyPorts[0].tier = VOLT_HV;
     b.energyPorts[0].hasTier = true;
   }
-  ConnectableDef cdef = {b, tooltip, IS_TAG};
-  BlockId id = Connectable_Register(&cdef);
+  BlockId id;
+  if (cableShape) {
+    ConnectableDef cdef = {b, tooltip, IS_TAG};
+    id = Connectable_Register(&cdef);
+  } else {
+    b.shape = BLOCK_SHAPE_CUBE;
+    b.solid = true;
+    b.transparent = true;
+    b.drop = name;
+    b.slotTex = tex;
+    b.tags = IS_TAG;
+    id = Block_Register(b);
+    if (id != BLOCK_AIR) {
+      ItemDef idef = {0};
+      idef.name = name;
+      idef.displayName = name;
+      idef.icon = tex;
+      idef.maxStack = 64;
+      idef.type = ITEM_TYPE_BLOCK;
+      idef.blockId = id;
+      idef.tags = IS_TAG;
+      idef.tooltip = tooltip;
+      Item_Register(idef);
+    }
+  }
   *out = id;
   if (id != BLOCK_AIR) {
     Item *it = Item_Get(Item_FromName(name));
@@ -1273,22 +1306,22 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
 static void IS_Init(void) {
   IS_RegisterBlock("Integrated Storage Cable",
                    "assets/item/is_cable.png", &isCable, NULL, NULL, false,
-                   "Carries the Integrated Storage network");
+                   true, "Carries the Integrated Storage network");
   IS_RegisterBlock("Integrated Storage Controller",
                    "assets/item/is_controller.png", &isController,
-                   IS_ControllerTick, NULL, true,
+                   IS_ControllerTick, NULL, true, false,
                    "HV power input for an Integrated Storage network");
   IS_RegisterBlock("Integrated Storage Terminal",
                    "assets/item/is_terminal.png", &isTerminal, NULL,
-                   IS_TerminalInteract, false,
+                   IS_TerminalInteract, false, false,
                    "Access items and fluids in the network");
   IS_RegisterBlock("Integrated Storage Item Bus",
                    "assets/item/is_item_bus.png", &isItemBus,
-                   IS_ItemBusTick, IS_ItemBusInteract, false,
+                   IS_ItemBusTick, IS_ItemBusInteract, false, false,
                    "Transfers items between the network and adjacent blocks");
   IS_RegisterBlock("Integrated Storage Fluid Bus",
                    "assets/item/is_fluid_bus.png", &isFluidBus,
-                   IS_FluidBusTick, IS_FluidBusInteract, false,
+                   IS_FluidBusTick, IS_FluidBusInteract, false, false,
                    "Transfers fluids between the network and adjacent blocks");
   World_RegisterSaveSection("integrated_storage", IS_WriteSave, IS_ReadSave,
                             NULL);
