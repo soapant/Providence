@@ -223,6 +223,110 @@ static bool IS_MakeEncodedPattern(const ISPattern *pat, ItemStack *out) {
   return true;
 }
 
+bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
+                           FluidId *outFluid) {
+  if (outItem)
+    *outItem = (ItemStack){0};
+  if (outFluid)
+    *outFluid = FLUID_NONE;
+  ISPattern *pat = IS_PatternOfStack((ItemStack *)st);
+  if (pat == NULL)
+    return false;
+  for (uint32_t i = 0; i < pat->outCount; i++) {
+    const ISPatternIO *io = &pat->out[i];
+    if (io->kind == IS_PAT_KIND_EMPTY || io->amount == 0)
+      continue;
+    if (io->kind == IS_PAT_KIND_FLUID) {
+      if (outFluid)
+        *outFluid = (FluidId)io->id;
+      return true;
+    }
+    ItemId id = io->kind == IS_PAT_KIND_TAG
+                    ? Recipe_FindItemForTag(io->tag)
+                    : (ItemId)io->id;
+    if (id == ITEM_NONE)
+      continue;
+    if (outItem)
+      *outItem = (ItemStack){id, 1, {FLUID_NONE, 0}};
+    return true;
+  }
+  return false;
+}
+
+static void IS_AppendPatternLine(char *buf, size_t cap, const char *line) {
+  size_t len = strlen(buf);
+  if (len >= cap)
+    return;
+  if (len > 0 && len + 1 < cap) {
+    buf[len++] = '\n';
+    buf[len] = '\0';
+  }
+  if (len < cap)
+    strncat(buf + len, line, cap - len - 1);
+}
+
+static void IS_FormatPatternIO(char *line, size_t cap,
+                               const ISPatternIO *io) {
+  char amt[48];
+  U128_Format(amt, sizeof(amt), io->amount);
+  char namebuf[64];
+  const char *name = "?";
+  if (io->kind == IS_PAT_KIND_FLUID) {
+    Fluid *fl = Fluid_Get((FluidId)io->id);
+    name = (fl && fl->displayName) ? fl->displayName
+           : (fl && fl->name)      ? fl->name
+                                   : "?";
+  } else if (io->kind == IS_PAT_KIND_TAG) {
+    snprintf(namebuf, sizeof(namebuf), "%s", io->tag);
+    name = namebuf;
+  } else {
+    Item *it = Item_Get((ItemId)io->id);
+    name = (it != NULL && it->displayName) ? it->displayName
+           : (it && it->name)              ? it->name
+                                           : "?";
+  }
+  snprintf(line, cap, "%s %s", amt, name);
+}
+
+bool IS_PatternTooltipText(const ItemStack *st, char *buf, size_t cap) {
+  if (buf == NULL || cap == 0)
+    return false;
+  buf[0] = '\0';
+  ISPattern *pat = IS_PatternOfStack((ItemStack *)st);
+  if (pat == NULL)
+    return false;
+  char line[96];
+  bool anyIn = false;
+  bool anyOut = false;
+  for (uint32_t i = 0; i < pat->inCount; i++) {
+    const ISPatternIO *io = &pat->in[i];
+    if (io->kind == IS_PAT_KIND_EMPTY || io->amount == 0)
+      continue;
+    IS_FormatPatternIO(line, sizeof(line), io);
+    IS_AppendPatternLine(buf, cap, line);
+    anyIn = true;
+  }
+  for (uint32_t i = 0; i < pat->outCount; i++) {
+    const ISPatternIO *io = &pat->out[i];
+    if (io->kind != IS_PAT_KIND_EMPTY && io->amount > 0)
+      anyOut = true;
+  }
+  if (!anyOut) {
+    buf[0] = '\0';
+    return false;
+  }
+  if (anyIn)
+    IS_AppendPatternLine(buf, cap, "->");
+  for (uint32_t i = 0; i < pat->outCount; i++) {
+    const ISPatternIO *io = &pat->out[i];
+    if (io->kind == IS_PAT_KIND_EMPTY || io->amount == 0)
+      continue;
+    IS_FormatPatternIO(line, sizeof(line), io);
+    IS_AppendPatternLine(buf, cap, line);
+  }
+  return true;
+}
+
 static void IS_PatternIOFromIngredient(const Ingredient *ing, ISPatternIO *io) {
   memset(io, 0, sizeof(*io));
   if (ing == NULL || ing->amount == 0)

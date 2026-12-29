@@ -16,6 +16,11 @@
 #include <math.h>
 #include <ctype.h>
 
+bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
+                           FluidId *outFluid);
+bool IS_PatternTooltipText(const ItemStack *st, char *buf, size_t cap);
+static void DrawFluidTexture(FluidId id, Rectangle dst);
+
 #define GUI_QUEUED_TOOLTIP_LINES (GUI_TOOLTIP_EXTRA_LINES + 8)
 #define GUI_QUEUED_TOOLTIP_TEXT 512
 
@@ -290,6 +295,25 @@ static void DrawStackIconEx(const ItemStack *st, float x, float y, float size,
                             bool allowFullDurabilityBar, bool snap) {
   if (st == NULL || st->id == ITEM_NONE)
     return;
+  if (Input_ModDown(INPUT_MOD_SHIFT)) {
+    ItemStack outItem = {0};
+    FluidId outFluid = FLUID_NONE;
+    if (IS_PatternFirstOutput(st, &outItem, &outFluid)) {
+      bool handled = false;
+      if (outFluid != FLUID_NONE) {
+        DrawFluidTexture(outFluid, (Rectangle){x, y, size, size});
+        handled = true;
+      } else if (outItem.id != ITEM_NONE && outItem.id != st->id) {
+        DrawStackIconEx(&outItem, x, y, size, allowFullDurabilityBar, snap);
+        handled = true;
+      }
+      if (handled) {
+        DrawRectangle((int)x, (int)y, (int)size, (int)size,
+                      (Color){25, 25, 25, 160});
+        return;
+      }
+    }
+  }
   Item *it = Item_Get(st->id);
   float drawn = size;
   float inset = 0.0f;
@@ -890,8 +914,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     const char *extraLines[GUI_TOOLTIP_EXTRA_LINES];
     int extraCount = 0;
     char extraBuf[GUI_TOOLTIP_EXTRA_BYTES];
+    bool hasExtraText = false;
     if ((hotSlot->flags & GUI_SLOT_FLAG_BOOKMARK) && hotSlot->user != NULL) {
       snprintf(extraBuf, sizeof(extraBuf), "%s", (const char *)hotSlot->user);
+      hasExtraText = true;
+    } else if (Input_ModDown(INPUT_MOD_SHIFT) &&
+               IS_PatternTooltipText(&hotStack, extraBuf, sizeof(extraBuf))) {
+      hasExtraText = true;
+    }
+    if (hasExtraText) {
       char *ep = extraBuf;
       while (ep != NULL && *ep != '\0' &&
              extraCount < GUI_TOOLTIP_EXTRA_LINES) {
