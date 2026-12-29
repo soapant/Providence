@@ -326,13 +326,35 @@ static ISItemKey IS_ItemKeySimple(ItemId id, uint32_t instanceId) {
   return IS_ItemKey(id, instanceId, FLUID_NONE, 0);
 }
 
+static ISItemKey IS_NormalizeKey(ISItemKey k);
 static ISItemKey IS_ItemKeyOf(const ItemStack *s) {
   if (!s) return IS_ItemKeySimple(ITEM_NONE, 0);
-  return IS_ItemKey(s->id, s->instanceId, s->fluid.id, s->fluid.amount);
+  return IS_NormalizeKey(
+      IS_ItemKey(s->id, s->instanceId, s->fluid.id, s->fluid.amount));
 }
 
 static U128 IS_ItemKeyFluidAmount(ISItemKey k) {
   return ((U128)k.fluidHi << 64) | (U128)k.fluidLo;
+}
+
+static ISItemKey IS_NormalizeKey(ISItemKey k) {
+  ISItemKey out = IS_ItemKey(k.id, k.instanceId, k.fluidId,
+                             IS_ItemKeyFluidAmount(k));
+  const Item *it = out.id != ITEM_NONE ? Item_Get(out.id) : NULL;
+  if (it != NULL) {
+    if (it->instanceKind == NULL)
+      out.instanceId = 0;
+    if (it->fluidCapacity == 0) {
+      out.fluidId = FLUID_NONE;
+      out.fluidLo = 0;
+      out.fluidHi = 0;
+    }
+  }
+  if (out.fluidId == FLUID_NONE) {
+    out.fluidLo = 0;
+    out.fluidHi = 0;
+  }
+  return out;
 }
 
 static bool IS_IsRole(BlockId id, BlockId role) {
@@ -419,6 +441,7 @@ static bool IS_KeyInNodes(ISNode *nodes, ISKey key) {
 static void IS_MergeSlotInto(ISNetSlot *dst, ISNetSlot *src) {
   for (int i = 0; i < hmlen(src->items); i++) {
     ISItemEntry e = src->items[i];
+    e.key = IS_NormalizeKey(e.key);
     ptrdiff_t idx = hmgeti(dst->items, e.key);
     if (idx >= 0)
       dst->items[idx].value += e.value;
@@ -459,15 +482,6 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   }
   if (!hasController)
     return false;
-  /* Network identity: reuse an existing store whose anchor block is still
-     part of this network (stable when cables/blocks are added anywhere),
-     merging nets if two stores became connected. Fall back to the
-     smallest controller coordinate for brand-new networks. */
-  /* Identity is the controller itself (smallest controller coords):
-     the store lives under the controller, independent of cables/buses/
-     terminals/providers being added or removed around it. Any other
-     store whose anchor/controller is in this network (legacy min-anchor
-     stores from older saves, or a second controller's store) merges in. */
   ISKey anchor = controllerAnchor;
   ISKey *others = NULL;
   for (int i = 0; i < hmlen(isNetworks); i++) {
@@ -536,6 +550,7 @@ U128 IS_StoreItem(ISContext *ctx, ItemId id) {
 
 
 static U128 IS_AddItemKey(ISContext *ctx, ISItemKey key, U128 amount) {
+  key = IS_NormalizeKey(key);
   if (ctx == NULL || ctx->net == NULL || key.id == ITEM_NONE || amount == 0)
     return 0;
   ptrdiff_t idx = hmgeti(ctx->net->items, key);
@@ -552,6 +567,7 @@ U128 IS_AddItem(ISContext *ctx, ItemId id, uint32_t instanceId, U128 amount) {
 }
 
 static U128 IS_RemoveItemKey(ISContext *ctx, ISItemKey key, U128 max) {
+  key = IS_NormalizeKey(key);
   if (ctx == NULL || ctx->net == NULL || key.id == ITEM_NONE || max == 0)
     return 0;
   ptrdiff_t idx = hmgeti(ctx->net->items, key);
@@ -606,6 +622,7 @@ U128 IS_RemoveFluid(ISContext *ctx, FluidId id, U128 max) {
 
 
 static U128 ISJob_AddItemKey(ISJob *job, ISItemKey key, U128 amount) {
+  key = IS_NormalizeKey(key);
   if (!job || key.id == ITEM_NONE || amount == 0)
     return 0;
   ptrdiff_t idx = hmgeti(job->bufferItems, key);
@@ -617,6 +634,7 @@ static U128 ISJob_AddItemKey(ISJob *job, ISItemKey key, U128 amount) {
 }
 
 static U128 ISJob_RemoveItemKey(ISJob *job, ISItemKey key, U128 max) {
+  key = IS_NormalizeKey(key);
   if (!job || key.id == ITEM_NONE || max == 0)
     return 0;
   ptrdiff_t idx = hmgeti(job->bufferItems, key);
@@ -632,6 +650,7 @@ static U128 ISJob_RemoveItemKey(ISJob *job, ISItemKey key, U128 max) {
 }
 
 static U128 ISJob_CountItemKey(ISJob *job, ISItemKey key) {
+  key = IS_NormalizeKey(key);
   if (!job)
     return 0;
   ptrdiff_t idx = hmgeti(job->bufferItems, key);
@@ -871,7 +890,6 @@ static void IS_PlannerAddMissing(ISPlanner *pl, ISPatternIO *io, U128 shortfall)
     if (m->kind == io->kind && m->id == io->id &&
         strcmp(m->tag, io->tag) == 0 && (io->kind != IS_PAT_KIND_ITEM ||
                                          m->amount == io->amount)) {
-      /* merge only same-kind/id/tag entries; amount field holds shortfall */
       m->amount += shortfall;
       return;
     }
@@ -1205,8 +1223,6 @@ static ISPlanResult IS_PlanJob(ISContext *ctx, int targetKind, ItemId tItem,
   pl.job->targetItem = tItem;
   pl.job->targetFluid = tFluid;
   pl.job->targetAmount = amount;
-  /* Amount means "produce this many new": existing stock of the target
-     itself does not count toward the request (ingredients still do). */
   if (targetKind == IS_PAT_KIND_FLUID) {
     for (int i = 0; i < arrlen(pl.stockFluids); i++)
       if (pl.stockFluids[i].id == (uint32_t)tFluid)
@@ -1246,8 +1262,6 @@ static ISJobNetSlot *IS_GetJobNet(ISKey key, bool create) {
 static void IS_DumpJobBuffer(ISContext *ctx, ISJob *job) {
   if (!ctx || !job)
     return;
-  /* Pull-credited amounts already sit in the general store (phys pending);
-     only dump the surplus that was reserved stock deducted at commit. */
   for (int i = 0; i < hmlen(job->bufferItems); i++) {
     ISItemEntry e = job->bufferItems[i];
     U128 phys = ISJob_CountPhysItem(job, e.key);
@@ -1268,12 +1282,10 @@ static bool IS_CommitJob(ISContext *ctx, ISJob *job) {
   if (!ctx || !ctx->net || !job)
     return false;
   if (arrlen(job->steps) == 0) {
-    /* fully satisfied from stock: nothing to move or run */
     IS_FreeJobContents(job);
     free(job);
     return true;
   }
-  /* deduct reserved stock from general store; rollback on shortfall */
   int nItems = hmlen(job->bufferItems);
   int nFluids = hmlen(job->bufferFluids);
   for (int i = 0; i < nItems; i++) {
@@ -1332,7 +1344,7 @@ bool IS_RequestCraft(World *w, int x, int y, int z, int targetKind, ItemId item,
   ISPlanResult plan = IS_PlanJob(&ctx, targetKind, item, fluid, amount);
   bool ok = false;
   if (arrlen(plan.missing) == 0 && plan.job != NULL) {
-    ok = IS_CommitJob(&ctx, plan.job); /* takes ownership on success */
+    ok = IS_CommitJob(&ctx, plan.job);
     if (!ok) {
       IS_FreeJobContents(plan.job);
       free(plan.job);
@@ -1627,7 +1639,6 @@ static void IS_ConsumeStepInputs(ISContext *ctx, ISJob *job, ISJobStep *step,
     if (io->kind == IS_PAT_KIND_ITEM) {
       ISItemKey key = IS_ItemKeySimple((ItemId)io->id, 0);
       U128 got = ISJob_RemoveItemKey(job, key, need);
-      /* best-effort physical removal of pull-credited amount from general */
       U128 physAvail = ISJob_CountPhysItem(job, key);
       U128 physTake = got < physAvail ? got : physAvail;
       if (physRemoved)
@@ -2053,12 +2064,6 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
         bool wantDispatch = step->runsRemaining > 0 || primaryPending;
         if (!wantDispatch)
           continue;
-        /* Blocking: never push the next planned batch into the machine
-           while a previous batch's primary output is still outstanding
-           and the machine is still holding that batch's inputs. If the
-           machine is idle (inputs consumed, output short/not credited),
-           forfeit the lost batch's expectations and move on instead of
-           deadlocking the job forever. */
         if (primaryPending && step->runsRemaining > 0) {
           if (step->hasTarget &&
               IS_MachineBusyForStep(w, step->tx, step->ty, step->tz,
@@ -2099,8 +2104,6 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
               !IS_SimPushFluids(w, tx, ty, tz, face, step))
             continue;
         }
-        /* Extra re-dispatch (runs done, output short): only push once the
-           machine is actually idle, otherwise we'd pile batches in forever. */
         if (allowGeneral && IS_MachineBusyForStep(w, tx, ty, tz, face, step))
           continue;
         U128 physRemoved[IS_PATTERN_MAX_IN];
@@ -2362,7 +2365,6 @@ static void IS_CraftResultClick(GuiSlot *slot, ItemStack *cursor, int button,
 static void IS_InsertFromCursor(ISContext *ctx, ItemStack *cursor) {
   if (cursor == NULL || cursor->count == 0)
     return;
-  /* Always store the stack as an item (including filled fluid cells). */
   IS_StoreInsertItem(ctx, cursor);
 }
 
@@ -2523,7 +2525,6 @@ bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
 
 void IS_InvAdd(GameState *game, ItemStack *stack) {
   if (game == NULL || stack == NULL || stack->count == 0) return;
-  /* Inv_Add takes by value; use InvTransferInto pattern manually */
   ItemStack *inv = game->mainInv;
   int n = INV_SLOTS;
   uint64_t maxs = (uint64_t)ItemStack_Max(stack->id);
@@ -2610,7 +2611,6 @@ static void IS_FluidCellStoreClick(ISContext *ctx, GameState *game,
   bool heldCell = cell != NULL && cell->fluidCapacity > 0 && held->count > 0;
   bool shift = Input_ModDown(INPUT_MOD_SHIFT);
 
-  /* LMB on fluid in IS with no held cell: pull empty cell (inv/IS), fill from IS fluid */
   if (left && fid != FLUID_NONE && !heldCell) {
     ItemStack src = {0};
     bool fromInv = IS_TakeEmptyCellFromMain(game, &src);
@@ -2635,13 +2635,11 @@ static void IS_FluidCellStoreClick(ISContext *ctx, GameState *game,
     return;
   U128 cap = U128_FromU64(cell->fluidCapacity);
 
-  /* Shift+LMB: put cell itself into IS */
   if (shift && left) {
     IS_StoreInsertItem(ctx, held);
     return;
   }
 
-  /* Shift+RMB: deposit fluid from cell into IS, keep cell */
   if (shift && right) {
     if (held->fluid.id != FLUID_NONE && held->fluid.amount > 0) {
       U128 moved = IS_AddFluid(ctx, held->fluid.id, held->fluid.amount);
@@ -2652,7 +2650,6 @@ static void IS_FluidCellStoreClick(ISContext *ctx, GameState *game,
     return;
   }
 
-  /* RMB: deposit fluid from held cell into IS, keep cell */
   if (right && held->fluid.id != FLUID_NONE && held->fluid.amount > 0) {
     U128 moved = IS_AddFluid(ctx, held->fluid.id, held->fluid.amount);
     held->fluid.amount -= moved;
@@ -2661,7 +2658,6 @@ static void IS_FluidCellStoreClick(ISContext *ctx, GameState *game,
     return;
   }
 
-  /* RMB on empty cell over matching fluid row: fill cell from IS */
   if (right && fid != FLUID_NONE &&
       (held->fluid.id == FLUID_NONE || held->fluid.amount == 0)) {
     if (held->count > 1)
@@ -2674,7 +2670,6 @@ static void IS_FluidCellStoreClick(ISContext *ctx, GameState *game,
     return;
   }
 
-  /* LMB with held cell: put fluid cell itself into IS */
   if (left) {
     IS_StoreInsertItem(ctx, held);
     return;
@@ -2723,7 +2718,6 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
       }
     } else if (heldCell) {
       if (button == MOUSE_BUTTON_RIGHT && cursor->fluid.id != FLUID_NONE && cursor->fluid.amount > 0) {
-        /* RMB: deposit fluid from cell(s) into IS, keep cell(s) */
         U128 perCell = cursor->fluid.amount;
         U128 total = perCell * cursor->count;
         U128 moved = IS_AddFluid(&ctx, cursor->fluid.id, total);
@@ -2735,15 +2729,12 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
             if (remain == 0) {
               cursor->fluid = (FluidStack){FLUID_NONE, 0};
             } else {
-              /* keep some filled, return drained empties */
               ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
               if (full > 0) IS_InvAdd(t->game, &empties);
               if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
               cursor->count = remain;
-              /* fluid stays same per cell */
             }
           } else {
-            /* partial: simplify to one partial cell + return others appropriately */
             U128 drainedFull = full;
             U128 remainFull = cursor->count - drainedFull - 1;
             if (drainedFull > 0) {
@@ -3183,7 +3174,6 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
       char ab[48];
       U128_Format(ab, sizeof(ab), mi->amount);
       if (mi->kind == IS_PAT_KIND_TAG) {
-        /* rotating member name */
         const char *rot = mi->tag;
         char rotBuf[64];
         int seen = 0, want = 0, total = 0;
@@ -4115,8 +4105,15 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
           return false;
         }
       }
-      if (id != ITEM_NONE && count > 0)
-        hmput(slot.items, IS_ItemKey((ItemId)id, inst, (FluidId)fluidId, fluidAmt), count);
+      if (id != ITEM_NONE && count > 0) {
+        ISItemKey nk = IS_NormalizeKey(
+            IS_ItemKey((ItemId)id, inst, (FluidId)fluidId, fluidAmt));
+        ptrdiff_t eidx = hmgeti(slot.items, nk);
+        if (eidx >= 0)
+          slot.items[eidx].value += count;
+        else
+          hmput(slot.items, nk, count);
+      }
     }
     if (!SaveCursor_U32(&c, &fluidCount)) {
       hmfree(slot.items);

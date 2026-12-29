@@ -429,7 +429,6 @@ void UiInventory_Update(GameState *game) {
 
   bool isRmbFluidHandled = false;
   if (game->guiOpen && game->gui.screenKind == 110) {
-    /* RMB fluid deposit handled on edge/hold timing in dedicated IS block below */
   } else {
     if (InvFluidCellClick(game, sl, leftPressed, rightPressed))
       sl = NULL;
@@ -648,7 +647,6 @@ void UiInventory_Update(GameState *game) {
                                game->cursorStack.fluid.id != FLUID_NONE &&
                                game->cursorStack.fluid.amount > 0;
           if (heldFluidCell) {
-            /* handled by timed IS RMB path */
           } else {
             U128 cursorBefore = game->cursorStack.count;
             GuiSlot_Click(sl, &game->cursorStack, GUI_MOUSE_RIGHT, slScreen);
