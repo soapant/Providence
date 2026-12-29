@@ -3115,7 +3115,7 @@ typedef struct {
 
 static ISConfirmCtx isConfirm;
 static Rectangle isConfirmMinus, isConfirmPlus, isConfirmStart, isConfirmCancel;
-static Rectangle isJobsBackBtn;
+static void IS_OpenJobs(GameState *game);
 
 static void IS_FreePlan(ISPlanResult *pl) {
   if (!pl)
@@ -3338,103 +3338,328 @@ static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item, FluidId
   Game_EnterGuiMode(game);
 }
 
-#define IS_JOBS_MAX_LINES 32
-static char isJobLines[IS_JOBS_MAX_LINES][192];
-static uint64_t isJobIds[IS_JOBS_MAX_LINES];
-static int isJobLineCount;
-static ItemStack isJobIcons[IS_JOBS_MAX_LINES];
+typedef struct {
+  int kind;
+  ItemId item;
+  FluidId fluid;
+  U128 need;
+  U128 have;
+  bool missing;
+  ItemStack stack;
+  char label[32];
+} ISJobViewNode;
 
-static void IS_JobCancelClick(GuiSlot *slot, ItemStack *cursor, int button,
-                              GuiScreen *screen, void *user) {
-  (void)slot; (void)cursor; (void)button; (void)screen; (void)user;
-  GameState *game = termCtx.game;
-  if (!game)
-    return;
-  uint64_t jobId = (uint64_t)(uintptr_t)slot->user;
-  ISContext ctx;
-  if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
-    IS_CancelJob(&ctx, jobId);
-    IS_Close(&ctx);
+static ISJobViewNode *isJobNodes;
+static uint64_t isJobSelectedId;
+static Rectangle isJobTabRects[32];
+static uint64_t isJobTabIds[32];
+static int isJobTabCount;
+static Rectangle isJobCancelBtn;
+static int isJobScroll;
+
+static void IS_FormatU128Short(char *buf, size_t cap, U128 v) {
+  if ((uint64_t)(v >> 64) == 0)
+    snprintf(buf, cap, "%llu", (unsigned long long)(uint64_t)v);
+  else
+    U128_Format(buf, (int)cap, v);
+}
+
+static void IS_FormatJobNodeLabel(ISJobViewNode *n) {
+  n->label[0] = 0;
+  char hb[24], nb[24];
+  IS_FormatU128Short(hb, sizeof(hb), n->have);
+  IS_FormatU128Short(nb, sizeof(nb), n->need);
+  if (n->missing) {
+    snprintf(n->label, sizeof(n->label), "%s/%s", hb, nb);
+  } else {
+    U128 pct = (n->have == 0) ? (U128)999 : (n->need * 100 / n->have);
+    unsigned long long p = (uint64_t)(pct >> 64) ? 999ULL : (unsigned long long)(uint64_t)pct;
+    if (p > 999) p = 999;
+    snprintf(n->label, sizeof(n->label), "%llu%%", p);
   }
-  IS_OpenJobs(game);
+}
+
+static U128 IS_StepRemainingOut(const ISJobStep *s, int outIdx) {
+  U128 rem = s->expOut[outIdx];
+  if (s->runsRemaining > 0)
+    rem += s->out[outIdx].amount * s->runsRemaining;
+  return rem;
+}
+
+static int IS_FindProducerStep(ISJob *job, int kind, uint32_t id, bool *used) {
+  for (int i = 0; i < arrlen(job->steps); i++) {
+    if (used && used[i])
+      continue;
+    ISJobStep *s = &job->steps[i];
+    for (int o = 0; o < s->outCount; o++) {
+      if (s->out[o].kind == kind && s->out[o].id == id)
+        return i;
+    }
+  }
+  return -1;
+}
+
+static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *used, int stepCount);
+
+static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, FluidId fluid, U128 need, bool *used, int stepCount) {
+  ISJobViewNode n = {0};
+  n.kind = kind;
+  n.item = item;
+  n.fluid = fluid;
+  n.need = need;
+  if (kind == IS_PAT_KIND_FLUID) {
+    n.have = IS_StoreFluid(ctx, fluid);
+    n.stack = (ItemStack){IS_FirstFluidContainer(), 1, {fluid, need > 0 ? need : 1}};
+  } else {
+    n.have = IS_StoreItem(ctx, item);
+    n.stack = (ItemStack){item, 1, {FLUID_NONE, 0}};
+  }
+  n.missing = n.have < n.need;
+  IS_FormatJobNodeLabel(&n);
+  arrput(isJobNodes, n);
+  uint32_t id = (kind == IS_PAT_KIND_FLUID) ? (uint32_t)fluid : (uint32_t)item;
+  int psi = IS_FindProducerStep(job, kind, id, used);
+  if (psi >= 0)
+    IS_JobAddStepInputs(ctx, job, psi, used, stepCount);
+}
+
+static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *used, int stepCount) {
+  if (stepIdx < 0 || stepIdx >= stepCount || used[stepIdx])
+    return;
+  used[stepIdx] = true;
+  ISJobStep *s = &job->steps[stepIdx];
+  for (int i = 0; i < s->inCount; i++) {
+    ISPatternIO *in = &s->in[i];
+    if (in->kind == IS_PAT_KIND_EMPTY)
+      continue;
+    U128 need = in->amount * s->runsRemaining;
+    if (in->kind == IS_PAT_KIND_FLUID) {
+      IS_JobAddNode(ctx, job, IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)in->id, need, used, stepCount);
+    } else if (in->kind == IS_PAT_KIND_ITEM) {
+      IS_JobAddNode(ctx, job, IS_PAT_KIND_ITEM, (ItemId)in->id, FLUID_NONE, need, used, stepCount);
+    } else if (in->kind == IS_PAT_KIND_TAG) {
+      ISJobViewNode n = {0};
+      n.kind = IS_PAT_KIND_TAG;
+      n.need = need;
+      n.have = 0;
+      n.missing = need > 0;
+      n.stack = (ItemStack){0};
+      snprintf(n.label, sizeof(n.label), "?");
+      arrput(isJobNodes, n);
+    }
+  }
+}
+
+static void IS_BuildJobNodes(ISContext *ctx, ISJob *job) {
+  arrsetlen(isJobNodes, 0);
+  if (!ctx || !job)
+    return;
+  int stepCount = arrlen(job->steps);
+  bool *used = NULL;
+  if (stepCount > 0) {
+    used = (bool *)calloc((size_t)stepCount, 1);
+    if (!used)
+      return;
+  }
+  U128 targetNeed = 0;
+  for (int i = 0; i < stepCount; i++) {
+    ISJobStep *s = &job->steps[i];
+    for (int o = 0; o < s->outCount; o++) {
+      if (s->out[o].kind == job->targetKind &&
+          ((job->targetKind == IS_PAT_KIND_FLUID &&
+            s->out[o].id == (uint32_t)job->targetFluid) ||
+           (job->targetKind != IS_PAT_KIND_FLUID &&
+            s->out[o].id == (uint32_t)job->targetItem)))
+        targetNeed += IS_StepRemainingOut(s, o);
+    }
+  }
+  if (targetNeed == 0)
+    targetNeed = job->targetAmount;
+  ISJobViewNode root = {0};
+  root.kind = job->targetKind;
+  root.item = job->targetItem;
+  root.fluid = job->targetFluid;
+  root.need = targetNeed;
+  if (root.kind == IS_PAT_KIND_FLUID) {
+    root.have = IS_StoreFluid(ctx, root.fluid);
+    root.stack = (ItemStack){IS_FirstFluidContainer(), 1, {root.fluid, targetNeed > 0 ? targetNeed : 1}};
+  } else {
+    root.have = IS_StoreItem(ctx, root.item);
+    root.stack = (ItemStack){root.item, 1, {FLUID_NONE, 0}};
+  }
+  root.missing = root.have < root.need;
+  IS_FormatJobNodeLabel(&root);
+  arrput(isJobNodes, root);
+  uint32_t tid = (root.kind == IS_PAT_KIND_FLUID) ? (uint32_t)root.fluid : (uint32_t)root.item;
+  int psi = IS_FindProducerStep(job, root.kind, tid, used);
+  if (psi >= 0)
+    IS_JobAddStepInputs(ctx, job, psi, used, stepCount);
+  free(used);
+}
+
+static ISJob *IS_FindJobById(ISJobNetSlot *jn, uint64_t id) {
+  if (!jn || id == 0)
+    return NULL;
+  for (int i = 0; i < arrlen(jn->jobs); i++)
+    if (jn->jobs[i].id == id)
+      return &jn->jobs[i];
+  return NULL;
 }
 
 static void IS_JobsOnDraw(GuiScreen *s, void *user) {
   (void)user;
+  ISTerminalCtx *t = &termCtx;
   Vector2 m = GetMousePosition();
-  float y = s->panelY + 56.0f;
-  if (isJobLineCount == 0) {
-    DrawTextEx(Ui_Font(), "No autocraft jobs.", (Vector2){s->panelX + 16, y}, Ui_Scale(22), 0, WHITE);
-    y += Ui_Scale(32);
+  isJobTabCount = 0;
+
+  ISContext ctx;
+  ISJobNetSlot *jn = NULL;
+  if (IS_Open(&ctx, &t->game->world, t->x, t->y, t->z)) {
+    jn = IS_GetJobNet(ctx.net->key, false);
+  } else {
+    IS_Close(&ctx);
+    return;
   }
-  for (int i = 0; i < isJobLineCount; i++) {
-    DrawTextEx(Ui_Font(), isJobLines[i], (Vector2){s->panelX + 80, y}, Ui_Scale(20), 0, WHITE);
-    y += Ui_Scale(62);
+
+  if (jn == NULL || arrlen(jn->jobs) == 0) {
+    isJobSelectedId = 0;
+    arrsetlen(isJobNodes, 0);
+    DrawTextEx(Ui_Font(), "No jobs active", (Vector2){s->panelX + 16, s->panelY + 56}, Ui_Scale(22), 0, WHITE);
+    IS_Close(&ctx);
+    return;
   }
-  isJobsBackBtn = (Rectangle){s->panelX + s->panelW - 140, s->panelY + s->panelH - 56, 120, 40};
-  DrawRectangleRec(isJobsBackBtn, CheckCollisionPointRec(m, isJobsBackBtn) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
-  DrawTextEx(Ui_Font(), "Back", (Vector2){isJobsBackBtn.x + 32, isJobsBackBtn.y + 8}, Ui_Scale(22), 0, WHITE);
-  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
-      CheckCollisionPointRec(m, isJobsBackBtn)) {
-    GameState *game = termCtx.game;
-    if (game)
-      IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+
+  if (IS_FindJobById(jn, isJobSelectedId) == NULL)
+    isJobSelectedId = jn->jobs[0].id;
+
+  int step = IS_SLOT + IS_PAD;
+  int tabsX = (int)s->panelX - 8 - IS_SLOT;
+  int tabsY = (int)s->panelY + 40;
+  int maxTabs = 32;
+  for (int i = 0; i < arrlen(jn->jobs) && i < maxTabs; i++) {
+    ISJob *job = &jn->jobs[i];
+    Rectangle r = {(float)tabsX, (float)(tabsY + i * step), (float)IS_SLOT, (float)IS_SLOT};
+    isJobTabRects[isJobTabCount] = r;
+    isJobTabIds[isJobTabCount] = job->id;
+    isJobTabCount++;
+    bool sel = (job->id == isJobSelectedId);
+    bool hot = CheckCollisionPointRec(m, r);
+    Ui_DrawPanel(UI_PANEL_SLOT, r, sel ? WHITE : (hot ? (Color){230, 230, 230, 255} : (Color){190, 190, 190, 255}));
+    if (sel)
+      DrawRectangleLinesEx(r, 2.0f, YELLOW);
+    ItemStack icon = {0};
+    if (job->targetKind == IS_PAT_KIND_FLUID)
+      icon = (ItemStack){IS_FirstFluidContainer(), 1, {job->targetFluid, 1}};
+    else
+      icon = (ItemStack){job->targetItem, 1, {FLUID_NONE, 0}};
+    if (icon.id != ITEM_NONE)
+      DrawStackIcon(&icon, r.x + 4, r.y + 4, (float)IS_SLOT - 8, false);
+    if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
+      isJobSelectedId = job->id;
   }
+
+  ISJob *selJob = IS_FindJobById(jn, isJobSelectedId);
+  if (!selJob) {
+    IS_Close(&ctx);
+    return;
+  }
+  IS_BuildJobNodes(&ctx, selJob);
+
+  int gridX = (int)s->panelX + IS_PAD;
+  int gridY = (int)s->panelY + 52;
+  int gridW = (int)s->panelW - IS_PAD * 2;
+  int cols = gridW / step;
+  if (cols < 1) cols = 1;
+  int cancelH = 66;
+  int gridH = (int)s->panelH - (gridY - (int)s->panelY) - IS_PAD - cancelH - 8;
+  if (gridH < step) gridH = step;
+  int rowsVis = gridH / step;
+  if (rowsVis < 1) rowsVis = 1;
+  int totalRows = (arrlen(isJobNodes) + cols - 1) / cols;
+  int maxScroll = totalRows - rowsVis;
+  if (maxScroll < 0) maxScroll = 0;
+  if (isJobScroll < 0) isJobScroll = 0;
+  if (isJobScroll > maxScroll) isJobScroll = maxScroll;
+  Rectangle gridRect = {(float)gridX, (float)gridY, (float)(cols * step), (float)(rowsVis * step)};
+  if (CheckCollisionPointRec(m, gridRect)) {
+    float wheel = Ui_WheelMove();
+    if (wheel > 0 && isJobScroll > 0) isJobScroll--;
+    if (wheel < 0 && isJobScroll < maxScroll) isJobScroll++;
+  }
+
+  BeginScissorMode((int)gridRect.x, (int)gridRect.y, (int)gridRect.width, (int)gridRect.height);
+  for (int i = 0; i < arrlen(isJobNodes); i++) {
+    int row = i / cols - isJobScroll;
+    int col = i % cols;
+    if (row < -1 || row > rowsVis) continue;
+    Rectangle r = {(float)(gridX + col * step), (float)(gridY + row * step), (float)IS_SLOT, (float)IS_SLOT};
+    ISJobViewNode *n = &isJobNodes[i];
+    bool hot = CheckCollisionPointRec(m, r);
+    Ui_DrawPanel(UI_PANEL_SLOT, r, WHITE);
+    if (hot)
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){255, 255, 255, 20});
+    if (n->stack.id != ITEM_NONE)
+      DrawStackIcon(&n->stack, r.x + 4, r.y + 4, (float)IS_SLOT - 8, false);
+    if (n->missing)
+      DrawRectangle((int)r.x + 2, (int)r.y + 2, IS_SLOT - 4, IS_SLOT - 4, (Color){180, 40, 40, 90});
+    if (n->label[0]) {
+      float fs = Ui_Scale(16);
+      Vector2 ts = MeasureTextEx(Ui_Font(), n->label, fs, 0);
+      Color lc = n->missing ? (Color){255, 120, 120, 255} : (Color){180, 255, 180, 255};
+      DrawTextEx(Ui_Font(), n->label, (Vector2){r.x + ((float)IS_SLOT - ts.x) * 0.5f, r.y + (float)IS_SLOT - ts.y - 2.0f}, fs, 0, lc);
+    }
+    if (hot)
+      DrawRectangleLinesEx(r, 1.0f, YELLOW);
+  }
+  EndScissorMode();
+
+  isJobCancelBtn = (Rectangle){(float)gridX, (float)(gridY + rowsVis * step + 8), 180.0f, 54.0f};
+  bool chot = CheckCollisionPointRec(m, isJobCancelBtn);
+  DrawRectangleRec(isJobCancelBtn, chot ? (Color){120, 60, 60, 255} : (Color){80, 45, 45, 255});
+  DrawRectangleLinesEx(isJobCancelBtn, 1.0f, (Color){160, 100, 100, 255});
+  const char *cl = "Cancel";
+  float cfs = Ui_Scale(27);
+  Vector2 cts = MeasureTextEx(Ui_Font(), cl, cfs, 0);
+  DrawTextEx(Ui_Font(), cl, (Vector2){isJobCancelBtn.x + (isJobCancelBtn.width - cts.x) * 0.5f, isJobCancelBtn.y + (isJobCancelBtn.height - cfs) * 0.5f}, cfs, 0, WHITE);
+  if (chot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    uint64_t cancelId = isJobSelectedId;
+    IS_CancelJob(&ctx, cancelId);
+    IS_Close(&ctx);
+    IS_OpenJobs(t->game);
+    return;
+  }
+
+  IS_Close(&ctx);
 }
 
 static void IS_OpenJobs(GameState *game) {
   if (!game)
     return;
-  memset(isJobLines, 0, sizeof(isJobLines));
-  memset(isJobIds, 0, sizeof(isJobIds));
-  memset(isJobIcons, 0, sizeof(isJobIcons));
-  isJobLineCount = 0;
-  ISContext ctx;
-  if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
-    ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
-    if (jn) {
-      for (int i = 0; i < arrlen(jn->jobs) && isJobLineCount < IS_JOBS_MAX_LINES; i++) {
-        ISJob *job = &jn->jobs[i];
-        isJobIds[isJobLineCount] = job->id;
-        char ab[48], sb[64];
-        U128_Format(ab, sizeof(ab), job->targetAmount);
-        int remaining = 0;
-        for (int si = 0; si < arrlen(job->steps); si++) {
-          U128 r = job->steps[si].runsRemaining;
-          remaining += (int)(r > 1000000 ? 1000000 : (uint64_t)r);
-        }
-        snprintf(sb, sizeof(sb), "%d step(s), %d run(s) left", (int)arrlen(job->steps), remaining);
-        snprintf(isJobLines[isJobLineCount], sizeof(isJobLines[0]), "#%llu %s x%s (%s) - click icon to cancel",
-                 (unsigned long long)job->id,
-                 IS_TargetName(job->targetKind, job->targetItem, job->targetFluid), ab, sb);
-        if (job->targetKind == IS_PAT_KIND_FLUID) {
-          isJobIcons[isJobLineCount] = (ItemStack){IS_FirstFluidContainer(), 1, {(FluidId)job->targetFluid, job->targetAmount}};
-        } else {
-          isJobIcons[isJobLineCount] = (ItemStack){job->targetItem, 1, {FLUID_NONE, 0}};
-        }
-        isJobLineCount++;
-      }
-    }
-    IS_Close(&ctx);
-  }
-  GuiScreen *s = Gui_Open(game, "Autocraft Jobs");
+  GuiScreen *s = Gui_Open(game, "Jobs");
   if (!s)
     return;
+  s->panelY = 8.0f;
+  s->panelH = (float)(game->h - 16);
   s->slotCount = 0;
   s->hasScrollArea = false;
   s->screenKind = IS_JOBS_SCREEN_KIND;
   s->onDraw = IS_JobsOnDraw;
-  s->ctx = &isConfirm;
-  int step = IS_SLOT + IS_PAD;
-  for (int i = 0; i < isJobLineCount; i++) {
-    Rectangle rect = {(float)(s->panelX + 16), (float)(s->panelY + 52.0f + i * step),
-                      (float)IS_SLOT, (float)IS_SLOT};
-    int idx = Gui_AddSlot(s, rect, &isJobIcons[i], GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i);
-    if (idx >= 0) {
-      GuiSlot *sl = &s->slots[idx];
-      sl->onClick = IS_JobCancelClick;
-      sl->user = (void *)(uintptr_t)isJobIds[i];
+  s->ctx = &termCtx;
+  s->showSearch = false;
+  s->contentY = 24;
+  s->showItemList = true;
+  isJobScroll = 0;
+
+  ISContext ctx;
+  if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
+    ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
+    if (jn && arrlen(jn->jobs) > 0) {
+      if (IS_FindJobById(jn, isJobSelectedId) == NULL)
+        isJobSelectedId = jn->jobs[0].id;
+    } else {
+      isJobSelectedId = 0;
     }
+    IS_Close(&ctx);
   }
   game->guiOpen = true;
   game->invOpen = true;
@@ -3443,6 +3668,7 @@ static void IS_OpenJobs(GameState *game) {
   game->guiBlockZ = termCtx.z;
   Game_EnterGuiMode(game);
 }
+
 
 bool IS_SlotCraftable(GameState *game, GuiSlot *slot) {
   if (!game || !slot || slot->index < 0 ||
