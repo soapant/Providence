@@ -3399,26 +3399,45 @@ typedef struct {
   Rectangle outRect;
   Rectangle arrowRect;
   Rectangle encOutRect;
-  Rectangle extraOutRect;
+  Rectangle outBlockRect;
+  int outBlockX;
   Rectangle gridView;
 } ISPatternRects;
 
 static ISPatternRects IS_GetPatternRects(ISTerminalCtx *t) {
   ISPatternRects R = {0};
   int step = IS_SLOT + IS_PAD;
-  R.craftX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
-  R.y0 = (float)t->craftY - (float)step;
+  if (t->encShaped) {
+    R.y0 = (float)t->craftY - (float)step;
+    R.craftX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
+    R.outBlockX = R.craftX + 3 * step + IS_PAD;
+    R.outRect = (Rectangle){(float)R.outBlockX, R.y0 + (float)step,
+                            (float)IS_SLOT, (float)IS_SLOT};
+    R.outBlockRect = R.outRect;
+    R.arrowRect = (Rectangle){R.outRect.x,
+                              R.outRect.y + (float)IS_SLOT + 6.0f,
+                              (float)IS_SLOT, 40.0f};
+    R.encOutRect = (Rectangle){R.outRect.x, R.arrowRect.y + 44.0f,
+                               (float)IS_SLOT, (float)IS_SLOT};
+  } else {
+    int totalW = 7 * step - IS_PAD;
+    R.y0 = (float)t->craftY - 2.0f * (float)step;
+    R.craftX = t->cx + (t->gridW - totalW) / 2;
+    R.outBlockX = R.craftX + 4 * step;
+    R.outRect = (Rectangle){(float)R.outBlockX, R.y0, (float)IS_SLOT,
+                            (float)IS_SLOT};
+    R.outBlockRect = (Rectangle){(float)R.outBlockX, R.y0,
+                                 (float)(3 * step - IS_PAD),
+                                 (float)(3 * step - IS_PAD)};
+    R.arrowRect = (Rectangle){(float)(R.outBlockX + step),
+                              R.y0 + (float)(3 * step - IS_PAD) + 4.0f,
+                              (float)IS_SLOT, 40.0f};
+    R.encOutRect = (Rectangle){(float)(R.outBlockX + step),
+                               R.arrowRect.y + 44.0f, (float)IS_SLOT,
+                               (float)IS_SLOT};
+  }
   R.inRect = (Rectangle){(float)R.craftX, R.y0, (float)(3 * step),
                          (float)(3 * step)};
-  R.outRect = (Rectangle){(float)(R.craftX + 3 * step + IS_PAD),
-                          R.y0 + (float)step, (float)IS_SLOT, (float)IS_SLOT};
-  R.arrowRect = (Rectangle){R.outRect.x, R.outRect.y + (float)IS_SLOT + 6.0f,
-                            (float)IS_SLOT, 40.0f};
-  R.encOutRect = (Rectangle){R.outRect.x,
-                             R.arrowRect.y + R.arrowRect.height + 4.0f,
-                             (float)IS_SLOT, (float)IS_SLOT};
-  R.extraOutRect = (Rectangle){R.outRect.x + (float)step, R.y0,
-                               (float)IS_SLOT, (float)(3 * step)};
   R.gridView = t->gridViewport;
   R.gridView.height = R.y0 - t->gridViewport.y - 8.0f;
   if (R.gridView.height < (float)step)
@@ -3547,29 +3566,16 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
           sl->user = (void *)(intptr_t)actual;
         }
       }
-      {
-        unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
-        if (t->encOut[0].kind == IS_PAT_KIND_FLUID)
-          flags |= GUI_SLOT_FLAG_FLUID_LIST;
-        int idx = Gui_AddSlot(s, R.outRect, &t->encOutView[0], flags, 2000);
-        if (idx >= 0) {
-          GuiSlot *sl = &s->slots[idx];
-          if (t->encOut[0].kind == IS_PAT_KIND_FLUID)
-            sl->fluidEntry = (FluidId)t->encOut[0].id;
-          sl->onClick = IS_EncoderSlotClick;
-          sl->user = (void *)(intptr_t)(1 << 16);
-        }
-      }
       if (t->encOutOffset < 0)
         t->encOutOffset = 0;
-      if (t->encOutOffset > IS_PATTERN_MAX_OUT - 4)
-        t->encOutOffset = IS_PATTERN_MAX_OUT - 4;
-      for (int i = 0; i < 3; i++) {
-        int actual = 1 + t->encOutOffset + i;
-        if (actual >= IS_PATTERN_MAX_OUT)
-          break;
-        Rectangle rect = {R.extraOutRect.x, R.y0 + (float)(i * step),
-                          (float)IS_SLOT, (float)IS_SLOT};
+      if (t->encOutOffset > IS_PATTERN_MAX_OUT - 9)
+        t->encOutOffset = IS_PATTERN_MAX_OUT - 9;
+      for (int i = 0; i < 9; i++) {
+        int actual = t->encOutOffset + i;
+        int col = i % 3, row = i / 3;
+        Rectangle rect = {(float)(R.outBlockX + col * step),
+                          (float)(R.y0 + row * step), (float)IS_SLOT,
+                          (float)IS_SLOT};
         unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
         if (t->encOut[actual].kind == IS_PAT_KIND_FLUID)
           flags |= GUI_SLOT_FLAG_FLUID_LIST;
@@ -3647,12 +3653,12 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
             t->encInOffset = off;
             IS_EncoderRebuild(s);
           }
-        } else if (CheckCollisionPointRec(m, R.extraOutRect)) {
-          int off = t->encOutOffset + (wheel > 0 ? -1 : 1);
+        } else if (CheckCollisionPointRec(m, R.outBlockRect)) {
+          int off = t->encOutOffset + (wheel > 0 ? -3 : 3);
           if (off < 0)
             off = 0;
-          if (off > IS_PATTERN_MAX_OUT - 4)
-            off = IS_PATTERN_MAX_OUT - 4;
+          if (off > IS_PATTERN_MAX_OUT - 9)
+            off = IS_PATTERN_MAX_OUT - 9;
           if (off != t->encOutOffset) {
             t->encOutOffset = off;
             IS_EncoderRebuild(s);
@@ -3773,6 +3779,20 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
       DrawRectangle((int)(cx - halfW), (int)(ay + 16.0f) + i * 4,
                     (int)(halfW * 2.0f), 4, ac);
     }
+    if (!t->encShaped) {
+      Color dc = {128, 128, 128, 255};
+      float gx = (float)(R.craftX + 3 * (IS_SLOT + IS_PAD)) + 8.0f;
+      float gy = R.y0 + (float)(IS_SLOT + IS_PAD) + 28.0f;
+      DrawRectangle((int)gx, (int)(gy - 8.0f), 16, 16, dc);
+      for (int i = 0; i < 6; i++) {
+        float halfH = 18.0f - (float)i * 3.0f;
+        DrawRectangle((int)(gx + 16.0f) + i * 4, (int)(gy - halfH), 4,
+                      (int)(halfH * 2.0f), dc);
+      }
+    }
+    DrawLineEx((Vector2){(float)t->cx, R.y0 - 5.0f},
+               (Vector2){(float)(t->cx + t->gridW), R.y0 - 5.0f}, 2.0f,
+               (Color){105, 105, 105, 255});
   }
 }
 
