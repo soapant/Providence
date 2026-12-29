@@ -20,7 +20,6 @@
 bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item);
 
 #define IS_TAG "integrated_storage"
-#define IS_BUS_MODE_KEY "is_bus_mode"
 #define IS_CTRL_UPKEEP 1
 #define IS_TERMINAL_SCREEN_KIND 110
 #define IS_COLS 9
@@ -388,8 +387,6 @@ typedef struct {
 static BlockId isCable;
 static BlockId isController;
 static BlockId isTerminal;
-static BlockId isItemBus;
-static BlockId isFluidBus;
 static BlockId isProvider;
 static ISNetSlot *isNetworks;
 static ISJobNetSlot *isJobNetworks;
@@ -1486,19 +1483,6 @@ void IS_StoreInsertItem(ISContext *ctx, ItemStack *stack) {
     ItemStack_Clear(stack);
 }
 
-static bool IS_BusMode(World *w, int x, int y, int z) {
-  BlockState *st = World_GetBlockState(w, x, y, z);
-  return st != NULL && BlockState_GetInt(st, IS_BUS_MODE_KEY, 0) != 0;
-}
-
-static void IS_SetBusMode(World *w, int x, int y, int z, bool exportMode) {
-  BlockState *st = World_EnsureBlockState(w, x, y, z);
-  if (st != NULL) {
-    BlockState_SetInt(st, IS_BUS_MODE_KEY, exportMode ? 1 : 0);
-    w->stateChanges++;
-  }
-}
-
 static bool IS_ExternalFace(World *w, int x, int y, int z, int f) {
   BlockState *st = World_GetBlockState(w, x, y, z);
   int mask = st ? BlockState_GetInt(st, BLOCK_FACE_MODE_KEY, 0) : 0;
@@ -1533,130 +1517,6 @@ static U128 IS_InsertIntoCap(World *w, const ItemCapability *cap, ItemId id,
     left -= move;
   }
   return amount - left;
-}
-
-static void IS_ItemBusTick(World *w, int x, int y, int z, BlockId id,
-                           uint64_t tickTime) {
-  (void)id;
-  (void)tickTime;
-  ISContext ctx;
-  if (!IS_Open(&ctx, w, x, y, z)) {
-    IS_Close(&ctx);
-    return;
-  }
-  bool exportMode = IS_BusMode(w, x, y, z);
-  for (int f = 0; f < BLOCK_DIR_COUNT; f++) {
-    if (!IS_ExternalFace(w, x, y, z, f))
-      continue;
-    int dx, dy, dz;
-    BlockDir_Delta((BlockDir)f, &dx, &dy, &dz);
-    int nx = x + dx, ny = y + dy, nz = z + dz;
-    if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
-      continue;
-    BlockDir nside = BlockDir_Opposite((BlockDir)f);
-    if (IS_IsNetworkBlock(Block_GetType((BlockId)World_GetBlock(w, nx, ny, nz))))
-      continue;
-    ItemCapability nb = {0};
-    if (!World_GetItemCapabilityOnSide(w, nx, ny, nz, nside, &nb))
-      continue;
-    int slots = ItemCap_SlotCount(&nb);
-    if (exportMode) {
-      for (int i = 0; i < arrlen(ctx.net->items); i++) {
-        ISItemEntry e = ctx.net->items[i];
-        ItemId iid = e.key.id;
-        uint32_t iinst = e.key.instanceId;
-        if (iinst != 0 || e.key.fluidId != FLUID_NONE || e.key.fluidLo != 0 || e.key.fluidHi != 0)
-          continue;
-        if (!World_FilterAllows(w, x, y, z, false, (uint32_t)iid))
-          continue;
-        U128 moved =
-            IS_InsertIntoCap(w, &nb, iid, e.value < 64 ? e.value : 64);
-        if (moved > 0)
-          IS_RemoveItemKey(&ctx, e.key, moved);
-      }
-    } else {
-      for (int s = 0; s < slots; s++) {
-        if (!ItemSlotExtractable(w, nb.x, nb.y, nb.z, s))
-          continue;
-        ItemStack cur = {0};
-        if (!ItemCap_Get(&nb, s, &cur) || cur.count == 0 ||
-            cur.id == ITEM_NONE || cur.instanceId != 0 ||
-            cur.fluid.id != FLUID_NONE)
-          continue;
-        if (!World_FilterAllows(w, x, y, z, false, (uint32_t)cur.id))
-          continue;
-        ItemStack got = cur;
-        got.count = cur.count < 64 ? cur.count : 64;
-        cur.count -= got.count;
-        if (cur.count == 0)
-          ItemStack_Clear(&cur);
-        if (!ItemCap_Set(&nb, s, cur))
-          continue;
-        IS_AddItemKey(&ctx, IS_ItemKeyOf(&got), got.count);
-      }
-    }
-  }
-  IS_Close(&ctx);
-}
-
-static void IS_FluidBusTick(World *w, int x, int y, int z, BlockId id,
-                            uint64_t tickTime) {
-  (void)id;
-  (void)tickTime;
-  ISContext ctx;
-  if (!IS_Open(&ctx, w, x, y, z)) {
-    IS_Close(&ctx);
-    return;
-  }
-  bool exportMode = IS_BusMode(w, x, y, z);
-  for (int f = 0; f < BLOCK_DIR_COUNT; f++) {
-    if (!IS_ExternalFace(w, x, y, z, f))
-      continue;
-    int dx, dy, dz;
-    BlockDir_Delta((BlockDir)f, &dx, &dy, &dz);
-    int nx = x + dx, ny = y + dy, nz = z + dz;
-    if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
-      continue;
-    BlockDir nside = BlockDir_Opposite((BlockDir)f);
-    if (IS_IsNetworkBlock(Block_GetType((BlockId)World_GetBlock(w, nx, ny, nz))))
-      continue;
-    FluidCapability nb = {0};
-    if (!World_GetFluidCapabilityOnSide(w, nx, ny, nz, nside, &nb))
-      continue;
-    int tanks = FluidCap_TankCount(&nb);
-    if (exportMode) {
-      for (int i = 0; i < arrlen(ctx.net->fluids); i++) {
-        ISFluidEntry e = ctx.net->fluids[i];
-        if (!World_FilterAllows(w, x, y, z, true, (uint32_t)e.key))
-          continue;
-        for (int t = 0; t < tanks; t++) {
-          if (!FluidCap_TankAllowsSide(&nb, t, nside))
-            continue;
-          U128 moved = FluidCap_Add(
-              &nb, t, e.key, e.value < 1000 ? e.value : 1000);
-          if (moved > 0)
-            IS_RemoveFluid(&ctx, e.key, moved);
-        }
-      }
-    } else {
-      for (int t = 0; t < tanks; t++) {
-        if (!FluidCap_TankAllowsSide(&nb, t, nside))
-          continue;
-        FluidStack fs = {0};
-        U128 cap = 0;
-        if (!FluidCap_Get(&nb, t, &fs, &cap) || fs.id == FLUID_NONE ||
-            fs.amount == 0)
-          continue;
-        if (!World_FilterAllows(w, x, y, z, true, (uint32_t)fs.id))
-          continue;
-        U128 take = fs.amount < 1000 ? fs.amount : 1000;
-        U128 moved = FluidCap_Remove(&nb, t, fs.id, take);
-        if (moved > 0)
-          IS_AddFluid(&ctx, fs.id, moved);
-      }
-    }
-  }
-  IS_Close(&ctx);
 }
 
 static void IS_ControllerTick(World *w, int x, int y, int z, BlockId id,
@@ -2196,61 +2056,6 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
     }
   }
   IS_Close(&ctx);
-}
-
-static void IS_BusModeClick(GuiSlot *slot, ItemStack *cursor, int button,
-                            GuiScreen *screen, void *user) {
-  (void)cursor;
-  (void)button;
-  (void)screen;
-  (void)user;
-  if (slot == NULL || slot->world == NULL)
-    return;
-  IS_SetBusMode(slot->world, slot->wx, slot->wy, slot->wz,
-                !IS_BusMode(slot->world, slot->wx, slot->wy, slot->wz));
-}
-
-static bool IS_BusInteract(World *world, int x, int y, int z,
-                           struct GameState *game, bool fluid) {
-  if (game == NULL)
-    return false;
-  GuiScreen *scr =
-      Gui_Open(game, fluid ? "Integrated Fluid Bus" : "Integrated Item Bus");
-  if (scr == NULL)
-    return false;
-  GuiLayout l = Gui_MakeLayout(game->w, game->h);
-  GuiScreen_BindWorld(scr, world, x, y, z);
-  int step = l.slotSize + l.pad;
-  int gx = l.panelX + (l.panelW - 3 * step + l.pad) / 2;
-  int gy = l.contentY + 8;
-  Gui_AddFilterGrid(scr, gx, gy, 3, 3, l.slotSize, l.pad, fluid);
-  Rectangle modeRect = {(float)gx, (float)(gy + 3 * step + 8),
-                        (float)(3 * step - l.pad), (float)l.slotSize};
-  int idx = Gui_AddSlot(scr, modeRect, NULL,
-                        GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, 0);
-  if (idx >= 0) {
-    GuiSlot *ms = &scr->slots[idx];
-    ms->onClick = IS_BusModeClick;
-    bool exp = IS_BusMode(world, x, y, z);
-    ms->ghost = (ItemStack){(ItemId)0, 0, {0, 0}};
-    ms->cornerText = exp ? "Export" : "Import";
-  }
-  Gui_AppendInventory(scr, game->mainInv, INV_SLOTS, l.mainX, l.mainY,
-                      l.slotSize, l.pad);
-  game->guiBlockX = x;
-  game->guiBlockY = y;
-  game->guiBlockZ = z;
-  return true;
-}
-
-static bool IS_ItemBusInteract(World *world, int x, int y, int z,
-                               struct GameState *game) {
-  return IS_BusInteract(world, x, y, z, game, false);
-}
-
-static bool IS_FluidBusInteract(World *world, int x, int y, int z,
-                                struct GameState *game) {
-  return IS_BusInteract(world, x, y, z, game, true);
 }
 
 static int IS_CompareNames(const void *a, const void *b) {
@@ -4318,7 +4123,6 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
     b.solid = true;
     b.transparent = true;
     b.drop = name;
-    b.slotTex = tex;
     b.tags = IS_TAG;
     id = Block_Register(b);
     if (id != BLOCK_AIR) {
@@ -4810,7 +4614,6 @@ static void IS_RegisterProvider(void) {
   b.solid = true;
   b.transparent = true;
   b.drop = def.name;
-  b.slotTex = "assets/item/is_provider.png";
   b.tags = IS_TAG;
   isProvider = Machine_RegisterBlock(&def, &b, NULL);
   if (isProvider != BLOCK_AIR) {
@@ -4832,14 +4635,6 @@ static void IS_Init(void) {
                    "assets/item/is_terminal.png", &isTerminal, NULL,
                    IS_TerminalInteract, false, false,
                    "Access items and fluids in the network");
-  IS_RegisterBlock("Integrated Storage Item Bus",
-                   "assets/item/is_item_bus.png", &isItemBus,
-                   IS_ItemBusTick, IS_ItemBusInteract, false, false,
-                   "Transfers items between the network and adjacent blocks");
-  IS_RegisterBlock("Integrated Storage Fluid Bus",
-                   "assets/item/is_fluid_bus.png", &isFluidBus,
-                   IS_FluidBusTick, IS_FluidBusInteract, false, false,
-                   "Transfers fluids between the network and adjacent blocks");
   ItemInstance_RegisterKind(&isPatternKind);
   {
     ItemDef pdef = {0};

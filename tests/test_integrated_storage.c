@@ -53,10 +53,6 @@ int main(void) {
   Place(0, -20, 0, "Integrated Storage Controller");
   Place(1, -20, 0, "Integrated Storage Cable");
   Place(2, -20, 0, "Integrated Storage Terminal");
-  Place(1, -19, 0, "Integrated Storage Item Bus");
-  Place(1, -21, 0, "Integrated Storage Fluid Bus");
-  Place(2, -19, 0, "Chest");
-  Place(2, -21, 0, "Drum");
 
   EnergyCapability ecap = {0};
   assert(World_GetEnergyCapability(&w, 0, -20, 0, &ecap));
@@ -69,21 +65,6 @@ int main(void) {
   assert(IS_RemoveItem(&ctx, iron, 0, 250) == 250);
   assert(IS_AddFluid(&ctx, water, 5000) == 5000);
   assert(IS_RemoveFluid(&ctx, water, 1000) == 1000);
-  IS_Close(&ctx);
-
-  assert(World_FilterSet(&w, 1, -19, 0, true, 0, (uint32_t)iron));
-  assert(World_FilterSet(&w, 1, -21, 0, true, 0, (uint32_t)water));
-  assert(World_BlockStateSetInt(&w, 1, -19, 0, "is_bus_mode", 0));
-  assert(World_BlockStateSetInt(&w, 1, -21, 0, "is_bus_mode", 0));
-  ItemStack chest = {iron, 16, {FLUID_NONE, 0}};
-  assert(World_BlockStateSetSlot(&w, 2, -19, 0, 0, chest));
-  assert(World_BlockStateSetFluid(&w, 2, -21, 0, 0, water, 2000, 8000));
-  for (int i = 0; i < 80; i++)
-    World_Tick(&w);
-
-  assert(IS_Open(&ctx, &w, 1, -20, 0));
-  assert(IS_RemoveItem(&ctx, iron, 0, 10000) == 750 + 16);
-  assert(IS_RemoveFluid(&ctx, water, 10000) == 4000 + 2000);
   assert(IS_AddItem(&ctx, copper, 0, 10) == 10);
   IS_Close(&ctx);
 
