@@ -63,6 +63,180 @@ typedef struct {
   ISFluidEntry *fluids;
 } ISNetSlot;
 
+#define IS_PAT_KIND_EMPTY 0
+#define IS_PAT_KIND_ITEM 1
+#define IS_PAT_KIND_FLUID 2
+#define IS_PAT_KIND_TAG 3
+#define IS_PATTERN_MAX_IN 81
+#define IS_PATTERN_MAX_OUT 26
+#define IS_PROVIDER_SLOTS 9
+#define IS_PROVIDER_PRIORITY_KEY "is_provider_priority"
+#define IS_PROVIDER_TX_KEY "is_provider_tx"
+#define IS_PROVIDER_TY_KEY "is_provider_ty"
+#define IS_PROVIDER_TZ_KEY "is_provider_tz"
+#define IS_PROVIDER_FACE_KEY "is_provider_face"
+
+typedef struct {
+  uint8_t kind;
+  uint32_t id;
+  U128 amount;
+  char tag[32];
+} ISPatternIO;
+
+typedef struct {
+  uint32_t shaped;
+  uint32_t inCount;
+  uint32_t outCount;
+  ISPatternIO in[IS_PATTERN_MAX_IN];
+  ISPatternIO out[IS_PATTERN_MAX_OUT];
+} ISPattern;
+
+typedef struct {
+  ISPatternIO in[IS_PATTERN_MAX_IN];
+  int inCount;
+  ISPatternIO out[IS_PATTERN_MAX_OUT];
+  int outCount;
+  U128 runsRemaining;
+  U128 expOut[IS_PATTERN_MAX_OUT];
+  int providerX, providerY, providerZ;
+  int providerSlot;
+  int tx, ty, tz;
+  int face;
+  bool hasTarget;
+  bool done;
+} ISJobStep;
+
+typedef struct ISJob {
+  uint64_t id;
+  int targetKind;
+  ItemId targetItem;
+  FluidId targetFluid;
+  U128 targetAmount;
+  ISItemEntry *bufferItems;
+  ISFluidEntry *bufferFluids;
+  ISJobStep *steps;
+  bool done;
+} ISJob;
+
+typedef struct {
+  ISKey key;
+  ISJob *jobs;
+} ISJobNetSlot;
+
+static void IS_PatternSerialize(const void *payload, SaveBuf *b) {
+  const ISPattern *pat = (const ISPattern *)payload;
+  if (!b || !pat)
+    return;
+  uint32_t inCount = pat->inCount > IS_PATTERN_MAX_IN ? IS_PATTERN_MAX_IN : pat->inCount;
+  uint32_t outCount = pat->outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT : pat->outCount;
+  SaveBuf_U32(b, pat->shaped);
+  SaveBuf_U32(b, inCount);
+  SaveBuf_U32(b, outCount);
+  for (uint32_t i = 0; i < inCount; i++) {
+    SaveBuf_U32(b, pat->in[i].kind);
+    SaveBuf_U32(b, pat->in[i].id);
+    SaveBuf_U128(b, pat->in[i].amount);
+    SaveBuf_Put(b, pat->in[i].tag, sizeof(pat->in[i].tag));
+  }
+  for (uint32_t i = 0; i < outCount; i++) {
+    SaveBuf_U32(b, pat->out[i].kind);
+    SaveBuf_U32(b, pat->out[i].id);
+    SaveBuf_U128(b, pat->out[i].amount);
+    SaveBuf_Put(b, pat->out[i].tag, sizeof(pat->out[i].tag));
+  }
+}
+
+static void IS_PatternDeserialize(void *payload, SaveCursor *c) {
+  ISPattern *pat = (ISPattern *)payload;
+  if (!pat || !c)
+    return;
+  memset(pat, 0, sizeof(*pat));
+  uint32_t shaped = 0, inCount = 0, outCount = 0;
+  if (!SaveCursor_U32(c, &shaped) || !SaveCursor_U32(c, &inCount) ||
+      !SaveCursor_U32(c, &outCount))
+    return;
+  if (inCount > IS_PATTERN_MAX_IN)
+    inCount = IS_PATTERN_MAX_IN;
+  if (outCount > IS_PATTERN_MAX_OUT)
+    outCount = IS_PATTERN_MAX_OUT;
+  pat->shaped = shaped;
+  pat->inCount = inCount;
+  pat->outCount = outCount;
+  for (uint32_t i = 0; i < inCount; i++) {
+    uint32_t kind = 0, id = 0;
+    U128 amt = 0;
+    if (!SaveCursor_U32(c, &kind) || !SaveCursor_U32(c, &id) ||
+        !SaveCursor_U128(c, &amt) ||
+        !SaveCursor_Take(c, pat->in[i].tag, sizeof(pat->in[i].tag)))
+      return;
+    pat->in[i].kind = (uint8_t)kind;
+    pat->in[i].id = id;
+    pat->in[i].amount = amt;
+  }
+  for (uint32_t i = 0; i < outCount; i++) {
+    uint32_t kind = 0, id = 0;
+    U128 amt = 0;
+    if (!SaveCursor_U32(c, &kind) || !SaveCursor_U32(c, &id) ||
+        !SaveCursor_U128(c, &amt) ||
+        !SaveCursor_Take(c, pat->out[i].tag, sizeof(pat->out[i].tag)))
+      return;
+    pat->out[i].kind = (uint8_t)kind;
+    pat->out[i].id = id;
+    pat->out[i].amount = amt;
+  }
+}
+
+static const ItemInstanceKind isPatternKind = {
+    .name = "is_pattern",
+    .payloadSize = sizeof(ISPattern),
+    .stackCount = 0,
+    .serialize = IS_PatternSerialize,
+    .deserialize = IS_PatternDeserialize,
+};
+
+static ItemId IS_PatternItemId(void) {
+  static ItemId id = ITEM_NONE;
+  if (id == ITEM_NONE)
+    id = Item_FromName("Encoded Pattern");
+  return id;
+}
+
+static ISPattern *IS_PatternOfStack(ItemStack *stack) {
+  if (stack == NULL || stack->id != IS_PatternItemId())
+    return NULL;
+  return (ISPattern *)ItemInstance_Get("is_pattern", stack);
+}
+
+static bool IS_MakeEncodedPattern(const ISPattern *pat, ItemStack *out) {
+  if (pat == NULL || out == NULL || IS_PatternItemId() == ITEM_NONE)
+    return false;
+  *out = (ItemStack){IS_PatternItemId(), 1, {FLUID_NONE, 0}};
+  ISPattern *payload =
+      (ISPattern *)ItemInstance_Get("is_pattern", out);
+  if (payload == NULL)
+    return false;
+  memset(payload, 0, sizeof(*payload));
+  *payload = *pat;
+  return true;
+}
+
+static void IS_PatternIOFromIngredient(const Ingredient *ing, ISPatternIO *io) {
+  memset(io, 0, sizeof(*io));
+  if (ing == NULL || ing->amount == 0)
+    return;
+  io->amount = (U128)ing->amount;
+  if (ing->kind == INGREDIENT_FLUID && ing->fluid != FLUID_NONE) {
+    io->kind = IS_PAT_KIND_FLUID;
+    io->id = (uint32_t)ing->fluid;
+  } else if (ing->kind == INGREDIENT_TAG && ing->tagCount > 0) {
+    io->kind = IS_PAT_KIND_TAG;
+    strncpy(io->tag, ing->tags[0], sizeof(io->tag) - 1);
+  } else if (ing->item != ITEM_NONE) {
+    io->kind = IS_PAT_KIND_ITEM;
+    io->id = (uint32_t)ing->item;
+  }
+}
+
 typedef struct {
   World *world;
   ISNode *nodes;
@@ -89,6 +263,17 @@ typedef struct {
   float savedScroll;
   int savedSort;
   char lastSearch[64];
+  bool patternMode;
+  bool encShaped;
+  ISPatternIO encIn[IS_PATTERN_MAX_IN];
+  ISPatternIO encOut[IS_PATTERN_MAX_OUT];
+  ISPatternIO encShapeIn[9];
+  ISPatternIO encShapeOut;
+  ItemStack encInView[IS_PATTERN_MAX_IN];
+  ItemStack encOutView[IS_PATTERN_MAX_OUT];
+  ItemStack encShapeView[9];
+  ItemStack encShapeOutView;
+  ItemStack encEncodedOut;
 } ISTerminalCtx;
 
 static BlockId isCable;
@@ -96,12 +281,21 @@ static BlockId isController;
 static BlockId isTerminal;
 static BlockId isItemBus;
 static BlockId isFluidBus;
+static BlockId isProvider;
 static ISNetSlot *isNetworks;
+static ISJobNetSlot *isJobNetworks;
+static uint64_t isNextJobId = 1;
 static ISTerminalEntry *isTerminalView;
 static int isTerminalSort;
 static Rectangle isSortBtn;
+static Rectangle isPatternBtn;
+static Rectangle isJobsBtn;
+static Rectangle isEncodeBtn;
 
 static void IS_BuildTerminalSlots(GuiScreen *s);
+static bool IS_TerminalInteract(World *world, int x, int y, int z, struct GameState *game);
+static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item, FluidId fluid);
+static void IS_OpenJobs(GameState *game);
 
 static void IS_InvAdd(GameState *game, ItemStack *stack);
 static ISTerminalCtx termCtx;
@@ -244,6 +438,14 @@ U128 IS_StoreFluid(ISContext *ctx, FluidId id) {
   return idx >= 0 ? ctx->net->fluids[idx].value : 0;
 }
 
+U128 IS_StoreItem(ISContext *ctx, ItemId id) {
+  if (ctx == NULL || ctx->net == NULL || id == ITEM_NONE)
+    return 0;
+  ISItemKey key = IS_ItemKeySimple(id, 0);
+  ptrdiff_t idx = hmgeti(ctx->net->items, key);
+  return idx >= 0 ? ctx->net->items[idx].value : 0;
+}
+
 
 static U128 IS_AddItemKey(ISContext *ctx, ISItemKey key, U128 amount) {
   if (ctx == NULL || ctx->net == NULL || key.id == ITEM_NONE || amount == 0)
@@ -311,6 +513,669 @@ U128 IS_RemoveFluid(ISContext *ctx, FluidId id, U128 max) {
     ctx->net->fluids[idx].value = have - moved;
   ctx->world->stateChanges++;
   return moved;
+}
+
+
+
+static U128 ISJob_AddItemKey(ISJob *job, ISItemKey key, U128 amount) {
+  if (!job || key.id == ITEM_NONE || amount == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->bufferItems, key);
+  if (idx >= 0)
+    job->bufferItems[idx].value += amount;
+  else
+    hmput(job->bufferItems, key, amount);
+  return amount;
+}
+
+static U128 ISJob_RemoveItemKey(ISJob *job, ISItemKey key, U128 max) {
+  if (!job || key.id == ITEM_NONE || max == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->bufferItems, key);
+  if (idx < 0)
+    return 0;
+  U128 have = job->bufferItems[idx].value;
+  U128 moved = have < max ? have : max;
+  if (have == moved)
+    (void)hmdel(job->bufferItems, key);
+  else
+    job->bufferItems[idx].value = have - moved;
+  return moved;
+}
+
+static U128 ISJob_CountItemKey(ISJob *job, ISItemKey key) {
+  if (!job)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->bufferItems, key);
+  return idx >= 0 ? job->bufferItems[idx].value : 0;
+}
+
+static U128 ISJob_AddFluid(ISJob *job, FluidId id, U128 amount) {
+  if (!job || id == FLUID_NONE || amount == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->bufferFluids, id);
+  if (idx >= 0)
+    job->bufferFluids[idx].value += amount;
+  else
+    hmput(job->bufferFluids, id, amount);
+  return amount;
+}
+
+static U128 ISJob_RemoveFluid(ISJob *job, FluidId id, U128 max) {
+  if (!job || id == FLUID_NONE || max == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->bufferFluids, id);
+  if (idx < 0)
+    return 0;
+  U128 have = job->bufferFluids[idx].value;
+  U128 moved = have < max ? have : max;
+  if (have == moved)
+    (void)hmdel(job->bufferFluids, id);
+  else
+    job->bufferFluids[idx].value = have - moved;
+  return moved;
+}
+
+static U128 ISJob_CountFluid(ISJob *job, FluidId id) {
+  if (!job)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->bufferFluids, id);
+  return idx >= 0 ? job->bufferFluids[idx].value : 0;
+}
+
+static void IS_FreeJobContents(ISJob *job) {
+  if (!job)
+    return;
+  hmfree(job->bufferItems);
+  hmfree(job->bufferFluids);
+  arrfree(job->steps);
+  job->bufferItems = NULL;
+  job->bufferFluids = NULL;
+  job->steps = NULL;
+}
+
+typedef struct {
+  int px, py, pz;
+  int slot;
+  int priority;
+  ISPattern pat;
+} ISPatInst;
+
+static int IS_PatInstCompare(const void *a, const void *b) {
+  const ISPatInst *pa = (const ISPatInst *)a;
+  const ISPatInst *pb = (const ISPatInst *)b;
+  if (pa->priority != pb->priority)
+    return pb->priority - pa->priority;
+  if (pa->px != pb->px)
+    return pa->px - pb->px;
+  if (pa->py != pb->py)
+    return pa->py - pb->py;
+  if (pa->pz != pb->pz)
+    return pa->pz - pb->pz;
+  return pa->slot - pb->slot;
+}
+
+static ISPatInst *IS_CollectPatterns(ISContext *ctx, int *outCount) {
+  ISPatInst *list = NULL;
+  if (outCount)
+    *outCount = 0;
+  if (!ctx || !ctx->world || !ctx->nodes)
+    return NULL;
+  for (int n = 0; n < arrlen(ctx->nodes); n++) {
+    ISNode node = ctx->nodes[n];
+    BlockId bid = (BlockId)World_GetBlock(ctx->world, node.x, node.y, node.z);
+    if (!IS_IsRole(bid, isProvider))
+      continue;
+    BlockState *pst = World_GetBlockState(ctx->world, node.x, node.y, node.z);
+    int prio = pst ? BlockState_GetInt(pst, IS_PROVIDER_PRIORITY_KEY, 0) : 0;
+    for (int slot = 0; slot < IS_PROVIDER_SLOTS; slot++) {
+      ItemStack st = {0};
+      if (!World_BlockStateGetSlot(ctx->world, node.x, node.y, node.z, slot, &st))
+        continue;
+      ISPattern *pat = IS_PatternOfStack(&st);
+      if (!pat || pat->shaped)
+        continue;
+      ISPatInst inst = {0};
+      inst.px = node.x; inst.py = node.y; inst.pz = node.z;
+      inst.slot = slot;
+      inst.priority = prio;
+      inst.pat = *pat;
+      arrput(list, inst);
+    }
+  }
+  if (arrlen(list) > 1)
+    qsort(list, (size_t)arrlen(list), sizeof(ISPatInst), IS_PatInstCompare);
+  if (outCount)
+    *outCount = arrlen(list);
+  return list;
+}
+
+typedef struct {
+  uint32_t id;
+  U128 amt;
+} ISPoolEntry;
+
+typedef struct {
+  ISPatInst *pats;
+  int patCount;
+  ISPoolEntry *stockItems;
+  ISPoolEntry *prodItems;
+  ISPoolEntry *stockFluids;
+  ISPoolEntry *prodFluids;
+  ISJob *job;
+  ISPatternIO *missing;
+  int visitKind[512];
+  uint32_t visitId[512];
+  int visitCount;
+} ISPlanner;
+
+static U128 IS_PoolTake(ISPoolEntry **pool, uint32_t id, U128 need) {
+  if (!pool || need == 0)
+    return 0;
+  for (int i = 0; i < arrlen(*pool); i++) {
+    if ((*pool)[i].id != id)
+      continue;
+    U128 take = (*pool)[i].amt < need ? (*pool)[i].amt : need;
+    (*pool)[i].amt -= take;
+    return take;
+  }
+  return 0;
+}
+
+static U128 IS_PoolPeek(ISPoolEntry *pool, uint32_t id) {
+  for (int i = 0; i < arrlen(pool); i++)
+    if (pool[i].id == id)
+      return pool[i].amt;
+  return 0;
+}
+
+static void IS_PoolAdd(ISPoolEntry **pool, uint32_t id, U128 amt) {
+  if (!pool || id == 0 || amt == 0)
+    return;
+  for (int i = 0; i < arrlen(*pool); i++) {
+    if ((*pool)[i].id == id) {
+      (*pool)[i].amt += amt;
+      return;
+    }
+  }
+  ISPoolEntry e = {id, amt};
+  arrput(*pool, e);
+}
+
+static void IS_PlannerAddMissing(ISPlanner *pl, ISPatternIO *io, U128 shortfall) {
+  if (!pl || !io || io->kind == IS_PAT_KIND_EMPTY || shortfall == 0)
+    return;
+  for (int i = 0; i < arrlen(pl->missing); i++) {
+    ISPatternIO *m = &pl->missing[i];
+    if (m->kind == io->kind && m->id == io->id &&
+        strcmp(m->tag, io->tag) == 0 && (io->kind != IS_PAT_KIND_ITEM ||
+                                         m->amount == io->amount)) {
+      /* merge only same-kind/id/tag entries; amount field holds shortfall */
+      m->amount += shortfall;
+      return;
+    }
+  }
+  ISPatternIO e = *io;
+  e.amount = shortfall;
+  arrput(pl->missing, e);
+}
+
+static bool IS_VisitingHas(ISPlanner *pl, int kind, uint32_t id) {
+  for (int i = 0; i < pl->visitCount; i++)
+    if (pl->visitKind[i] == kind && pl->visitId[i] == id)
+      return true;
+  return false;
+}
+
+static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need);
+static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need);
+static U128 IS_PlanDemandTag(ISPlanner *pl, const char *tag, U128 need,
+                             ItemId *outConcrete);
+
+static const ISPatInst *IS_FindPatternItem(ISPlanner *pl, ItemId id,
+                                           U128 *outAmt) {
+  for (int i = 0; i < pl->patCount; i++) {
+    const ISPatInst *pat = &pl->pats[i];
+    for (uint32_t o = 0; o < pat->pat.outCount; o++) {
+      const ISPatternIO *io = &pat->pat.out[o];
+      if (io->kind == IS_PAT_KIND_ITEM && io->id == (uint32_t)id &&
+          io->amount > 0) {
+        if (outAmt)
+          *outAmt = io->amount;
+        return pat;
+      }
+    }
+  }
+  return NULL;
+}
+
+static const ISPatInst *IS_FindPatternFluid(ISPlanner *pl, FluidId id,
+                                            U128 *outAmt) {
+  for (int i = 0; i < pl->patCount; i++) {
+    const ISPatInst *pat = &pl->pats[i];
+    for (uint32_t o = 0; o < pat->pat.outCount; o++) {
+      const ISPatternIO *io = &pat->pat.out[o];
+      if (io->kind == IS_PAT_KIND_FLUID && io->id == (uint32_t)id &&
+          io->amount > 0) {
+        if (outAmt)
+          *outAmt = io->amount;
+        return pat;
+      }
+    }
+  }
+  return NULL;
+}
+
+static void IS_CreditOutputs(ISPlanner *pl, const ISPatInst *pat, U128 runs) {
+  for (uint32_t o = 0; o < pat->pat.outCount; o++) {
+    const ISPatternIO *io = &pat->pat.out[o];
+    if (io->amount == 0)
+      continue;
+    if (io->kind == IS_PAT_KIND_ITEM)
+      IS_PoolAdd(&pl->prodItems, io->id, io->amount * runs);
+    else if (io->kind == IS_PAT_KIND_FLUID)
+      IS_PoolAdd(&pl->prodFluids, io->id, io->amount * runs);
+  }
+}
+
+static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
+  if (!pl || id == ITEM_NONE || need == 0)
+    return 0;
+  U128 satisfied = 0;
+  U128 take = IS_PoolTake(&pl->prodItems, (uint32_t)id, need);
+  satisfied += take;
+  need -= take;
+  if (need > 0) {
+    take = IS_PoolTake(&pl->stockItems, (uint32_t)id, need);
+    if (take > 0) {
+      ISJob_AddItemKey(pl->job, IS_ItemKeySimple(id, 0), take);
+      satisfied += take;
+      need -= take;
+    }
+  }
+  if (need == 0)
+    return satisfied;
+  if (IS_VisitingHas(pl, IS_PAT_KIND_ITEM, (uint32_t)id) ||
+      pl->visitCount >= 500) {
+    ISPatternIO io = {0};
+    io.kind = IS_PAT_KIND_ITEM; io.id = (uint32_t)id; io.amount = need;
+    IS_PlannerAddMissing(pl, &io, need);
+    return satisfied;
+  }
+  U128 outAmt = 0;
+  const ISPatInst *pat = IS_FindPatternItem(pl, id, &outAmt);
+  if (!pat || outAmt == 0) {
+    ISPatternIO io = {0};
+    io.kind = IS_PAT_KIND_ITEM; io.id = (uint32_t)id; io.amount = need;
+    IS_PlannerAddMissing(pl, &io, need);
+    return satisfied;
+  }
+  U128 runs = (need + outAmt - 1) / outAmt;
+  pl->visitKind[pl->visitCount] = IS_PAT_KIND_ITEM;
+  pl->visitId[pl->visitCount] = (uint32_t)id;
+  pl->visitCount++;
+  ISJobStep step = {0};
+  step.providerX = pat->px; step.providerY = pat->py; step.providerZ = pat->pz;
+  step.providerSlot = pat->slot;
+  step.runsRemaining = runs;
+  for (uint32_t ii = 0; ii < pat->pat.inCount; ii++) {
+    const ISPatternIO *pio = &pat->pat.in[ii];
+    if (pio->kind == IS_PAT_KIND_EMPTY || pio->amount == 0)
+      continue;
+    ISPatternIO conc = {0};
+    U128 want = pio->amount * runs;
+    if (pio->kind == IS_PAT_KIND_ITEM) {
+      IS_PlanDemandItem(pl, (ItemId)pio->id, want);
+      conc.kind = IS_PAT_KIND_ITEM; conc.id = pio->id; conc.amount = pio->amount;
+    } else if (pio->kind == IS_PAT_KIND_FLUID) {
+      IS_PlanDemandFluid(pl, (FluidId)pio->id, want);
+      conc.kind = IS_PAT_KIND_FLUID; conc.id = pio->id; conc.amount = pio->amount;
+    } else if (pio->kind == IS_PAT_KIND_TAG) {
+      ItemId cid = ITEM_NONE;
+      IS_PlanDemandTag(pl, pio->tag, want, &cid);
+      if (cid != ITEM_NONE) {
+        conc.kind = IS_PAT_KIND_ITEM; conc.id = (uint32_t)cid;
+      } else {
+        conc = *pio;
+      }
+      conc.amount = pio->amount;
+    } else {
+      continue;
+    }
+    if (step.inCount < IS_PATTERN_MAX_IN)
+      step.in[step.inCount++] = conc;
+  }
+  pl->visitCount--;
+  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT
+                     ? IS_PATTERN_MAX_OUT
+                     : pat->pat.outCount;
+  step.outCount = (int)oc;
+  for (uint32_t o = 0; o < oc; o++)
+    step.out[o] = pat->pat.out[o];
+  arrput(pl->job->steps, step);
+  IS_CreditOutputs(pl, pat, runs);
+  take = IS_PoolTake(&pl->prodItems, (uint32_t)id, need);
+  satisfied += take;
+  return satisfied;
+}
+
+static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
+  if (!pl || id == FLUID_NONE || need == 0)
+    return 0;
+  U128 satisfied = 0;
+  U128 take = IS_PoolTake(&pl->prodFluids, (uint32_t)id, need);
+  satisfied += take;
+  need -= take;
+  if (need > 0) {
+    take = IS_PoolTake(&pl->stockFluids, (uint32_t)id, need);
+    if (take > 0) {
+      ISJob_AddFluid(pl->job, id, take);
+      satisfied += take;
+      need -= take;
+    }
+  }
+  if (need == 0)
+    return satisfied;
+  if (IS_VisitingHas(pl, IS_PAT_KIND_FLUID, (uint32_t)id) ||
+      pl->visitCount >= 500) {
+    ISPatternIO io = {0};
+    io.kind = IS_PAT_KIND_FLUID; io.id = (uint32_t)id; io.amount = need;
+    IS_PlannerAddMissing(pl, &io, need);
+    return satisfied;
+  }
+  U128 outAmt = 0;
+  const ISPatInst *pat = IS_FindPatternFluid(pl, id, &outAmt);
+  if (!pat || outAmt == 0) {
+    ISPatternIO io = {0};
+    io.kind = IS_PAT_KIND_FLUID; io.id = (uint32_t)id; io.amount = need;
+    IS_PlannerAddMissing(pl, &io, need);
+    return satisfied;
+  }
+  U128 runs = (need + outAmt - 1) / outAmt;
+  pl->visitKind[pl->visitCount] = IS_PAT_KIND_FLUID;
+  pl->visitId[pl->visitCount] = (uint32_t)id;
+  pl->visitCount++;
+  ISJobStep step = {0};
+  step.providerX = pat->px; step.providerY = pat->py; step.providerZ = pat->pz;
+  step.providerSlot = pat->slot;
+  step.runsRemaining = runs;
+  for (uint32_t ii = 0; ii < pat->pat.inCount; ii++) {
+    const ISPatternIO *pio = &pat->pat.in[ii];
+    if (pio->kind == IS_PAT_KIND_EMPTY || pio->amount == 0)
+      continue;
+    ISPatternIO conc = {0};
+    U128 want = pio->amount * runs;
+    if (pio->kind == IS_PAT_KIND_ITEM) {
+      IS_PlanDemandItem(pl, (ItemId)pio->id, want);
+      conc.kind = IS_PAT_KIND_ITEM; conc.id = pio->id; conc.amount = pio->amount;
+    } else if (pio->kind == IS_PAT_KIND_FLUID) {
+      IS_PlanDemandFluid(pl, (FluidId)pio->id, want);
+      conc.kind = IS_PAT_KIND_FLUID; conc.id = pio->id; conc.amount = pio->amount;
+    } else if (pio->kind == IS_PAT_KIND_TAG) {
+      ItemId cid = ITEM_NONE;
+      IS_PlanDemandTag(pl, pio->tag, want, &cid);
+      if (cid != ITEM_NONE) {
+        conc.kind = IS_PAT_KIND_ITEM; conc.id = (uint32_t)cid;
+      } else {
+        conc = *pio;
+      }
+      conc.amount = pio->amount;
+    } else {
+      continue;
+    }
+    if (step.inCount < IS_PATTERN_MAX_IN)
+      step.in[step.inCount++] = conc;
+  }
+  pl->visitCount--;
+  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT
+                     ? IS_PATTERN_MAX_OUT
+                     : pat->pat.outCount;
+  step.outCount = (int)oc;
+  for (uint32_t o = 0; o < oc; o++)
+    step.out[o] = pat->pat.out[o];
+  arrput(pl->job->steps, step);
+  IS_CreditOutputs(pl, pat, runs);
+  take = IS_PoolTake(&pl->prodFluids, (uint32_t)id, need);
+  satisfied += take;
+  return satisfied;
+}
+
+static U128 IS_PlanDemandTag(ISPlanner *pl, const char *tag, U128 need,
+                             ItemId *outConcrete) {
+  if (outConcrete)
+    *outConcrete = ITEM_NONE;
+  if (!pl || !tag || !tag[0] || need == 0)
+    return 0;
+  ItemId *cands = NULL;
+  for (int i = 0; i < arrlen(pl->stockItems); i++) {
+    ItemId id = (ItemId)pl->stockItems[i].id;
+    if (!Item_HasTag(id, tag))
+      continue;
+    bool seen = false;
+    for (int j = 0; j < arrlen(cands); j++)
+      if (cands[j] == id) { seen = true; break; }
+    if (!seen)
+      arrput(cands, id);
+  }
+  for (int i = 0; i < pl->patCount; i++) {
+    for (uint32_t o = 0; o < pl->pats[i].pat.outCount; o++) {
+      const ISPatternIO *io = &pl->pats[i].pat.out[o];
+      if (io->kind != IS_PAT_KIND_ITEM || io->amount == 0)
+        continue;
+      ItemId id = (ItemId)io->id;
+      if (!Item_HasTag(id, tag))
+        continue;
+      bool seen = false;
+      for (int j = 0; j < arrlen(cands); j++)
+        if (cands[j] == id) { seen = true; break; }
+      if (!seen)
+        arrput(cands, id);
+    }
+  }
+  ItemId best = ITEM_NONE;
+  U128 bestStock = 0;
+  bool bestHasPat = false;
+  for (int i = 0; i < arrlen(cands); i++) {
+    ItemId id = cands[i];
+    U128 stock = IS_PoolPeek(pl->stockItems, (uint32_t)id) +
+                 IS_PoolPeek(pl->prodItems, (uint32_t)id);
+    U128 dummy = 0;
+    bool hasPat = IS_FindPatternItem(pl, id, &dummy) != NULL;
+    bool better = false;
+    if (best == ITEM_NONE)
+      better = true;
+    else if (stock >= need && bestStock < need)
+      better = true;
+    else if ((stock >= need) == (bestStock >= need)) {
+      if (hasPat && !bestHasPat && stock < need)
+        better = true;
+      else if (stock > bestStock)
+        better = true;
+    }
+    if (better) {
+      best = id; bestStock = stock; bestHasPat = hasPat;
+    }
+    (void)bestHasPat;
+  }
+  arrfree(cands);
+  if (best == ITEM_NONE) {
+    ISPatternIO io = {0};
+    io.kind = IS_PAT_KIND_TAG;
+    strncpy(io.tag, tag, sizeof(io.tag) - 1);
+    io.amount = need;
+    IS_PlannerAddMissing(pl, &io, need);
+    return 0;
+  }
+  if (outConcrete)
+    *outConcrete = best;
+  return IS_PlanDemandItem(pl, best, need);
+}
+
+typedef struct {
+  ISJob *job;
+  ISPatternIO *missing;
+} ISPlanResult;
+
+static ISPlanResult IS_PlanJob(ISContext *ctx, int targetKind, ItemId tItem,
+                               FluidId tFluid, U128 amount) {
+  ISPlanResult res = {0};
+  if (!ctx || !ctx->net || amount == 0)
+    return res;
+  ISPlanner pl = {0};
+  pl.pats = IS_CollectPatterns(ctx, &pl.patCount);
+  for (int i = 0; i < hmlen(ctx->net->items); i++) {
+    ISItemEntry e = ctx->net->items[i];
+    if (e.key.instanceId == 0 && e.key.fluidId == FLUID_NONE &&
+        e.key.fluidLo == 0 && e.key.fluidHi == 0 && e.value > 0)
+      IS_PoolAdd(&pl.stockItems, (uint32_t)e.key.id, e.value);
+  }
+  for (int i = 0; i < hmlen(ctx->net->fluids); i++) {
+    ISFluidEntry e = ctx->net->fluids[i];
+    if (e.key != FLUID_NONE && e.value > 0)
+      IS_PoolAdd(&pl.stockFluids, (uint32_t)e.key, e.value);
+  }
+  pl.job = (ISJob *)calloc(1, sizeof(ISJob));
+  if (!pl.job) {
+    arrfree(pl.pats); arrfree(pl.stockItems); arrfree(pl.prodItems);
+    arrfree(pl.stockFluids); arrfree(pl.prodFluids);
+    return res;
+  }
+  pl.job->targetKind = targetKind;
+  pl.job->targetItem = tItem;
+  pl.job->targetFluid = tFluid;
+  pl.job->targetAmount = amount;
+  if (targetKind == IS_PAT_KIND_FLUID)
+    IS_PlanDemandFluid(&pl, tFluid, amount);
+  else
+    IS_PlanDemandItem(&pl, tItem, amount);
+  res.job = pl.job;
+  res.missing = pl.missing;
+  arrfree(pl.pats);
+  arrfree(pl.stockItems);
+  arrfree(pl.prodItems);
+  arrfree(pl.stockFluids);
+  arrfree(pl.prodFluids);
+  return res;
+}
+
+static ISJobNetSlot *IS_GetJobNet(ISKey key, bool create) {
+  ptrdiff_t idx = hmgeti(isJobNetworks, key);
+  if (idx >= 0)
+    return &isJobNetworks[idx];
+  if (!create)
+    return NULL;
+  ISJobNetSlot empty = {0};
+  empty.key = key;
+  hmputs(isJobNetworks, empty);
+  idx = hmgeti(isJobNetworks, key);
+  return idx >= 0 ? &isJobNetworks[idx] : NULL;
+}
+
+static void IS_DumpJobBuffer(ISContext *ctx, ISJob *job) {
+  if (!ctx || !job)
+    return;
+  for (int i = 0; i < hmlen(job->bufferItems); i++) {
+    ISItemEntry e = job->bufferItems[i];
+    IS_AddItemKey(ctx, e.key, e.value);
+  }
+  for (int i = 0; i < hmlen(job->bufferFluids); i++) {
+    ISFluidEntry e = job->bufferFluids[i];
+    IS_AddFluid(ctx, e.key, e.value);
+  }
+}
+
+static bool IS_CommitJob(ISContext *ctx, ISJob *job) {
+  if (!ctx || !ctx->net || !job)
+    return false;
+  if (arrlen(job->steps) == 0) {
+    /* fully satisfied from stock: nothing to move or run */
+    IS_FreeJobContents(job);
+    free(job);
+    return true;
+  }
+  /* deduct reserved stock from general store; rollback on shortfall */
+  int nItems = hmlen(job->bufferItems);
+  int nFluids = hmlen(job->bufferFluids);
+  for (int i = 0; i < nItems; i++) {
+    ISItemEntry e = job->bufferItems[i];
+    U128 moved = IS_RemoveItemKey(ctx, e.key, e.value);
+    if (moved != e.value) {
+      for (int j = 0; j < i; j++)
+        IS_AddItemKey(ctx, job->bufferItems[j].key, job->bufferItems[j].value);
+      return false;
+    }
+  }
+  for (int i = 0; i < nFluids; i++) {
+    ISFluidEntry e = job->bufferFluids[i];
+    U128 moved = IS_RemoveFluid(ctx, e.key, e.value);
+    if (moved != e.value) {
+      for (int j = 0; j < nItems; j++)
+        IS_AddItemKey(ctx, job->bufferItems[j].key, job->bufferItems[j].value);
+      for (int j = 0; j < i; j++)
+        IS_AddFluid(ctx, job->bufferFluids[j].key, job->bufferFluids[j].value);
+      return false;
+    }
+  }
+  job->id = isNextJobId++;
+  ISJobNetSlot *jn = IS_GetJobNet(ctx->net->key, true);
+  if (!jn)
+    return false;
+  arrput(jn->jobs, *job);
+  free(job);
+  return true;
+}
+
+static bool IS_CancelJob(ISContext *ctx, uint64_t jobId) {
+  if (!ctx || !ctx->net)
+    return false;
+  ISJobNetSlot *jn = IS_GetJobNet(ctx->net->key, false);
+  if (!jn)
+    return false;
+  for (int i = 0; i < arrlen(jn->jobs); i++) {
+    if (jn->jobs[i].id != jobId)
+      continue;
+    IS_DumpJobBuffer(ctx, &jn->jobs[i]);
+    IS_FreeJobContents(&jn->jobs[i]);
+    arrdel(jn->jobs, i);
+    return true;
+  }
+  return false;
+}
+
+bool IS_RequestCraft(World *w, int x, int y, int z, int targetKind, ItemId item,
+                     FluidId fluid, U128 amount) {
+  ISContext ctx;
+  if (!IS_Open(&ctx, w, x, y, z)) {
+    IS_Close(&ctx);
+    return false;
+  }
+  ISPlanResult plan = IS_PlanJob(&ctx, targetKind, item, fluid, amount);
+  bool ok = false;
+  if (arrlen(plan.missing) == 0 && plan.job != NULL) {
+    ok = IS_CommitJob(&ctx, plan.job); /* takes ownership on success */
+    if (!ok) {
+      IS_FreeJobContents(plan.job);
+      free(plan.job);
+    }
+  } else if (plan.job) {
+    IS_FreeJobContents(plan.job);
+    free(plan.job);
+  }
+  arrfree(plan.missing);
+  IS_Close(&ctx);
+  return ok;
+}
+
+int IS_ActiveJobCount(World *w, int x, int y, int z) {
+  ISContext ctx;
+  if (!IS_Open(&ctx, w, x, y, z)) {
+    IS_Close(&ctx);
+    return 0;
+  }
+  ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
+  int n = jn ? arrlen(jn->jobs) : 0;
+  IS_Close(&ctx);
+  return n;
 }
 
 void IS_StoreInsertItem(ISContext *ctx, ItemStack *stack) {
@@ -511,6 +1376,480 @@ static void IS_ControllerTick(World *w, int x, int y, int z, BlockId id,
     EnergyCap_Remove(&cap, 0, IS_CTRL_UPKEEP);
     IS_Close(&ctx);
   }
+}
+
+
+static int IS_ProviderPriority(World *w, int x, int y, int z) {
+  BlockState *st = World_GetBlockState(w, x, y, z);
+  return st ? BlockState_GetInt(st, IS_PROVIDER_PRIORITY_KEY, 0) : 0;
+}
+
+static void IS_ProviderSetPriority(World *w, int x, int y, int z, int prio) {
+  BlockState *st = World_EnsureBlockState(w, x, y, z);
+  if (st != NULL) {
+    BlockState_SetInt(st, IS_PROVIDER_PRIORITY_KEY, prio);
+    w->stateChanges++;
+  }
+}
+
+static bool IS_ProviderGetTarget(World *w, int x, int y, int z, int *tx,
+                                 int *ty, int *tz, int *face) {
+  BlockState *st = World_GetBlockState(w, x, y, z);
+  if (st == NULL || BlockState_GetInt(st, "is_provider_has_target", 0) == 0)
+    return false;
+  if (tx) *tx = BlockState_GetInt(st, IS_PROVIDER_TX_KEY, x);
+  if (ty) *ty = BlockState_GetInt(st, IS_PROVIDER_TY_KEY, y);
+  if (tz) *tz = BlockState_GetInt(st, IS_PROVIDER_TZ_KEY, z);
+  if (face) *face = BlockState_GetInt(st, IS_PROVIDER_FACE_KEY, 0);
+  return true;
+}
+
+static void IS_ProviderSetTarget(World *w, int x, int y, int z, int tx, int ty,
+                                 int tz, int face) {
+  BlockState *st = World_EnsureBlockState(w, x, y, z);
+  if (st == NULL)
+    return;
+  BlockState_SetInt(st, "is_provider_has_target", 1);
+  BlockState_SetInt(st, IS_PROVIDER_TX_KEY, tx);
+  BlockState_SetInt(st, IS_PROVIDER_TY_KEY, ty);
+  BlockState_SetInt(st, IS_PROVIDER_TZ_KEY, tz);
+  BlockState_SetInt(st, IS_PROVIDER_FACE_KEY, face);
+  w->stateChanges++;
+}
+
+static bool IS_StepBufferHas(ISJob *job, ISJobStep *step, ISContext *ctx,
+                             bool allowGeneral) {
+  for (int i = 0; i < step->inCount; i++) {
+    const ISPatternIO *io = &step->in[i];
+    U128 have = 0;
+    if (io->kind == IS_PAT_KIND_ITEM) {
+      have = ISJob_CountItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0));
+      if (allowGeneral)
+        have += IS_StoreItem(ctx, (ItemId)io->id);
+    } else if (io->kind == IS_PAT_KIND_FLUID) {
+      have = ISJob_CountFluid(job, (FluidId)io->id);
+      if (allowGeneral)
+        have += IS_StoreFluid(ctx, (FluidId)io->id);
+    } else {
+      return false;
+    }
+    if (have < io->amount)
+      return false;
+  }
+  return true;
+}
+
+static void IS_ConsumeStepInputs(ISContext *ctx, ISJob *job, ISJobStep *step,
+                                 bool allowGeneral) {
+  for (int i = 0; i < step->inCount; i++) {
+    const ISPatternIO *io = &step->in[i];
+    U128 need = io->amount;
+    if (io->kind == IS_PAT_KIND_ITEM) {
+      U128 got = ISJob_RemoveItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), need);
+      need -= got;
+      if (need > 0 && allowGeneral)
+        IS_RemoveItem(ctx, (ItemId)io->id, 0, need);
+    } else if (io->kind == IS_PAT_KIND_FLUID) {
+      U128 got = ISJob_RemoveFluid(job, (FluidId)io->id, need);
+      need -= got;
+      if (need > 0 && allowGeneral)
+        IS_RemoveFluid(ctx, (FluidId)io->id, need);
+    }
+  }
+}
+
+static void IS_RefundStepInputs(ISJob *job, ISJobStep *step) {
+  for (int i = 0; i < step->inCount; i++) {
+    const ISPatternIO *io = &step->in[i];
+    if (io->kind == IS_PAT_KIND_ITEM)
+      ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
+    else if (io->kind == IS_PAT_KIND_FLUID)
+      ISJob_AddFluid(job, (FluidId)io->id, io->amount);
+  }
+}
+
+static bool IS_SimPushItems(World *w, int tx, int ty, int tz, int face,
+                            ISJobStep *step) {
+  bool any = false;
+  for (int i = 0; i < step->inCount; i++)
+    if (step->in[i].kind == IS_PAT_KIND_ITEM) { any = true; break; }
+  if (!any)
+    return true;
+  ItemCapability cap = {0};
+  BlockDir nside = BlockDir_Opposite((BlockDir)face);
+  if (!World_GetItemCapabilityOnSide(w, tx, ty, tz, nside, &cap))
+    return false;
+  int n = ItemCap_SlotCount(&cap);
+  ItemStack *sim = NULL;
+  for (int i = 0; i < n; i++) {
+    ItemStack cur = {0};
+    if (!ItemCap_Get(&cap, i, &cur))
+      cur = (ItemStack){0};
+    arrput(sim, cur);
+  }
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(w, tx, ty, tz));
+  bool ok = true;
+  for (int ii = 0; ii < step->inCount && ok; ii++) {
+    const ISPatternIO *io = &step->in[ii];
+    if (io->kind != IS_PAT_KIND_ITEM)
+      continue;
+    U128 left = io->amount;
+    U128 maxStack = (U128)ItemStack_Max((ItemId)io->id);
+    for (int sl = 0; sl < n && left > 0; sl++) {
+      ItemStack *cur = &sim[sl];
+      if (cur->count > 0 && (cur->id != (ItemId)io->id || cur->instanceId != 0 ||
+                             cur->fluid.id != FLUID_NONE))
+        continue;
+      U128 space = cur->count == 0 ? maxStack
+                   : (cur->count < maxStack ? maxStack - cur->count : 0);
+      if (space == 0)
+        continue;
+      U128 move = left < space ? left : space;
+      if (m != NULL && !Machine_SlotAccept(m, sl, (ItemId)io->id, cur->count + move))
+        continue;
+      cur->id = (ItemId)io->id;
+      cur->count += move;
+      left -= move;
+    }
+    if (left > 0)
+      ok = false;
+  }
+  arrfree(sim);
+  return ok;
+}
+
+static bool IS_SimPushFluids(World *w, int tx, int ty, int tz, int face,
+                             ISJobStep *step) {
+  bool any = false;
+  for (int i = 0; i < step->inCount; i++)
+    if (step->in[i].kind == IS_PAT_KIND_FLUID) { any = true; break; }
+  if (!any)
+    return true;
+  FluidCapability cap = {0};
+  BlockDir nside = BlockDir_Opposite((BlockDir)face);
+  if (!World_GetFluidCapabilityOnSide(w, tx, ty, tz, nside, &cap))
+    return false;
+  int tanks = FluidCap_TankCount(&cap);
+  FluidStack *sim = NULL;
+  U128 *caps = NULL;
+  for (int t = 0; t < tanks; t++) {
+    FluidStack fs = {0};
+    U128 c = 0;
+    if (!FluidCap_Get(&cap, t, &fs, &c))
+      fs = (FluidStack){0};
+    arrput(sim, fs);
+    arrput(caps, c);
+  }
+  bool ok = true;
+  for (int ii = 0; ii < step->inCount && ok; ii++) {
+    const ISPatternIO *io = &step->in[ii];
+    if (io->kind != IS_PAT_KIND_FLUID)
+      continue;
+    U128 left = io->amount;
+    for (int t = 0; t < tanks && left > 0; t++) {
+      if (!FluidCap_TankAllowsSide(&cap, t, nside))
+        continue;
+      FluidStack *cur = &sim[t];
+      if (cur->amount > 0 && cur->id != (FluidId)io->id)
+        continue;
+      U128 space = caps[t] > cur->amount ? caps[t] - cur->amount : 0;
+      U128 move = left < space ? left : space;
+      cur->id = (FluidId)io->id;
+      cur->amount += move;
+      left -= move;
+    }
+    if (left > 0)
+      ok = false;
+  }
+  arrfree(sim);
+  arrfree(caps);
+  return ok;
+}
+
+static bool IS_PushStepBatch(World *w, ISJobStep *step, int tx, int ty, int tz,
+                             int face) {
+  BlockDir nside = BlockDir_Opposite((BlockDir)face);
+  for (int i = 0; i < step->inCount; i++) {
+    const ISPatternIO *io = &step->in[i];
+    if (io->kind == IS_PAT_KIND_ITEM) {
+      ItemCapability cap = {0};
+      if (!World_GetItemCapabilityOnSide(w, tx, ty, tz, nside, &cap))
+        return false;
+      U128 moved = IS_InsertIntoCap(w, &cap, (ItemId)io->id, io->amount);
+      if (moved != io->amount)
+        return false;
+    } else if (io->kind == IS_PAT_KIND_FLUID) {
+      FluidCapability cap = {0};
+      if (!World_GetFluidCapabilityOnSide(w, tx, ty, tz, nside, &cap))
+        return false;
+      U128 left = io->amount;
+      int tanks = FluidCap_TankCount(&cap);
+      for (int t = 0; t < tanks && left > 0; t++) {
+        if (!FluidCap_TankAllowsSide(&cap, t, nside))
+          continue;
+        U128 moved = FluidCap_Add(&cap, t, (FluidId)io->id, left);
+        left -= moved;
+      }
+      if (left > 0)
+        return false;
+    }
+  }
+  return true;
+}
+
+static void IS_ProviderPull(ISContext *ctx, int px, int py, int pz) {
+  World *w = ctx->world;
+  int tx = 0, ty = 0, tz = 0, face = 0;
+  if (!IS_ProviderGetTarget(w, px, py, pz, &tx, &ty, &tz, &face))
+    return;
+  if ((BlockId)World_GetBlock(w, tx, ty, tz) == BLOCK_AIR)
+    return;
+  BlockDir nside = BlockDir_Opposite((BlockDir)face);
+  const MachineDef *m =
+      Block_GetMachineDef((BlockId)World_GetBlock(w, tx, ty, tz));
+  ItemCapability ic = {0};
+  if (World_GetItemCapabilityOnSide(w, tx, ty, tz, nside, &ic)) {
+    int slots = ItemCap_SlotCount(&ic);
+    for (int s = 0; s < slots; s++) {
+      if (m != NULL) {
+        const MachineSlot *ms = Machine_Slot(m, s);
+        if (!ms || ms->role != MACHINE_SLOT_OUTPUT)
+          continue;
+      } else if (!ItemSlotExtractable(w, tx, ty, tz, s)) {
+        continue;
+      }
+      ItemStack cur = {0};
+      if (!ItemCap_Get(&ic, s, &cur) || cur.count == 0 || cur.id == ITEM_NONE)
+        continue;
+      ItemStack got = cur;
+      if (!ItemCap_Set(&ic, s, (ItemStack){0}))
+        continue;
+      IS_AddItemKey(ctx, IS_ItemKeyOf(&got), got.count);
+    }
+  }
+  FluidCapability fc = {0};
+  if (World_GetFluidCapabilityOnSide(w, tx, ty, tz, nside, &fc)) {
+    int tanks = FluidCap_TankCount(&fc);
+    for (int t = 0; t < tanks; t++) {
+      if (!FluidCap_TankAllowsSide(&fc, t, nside))
+        continue;
+      if (m != NULL && t < m->fluidTankCount && !m->fluidTanks[t].output)
+        continue;
+      FluidStack fs = {0};
+      U128 capv = 0;
+      if (!FluidCap_Get(&fc, t, &fs, &capv) || fs.id == FLUID_NONE ||
+          fs.amount == 0)
+        continue;
+      U128 moved = FluidCap_Remove(&fc, t, fs.id, fs.amount);
+      if (moved > 0)
+        IS_AddFluid(ctx, fs.id, moved);
+    }
+  }
+}
+
+static void IS_AccountOutputs(ISContext *ctx, int px, int py, int pz) {
+  ISJobNetSlot *jn = IS_GetJobNet(ctx->net->key, false);
+  if (!jn)
+    return;
+  for (int ji = 0; ji < arrlen(jn->jobs); ji++) {
+    ISJob *job = &jn->jobs[ji];
+    for (int si = 0; si < arrlen(job->steps); si++) {
+      ISJobStep *step = &job->steps[si];
+      if (step->providerX != px || step->providerY != py ||
+          step->providerZ != pz)
+        continue;
+      for (int oi = 0; oi < step->outCount; oi++) {
+        if (step->expOut[oi] == 0)
+          continue;
+        const ISPatternIO *io = &step->out[oi];
+        if (io->kind == IS_PAT_KIND_ITEM) {
+          U128 have = IS_StoreItem(ctx, (ItemId)io->id);
+          U128 move = have < step->expOut[oi] ? have : step->expOut[oi];
+          if (move > 0) {
+            IS_RemoveItem(ctx, (ItemId)io->id, 0, move);
+            ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), move);
+            step->expOut[oi] -= move;
+          }
+        } else if (io->kind == IS_PAT_KIND_FLUID) {
+          U128 have = IS_StoreFluid(ctx, (FluidId)io->id);
+          U128 move = have < step->expOut[oi] ? have : step->expOut[oi];
+          if (move > 0) {
+            IS_RemoveFluid(ctx, (FluidId)io->id, move);
+            ISJob_AddFluid(job, (FluidId)io->id, move);
+            step->expOut[oi] -= move;
+          }
+        }
+      }
+    }
+  }
+}
+
+static bool IS_StepDone(ISJobStep *step) {
+  if (step->runsRemaining > 0)
+    return false;
+  for (int i = 0; i < step->outCount; i++)
+    if (step->expOut[i] > 0)
+      return false;
+  return true;
+}
+
+static void IS_ProviderPriorityClick(GuiSlot *slot, ItemStack *cursor,
+                                     int button, GuiScreen *screen,
+                                     void *user) {
+  (void)cursor; (void)screen; (void)user;
+  if (!slot || !slot->world)
+    return;
+  int stepv = Input_ModDown(INPUT_MOD_SHIFT) ? 10 : 1;
+  int cur = IS_ProviderPriority(slot->world, slot->wx, slot->wy, slot->wz);
+  cur += (button == GUI_MOUSE_RIGHT ? -stepv : stepv);
+  IS_ProviderSetPriority(slot->world, slot->wx, slot->wy, slot->wz, cur);
+}
+
+static void IS_ProviderBuildGuiExtras(GuiScreen *scr, GuiLayout *l,
+                                      struct GameState *game,
+                                      const MachineDef *m, ItemStack *previewSlots,
+                                      bool bound);
+static void IS_ProviderBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
+                                     struct GameState *game,
+                                     const MachineDef *m,
+                                     ItemStack *previewSlots, bool bound) {
+  (void)game; (void)previewSlots; (void)bound;
+  int step = l->slotSize + l->pad;
+  int gx = l->panelX + (l->panelW - 3 * step + l->pad) / 2;
+  int gy = l->contentY + 8;
+  for (int i = 0; i < IS_PROVIDER_SLOTS; i++) {
+    int col = i % 3, row = i / 3;
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + row * step),
+                      (float)l->slotSize, (float)l->slotSize};
+    Gui_AddMachineSlotBound(scr, rect, m, i);
+  }
+  IS_ProviderBuildGuiExtras(scr, l, game, m, previewSlots, bound);
+}
+
+static char isProviderPrioText[64];
+
+static void IS_ProviderBuildGuiExtras(GuiScreen *scr, GuiLayout *l,
+                                      struct GameState *game,
+                                      const MachineDef *m, ItemStack *previewSlots,
+                                      bool bound) {
+  (void)game; (void)m; (void)previewSlots; (void)bound;
+  int step = l->slotSize + l->pad;
+  int gx = l->panelX + (l->panelW - 3 * step + l->pad) / 2;
+  int gy = l->contentY + 8 + 3 * step + 8;
+  Rectangle rect = {(float)gx, (float)gy, (float)(3 * step - l->pad),
+                    (float)l->slotSize};
+  int idx = Gui_AddSlot(scr, rect, NULL,
+                        GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, 0);
+  if (idx >= 0) {
+    GuiSlot *sl = &scr->slots[idx];
+    sl->onClick = IS_ProviderPriorityClick;
+    sl->world = scr->boundWorld;
+    sl->wx = scr->boundX; sl->wy = scr->boundY; sl->wz = scr->boundZ;
+    sl->worldBound = true;
+    int prio = scr->boundWorld
+                   ? IS_ProviderPriority(scr->boundWorld, scr->boundX,
+                                         scr->boundY, scr->boundZ)
+                   : 0;
+    snprintf(isProviderPrioText, sizeof(isProviderPrioText), "Priority: %d",
+             prio);
+    sl->cornerText = isProviderPrioText;
+  }
+}
+
+static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
+                            uint64_t tickTime) {
+  (void)id; (void)tickTime;
+  ISContext ctx;
+  if (!IS_Open(&ctx, w, x, y, z)) {
+    IS_Close(&ctx);
+    return;
+  }
+  IS_ProviderPull(&ctx, x, y, z);
+  IS_AccountOutputs(&ctx, x, y, z);
+  ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
+  if (jn) {
+    for (int ji = arrlen(jn->jobs) - 1; ji >= 0; ji--) {
+      ISJob *job = &jn->jobs[ji];
+      for (int si = 0; si < arrlen(job->steps); si++) {
+        ISJobStep *step = &job->steps[si];
+        if (step->done)
+          continue;
+        if (IS_StepDone(step)) {
+          step->done = true;
+          continue;
+        }
+        if (step->providerX != x || step->providerY != y ||
+            step->providerZ != z)
+          continue;
+        bool primaryPending = step->outCount > 0 && step->expOut[0] > 0;
+        bool wantDispatch = step->runsRemaining > 0 || primaryPending;
+        if (!wantDispatch)
+          continue;
+        /* Blocking: never push the next planned batch into the machine
+           while a previous batch's outputs are still outstanding. */
+        bool expOutstanding = false;
+        for (int oi = 0; oi < step->outCount; oi++)
+          if (step->expOut[oi] > 0)
+            expOutstanding = true;
+        if (expOutstanding && step->runsRemaining > 0)
+          continue;
+        bool allowGeneral = step->runsRemaining == 0 && primaryPending;
+        if (!IS_StepBufferHas(job, step, &ctx, allowGeneral))
+          continue;
+        int tx = step->tx, ty = step->ty, tz = step->tz, face = step->face;
+        bool haveTarget = step->hasTarget;
+        if (!haveTarget) {
+          bool found = false;
+          for (int f = 0; f < BLOCK_DIR_COUNT && !found; f++) {
+            if (!IS_ExternalFace(w, x, y, z, f))
+              continue;
+            int dx, dy, dz;
+            BlockDir_Delta((BlockDir)f, &dx, &dy, &dz);
+            int nx = x + dx, ny = y + dy, nz = z + dz;
+            if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+              continue;
+            if (IS_IsNetworkBlock(
+                    Block_GetType((BlockId)World_GetBlock(w, nx, ny, nz))))
+              continue;
+            if (!IS_SimPushItems(w, nx, ny, nz, f, step) ||
+                !IS_SimPushFluids(w, nx, ny, nz, f, step))
+              continue;
+            tx = nx; ty = ny; tz = nz; face = f;
+            found = true;
+          }
+          if (!found)
+            continue;
+        } else {
+          if (!IS_SimPushItems(w, tx, ty, tz, face, step) ||
+              !IS_SimPushFluids(w, tx, ty, tz, face, step))
+            continue;
+        }
+        IS_ConsumeStepInputs(&ctx, job, step, allowGeneral);
+        if (!IS_PushStepBatch(w, step, tx, ty, tz, face)) {
+          IS_RefundStepInputs(job, step);
+          continue;
+        }
+        if (step->runsRemaining > 0)
+          step->runsRemaining--;
+        for (int oi = 0; oi < step->outCount; oi++)
+          step->expOut[oi] += step->out[oi].amount;
+        step->hasTarget = true;
+        step->tx = tx; step->ty = ty; step->tz = tz; step->face = face;
+        IS_ProviderSetTarget(w, x, y, z, tx, ty, tz, face);
+      }
+      bool allDone = arrlen(job->steps) > 0;
+      for (int si = 0; si < arrlen(job->steps); si++)
+        if (!job->steps[si].done)
+          allDone = false;
+      if (allDone) {
+        IS_DumpJobBuffer(&ctx, job);
+        IS_FreeJobContents(job);
+        arrdel(jn->jobs, ji);
+      }
+    }
+  }
+  IS_Close(&ctx);
 }
 
 static void IS_BusModeClick(GuiSlot *slot, ItemStack *cursor, int button,
@@ -1185,10 +2524,684 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
   }
 }
 
+
+typedef struct {
+  Rectangle inView;
+  Rectangle encodeBtn;
+  Rectangle encOut;
+  float outputsY;
+} ISEncLayout;
+
+static ISEncLayout IS_GetEncLayout(ISTerminalCtx *t) {
+  ISEncLayout L = {0};
+  int step = IS_SLOT + IS_PAD;
+  float top = t->gridViewport.y + 30.0f;
+  float bottom = (float)t->invY - 8.0f;
+  if (!t->encShaped) {
+    float inH = (bottom - top) * 0.52f;
+    L.inView = (Rectangle){(float)t->cx, top, (float)t->gridW, inH};
+    L.outputsY = top + inH + 34.0f;
+    L.encodeBtn = (Rectangle){(float)(t->cx + (t->gridW - 160) / 2),
+                              L.outputsY + 2.0f * (float)step + 10.0f,
+                              160.0f, 36.0f};
+  } else {
+    L.inView = (Rectangle){(float)t->cx, top, (float)t->gridW,
+                           bottom - top};
+    L.outputsY = top;
+    int gridX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
+    float gy = (float)t->gridViewport.y + 44.0f;
+    L.encodeBtn = (Rectangle){(float)(gridX + step),
+                              gy + 3.0f * (float)step + 14.0f,
+                              160.0f, 36.0f};
+  }
+  L.encOut = (Rectangle){L.encodeBtn.x + (160.0f - (float)IS_SLOT) * 0.5f,
+                         L.encodeBtn.y + L.encodeBtn.height + 8.0f,
+                         (float)IS_SLOT, (float)IS_SLOT};
+  return L;
+}
+
+static ItemId IS_FirstFluidContainer(void) {
+  static ItemId id = ITEM_NONE;
+  static bool tried = false;
+  if (!tried) {
+    tried = true;
+    for (ItemId i = 1; i < (ItemId)Item_Count(); i++) {
+      Item *it = Item_Get(i);
+      if (it && it->fluidCapacity > 0) {
+        id = i;
+        break;
+      }
+    }
+  }
+  return id;
+}
+
+static void IS_SyncOneEncoderView(ISPatternIO *io, ItemStack *view) {
+  memset(view, 0, sizeof(*view));
+  if (!io || io->kind == IS_PAT_KIND_EMPTY || io->amount == 0)
+    return;
+  if (io->kind == IS_PAT_KIND_FLUID) {
+    ItemId cont = IS_FirstFluidContainer();
+    view->id = cont;
+    view->count = io->amount;
+    view->fluid.id = (FluidId)io->id;
+    view->fluid.amount = io->amount;
+  } else if (io->kind == IS_PAT_KIND_TAG) {
+    ItemId id = Recipe_FindItemForTag(io->tag);
+    view->id = id;
+    view->count = io->amount;
+  } else {
+    view->id = (ItemId)io->id;
+    view->count = io->amount;
+  }
+}
+
+static void IS_SyncEncoderViews(void) {
+  ISTerminalCtx *t = &termCtx;
+  for (int i = 0; i < IS_PATTERN_MAX_IN; i++)
+    IS_SyncOneEncoderView(&t->encIn[i], &t->encInView[i]);
+  for (int i = 0; i < IS_PATTERN_MAX_OUT; i++)
+    IS_SyncOneEncoderView(&t->encOut[i], &t->encOutView[i]);
+  for (int i = 0; i < 9; i++)
+    IS_SyncOneEncoderView(&t->encShapeIn[i], &t->encShapeView[i]);
+  IS_SyncOneEncoderView(&t->encShapeOut, &t->encShapeOutView);
+}
+
+static ISPatternIO *IS_EncoderIO(int side, int idx) {
+  ISTerminalCtx *t = &termCtx;
+  if (side == 0 && idx >= 0 && idx < IS_PATTERN_MAX_IN)
+    return &t->encIn[idx];
+  if (side == 1 && idx >= 0 && idx < IS_PATTERN_MAX_OUT)
+    return &t->encOut[idx];
+  if (side == 2 && idx >= 0 && idx < 9)
+    return &t->encShapeIn[idx];
+  if (side == 3 && idx == 0)
+    return &t->encShapeOut;
+  return NULL;
+}
+
+static void IS_EncoderRebuild(GuiScreen *screen) {
+  if (!screen)
+    return;
+  ISTerminalCtx *t = &termCtx;
+  float saved = screen->scrollY;
+  screen->slotCount = 0;
+  IS_SyncEncoderViews();
+  IS_BuildTerminalSlots(screen);
+  screen->scrollY = saved;
+  if (screen->scrollY > screen->scrollMax)
+    screen->scrollY = screen->scrollMax;
+  (void)t;
+}
+
+static void IS_EncoderSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
+                                GuiScreen *screen, void *user) {
+  (void)slot;
+  int packed = (int)(intptr_t)user;
+  int side = packed >> 16;
+  int idx = packed & 0xffff;
+  ISPatternIO *io = IS_EncoderIO(side, idx);
+  if (!io || !cursor)
+    return;
+  bool ctrl = Input_ModDown(INPUT_MOD_CTRL);
+  bool shift = Input_ModDown(INPUT_MOD_SHIFT);
+  U128 step = shift ? (U128)64 : (U128)1;
+  bool occupied = io->kind != IS_PAT_KIND_EMPTY && io->amount > 0;
+  if (button == GUI_MOUSE_RIGHT) {
+    if (occupied) {
+      if (io->amount <= step)
+        memset(io, 0, sizeof(*io));
+      else
+        io->amount -= step;
+      IS_EncoderRebuild(screen);
+    }
+    return;
+  }
+  if (ctrl) {
+    if (occupied) {
+      io->amount += step;
+      IS_EncoderRebuild(screen);
+    }
+    return;
+  }
+  if (occupied) {
+    memset(io, 0, sizeof(*io));
+    IS_EncoderRebuild(screen);
+    return;
+  }
+  if (cursor->count == 0 || cursor->id == ITEM_NONE)
+    return;
+  Item *held = Item_Get(cursor->id);
+  memset(io, 0, sizeof(*io));
+  if (held && held->fluidCapacity > 0 && cursor->fluid.id != FLUID_NONE &&
+      cursor->fluid.amount > 0) {
+    io->kind = IS_PAT_KIND_FLUID;
+    io->id = (uint32_t)cursor->fluid.id;
+    io->amount = cursor->fluid.amount;
+  } else {
+    io->kind = IS_PAT_KIND_ITEM;
+    io->id = (uint32_t)cursor->id;
+    io->amount = cursor->count;
+  }
+  IS_EncoderRebuild(screen);
+}
+
+static bool IS_DoEncode(void) {
+  ISTerminalCtx *t = &termCtx;
+  ISPattern pat = {0};
+  if (t->encShaped) {
+    bool anyIn = false;
+    for (int i = 0; i < 9; i++)
+      if (t->encShapeIn[i].kind != IS_PAT_KIND_EMPTY &&
+          t->encShapeIn[i].amount > 0)
+        anyIn = true;
+    if (!anyIn || t->encShapeOut.kind == IS_PAT_KIND_EMPTY ||
+        t->encShapeOut.amount == 0)
+      return false;
+    pat.shaped = 1;
+    pat.inCount = 9;
+    for (int i = 0; i < 9; i++)
+      pat.in[i] = t->encShapeIn[i];
+    pat.outCount = 1;
+    pat.out[0] = t->encShapeOut;
+  } else {
+    if (t->encOut[0].kind == IS_PAT_KIND_EMPTY || t->encOut[0].amount == 0)
+      return false;
+    for (int i = 0; i < IS_PATTERN_MAX_IN; i++) {
+      if (t->encIn[i].kind == IS_PAT_KIND_EMPTY || t->encIn[i].amount == 0)
+        continue;
+      if (pat.inCount < IS_PATTERN_MAX_IN)
+        pat.in[pat.inCount++] = t->encIn[i];
+    }
+    for (int i = 0; i < IS_PATTERN_MAX_OUT; i++) {
+      if (t->encOut[i].kind == IS_PAT_KIND_EMPTY || t->encOut[i].amount == 0)
+        continue;
+      if (pat.outCount < IS_PATTERN_MAX_OUT)
+        pat.out[pat.outCount++] = t->encOut[i];
+    }
+    if (pat.inCount == 0 || pat.outCount == 0)
+      return false;
+  }
+  ItemStack made = {0};
+  if (!IS_MakeEncodedPattern(&pat, &made))
+    return false;
+  t->encEncodedOut = made;
+  return true;
+}
+
+bool IS_TerminalPatternModeActive(GameState *game) {
+  return game != NULL && game->guiOpen &&
+         game->gui.screenKind == IS_TERMINAL_SCREEN_KIND && termCtx.patternMode;
+}
+
+bool IS_PatternFillFromRecipe(GameState *game, const Recipe *r) {
+  if (!IS_TerminalPatternModeActive(game) || !r)
+    return false;
+  ISTerminalCtx *t = &termCtx;
+  memset(t->encIn, 0, sizeof(t->encIn));
+  memset(t->encOut, 0, sizeof(t->encOut));
+  memset(t->encShapeIn, 0, sizeof(t->encShapeIn));
+  memset(&t->encShapeOut, 0, sizeof(t->encShapeOut));
+  memset(&t->encEncodedOut, 0, sizeof(t->encEncodedOut));
+  if (strcmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
+    t->encShaped = true;
+    for (int i = 0; i < 9 && i < r->inputCount; i++) {
+      if (r->inputNonconsumable && r->inputNonconsumable[i])
+        continue;
+      IS_PatternIOFromIngredient(&r->inputs[i], &t->encShapeIn[i]);
+    }
+    if (r->outputCount > 0)
+      IS_PatternIOFromIngredient(&r->outputs[0], &t->encShapeOut);
+  } else {
+    t->encShaped = false;
+    int n = 0;
+    for (int i = 0; i < r->inputCount && n < IS_PATTERN_MAX_IN; i++) {
+      if (r->inputNonconsumable && r->inputNonconsumable[i])
+        continue;
+      ISPatternIO io = {0};
+      IS_PatternIOFromIngredient(&r->inputs[i], &io);
+      if (io.kind != IS_PAT_KIND_EMPTY)
+        t->encIn[n++] = io;
+    }
+    n = 0;
+    for (int i = 0; i < r->outputCount && n < IS_PATTERN_MAX_OUT; i++) {
+      ISPatternIO io = {0};
+      IS_PatternIOFromIngredient(&r->outputs[i], &io);
+      if (io.kind != IS_PAT_KIND_EMPTY)
+        t->encOut[n++] = io;
+    }
+  }
+  IS_SyncEncoderViews();
+  t->savedScroll = 0;
+  game->gui.slotCount = 0;
+  IS_BuildTerminalSlots(&game->gui);
+  game->gui.scrollY = 0;
+  return true;
+}
+
+
+static const U128 isItemAmounts[] = {1, 10, 64, 256, 1024, 4096, 16384, 65536};
+static const U128 isFluidAmounts[] = {1000, 10000, 64000, 256000,
+                                     1024000, 4096000, 16384000, 65536000};
+#define IS_AMOUNT_STEPS 8
+#define IS_CONFIRM_SCREEN_KIND 111
+#define IS_JOBS_SCREEN_KIND 112
+
+typedef struct {
+  int targetKind;
+  ItemId item;
+  FluidId fluid;
+  int amountIdx;
+  ISPlanResult plan;
+} ISConfirmCtx;
+
+static ISConfirmCtx isConfirm;
+static Rectangle isConfirmMinus, isConfirmPlus, isConfirmStart, isConfirmCancel;
+static Rectangle isJobsBackBtn;
+
+static void IS_FreePlan(ISPlanResult *pl) {
+  if (!pl)
+    return;
+  if (pl->job) {
+    IS_FreeJobContents(pl->job);
+    free(pl->job);
+    pl->job = NULL;
+  }
+  arrfree(pl->missing);
+  pl->missing = NULL;
+}
+
+static U128 IS_ConfirmAmount(void) {
+  int idx = isConfirm.amountIdx;
+  if (idx < 0) idx = 0;
+  if (idx >= IS_AMOUNT_STEPS) idx = IS_AMOUNT_STEPS - 1;
+  return isConfirm.targetKind == IS_PAT_KIND_FLUID ? isFluidAmounts[idx]
+                                                   : isItemAmounts[idx];
+}
+
+static void IS_RebuildConfirmPlan(GameState *game) {
+  IS_FreePlan(&isConfirm.plan);
+  ISContext ctx;
+  if (!IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
+    IS_Close(&ctx);
+    return;
+  }
+  isConfirm.plan = IS_PlanJob(&ctx, isConfirm.targetKind, isConfirm.item,
+                              isConfirm.fluid, IS_ConfirmAmount());
+  IS_Close(&ctx);
+}
+
+static const char *IS_TargetName(int kind, ItemId item, FluidId fluid) {
+  if (kind == IS_PAT_KIND_FLUID) {
+    Fluid *f = Fluid_Get(fluid);
+    return f && f->displayName ? f->displayName : (f && f->name ? f->name : "Fluid");
+  }
+  Item *it = Item_Get(item);
+  return it && it->displayName ? it->displayName : (it && it->name ? it->name : "Item");
+}
+
+static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
+  (void)user;
+  GameState *game = termCtx.game;
+  Vector2 m = GetMousePosition();
+  float cx = scr->panelX + scr->panelW * 0.5f;
+  float y = scr->panelY + 56.0f;
+  char amtBuf[64];
+  U128_Format(amtBuf, sizeof(amtBuf), IS_ConfirmAmount());
+  char line[256];
+  snprintf(line, sizeof(line), "Craft %s x %s", IS_TargetName(isConfirm.targetKind, isConfirm.item, isConfirm.fluid), amtBuf);
+  DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(22), 0, WHITE);
+  y += Ui_Scale(36);
+  isConfirmMinus = (Rectangle){scr->panelX + 16, y, 48, 36};
+  isConfirmPlus = (Rectangle){scr->panelX + 72, y, 48, 36};
+  DrawRectangleRec(isConfirmMinus, CheckCollisionPointRec(m, isConfirmMinus) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
+  DrawRectangleRec(isConfirmPlus, CheckCollisionPointRec(m, isConfirmPlus) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), "-", (Vector2){isConfirmMinus.x + 18, isConfirmMinus.y + 6}, Ui_Scale(24), 0, WHITE);
+  DrawTextEx(Ui_Font(), "+", (Vector2){isConfirmPlus.x + 16, isConfirmPlus.y + 6}, Ui_Scale(24), 0, WHITE);
+  y += 52.0f;
+  int missCount = arrlen(isConfirm.plan.missing);
+  if (missCount > 0) {
+    for (int i = 0; i < missCount && i < 10; i++) {
+      ISPatternIO *mi = &isConfirm.plan.missing[i];
+      char ab[48];
+      U128_Format(ab, sizeof(ab), mi->amount);
+      if (mi->kind == IS_PAT_KIND_TAG) {
+        /* rotating member name */
+        const char *rot = mi->tag;
+        char rotBuf[64];
+        int seen = 0, want = 0, total = 0;
+        for (ItemId id = 1; id < (ItemId)Item_Count(); id++)
+          if (Item_HasTag(id, mi->tag)) total++;
+        if (total > 0)
+          want = (int)(GetTime() * 2.0) % total;
+        for (ItemId id = 1; id < (ItemId)Item_Count(); id++) {
+          if (!Item_HasTag(id, mi->tag))
+            continue;
+          if (seen == want) {
+            Item *it = Item_Get(id);
+            snprintf(rotBuf, sizeof(rotBuf), "%s", it && it->displayName ? it->displayName : mi->tag);
+            rot = rotBuf;
+            break;
+          }
+          seen++;
+        }
+        snprintf(line, sizeof(line), "Missing: %s (tag %s) x %s", rot, mi->tag, ab);
+      } else if (mi->kind == IS_PAT_KIND_FLUID) {
+        snprintf(line, sizeof(line), "Missing: %s x %smB", IS_TargetName(IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)mi->id), ab);
+      } else {
+        snprintf(line, sizeof(line), "Missing: %s x %s", IS_TargetName(IS_PAT_KIND_ITEM, (ItemId)mi->id, FLUID_NONE), ab);
+      }
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, RED);
+      y += Ui_Scale(28);
+    }
+    if (missCount > 10) {
+      snprintf(line, sizeof(line), "+%d more missing", missCount - 10);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, RED);
+      y += Ui_Scale(28);
+    }
+  } else {
+    DrawTextEx(Ui_Font(), "All ingredients available (stock + patterns).", (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
+    y += Ui_Scale(28);
+  }
+  if (isConfirm.plan.job) {
+    ISJob *job = isConfirm.plan.job;
+    for (int i = 0; i < arrlen(job->steps) && i < 8; i++) {
+      ISJobStep *st = &job->steps[i];
+      const char *oname = st->outCount > 0
+                              ? IS_TargetName(st->out[0].kind, (ItemId)st->out[0].id, (FluidId)st->out[0].id)
+                              : "?";
+      char rb[48];
+      U128_Format(rb, sizeof(rb), st->runsRemaining);
+      snprintf(line, sizeof(line), "%s x%s runs @%d,%d,%d slot %d", oname, rb,
+               st->providerX, st->providerY, st->providerZ, st->providerSlot);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
+      y += Ui_Scale(28);
+    }
+    if (arrlen(job->steps) > 8) {
+      snprintf(line, sizeof(line), "+%d more steps", (int)arrlen(job->steps) - 8);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
+      y += Ui_Scale(28);
+    }
+    if (arrlen(job->steps) == 0)
+      y += Ui_Scale(28);
+  }
+  isConfirmStart = (Rectangle){cx - 140, scr->panelY + scr->panelH - 76, 128, 40};
+  isConfirmCancel = (Rectangle){cx + 12, scr->panelY + scr->panelH - 76, 128, 40};
+  bool canStart = missCount == 0 && isConfirm.plan.job != NULL;
+  DrawRectangleRec(isConfirmStart, canStart
+                                       ? (CheckCollisionPointRec(m, isConfirmStart) ? (Color){70, 140, 90, 255} : (Color){45, 95, 60, 255})
+                                       : (Color){90, 50, 50, 255});
+  DrawRectangleRec(isConfirmCancel, CheckCollisionPointRec(m, isConfirmCancel) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), "Start", (Vector2){isConfirmStart.x + 36, isConfirmStart.y + 8}, Ui_Scale(22), 0, WHITE);
+  DrawTextEx(Ui_Font(), "Cancel", (Vector2){isConfirmCancel.x + 28, isConfirmCancel.y + 8}, Ui_Scale(22), 0, WHITE);
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+    if (CheckCollisionPointRec(m, isConfirmMinus)) {
+      if (isConfirm.amountIdx > 0) isConfirm.amountIdx--;
+      IS_RebuildConfirmPlan(game);
+    } else if (CheckCollisionPointRec(m, isConfirmPlus)) {
+      if (isConfirm.amountIdx < IS_AMOUNT_STEPS - 1) isConfirm.amountIdx++;
+      IS_RebuildConfirmPlan(game);
+    } else if (CheckCollisionPointRec(m, isConfirmCancel)) {
+      IS_FreePlan(&isConfirm.plan);
+      IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+    } else if (CheckCollisionPointRec(m, isConfirmStart)) {
+      if (canStart) {
+        ISContext ctx;
+        if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
+          ISJob *job = isConfirm.plan.job;
+          isConfirm.plan.job = NULL;
+          if (IS_CommitJob(&ctx, job))
+            IS_FreePlan(&isConfirm.plan);
+          else {
+            isConfirm.plan.job = job;
+            IS_RebuildConfirmPlan(game);
+          }
+          IS_Close(&ctx);
+        }
+        IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+      }
+    }
+  }
+}
+
+static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item, FluidId fluid) {
+  if (!game)
+    return;
+  IS_FreePlan(&isConfirm.plan);
+  memset(&isConfirm, 0, sizeof(isConfirm));
+  isConfirm.targetKind = targetKind;
+  isConfirm.item = item;
+  isConfirm.fluid = fluid;
+  isConfirm.amountIdx = 0;
+  IS_RebuildConfirmPlan(game);
+  GuiScreen *s = Gui_Open(game, "Confirm Craft");
+  if (!s)
+    return;
+  s->slotCount = 0;
+  s->hasScrollArea = false;
+  s->screenKind = IS_CONFIRM_SCREEN_KIND;
+  s->onDraw = IS_ConfirmOnDraw;
+  s->ctx = &isConfirm;
+  game->guiOpen = true;
+  game->invOpen = true;
+  game->guiBlockX = termCtx.x;
+  game->guiBlockY = termCtx.y;
+  game->guiBlockZ = termCtx.z;
+  Game_EnterGuiMode(game);
+}
+
+#define IS_JOBS_MAX_LINES 32
+static char isJobLines[IS_JOBS_MAX_LINES][192];
+static uint64_t isJobIds[IS_JOBS_MAX_LINES];
+static int isJobLineCount;
+static ItemStack isJobIcons[IS_JOBS_MAX_LINES];
+
+static void IS_JobCancelClick(GuiSlot *slot, ItemStack *cursor, int button,
+                              GuiScreen *screen, void *user) {
+  (void)slot; (void)cursor; (void)button; (void)screen; (void)user;
+  GameState *game = termCtx.game;
+  if (!game)
+    return;
+  uint64_t jobId = (uint64_t)(uintptr_t)slot->user;
+  ISContext ctx;
+  if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
+    IS_CancelJob(&ctx, jobId);
+    IS_Close(&ctx);
+  }
+  IS_OpenJobs(game);
+}
+
+static void IS_JobsOnDraw(GuiScreen *s, void *user) {
+  (void)user;
+  Vector2 m = GetMousePosition();
+  float y = s->panelY + 56.0f;
+  if (isJobLineCount == 0) {
+    DrawTextEx(Ui_Font(), "No autocraft jobs.", (Vector2){s->panelX + 16, y}, Ui_Scale(22), 0, WHITE);
+    y += Ui_Scale(32);
+  }
+  for (int i = 0; i < isJobLineCount; i++) {
+    DrawTextEx(Ui_Font(), isJobLines[i], (Vector2){s->panelX + 80, y}, Ui_Scale(20), 0, WHITE);
+    y += Ui_Scale(62);
+  }
+  isJobsBackBtn = (Rectangle){s->panelX + s->panelW - 140, s->panelY + s->panelH - 56, 120, 40};
+  DrawRectangleRec(isJobsBackBtn, CheckCollisionPointRec(m, isJobsBackBtn) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), "Back", (Vector2){isJobsBackBtn.x + 32, isJobsBackBtn.y + 8}, Ui_Scale(22), 0, WHITE);
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+      CheckCollisionPointRec(m, isJobsBackBtn)) {
+    GameState *game = termCtx.game;
+    if (game)
+      IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+  }
+}
+
+static void IS_OpenJobs(GameState *game) {
+  if (!game)
+    return;
+  memset(isJobLines, 0, sizeof(isJobLines));
+  memset(isJobIds, 0, sizeof(isJobIds));
+  memset(isJobIcons, 0, sizeof(isJobIcons));
+  isJobLineCount = 0;
+  ISContext ctx;
+  if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
+    ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
+    if (jn) {
+      for (int i = 0; i < arrlen(jn->jobs) && isJobLineCount < IS_JOBS_MAX_LINES; i++) {
+        ISJob *job = &jn->jobs[i];
+        isJobIds[isJobLineCount] = job->id;
+        char ab[48], sb[64];
+        U128_Format(ab, sizeof(ab), job->targetAmount);
+        int remaining = 0;
+        for (int si = 0; si < arrlen(job->steps); si++) {
+          U128 r = job->steps[si].runsRemaining;
+          remaining += (int)(r > 1000000 ? 1000000 : (uint64_t)r);
+        }
+        snprintf(sb, sizeof(sb), "%d step(s), %d run(s) left", (int)arrlen(job->steps), remaining);
+        snprintf(isJobLines[isJobLineCount], sizeof(isJobLines[0]), "#%llu %s x%s (%s) - click icon to cancel",
+                 (unsigned long long)job->id,
+                 IS_TargetName(job->targetKind, job->targetItem, job->targetFluid), ab, sb);
+        if (job->targetKind == IS_PAT_KIND_FLUID) {
+          isJobIcons[isJobLineCount] = (ItemStack){IS_FirstFluidContainer(), 1, {(FluidId)job->targetFluid, job->targetAmount}};
+        } else {
+          isJobIcons[isJobLineCount] = (ItemStack){job->targetItem, 1, {FLUID_NONE, 0}};
+        }
+        isJobLineCount++;
+      }
+    }
+    IS_Close(&ctx);
+  }
+  GuiScreen *s = Gui_Open(game, "Autocraft Jobs");
+  if (!s)
+    return;
+  s->slotCount = 0;
+  s->hasScrollArea = false;
+  s->screenKind = IS_JOBS_SCREEN_KIND;
+  s->onDraw = IS_JobsOnDraw;
+  s->ctx = &isConfirm;
+  int step = IS_SLOT + IS_PAD;
+  for (int i = 0; i < isJobLineCount; i++) {
+    Rectangle rect = {(float)(s->panelX + 16), (float)(s->panelY + 52.0f + i * step),
+                      (float)IS_SLOT, (float)IS_SLOT};
+    int idx = Gui_AddSlot(s, rect, &isJobIcons[i], GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i);
+    if (idx >= 0) {
+      GuiSlot *sl = &s->slots[idx];
+      sl->onClick = IS_JobCancelClick;
+      sl->user = (void *)(uintptr_t)isJobIds[i];
+    }
+  }
+  game->guiOpen = true;
+  game->invOpen = true;
+  game->guiBlockX = termCtx.x;
+  game->guiBlockY = termCtx.y;
+  game->guiBlockZ = termCtx.z;
+  Game_EnterGuiMode(game);
+}
+
+static bool IS_EntryHasPattern(ISPatInst *pats, int pc, ISTerminalEntry *e) {
+  for (int i = 0; i < pc; i++) {
+    for (uint32_t o = 0; o < pats[i].pat.outCount; o++) {
+      const ISPatternIO *io = &pats[i].pat.out[o];
+      if (e->fluid && io->kind == IS_PAT_KIND_FLUID && io->id == (uint32_t)e->id)
+        return true;
+      if (!e->fluid && io->kind == IS_PAT_KIND_ITEM && io->id == (uint32_t)e->id)
+        return true;
+    }
+  }
+  return false;
+}
+
 static void IS_BuildTerminalSlots(GuiScreen *s) {
   ISTerminalCtx *t = &termCtx;
   s->slotCount = 0;
   s->hasScrollArea = false;
+  if (t->patternMode) {
+    IS_SyncEncoderViews();
+    ISEncLayout L = IS_GetEncLayout(t);
+    isEncodeBtn = L.encodeBtn;
+    int estep = IS_SLOT + IS_PAD;
+    if (!t->encShaped) {
+      Gui_BeginScrollArea(s, L.inView);
+      for (int i = 0; i < IS_PATTERN_MAX_IN; i++) {
+        int col = i % 3, row = i / 3;
+        Rectangle rect = {(float)(t->cx + IS_PAD + col * (IS_SLOT + IS_PAD)),
+                          (float)(L.inView.y + IS_PAD +
+                                  row * (IS_SLOT + IS_PAD)),
+                          (float)IS_SLOT, (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encIn[i].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encInView[i], flags, 1000 + i);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encIn[i].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encIn[i].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)i;
+        }
+      }
+      Gui_EndScrollArea(s);
+      for (int i = 0; i < IS_PATTERN_MAX_OUT && i < 18; i++) {
+        int col = i % IS_COLS, row = i / IS_COLS;
+        Rectangle rect = {(float)(t->cx + IS_PAD + col * (IS_SLOT + IS_PAD)),
+                          (float)(L.outputsY + row * (IS_SLOT + IS_PAD)),
+                          (float)IS_SLOT, (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encOut[i].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encOutView[i], flags, 2000 + i);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encOut[i].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encOut[i].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(1 << 16 | i);
+        }
+      }
+    } else {
+      int gridX = t->cx + (t->gridW - 4 * estep + IS_PAD) / 2;
+      float gy = (float)t->gridViewport.y + 44.0f;
+      for (int i = 0; i < 9; i++) {
+        int col = i % 3, row = i / 3;
+        Rectangle rect = {(float)(gridX + col * estep),
+                          (float)(gy + row * estep),
+                          (float)IS_SLOT, (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encShapeIn[i].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encShapeView[i], flags, 3000 + i);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encShapeIn[i].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encShapeIn[i].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(2 << 16 | i);
+        }
+      }
+      {
+        Rectangle rect = {(float)(gridX + 3 * estep + IS_PAD),
+                          (float)(gy + estep),
+                          (float)IS_SLOT, (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encShapeOut.kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encShapeOutView, flags, 3100);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encShapeOut.kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encShapeOut.id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(3 << 16);
+        }
+        isEncodeBtn = L.encodeBtn;
+      }
+    }
+    Gui_AddSlot(s, L.encOut, &t->encEncodedOut, 0, 4000);
+    Gui_AppendInventory(s, t->game->mainInv, INV_SLOTS, t->cx, t->invY,
+                        IS_SLOT, IS_PAD);
+    s->scrollY = t->savedScroll;
+    if (s->scrollY > s->scrollMax)
+      s->scrollY = s->scrollMax;
+    return;
+  }
   arrsetlen(t->viewStacks, 0);
   for (int i = 0; i < arrlen(isTerminalView); i++) {
     ISTerminalEntry *e = &isTerminalView[i];
@@ -1199,6 +3212,15 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     if (display.id == ITEM_NONE && e->fluid)
       display = (ItemStack){ITEM_NONE, e->amount, {FLUID_NONE, 0}};
     arrput(t->viewStacks, display);
+  }
+  ISPatInst *termPats = NULL;
+  int termPatCount = 0;
+  {
+    ISContext pctx;
+    if (IS_Open(&pctx, t->world, t->x, t->y, t->z)) {
+      termPats = IS_CollectPatterns(&pctx, &termPatCount);
+      IS_Close(&pctx);
+    }
   }
   Gui_BeginScrollArea(s, t->gridViewport);
   int visible = 0;
@@ -1222,9 +3244,12 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
         sl->fluidEntry = (FluidId)e->id;
       sl->onClick = IS_TerminalSlotClick;
       sl->user = t;
+      if (termPatCount > 0 && IS_EntryHasPattern(termPats, termPatCount, e))
+        sl->cornerText = "+";
     }
     visible++;
   }
+  arrfree(termPats);
   Gui_EndScrollArea(s);
   s->scrollY = t->savedScroll;
   if (s->scrollY > s->scrollMax)
@@ -1259,6 +3284,82 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
   (void)user;
   ISTerminalCtx *t = &termCtx;
   Vector2 m = GetMousePosition();
+  if (t->patternMode) {
+    isEncodeBtn = IS_GetEncLayout(t).encodeBtn;
+    if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+        CheckCollisionPointRec(m, isEncodeBtn)) {
+      if (IS_DoEncode()) {
+        t->savedScroll = s->scrollY;
+        s->slotCount = 0;
+        IS_BuildTerminalSlots(s);
+        s->scrollY = t->savedScroll;
+        if (s->scrollY > s->scrollMax)
+          s->scrollY = s->scrollMax;
+      }
+    }
+    if (Input_ModDown(INPUT_MOD_CTRL)) {
+      float wheel = Ui_WheelMove();
+      if (wheel != 0.0f) {
+        int hv = -1;
+        GuiSlot *hsl = Gui_HitTest(s, m, &hv);
+        if (hsl && hsl->onClick == IS_EncoderSlotClick) {
+          int packed = (int)(intptr_t)hsl->user;
+          ISPatternIO *io = IS_EncoderIO(packed >> 16, packed & 0xffff);
+          if (io && io->kind != IS_PAT_KIND_EMPTY) {
+            U128 stepv = Input_ModDown(INPUT_MOD_SHIFT) ? (U128)64 : (U128)1;
+            if (wheel > 0)
+              io->amount += stepv;
+            else if (io->amount <= stepv)
+              memset(io, 0, sizeof(*io));
+            else
+              io->amount -= stepv;
+            IS_SyncEncoderViews();
+            t->savedScroll = s->scrollY;
+            s->slotCount = 0;
+            IS_BuildTerminalSlots(s);
+            s->scrollY = t->savedScroll;
+            if (s->scrollY > s->scrollMax)
+              s->scrollY = s->scrollMax;
+          }
+        }
+      }
+    }
+  }
+  if (!t->patternMode && !s->searchActive && !t->game->guiSearchActive &&
+      !t->game->recipeView.open && IsKeyPressed(KEY_C)) {
+    int hv = -1;
+    GuiSlot *hsl = Gui_HitTest(s, m, &hv);
+    if (hsl && hsl->index >= 0 && hsl->index < arrlen(isTerminalView)) {
+      ISTerminalEntry *e = &isTerminalView[hsl->index];
+      if (e->fluid)
+        IS_OpenConfirm(t->game, IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)e->id);
+      else
+        IS_OpenConfirm(t->game, IS_PAT_KIND_ITEM, e->id, FLUID_NONE);
+      return;
+    }
+  }
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+      CheckCollisionPointRec(m, isJobsBtn)) {
+    IS_OpenJobs(t->game);
+    return;
+  }
+  if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+      CheckCollisionPointRec(m, isPatternBtn)) {
+    t->patternMode = !t->patternMode;
+    if (!t->patternMode) {
+      ISContext ctx;
+      if (IS_Open(&ctx, t->world, t->x, t->y, t->z)) {
+        IS_RebuildTerminalView(&ctx);
+        IS_Close(&ctx);
+      }
+    }
+    t->savedScroll = s->scrollY;
+    s->slotCount = 0;
+    IS_BuildTerminalSlots(s);
+    s->scrollY = t->savedScroll;
+    if (s->scrollY > s->scrollMax)
+      s->scrollY = s->scrollMax;
+  }
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
       CheckCollisionPointRec(m, isSortBtn)) {
     isTerminalSort = 1 - isTerminalSort;
@@ -1283,6 +3384,42 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
              (Vector2){isSortBtn.x + 8,
                        isSortBtn.y + (isSortBtn.height - Ui_Scale(18)) * 0.5f},
              Ui_Scale(18), 0, WHITE);
+  DrawRectangleRec(isPatternBtn, CheckCollisionPointRec(m, isPatternBtn)
+                                     ? (Color){70, 90, 120, 255}
+                                     : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), t->patternMode ? "Storage" : "Pattern",
+             (Vector2){isPatternBtn.x + 8,
+                       isPatternBtn.y +
+                           (isPatternBtn.height - Ui_Scale(18)) * 0.5f},
+             Ui_Scale(18), 0, WHITE);
+  DrawRectangleRec(isJobsBtn, CheckCollisionPointRec(m, isJobsBtn)
+                                  ? (Color){70, 90, 120, 255}
+                                  : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), "Jobs", (Vector2){isJobsBtn.x + 8,
+                       isJobsBtn.y + (isJobsBtn.height - Ui_Scale(18)) * 0.5f},
+             Ui_Scale(18), 0, WHITE);
+  if (t->patternMode) {
+    ISEncLayout L = IS_GetEncLayout(t);
+    if (!t->encShaped) {
+      DrawTextEx(Ui_Font(), "Inputs (scroll)", (Vector2){(float)t->cx, t->gridViewport.y + 2.0f},
+                 Ui_Scale(18), 0, WHITE);
+      DrawTextEx(Ui_Font(), "Outputs", (Vector2){(float)t->cx, L.outputsY - 24.0f},
+                 Ui_Scale(18), 0, WHITE);
+    } else {
+      DrawTextEx(Ui_Font(), "Crafting pattern (execution later)",
+                 (Vector2){(float)t->cx, t->gridViewport.y + 2.0f},
+                 Ui_Scale(18), 0, WHITE);
+    }
+    DrawRectangleRec(L.encodeBtn, CheckCollisionPointRec(m, L.encodeBtn)
+                                      ? (Color){70, 120, 80, 255}
+                                      : (Color){45, 80, 55, 255});
+    DrawTextEx(Ui_Font(), "Encode",
+               (Vector2){L.encodeBtn.x + 8,
+                         L.encodeBtn.y + (L.encodeBtn.height - Ui_Scale(18)) * 0.5f},
+               Ui_Scale(18), 0, WHITE);
+    DrawTextEx(Ui_Font(), "Encoded:", (Vector2){L.encOut.x, L.encOut.y - 20.0f},
+               Ui_Scale(18), 0, WHITE);
+  }
 }
 
 static bool IS_TerminalInteract(World *world, int x, int y, int z,
@@ -1322,6 +3459,8 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
   s->searchPlaceholder = "search...";
   s->searchRect = (Rectangle){(float)termCtx.cx, 24.0f, (float)gridW, 36.0f};
   isSortBtn = (Rectangle){s->panelX - 126.0f, s->searchRect.y + 4.0f, 120.0f, 28.0f};
+  isPatternBtn = (Rectangle){isSortBtn.x, isSortBtn.y + 36.0f, 120.0f, 28.0f};
+  isJobsBtn = (Rectangle){isSortBtn.x, isPatternBtn.y + 36.0f, 120.0f, 28.0f};
 
   termCtx.invY = (int)s->panelY + (int)s->panelH - IS_PAD - 6 * step - 14;
   termCtx.craftY = termCtx.invY - 3 * step - 8;
@@ -1428,7 +3567,7 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
   SaveBuf_Init(&b);
   uint32_t sort = (uint32_t)(isTerminalSort != 0 ? 1 : 0);
   SaveBuf_U32(&b, IS_SAVE_MAGIC);
-  SaveBuf_U32(&b, 3);
+  SaveBuf_U32(&b, 4);
   SaveBuf_U32(&b, (uint32_t)hmlen(isNetworks));
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISNetSlot *net = &isNetworks[i];
@@ -1450,6 +3589,67 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
     }
   }
   SaveBuf_U32(&b, sort);
+  SaveBuf_U32(&b, (uint32_t)hmlen(isJobNetworks));
+  for (int i = 0; i < hmlen(isJobNetworks); i++) {
+    ISJobNetSlot *jn = &isJobNetworks[i];
+    SaveBuf_I32(&b, jn->key.x);
+    SaveBuf_I32(&b, jn->key.y);
+    SaveBuf_I32(&b, jn->key.z);
+    SaveBuf_U32(&b, (uint32_t)arrlen(jn->jobs));
+    for (int ji = 0; ji < arrlen(jn->jobs); ji++) {
+      ISJob *job = &jn->jobs[ji];
+      SaveBuf_U64(&b, job->id);
+      SaveBuf_U32(&b, (uint32_t)job->targetKind);
+      SaveBuf_U32(&b, (uint32_t)job->targetItem);
+      SaveBuf_U32(&b, (uint32_t)job->targetFluid);
+      SaveBuf_U128(&b, job->targetAmount);
+      SaveBuf_U32(&b, (uint32_t)hmlen(job->bufferItems));
+      for (int bi = 0; bi < hmlen(job->bufferItems); bi++) {
+        ISItemEntry *be = &job->bufferItems[bi];
+        SaveBuf_U32(&b, (uint32_t)be->key.id);
+        SaveBuf_U32(&b, be->key.instanceId);
+        SaveBuf_U32(&b, (uint32_t)be->key.fluidId);
+        SaveBuf_U128(&b, IS_ItemKeyFluidAmount(be->key));
+        SaveBuf_U128(&b, be->value);
+      }
+      SaveBuf_U32(&b, (uint32_t)hmlen(job->bufferFluids));
+      for (int bi = 0; bi < hmlen(job->bufferFluids); bi++) {
+        ISFluidEntry *be = &job->bufferFluids[bi];
+        SaveBuf_U32(&b, (uint32_t)be->key);
+        SaveBuf_U128(&b, be->value);
+      }
+      SaveBuf_U32(&b, (uint32_t)arrlen(job->steps));
+      for (int si = 0; si < arrlen(job->steps); si++) {
+        ISJobStep *st = &job->steps[si];
+        SaveBuf_I32(&b, st->providerX);
+        SaveBuf_I32(&b, st->providerY);
+        SaveBuf_I32(&b, st->providerZ);
+        SaveBuf_I32(&b, st->providerSlot);
+        SaveBuf_U32(&b, (uint32_t)st->inCount);
+        for (int ii = 0; ii < st->inCount; ii++) {
+          SaveBuf_U32(&b, st->in[ii].kind);
+          SaveBuf_U32(&b, st->in[ii].id);
+          SaveBuf_U128(&b, st->in[ii].amount);
+          SaveBuf_Put(&b, st->in[ii].tag, sizeof(st->in[ii].tag));
+        }
+        SaveBuf_U32(&b, (uint32_t)st->outCount);
+        for (int oi = 0; oi < st->outCount; oi++) {
+          SaveBuf_U32(&b, st->out[oi].kind);
+          SaveBuf_U32(&b, st->out[oi].id);
+          SaveBuf_U128(&b, st->out[oi].amount);
+          SaveBuf_Put(&b, st->out[oi].tag, sizeof(st->out[oi].tag));
+          SaveBuf_U128(&b, st->expOut[oi]);
+        }
+        SaveBuf_U128(&b, st->runsRemaining);
+        SaveBuf_I32(&b, st->tx);
+        SaveBuf_I32(&b, st->ty);
+        SaveBuf_I32(&b, st->tz);
+        SaveBuf_I32(&b, st->face);
+        SaveBuf_U32(&b, st->hasTarget ? 1 : 0);
+        SaveBuf_U32(&b, st->done ? 1 : 0);
+      }
+    }
+  }
   if (!b.ok) {
     SaveBuf_Free(&b);
     return false;
@@ -1467,10 +3667,37 @@ static void IS_FreeNetSlots(ISNetSlot *nets) {
   hmfree(nets);
 }
 
+static bool IS_ReadPatternIO(SaveCursor *c, ISPatternIO *io) {
+  uint32_t kind = 0, id = 0;
+  U128 amt = 0;
+  if (!SaveCursor_U32(c, &kind) || !SaveCursor_U32(c, &id) ||
+      !SaveCursor_U128(c, &amt) ||
+      !SaveCursor_Take(c, io->tag, sizeof(io->tag)))
+    return false;
+  io->kind = (uint8_t)kind;
+  io->id = id;
+  io->amount = amt;
+  return true;
+}
+
+static void IS_FreeJobNets(ISJobNetSlot *nets) {
+  for (int i = 0; i < hmlen(nets); i++) {
+    for (int ji = 0; ji < arrlen(nets[i].jobs); ji++)
+      IS_FreeJobContents(&nets[i].jobs[ji]);
+    arrfree(nets[i].jobs);
+  }
+  hmfree(nets);
+}
+
+static void IS_FreeAllJobs(void) {
+  IS_FreeJobNets(isJobNetworks);
+  isJobNetworks = NULL;
+}
+
 static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
                                uint32_t version, uint32_t netCount,
                                bool exactLen, ISNetSlot **outNets,
-                               uint32_t *outSort) {
+                               uint32_t *outSort, ISJobNetSlot **outJobs) {
   SaveCursor c = {data, data + len, true};
   ISNetSlot *nets = NULL;
   for (uint32_t i = 0; i < netCount; i++) {
@@ -1532,12 +3759,129 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
   }
   uint32_t sort = 0;
   (void)SaveCursor_U32(&c, &sort);
+  ISJobNetSlot *jobNets = NULL;
+  if (c.ok && version >= 4) {
+    uint32_t jobNetCount = 0;
+    if (!SaveCursor_U32(&c, &jobNetCount) || jobNetCount > 100000) {
+      c.ok = false;
+    } else {
+      for (uint32_t jn_i = 0; jn_i < jobNetCount && c.ok; jn_i++) {
+        ISJobNetSlot jn = {0};
+        uint32_t jobCount = 0;
+        if (!SaveCursor_I32(&c, &jn.key.x) || !SaveCursor_I32(&c, &jn.key.y) ||
+            !SaveCursor_I32(&c, &jn.key.z) || !SaveCursor_U32(&c, &jobCount) ||
+            jobCount > 100000) {
+          c.ok = false;
+          break;
+        }
+        for (uint32_t ji = 0; ji < jobCount && c.ok; ji++) {
+          ISJob job = {0};
+          uint32_t bufItemCount = 0, bufFluidCount = 0, stepCount = 0;
+          uint32_t tk = 0, ti = 0, tf = 0;
+          if (!SaveCursor_U64(&c, &job.id) || !SaveCursor_U32(&c, &tk) ||
+              !SaveCursor_U32(&c, &ti) || !SaveCursor_U32(&c, &tf) ||
+              !SaveCursor_U128(&c, &job.targetAmount) ||
+              !SaveCursor_U32(&c, &bufItemCount) || bufItemCount > 1000000) {
+            c.ok = false;
+            break;
+          }
+          job.targetKind = (int)tk;
+          job.targetItem = (ItemId)ti;
+          job.targetFluid = (FluidId)tf;
+          for (uint32_t bi = 0; bi < bufItemCount && c.ok; bi++) {
+            uint32_t iid = 0, inst = 0, fid = 0;
+            U128 famt = 0, val = 0;
+            if (!SaveCursor_U32(&c, &iid) || !SaveCursor_U32(&c, &inst) ||
+                !SaveCursor_U32(&c, &fid) || !SaveCursor_U128(&c, &famt) ||
+                !SaveCursor_U128(&c, &val)) {
+              c.ok = false;
+              break;
+            }
+            if (iid != ITEM_NONE && val > 0)
+              hmput(job.bufferItems,
+                    IS_ItemKey((ItemId)iid, inst, (FluidId)fid, famt), val);
+          }
+          if (!c.ok)
+            break;
+          if (!SaveCursor_U32(&c, &bufFluidCount) || bufFluidCount > 1000000) {
+            c.ok = false;
+            break;
+          }
+          for (uint32_t bi = 0; bi < bufFluidCount && c.ok; bi++) {
+            uint32_t fid = 0;
+            U128 val = 0;
+            if (!SaveCursor_U32(&c, &fid) || !SaveCursor_U128(&c, &val)) {
+              c.ok = false;
+              break;
+            }
+            if (fid != FLUID_NONE && val > 0)
+              hmput(job.bufferFluids, (FluidId)fid, val);
+          }
+          if (!c.ok)
+            break;
+          if (!SaveCursor_U32(&c, &stepCount) || stepCount > 100000) {
+            c.ok = false;
+            break;
+          }
+          for (uint32_t si = 0; si < stepCount && c.ok; si++) {
+            ISJobStep st = {0};
+            uint32_t inCount = 0, outCount = 0, hasT = 0, doneF = 0;
+            if (!SaveCursor_I32(&c, &st.providerX) ||
+                !SaveCursor_I32(&c, &st.providerY) ||
+                !SaveCursor_I32(&c, &st.providerZ) ||
+                !SaveCursor_I32(&c, &st.providerSlot) ||
+                !SaveCursor_U32(&c, &inCount) ||
+                inCount > IS_PATTERN_MAX_IN) {
+              c.ok = false;
+              break;
+            }
+            st.inCount = (int)inCount;
+            for (uint32_t ii = 0; ii < inCount && c.ok; ii++)
+              c.ok = IS_ReadPatternIO(&c, &st.in[ii]);
+            if (!c.ok)
+              break;
+            if (!SaveCursor_U32(&c, &outCount) ||
+                outCount > IS_PATTERN_MAX_OUT) {
+              c.ok = false;
+              break;
+            }
+            st.outCount = (int)outCount;
+            for (uint32_t oi = 0; oi < outCount && c.ok; oi++) {
+              c.ok = IS_ReadPatternIO(&c, &st.out[oi]) &&
+                     SaveCursor_U128(&c, &st.expOut[oi]);
+            }
+            if (!c.ok)
+              break;
+            if (!SaveCursor_U128(&c, &st.runsRemaining) ||
+                !SaveCursor_I32(&c, &st.tx) || !SaveCursor_I32(&c, &st.ty) ||
+                !SaveCursor_I32(&c, &st.tz) || !SaveCursor_I32(&c, &st.face) ||
+                !SaveCursor_U32(&c, &hasT) || !SaveCursor_U32(&c, &doneF)) {
+              c.ok = false;
+              break;
+            }
+            st.hasTarget = hasT != 0;
+            st.done = doneF != 0;
+            arrput(job.steps, st);
+          }
+          arrput(jn.jobs, job);
+          if (!c.ok)
+            break;
+        }
+        hmputs(jobNets, jn);
+      }
+    }
+  }
   if (!c.ok || (exactLen && c.p != c.end)) {
     IS_FreeNetSlots(nets);
+    IS_FreeJobNets(jobNets);
     return false;
   }
   *outNets = nets;
   *outSort = sort;
+  if (outJobs)
+    *outJobs = jobNets;
+  else
+    IS_FreeJobNets(jobNets);
   return true;
 }
 
@@ -1550,28 +3894,83 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
   uint32_t version = 1;
   uint32_t sort = 0;
   ISNetSlot *nets = NULL;
+  ISJobNetSlot *jobNets = NULL;
   if (!SaveCursor_U32(&c, &netCount))
     return false;
   if (netCount == IS_SAVE_MAGIC) {
     if (!SaveCursor_U32(&c, &version) || !SaveCursor_U32(&c, &netCount))
       return false;
     if (!IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), version, netCount,
-                            true, &nets, &sort))
+                            true, &nets, &sort, &jobNets))
       return false;
   } else {
     if (!IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 1, netCount, true,
-                            &nets, &sort) &&
+                            &nets, &sort, &jobNets) &&
         !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 2, netCount, true,
-                            &nets, &sort) &&
+                            &nets, &sort, &jobNets) &&
         !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 3, netCount, true,
-                            &nets, &sort)) {
+                            &nets, &sort, &jobNets) &&
+        !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 4, netCount, true,
+                            &nets, &sort, &jobNets)) {
       return false;
     }
   }
   hmfree(isNetworks);
   isNetworks = nets;
+  IS_FreeAllJobs();
+  isJobNetworks = jobNets;
+  if (jobNets) {
+    for (int i = 0; i < hmlen(jobNets); i++)
+      for (int ji = 0; ji < arrlen(jobNets[i].jobs); ji++)
+        if (jobNets[i].jobs[ji].id >= isNextJobId)
+          isNextJobId = jobNets[i].jobs[ji].id + 1;
+  }
   isTerminalSort = sort ? 1 : 0;
   return true;
+}
+
+static void IS_RegisterProvider(void) {
+  static MachineSlot provSlots[IS_PROVIDER_SLOTS];
+  for (int i = 0; i < IS_PROVIDER_SLOTS; i++) {
+    provSlots[i] = (MachineSlot){
+        .role = MACHINE_SLOT_INPUT,
+        .acceptTag = "integrated_storage_pattern",
+    };
+  }
+  static MachineDef def = {0};
+  def.id[0] = '\0';
+  snprintf(def.id, sizeof(def.id), "%s", "integrated_storage_pattern_provider");
+  snprintf(def.name, sizeof(def.name), "%s", "Integrated Storage Pattern Provider");
+  def.slots = provSlots;
+  def.slotCount = IS_PROVIDER_SLOTS;
+  def.buildGuiSlots = IS_ProviderBuildGuiSlots;
+  def.buildGuiExtras = IS_ProviderBuildGuiExtras;
+  def.noRecipeOverlay = true;
+  BlockDef b = {0};
+  b.name = def.name;
+  for (int f = 0; f < 6; f++)
+    b.tex[f] = "assets/item/is_provider.png";
+  b.hardness = 2.0f;
+  b.minTier = (uint8_t)VOLT_HV;
+  b.tooltip = "Holds patterns for autocrafting; pushes to and pulls from the adjacent machine";
+  b.tick = IS_ProviderTick;
+  b.tickInterval = 1;
+  b.tickOnPlace = true;
+  b.onInteract = MachineInteractDefault;
+  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) | CONNECT_KIND_MASK(CAP_FLUID) |
+                      CONNECT_KIND_MASK(CAP_ENERGY);
+  b.shape = BLOCK_SHAPE_CUBE;
+  b.solid = true;
+  b.transparent = true;
+  b.drop = def.name;
+  b.slotTex = "assets/item/is_provider.png";
+  b.tags = IS_TAG;
+  isProvider = Machine_RegisterBlock(&def, &b, NULL);
+  if (isProvider != BLOCK_AIR) {
+    Item *it = Item_Get(Item_FromName(def.name));
+    if (it != NULL)
+      it->scienceTier = (uint8_t)VOLT_HV;
+  }
 }
 
 static void IS_Init(void) {
@@ -1594,6 +3993,23 @@ static void IS_Init(void) {
                    "assets/item/is_fluid_bus.png", &isFluidBus,
                    IS_FluidBusTick, IS_FluidBusInteract, false, false,
                    "Transfers fluids between the network and adjacent blocks");
+  ItemInstance_RegisterKind(&isPatternKind);
+  {
+    ItemDef pdef = {0};
+    pdef.name = "Encoded Pattern";
+    pdef.displayName = "Encoded Pattern";
+    pdef.icon = "assets/item/is_provider.png";
+    pdef.maxStack = 1;
+    pdef.type = ITEM_TYPE_MATERIAL;
+    pdef.instanceKind = "is_pattern";
+    pdef.tags = "integrated_storage_pattern";
+    pdef.tooltip = "Pattern for Integrated Storage autocrafting";
+    Item_Register(pdef);
+    Item *pit = Item_Get(Item_FromName("Encoded Pattern"));
+    if (pit != NULL)
+      pit->scienceTier = (uint8_t)VOLT_HV;
+  }
+  IS_RegisterProvider();
   World_RegisterSaveSection("integrated_storage", IS_WriteSave, IS_ReadSave,
                             NULL);
 }

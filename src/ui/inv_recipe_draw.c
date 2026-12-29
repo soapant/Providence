@@ -1,5 +1,8 @@
 #include "inv_internal.h"
 
+bool IS_TerminalPatternModeActive(GameState *game);
+bool IS_PatternFillFromRecipe(GameState *game, const Recipe *r);
+
 #define RECIPE_PREVIEW_SLOTS_MAX 1024
 
 static void RecipeView_DrawInfoLines(const GuiLayout *l,
@@ -889,8 +892,11 @@ void RecipeView_Draw(GameState *game, int w, int h) {
                          (float)(l.mainY - btnSize - 12), btnSize, btnSize};
     Vector2 mouse = GetMousePosition();
     bool hot = CheckCollisionPointRec(mouse, fillBtn);
+    bool patMode = IS_TerminalPatternModeActive(game);
     bool fillMatches = false;
-    if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
+    if (patMode) {
+      fillMatches = true;
+    } else if (strcasecmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
       fillMatches = true;
     } else {
       BlockId bid = (BlockId)World_GetBlock(&game->world, game->guiBlockX,
@@ -904,7 +910,7 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       }
     }
     if (fillMatches) {
-      bool canFillNow = RecipeView_CanFill(game, r, NULL, 0);
+      bool canFillNow = patMode ? true : RecipeView_CanFill(game, r, NULL, 0);
       Ui_DrawPanel(UI_PANEL_SLOT, fillBtn,
                    canFillNow ? Ui_Tint(hot) : (Color){255, 90, 90, 255});
       DrawRectangleLinesEx(fillBtn, 2,
@@ -914,7 +920,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
       if (hot) {
         bool shift = Input_ModDown(INPUT_MOD_SHIFT);
         char missing[512];
-        bool canFill = RecipeView_CanFill(game, r, missing, sizeof(missing));
+        missing[0] = '\0';
+        bool canFill = patMode ? true : RecipeView_CanFill(game, r, missing, sizeof(missing));
         if (missing[0] != '\0') {
           float fontSize = Ui_Scale(20);
           float lineH = fontSize * 1.35f;
@@ -984,9 +991,14 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         }
         (void)canFill;
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-          char miss2[512];
-          if (RecipeView_FillBack(game, r, shift, miss2, sizeof(miss2)))
-            return;
+          if (patMode) {
+            if (IS_PatternFillFromRecipe(game, r))
+              return;
+          } else {
+            char miss2[512];
+            if (RecipeView_FillBack(game, r, shift, miss2, sizeof(miss2)))
+              return;
+          }
         }
       }
     }
