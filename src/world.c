@@ -177,10 +177,12 @@ static bool IsCave(uint64_t seed, int x, int y, int z, int surface) {
   float fx = (float)x * 0.08f + 500.0f;
   float fy = (float)y * 0.12f + 500.0f;
   float fz = (float)z * 0.08f + 500.0f;
-  float a = ValueNoise3(seed, fx, fy, fz);
-  float b = ValueNoise3(seed, fx + 137.0f, fy + 91.0f, fz + 53.0f);
   float t = (y >= surface - 2) ? 0.60f : 0.66f;
-  return a > t && b > t;
+  float a = ValueNoise3(seed, fx, fy, fz);
+  if (a <= t)
+    return false;
+  float b = ValueNoise3(seed, fx + 137.0f, fy + 91.0f, fz + 53.0f);
+  return b > t;
 }
 
 static void QueueJob(WorldStream *stream, int type, int cx, int cz) {
@@ -1256,6 +1258,9 @@ void World_RegisterLeafTick(void) {
 
 static void GenerateTerrainInto(World *world, Chunk *chunk) {
   memset(chunk->blocks, 0, sizeof(chunk->blocks));
+  BlockId grassId = Block_FromName("Grass");
+  BlockId dirtId = Block_FromName("Dirt");
+  BlockId stoneId = Block_FromName("Stone");
   for (int x = 0; x < CHUNK_SIZE; x++) {
     for (int z = 0; z < CHUNK_SIZE; z++) {
       int gx = chunk->chunkX * CHUNK_SIZE + x;
@@ -1269,11 +1274,11 @@ static void GenerateTerrainInto(World *world, Chunk *chunk) {
 
         BlockId id;
         if (y == surface)
-          id = Block_FromName("Grass");
+          id = grassId;
         else if (y > surface - dirt)
-          id = Block_FromName("Dirt");
+          id = dirtId;
         else
-          id = Block_FromName("Stone");
+          id = stoneId;
 
         chunk->blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
       }
