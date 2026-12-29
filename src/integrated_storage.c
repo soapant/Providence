@@ -3525,7 +3525,7 @@ static ISPatternRects IS_GetPatternRects(ISTerminalCtx *t) {
                                (float)IS_SLOT, (float)IS_SLOT};
   } else {
     int totalW = 7 * step - IS_PAD;
-    R.y0 = (float)t->craftY - (float)step;
+    R.y0 = (float)t->craftY - 2.0f * (float)step;
     R.craftX = t->cx + (t->gridW - totalW) / 2;
     R.outBlockX = R.craftX + 4 * step;
     R.inRect = (Rectangle){(float)R.craftX, R.y0,
