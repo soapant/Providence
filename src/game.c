@@ -336,7 +336,11 @@ static void PauseMenuLayout(GameState *game, Rectangle *resume,
 void Game_EnterGuiMode(GameState *game) {
   if (game == NULL)
     return;
+  bool wasHidden = IsCursorHidden();
+  Vector2 pos = wasHidden ? (Vector2){0, 0} : GetMousePosition();
   EnableCursor();
+  if (!wasHidden)
+    SetMousePosition((int)pos.x, (int)pos.y);
   game->skipMouseDelta = true;
 }
 

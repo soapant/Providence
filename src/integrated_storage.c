@@ -15,6 +15,7 @@
 #include "deps/stb_ds.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item);
 
@@ -114,6 +115,8 @@ typedef struct ISJob {
   U128 targetAmount;
   ISItemEntry *bufferItems;
   ISFluidEntry *bufferFluids;
+  ISItemEntry *physItems;
+  ISFluidEntry *physFluids;
   ISJobStep *steps;
   bool done;
 } ISJob;
@@ -460,21 +463,19 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
      part of this network (stable when cables/blocks are added anywhere),
      merging nets if two stores became connected. Fall back to the
      smallest controller coordinate for brand-new networks. */
+  /* Identity is the controller itself (smallest controller coords):
+     the store lives under the controller, independent of cables/buses/
+     terminals/providers being added or removed around it. Any other
+     store whose anchor/controller is in this network (legacy min-anchor
+     stores from older saves, or a second controller's store) merges in. */
   ISKey anchor = controllerAnchor;
-  bool haveAnchor = false;
   ISKey *others = NULL;
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISKey k = isNetworks[i].key;
     if (!IS_KeyInNodes(ctx->nodes, k))
       continue;
-    if (!haveAnchor || IS_KeyLess(k, anchor)) {
-      if (haveAnchor && !(k.x == anchor.x && k.y == anchor.y && k.z == anchor.z))
-        arrput(others, anchor);
-      anchor = k;
-      haveAnchor = true;
-    } else if (!(k.x == anchor.x && k.y == anchor.y && k.z == anchor.z)) {
+    if (!(k.x == anchor.x && k.y == anchor.y && k.z == anchor.z))
       arrput(others, k);
-    }
   }
   ctx->net = IS_GetOrCreateNet(anchor.x, anchor.y, anchor.z);
   if (!ctx->net)
@@ -670,14 +671,85 @@ static U128 ISJob_CountFluid(ISJob *job, FluidId id) {
   return idx >= 0 ? job->bufferFluids[idx].value : 0;
 }
 
+
+static U128 ISJob_AddPhysItem(ISJob *job, ISItemKey key, U128 amount) {
+  if (!job || key.id == ITEM_NONE || amount == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->physItems, key);
+  if (idx >= 0)
+    job->physItems[idx].value += amount;
+  else
+    hmput(job->physItems, key, amount);
+  return amount;
+}
+
+static U128 ISJob_RemovePhysItem(ISJob *job, ISItemKey key, U128 max) {
+  if (!job || key.id == ITEM_NONE || max == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->physItems, key);
+  if (idx < 0)
+    return 0;
+  U128 have = job->physItems[idx].value;
+  U128 moved = have < max ? have : max;
+  if (have == moved)
+    (void)hmdel(job->physItems, key);
+  else
+    job->physItems[idx].value = have - moved;
+  return moved;
+}
+
+static U128 ISJob_CountPhysItem(ISJob *job, ISItemKey key) {
+  if (!job)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->physItems, key);
+  return idx >= 0 ? job->physItems[idx].value : 0;
+}
+
+static U128 ISJob_AddPhysFluid(ISJob *job, FluidId id, U128 amount) {
+  if (!job || id == FLUID_NONE || amount == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->physFluids, id);
+  if (idx >= 0)
+    job->physFluids[idx].value += amount;
+  else
+    hmput(job->physFluids, id, amount);
+  return amount;
+}
+
+static U128 ISJob_RemovePhysFluid(ISJob *job, FluidId id, U128 max) {
+  if (!job || id == FLUID_NONE || max == 0)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->physFluids, id);
+  if (idx < 0)
+    return 0;
+  U128 have = job->physFluids[idx].value;
+  U128 moved = have < max ? have : max;
+  if (have == moved)
+    (void)hmdel(job->physFluids, id);
+  else
+    job->physFluids[idx].value = have - moved;
+  return moved;
+}
+
+static U128 ISJob_CountPhysFluid(ISJob *job, FluidId id) {
+  if (!job)
+    return 0;
+  ptrdiff_t idx = hmgeti(job->physFluids, id);
+  return idx >= 0 ? job->physFluids[idx].value : 0;
+}
+
 static void IS_FreeJobContents(ISJob *job) {
   if (!job)
     return;
   hmfree(job->bufferItems);
   hmfree(job->bufferFluids);
+  hmfree(job->physItems);
+  hmfree(job->physFluids);
   arrfree(job->steps);
   job->bufferItems = NULL;
   job->bufferFluids = NULL;
+  job->physItems = NULL;
+  job->physFluids = NULL;
   job->steps = NULL;
 }
 
@@ -1133,6 +1205,17 @@ static ISPlanResult IS_PlanJob(ISContext *ctx, int targetKind, ItemId tItem,
   pl.job->targetItem = tItem;
   pl.job->targetFluid = tFluid;
   pl.job->targetAmount = amount;
+  /* Amount means "produce this many new": existing stock of the target
+     itself does not count toward the request (ingredients still do). */
+  if (targetKind == IS_PAT_KIND_FLUID) {
+    for (int i = 0; i < arrlen(pl.stockFluids); i++)
+      if (pl.stockFluids[i].id == (uint32_t)tFluid)
+        pl.stockFluids[i].amt = 0;
+  } else {
+    for (int i = 0; i < arrlen(pl.stockItems); i++)
+      if (pl.stockItems[i].id == (uint32_t)tItem)
+        pl.stockItems[i].amt = 0;
+  }
   if (targetKind == IS_PAT_KIND_FLUID)
     IS_PlanDemandFluid(&pl, tFluid, amount);
   else
@@ -1163,13 +1246,21 @@ static ISJobNetSlot *IS_GetJobNet(ISKey key, bool create) {
 static void IS_DumpJobBuffer(ISContext *ctx, ISJob *job) {
   if (!ctx || !job)
     return;
+  /* Pull-credited amounts already sit in the general store (phys pending);
+     only dump the surplus that was reserved stock deducted at commit. */
   for (int i = 0; i < hmlen(job->bufferItems); i++) {
     ISItemEntry e = job->bufferItems[i];
-    IS_AddItemKey(ctx, e.key, e.value);
+    U128 phys = ISJob_CountPhysItem(job, e.key);
+    U128 dump = e.value > phys ? e.value - phys : 0;
+    if (dump > 0)
+      IS_AddItemKey(ctx, e.key, dump);
   }
   for (int i = 0; i < hmlen(job->bufferFluids); i++) {
     ISFluidEntry e = job->bufferFluids[i];
-    IS_AddFluid(ctx, e.key, e.value);
+    U128 phys = ISJob_CountPhysFluid(job, e.key);
+    U128 dump = e.value > phys ? e.value - phys : 0;
+    if (dump > 0)
+      IS_AddFluid(ctx, e.key, dump);
   }
 }
 
@@ -1529,17 +1620,35 @@ static bool IS_StepBufferHas(ISJob *job, ISJobStep *step, ISContext *ctx,
 }
 
 static void IS_ConsumeStepInputs(ISContext *ctx, ISJob *job, ISJobStep *step,
-                                 bool allowGeneral) {
+                                 bool allowGeneral, U128 *physRemoved) {
   for (int i = 0; i < step->inCount; i++) {
     const ISPatternIO *io = &step->in[i];
     U128 need = io->amount;
     if (io->kind == IS_PAT_KIND_ITEM) {
-      U128 got = ISJob_RemoveItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), need);
+      ISItemKey key = IS_ItemKeySimple((ItemId)io->id, 0);
+      U128 got = ISJob_RemoveItemKey(job, key, need);
+      /* best-effort physical removal of pull-credited amount from general */
+      U128 physAvail = ISJob_CountPhysItem(job, key);
+      U128 physTake = got < physAvail ? got : physAvail;
+      if (physRemoved)
+        physRemoved[i] = physTake;
+      if (physTake > 0) {
+        ISJob_RemovePhysItem(job, key, physTake);
+        IS_RemoveItem(ctx, (ItemId)io->id, 0, physTake);
+      }
       need -= got;
       if (need > 0 && allowGeneral)
         IS_RemoveItem(ctx, (ItemId)io->id, 0, need);
     } else if (io->kind == IS_PAT_KIND_FLUID) {
       U128 got = ISJob_RemoveFluid(job, (FluidId)io->id, need);
+      U128 physAvail = ISJob_CountPhysFluid(job, (FluidId)io->id);
+      U128 physTake = got < physAvail ? got : physAvail;
+      if (physRemoved)
+        physRemoved[i] = physTake;
+      if (physTake > 0) {
+        ISJob_RemovePhysFluid(job, (FluidId)io->id, physTake);
+        IS_RemoveFluid(ctx, (FluidId)io->id, physTake);
+      }
       need -= got;
       if (need > 0 && allowGeneral)
         IS_RemoveFluid(ctx, (FluidId)io->id, need);
@@ -1547,14 +1656,54 @@ static void IS_ConsumeStepInputs(ISContext *ctx, ISJob *job, ISJobStep *step,
   }
 }
 
-static void IS_RefundStepInputs(ISJob *job, ISJobStep *step) {
+static void IS_RefundStepInputs(ISJob *job, ISJobStep *step,
+                                const U128 *physRemoved) {
   for (int i = 0; i < step->inCount; i++) {
     const ISPatternIO *io = &step->in[i];
-    if (io->kind == IS_PAT_KIND_ITEM)
+    if (io->kind == IS_PAT_KIND_ITEM) {
       ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
-    else if (io->kind == IS_PAT_KIND_FLUID)
+      if (physRemoved && physRemoved[i] > 0)
+        ISJob_AddPhysItem(job, IS_ItemKeySimple((ItemId)io->id, 0), physRemoved[i]);
+    } else if (io->kind == IS_PAT_KIND_FLUID) {
       ISJob_AddFluid(job, (FluidId)io->id, io->amount);
+      if (physRemoved && physRemoved[i] > 0)
+        ISJob_AddPhysFluid(job, (FluidId)io->id, physRemoved[i]);
+    }
   }
+}
+
+static bool IS_MachineBusyForStep(World *w, int tx, int ty, int tz, int face,
+                                  ISJobStep *step) {
+  BlockDir nside = BlockDir_Opposite((BlockDir)face);
+  ItemCapability ic = {0};
+  if (World_GetItemCapabilityOnSide(w, tx, ty, tz, nside, &ic)) {
+    int slots = ItemCap_SlotCount(&ic);
+    for (int s = 0; s < slots; s++) {
+      ItemStack cur = {0};
+      if (!ItemCap_Get(&ic, s, &cur) || cur.count == 0 || cur.id == ITEM_NONE)
+        continue;
+      for (int i = 0; i < step->inCount; i++)
+        if (step->in[i].kind == IS_PAT_KIND_ITEM &&
+            step->in[i].id == (uint32_t)cur.id)
+          return true;
+    }
+  }
+  FluidCapability fc = {0};
+  if (World_GetFluidCapabilityOnSide(w, tx, ty, tz, nside, &fc)) {
+    int tanks = FluidCap_TankCount(&fc);
+    for (int t = 0; t < tanks; t++) {
+      FluidStack fs = {0};
+      U128 capv = 0;
+      if (!FluidCap_Get(&fc, t, &fs, &capv) || fs.id == FLUID_NONE ||
+          fs.amount == 0)
+        continue;
+      for (int i = 0; i < step->inCount; i++)
+        if (step->in[i].kind == IS_PAT_KIND_FLUID &&
+            step->in[i].id == (uint32_t)fs.id)
+          return true;
+    }
+  }
+  return false;
 }
 
 static bool IS_SimPushItems(World *w, int tx, int ty, int tz, int face,
@@ -1687,6 +1836,69 @@ static bool IS_PushStepBatch(World *w, ISJobStep *step, int tx, int ty, int tz,
   return true;
 }
 
+static void IS_AccountPulledItem(ISContext *ctx, int px, int py, int pz,
+                                 const ItemStack *got) {
+  (void)ctx;
+  if (!got || got->id == ITEM_NONE)
+    return;
+  ISJobNetSlot *jn = IS_GetJobNet(ctx->net->key, false);
+  if (!jn)
+    return;
+  U128 left = got->count;
+  for (int ji = 0; ji < arrlen(jn->jobs) && left > 0; ji++) {
+    ISJob *job = &jn->jobs[ji];
+    for (int si = 0; si < arrlen(job->steps) && left > 0; si++) {
+      ISJobStep *step = &job->steps[si];
+      if (step->providerX != px || step->providerY != py ||
+          step->providerZ != pz)
+        continue;
+      for (int oi = 0; oi < step->outCount && left > 0; oi++) {
+        if (step->expOut[oi] == 0)
+          continue;
+        const ISPatternIO *io = &step->out[oi];
+        if (io->kind != IS_PAT_KIND_ITEM || io->id != (uint32_t)got->id)
+          continue;
+        U128 move = left < step->expOut[oi] ? left : step->expOut[oi];
+        step->expOut[oi] -= move;
+        left -= move;
+        ISJob_AddItemKey(job, IS_ItemKeySimple(got->id, 0), move);
+        ISJob_AddPhysItem(job, IS_ItemKeySimple(got->id, 0), move);
+      }
+    }
+  }
+}
+
+static void IS_AccountPulledFluid(ISContext *ctx, int px, int py, int pz,
+                                  FluidId fid, U128 amount) {
+  if (fid == FLUID_NONE || amount == 0)
+    return;
+  ISJobNetSlot *jn = IS_GetJobNet(ctx->net->key, false);
+  if (!jn)
+    return;
+  U128 left = amount;
+  for (int ji = 0; ji < arrlen(jn->jobs) && left > 0; ji++) {
+    ISJob *job = &jn->jobs[ji];
+    for (int si = 0; si < arrlen(job->steps) && left > 0; si++) {
+      ISJobStep *step = &job->steps[si];
+      if (step->providerX != px || step->providerY != py ||
+          step->providerZ != pz)
+        continue;
+      for (int oi = 0; oi < step->outCount && left > 0; oi++) {
+        if (step->expOut[oi] == 0)
+          continue;
+        const ISPatternIO *io = &step->out[oi];
+        if (io->kind != IS_PAT_KIND_FLUID || io->id != (uint32_t)fid)
+          continue;
+        U128 move = left < step->expOut[oi] ? left : step->expOut[oi];
+        step->expOut[oi] -= move;
+        left -= move;
+        ISJob_AddFluid(job, fid, move);
+        ISJob_AddPhysFluid(job, fid, move);
+      }
+    }
+  }
+}
+
 static void IS_ProviderPull(ISContext *ctx, int px, int py, int pz) {
   World *w = ctx->world;
   int tx = 0, ty = 0, tz = 0, face = 0;
@@ -1715,6 +1927,7 @@ static void IS_ProviderPull(ISContext *ctx, int px, int py, int pz) {
       if (!ItemCap_Set(&ic, s, (ItemStack){0}))
         continue;
       IS_AddItemKey(ctx, IS_ItemKeyOf(&got), got.count);
+      IS_AccountPulledItem(ctx, px, py, pz, &got);
     }
   }
   FluidCapability fc = {0};
@@ -1731,44 +1944,10 @@ static void IS_ProviderPull(ISContext *ctx, int px, int py, int pz) {
           fs.amount == 0)
         continue;
       U128 moved = FluidCap_Remove(&fc, t, fs.id, fs.amount);
-      if (moved > 0)
-        IS_AddFluid(ctx, fs.id, moved);
-    }
-  }
-}
-
-static void IS_AccountOutputs(ISContext *ctx, int px, int py, int pz) {
-  ISJobNetSlot *jn = IS_GetJobNet(ctx->net->key, false);
-  if (!jn)
-    return;
-  for (int ji = 0; ji < arrlen(jn->jobs); ji++) {
-    ISJob *job = &jn->jobs[ji];
-    for (int si = 0; si < arrlen(job->steps); si++) {
-      ISJobStep *step = &job->steps[si];
-      if (step->providerX != px || step->providerY != py ||
-          step->providerZ != pz)
-        continue;
-      for (int oi = 0; oi < step->outCount; oi++) {
-        if (step->expOut[oi] == 0)
-          continue;
-        const ISPatternIO *io = &step->out[oi];
-        if (io->kind == IS_PAT_KIND_ITEM) {
-          U128 have = IS_StoreItem(ctx, (ItemId)io->id);
-          U128 move = have < step->expOut[oi] ? have : step->expOut[oi];
-          if (move > 0) {
-            IS_RemoveItem(ctx, (ItemId)io->id, 0, move);
-            ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), move);
-            step->expOut[oi] -= move;
-          }
-        } else if (io->kind == IS_PAT_KIND_FLUID) {
-          U128 have = IS_StoreFluid(ctx, (FluidId)io->id);
-          U128 move = have < step->expOut[oi] ? have : step->expOut[oi];
-          if (move > 0) {
-            IS_RemoveFluid(ctx, (FluidId)io->id, move);
-            ISJob_AddFluid(job, (FluidId)io->id, move);
-            step->expOut[oi] -= move;
-          }
-        }
+      if (moved > 0) {
+        FluidId fid = fs.id;
+        IS_AddFluid(ctx, fid, moved);
+        IS_AccountPulledFluid(ctx, px, py, pz, fid, moved);
       }
     }
   }
@@ -1855,7 +2034,6 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
     return;
   }
   IS_ProviderPull(&ctx, x, y, z);
-  IS_AccountOutputs(&ctx, x, y, z);
   ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
   if (jn) {
     for (int ji = arrlen(jn->jobs) - 1; ji >= 0; ji--) {
@@ -1876,13 +2054,20 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
         if (!wantDispatch)
           continue;
         /* Blocking: never push the next planned batch into the machine
-           while a previous batch's outputs are still outstanding. */
-        bool expOutstanding = false;
-        for (int oi = 0; oi < step->outCount; oi++)
-          if (step->expOut[oi] > 0)
-            expOutstanding = true;
-        if (expOutstanding && step->runsRemaining > 0)
-          continue;
+           while a previous batch's primary output is still outstanding
+           and the machine is still holding that batch's inputs. If the
+           machine is idle (inputs consumed, output short/not credited),
+           forfeit the lost batch's expectations and move on instead of
+           deadlocking the job forever. */
+        if (primaryPending && step->runsRemaining > 0) {
+          if (step->hasTarget &&
+              IS_MachineBusyForStep(w, step->tx, step->ty, step->tz,
+                                    step->face, step))
+            continue;
+          if (!step->hasTarget)
+            continue;
+          memset(step->expOut, 0, sizeof(step->expOut));
+        }
         bool allowGeneral = step->runsRemaining == 0 && primaryPending;
         if (!IS_StepBufferHas(job, step, &ctx, allowGeneral))
           continue;
@@ -1914,9 +2099,15 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
               !IS_SimPushFluids(w, tx, ty, tz, face, step))
             continue;
         }
-        IS_ConsumeStepInputs(&ctx, job, step, allowGeneral);
+        /* Extra re-dispatch (runs done, output short): only push once the
+           machine is actually idle, otherwise we'd pile batches in forever. */
+        if (allowGeneral && IS_MachineBusyForStep(w, tx, ty, tz, face, step))
+          continue;
+        U128 physRemoved[IS_PATTERN_MAX_IN];
+        memset(physRemoved, 0, sizeof(physRemoved));
+        IS_ConsumeStepInputs(&ctx, job, step, allowGeneral, physRemoved);
         if (!IS_PushStepBatch(w, step, tx, ty, tz, face)) {
-          IS_RefundStepInputs(job, step);
+          IS_RefundStepInputs(job, step, physRemoved);
           continue;
         }
         if (step->runsRemaining > 0)
@@ -2896,6 +3087,7 @@ typedef struct {
   FluidId fluid;
   int amountIdx;
   U128 stockCount;
+  char error[128];
   ISPlanResult plan;
 } ISConfirmCtx;
 
@@ -2925,6 +3117,7 @@ static U128 IS_ConfirmAmount(void) {
 
 static void IS_RebuildConfirmPlan(GameState *game) {
   IS_FreePlan(&isConfirm.plan);
+  isConfirm.error[0] = '\0';
   isConfirm.stockCount = 0;
   ISContext ctx;
   if (!IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
@@ -3049,6 +3242,9 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
     if (arrlen(job->steps) == 0)
       y += Ui_Scale(28);
   }
+  if (isConfirm.error[0] != '\0') {
+    DrawTextEx(Ui_Font(), isConfirm.error, (Vector2){scr->panelX + 16, scr->panelY + scr->panelH - 124}, Ui_Scale(20), 0, RED);
+  }
   isConfirmStart = (Rectangle){cx - 140, scr->panelY + scr->panelH - 76, 128, 40};
   isConfirmCancel = (Rectangle){cx + 12, scr->panelY + scr->panelH - 76, 128, 40};
   bool canStart = missCount == 0 && isConfirm.plan.job != NULL;
@@ -3074,15 +3270,22 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
         if (IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
           ISJob *job = isConfirm.plan.job;
           isConfirm.plan.job = NULL;
-          if (IS_CommitJob(&ctx, job))
+          if (IS_CommitJob(&ctx, job)) {
             IS_FreePlan(&isConfirm.plan);
-          else {
+            IS_Close(&ctx);
+            IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+          } else {
             isConfirm.plan.job = job;
+            IS_Close(&ctx);
             IS_RebuildConfirmPlan(game);
+            snprintf(isConfirm.error, sizeof(isConfirm.error),
+                     "Could not reserve ingredients (stock changed?)");
           }
-          IS_Close(&ctx);
+        } else {
+          snprintf(isConfirm.error, sizeof(isConfirm.error),
+                   "Network unreachable from this terminal");
         }
-        IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+      } else {
       }
     }
   }
@@ -3243,6 +3446,20 @@ bool IS_SlotCraftable(GameState *game, GuiSlot *slot) {
   arrfree(pats);
   IS_Close(&ctx);
   return has;
+}
+
+bool IS_OpenCraftPopupForSlot(GameState *game, GuiSlot *slot) {
+  if (!game || !slot || slot->index < 0 ||
+      slot->index >= arrlen(isTerminalView))
+    return false;
+  if (!IS_SlotCraftable(game, slot))
+    return false;
+  ISTerminalEntry *e = &isTerminalView[slot->index];
+  if (e->fluid)
+    IS_OpenConfirm(game, IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)e->id);
+  else
+    IS_OpenConfirm(game, IS_PAT_KIND_ITEM, e->id, FLUID_NONE);
+  return true;
 }
 
 static bool IS_EntryHasPattern(ISPatInst *pats, int pc, ISTerminalEntry *e) {
@@ -3716,7 +3933,7 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
   SaveBuf_Init(&b);
   uint32_t sort = (uint32_t)(isTerminalSort != 0 ? 1 : 0);
   SaveBuf_U32(&b, IS_SAVE_MAGIC);
-  SaveBuf_U32(&b, 4);
+  SaveBuf_U32(&b, 5);
   SaveBuf_U32(&b, (uint32_t)hmlen(isNetworks));
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISNetSlot *net = &isNetworks[i];
@@ -3764,6 +3981,21 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
       SaveBuf_U32(&b, (uint32_t)hmlen(job->bufferFluids));
       for (int bi = 0; bi < hmlen(job->bufferFluids); bi++) {
         ISFluidEntry *be = &job->bufferFluids[bi];
+        SaveBuf_U32(&b, (uint32_t)be->key);
+        SaveBuf_U128(&b, be->value);
+      }
+      SaveBuf_U32(&b, (uint32_t)hmlen(job->physItems));
+      for (int bi = 0; bi < hmlen(job->physItems); bi++) {
+        ISItemEntry *be = &job->physItems[bi];
+        SaveBuf_U32(&b, (uint32_t)be->key.id);
+        SaveBuf_U32(&b, be->key.instanceId);
+        SaveBuf_U32(&b, (uint32_t)be->key.fluidId);
+        SaveBuf_U128(&b, IS_ItemKeyFluidAmount(be->key));
+        SaveBuf_U128(&b, be->value);
+      }
+      SaveBuf_U32(&b, (uint32_t)hmlen(job->physFluids));
+      for (int bi = 0; bi < hmlen(job->physFluids); bi++) {
+        ISFluidEntry *be = &job->physFluids[bi];
         SaveBuf_U32(&b, (uint32_t)be->key);
         SaveBuf_U128(&b, be->value);
       }
@@ -3968,6 +4200,45 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
           }
           if (!c.ok)
             break;
+          if (c.ok && version >= 5) {
+            uint32_t physItemCount = 0, physFluidCount = 0;
+            if (!SaveCursor_U32(&c, &physItemCount) ||
+                physItemCount > 1000000) {
+              c.ok = false;
+            } else {
+              for (uint32_t bi = 0; bi < physItemCount && c.ok; bi++) {
+                uint32_t iid = 0, inst = 0, fid = 0;
+                U128 famt = 0, val = 0;
+                if (!SaveCursor_U32(&c, &iid) || !SaveCursor_U32(&c, &inst) ||
+                    !SaveCursor_U32(&c, &fid) || !SaveCursor_U128(&c, &famt) ||
+                    !SaveCursor_U128(&c, &val)) {
+                  c.ok = false;
+                  break;
+                }
+                if (iid != ITEM_NONE && val > 0)
+                  hmput(job.physItems,
+                        IS_ItemKey((ItemId)iid, inst, (FluidId)fid, famt), val);
+              }
+            }
+            if (c.ok &&
+                (!SaveCursor_U32(&c, &physFluidCount) ||
+                 physFluidCount > 1000000)) {
+              c.ok = false;
+            } else if (c.ok) {
+              for (uint32_t bi = 0; bi < physFluidCount && c.ok; bi++) {
+                uint32_t fid = 0;
+                U128 val = 0;
+                if (!SaveCursor_U32(&c, &fid) || !SaveCursor_U128(&c, &val)) {
+                  c.ok = false;
+                  break;
+                }
+                if (fid != FLUID_NONE && val > 0)
+                  hmput(job.physFluids, (FluidId)fid, val);
+              }
+            }
+          }
+          if (!c.ok)
+            break;
           if (!SaveCursor_U32(&c, &stepCount) || stepCount > 100000) {
             c.ok = false;
             break;
@@ -4060,6 +4331,8 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
         !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 3, netCount, true,
                             &nets, &sort, &jobNets) &&
         !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 4, netCount, true,
+                            &nets, &sort, &jobNets) &&
+        !IS_ReadSavePayload(c.p, (uint32_t)(c.end - c.p), 5, netCount, true,
                             &nets, &sort, &jobNets)) {
       return false;
     }
