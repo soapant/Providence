@@ -277,6 +277,8 @@ typedef struct {
   ItemStack encShapeView[9];
   ItemStack encShapeOutView;
   ItemStack encEncodedOut;
+  int encInOffset;
+  int encOutOffset;
 } ISTerminalCtx;
 
 static BlockId isCable;
@@ -2767,40 +2769,6 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
 }
 
 
-typedef struct {
-  Rectangle inView;
-  Rectangle encodeBtn;
-  Rectangle encOut;
-  float outputsY;
-} ISEncLayout;
-
-static ISEncLayout IS_GetEncLayout(ISTerminalCtx *t) {
-  ISEncLayout L = {0};
-  int step = IS_SLOT + IS_PAD;
-  float top = t->gridViewport.y + 30.0f;
-  float bottom = (float)t->invY - 8.0f;
-  if (!t->encShaped) {
-    float inH = (bottom - top) * 0.52f;
-    L.inView = (Rectangle){(float)t->cx, top, (float)t->gridW, inH};
-    L.outputsY = top + inH + 34.0f;
-    L.encodeBtn = (Rectangle){(float)(t->cx + (t->gridW - 160) / 2),
-                              L.outputsY + 2.0f * (float)step + 10.0f,
-                              160.0f, 36.0f};
-  } else {
-    L.inView = (Rectangle){(float)t->cx, top, (float)t->gridW,
-                           bottom - top};
-    L.outputsY = top;
-    int gridX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
-    float gy = (float)t->gridViewport.y + 44.0f;
-    L.encodeBtn = (Rectangle){(float)(gridX + step),
-                              gy + 3.0f * (float)step + 14.0f,
-                              160.0f, 36.0f};
-  }
-  L.encOut = (Rectangle){L.encodeBtn.x + (160.0f - (float)IS_SLOT) * 0.5f,
-                         L.encodeBtn.y + L.encodeBtn.height + 8.0f,
-                         (float)IS_SLOT, (float)IS_SLOT};
-  return L;
-}
 
 static ItemId IS_FirstFluidContainer(void) {
   static ItemId id = ITEM_NONE;
@@ -2985,6 +2953,8 @@ bool IS_PatternFillFromRecipe(GameState *game, const Recipe *r) {
   memset(t->encShapeIn, 0, sizeof(t->encShapeIn));
   memset(&t->encShapeOut, 0, sizeof(t->encShapeOut));
   memset(&t->encEncodedOut, 0, sizeof(t->encEncodedOut));
+  t->encInOffset = 0;
+  t->encOutOffset = 0;
   if (strcmp(r->machine, RECIPE_MACHINE_CRAFTING_TABLE) == 0) {
     t->encShaped = true;
     for (int i = 0; i < 9 && i < r->inputCount; i++) {
@@ -3422,99 +3392,46 @@ static bool IS_EntryHasPattern(ISPatInst *pats, int pc, ISTerminalEntry *e) {
   return false;
 }
 
+typedef struct {
+  int craftX;
+  float y0;
+  Rectangle inRect;
+  Rectangle outRect;
+  Rectangle arrowRect;
+  Rectangle encOutRect;
+  Rectangle extraOutRect;
+  Rectangle gridView;
+} ISPatternRects;
+
+static ISPatternRects IS_GetPatternRects(ISTerminalCtx *t) {
+  ISPatternRects R = {0};
+  int step = IS_SLOT + IS_PAD;
+  R.craftX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
+  R.y0 = (float)t->craftY - (float)step;
+  R.inRect = (Rectangle){(float)R.craftX, R.y0, (float)(3 * step),
+                         (float)(3 * step)};
+  R.outRect = (Rectangle){(float)(R.craftX + 3 * step + IS_PAD),
+                          R.y0 + (float)step, (float)IS_SLOT, (float)IS_SLOT};
+  R.arrowRect = (Rectangle){R.outRect.x, R.outRect.y + (float)IS_SLOT + 6.0f,
+                            (float)IS_SLOT, 40.0f};
+  R.encOutRect = (Rectangle){R.outRect.x,
+                             R.arrowRect.y + R.arrowRect.height + 4.0f,
+                             (float)IS_SLOT, (float)IS_SLOT};
+  R.extraOutRect = (Rectangle){R.outRect.x + (float)step, R.y0,
+                               (float)IS_SLOT, (float)(3 * step)};
+  R.gridView = t->gridViewport;
+  R.gridView.height = R.y0 - t->gridViewport.y - 8.0f;
+  if (R.gridView.height < (float)step)
+    R.gridView.height = (float)step;
+  return R;
+}
+
 static void IS_BuildTerminalSlots(GuiScreen *s) {
   ISTerminalCtx *t = &termCtx;
   s->slotCount = 0;
   s->hasScrollArea = false;
-  if (t->patternMode) {
+  if (t->patternMode)
     IS_SyncEncoderViews();
-    ISEncLayout L = IS_GetEncLayout(t);
-    isEncodeBtn = L.encodeBtn;
-    int estep = IS_SLOT + IS_PAD;
-    if (!t->encShaped) {
-      Gui_BeginScrollArea(s, L.inView);
-      for (int i = 0; i < IS_PATTERN_MAX_IN; i++) {
-        int col = i % 3, row = i / 3;
-        Rectangle rect = {(float)(t->cx + IS_PAD + col * (IS_SLOT + IS_PAD)),
-                          (float)(L.inView.y + IS_PAD +
-                                  row * (IS_SLOT + IS_PAD)),
-                          (float)IS_SLOT, (float)IS_SLOT};
-        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
-        if (t->encIn[i].kind == IS_PAT_KIND_FLUID)
-          flags |= GUI_SLOT_FLAG_FLUID_LIST;
-        int idx = Gui_AddSlot(s, rect, &t->encInView[i], flags, 1000 + i);
-        if (idx >= 0) {
-          GuiSlot *sl = &s->slots[idx];
-          if (t->encIn[i].kind == IS_PAT_KIND_FLUID)
-            sl->fluidEntry = (FluidId)t->encIn[i].id;
-          sl->onClick = IS_EncoderSlotClick;
-          sl->user = (void *)(intptr_t)i;
-        }
-      }
-      Gui_EndScrollArea(s);
-      for (int i = 0; i < IS_PATTERN_MAX_OUT && i < 18; i++) {
-        int col = i % IS_COLS, row = i / IS_COLS;
-        Rectangle rect = {(float)(t->cx + IS_PAD + col * (IS_SLOT + IS_PAD)),
-                          (float)(L.outputsY + row * (IS_SLOT + IS_PAD)),
-                          (float)IS_SLOT, (float)IS_SLOT};
-        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
-        if (t->encOut[i].kind == IS_PAT_KIND_FLUID)
-          flags |= GUI_SLOT_FLAG_FLUID_LIST;
-        int idx = Gui_AddSlot(s, rect, &t->encOutView[i], flags, 2000 + i);
-        if (idx >= 0) {
-          GuiSlot *sl = &s->slots[idx];
-          if (t->encOut[i].kind == IS_PAT_KIND_FLUID)
-            sl->fluidEntry = (FluidId)t->encOut[i].id;
-          sl->onClick = IS_EncoderSlotClick;
-          sl->user = (void *)(intptr_t)(1 << 16 | i);
-        }
-      }
-    } else {
-      int gridX = t->cx + (t->gridW - 4 * estep + IS_PAD) / 2;
-      float gy = (float)t->gridViewport.y + 44.0f;
-      for (int i = 0; i < 9; i++) {
-        int col = i % 3, row = i / 3;
-        Rectangle rect = {(float)(gridX + col * estep),
-                          (float)(gy + row * estep),
-                          (float)IS_SLOT, (float)IS_SLOT};
-        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
-        if (t->encShapeIn[i].kind == IS_PAT_KIND_FLUID)
-          flags |= GUI_SLOT_FLAG_FLUID_LIST;
-        int idx = Gui_AddSlot(s, rect, &t->encShapeView[i], flags, 3000 + i);
-        if (idx >= 0) {
-          GuiSlot *sl = &s->slots[idx];
-          if (t->encShapeIn[i].kind == IS_PAT_KIND_FLUID)
-            sl->fluidEntry = (FluidId)t->encShapeIn[i].id;
-          sl->onClick = IS_EncoderSlotClick;
-          sl->user = (void *)(intptr_t)(2 << 16 | i);
-        }
-      }
-      {
-        Rectangle rect = {(float)(gridX + 3 * estep + IS_PAD),
-                          (float)(gy + estep),
-                          (float)IS_SLOT, (float)IS_SLOT};
-        unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
-        if (t->encShapeOut.kind == IS_PAT_KIND_FLUID)
-          flags |= GUI_SLOT_FLAG_FLUID_LIST;
-        int idx = Gui_AddSlot(s, rect, &t->encShapeOutView, flags, 3100);
-        if (idx >= 0) {
-          GuiSlot *sl = &s->slots[idx];
-          if (t->encShapeOut.kind == IS_PAT_KIND_FLUID)
-            sl->fluidEntry = (FluidId)t->encShapeOut.id;
-          sl->onClick = IS_EncoderSlotClick;
-          sl->user = (void *)(intptr_t)(3 << 16);
-        }
-        isEncodeBtn = L.encodeBtn;
-      }
-    }
-    Gui_AddSlot(s, L.encOut, &t->encEncodedOut, 0, 4000);
-    Gui_AppendInventory(s, t->game->mainInv, INV_SLOTS, t->cx, t->invY,
-                        IS_SLOT, IS_PAD);
-    s->scrollY = t->savedScroll;
-    if (s->scrollY > s->scrollMax)
-      s->scrollY = s->scrollMax;
-    return;
-  }
   arrsetlen(t->viewStacks, 0);
   for (int i = 0; i < arrlen(isTerminalView); i++) {
     ISTerminalEntry *e = &isTerminalView[i];
@@ -3535,7 +3452,10 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
       IS_Close(&pctx);
     }
   }
-  Gui_BeginScrollArea(s, t->gridViewport);
+  Rectangle gridView = t->gridViewport;
+  if (t->patternMode)
+    gridView = IS_GetPatternRects(t).gridView;
+  Gui_BeginScrollArea(s, gridView);
   int visible = 0;
   for (int i = 0; i < arrlen(isTerminalView); i++) {
     ISTerminalEntry *e = &isTerminalView[i];
@@ -3569,25 +3489,128 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     s->scrollY = s->scrollMax;
 
   int step = IS_SLOT + IS_PAD;
-  int craftX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
-  for (int c = 0; c < 9; c++) {
-    int col = c % 3, row = c / 3;
-    Rectangle rect = {(float)(craftX + col * step),
-                      (float)(t->craftY + row * step), (float)IS_SLOT,
-                      (float)IS_SLOT};
-    Gui_AddSlot(s, rect, &t->craft[c], 0, 100 + c);
-  }
-  Rectangle outRect = {(float)(craftX + 3 * step + IS_PAD),
-                       (float)(t->craftY + step), (float)IS_SLOT,
-                       (float)IS_SLOT};
-  int outIdx =
-      Gui_AddSlot(s, outRect, NULL,
-                  GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_OUTPUT |
-                      GUI_SLOT_FLAG_NO_QUICK,
-                  200);
-  if (outIdx >= 0) {
-    s->slots[outIdx].onClick = IS_CraftResultClick;
-    s->slots[outIdx].user = t;
+  if (t->patternMode) {
+    ISPatternRects R = IS_GetPatternRects(t);
+    isEncodeBtn = R.arrowRect;
+    if (t->encShaped) {
+      for (int i = 0; i < 9; i++) {
+        int col = i % 3, row = i / 3;
+        Rectangle rect = {(float)(R.craftX + col * step),
+                          (float)(R.y0 + row * step), (float)IS_SLOT,
+                          (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encShapeIn[i].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encShapeView[i], flags, 3000 + i);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encShapeIn[i].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encShapeIn[i].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(2 << 16 | i);
+        }
+      }
+      {
+        unsigned flags = GUI_SLOT_FLAG_NO_QUICK | GUI_SLOT_FLAG_OUTPUT;
+        if (t->encShapeOut.kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, R.outRect, &t->encShapeOutView, flags, 3100);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encShapeOut.kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encShapeOut.id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(3 << 16);
+        }
+      }
+    } else {
+      if (t->encInOffset < 0)
+        t->encInOffset = 0;
+      if (t->encInOffset > IS_PATTERN_MAX_IN - 9)
+        t->encInOffset = IS_PATTERN_MAX_IN - 9;
+      for (int i = 0; i < 9; i++) {
+        int actual = t->encInOffset + i;
+        int col = i % 3, row = i / 3;
+        Rectangle rect = {(float)(R.craftX + col * step),
+                          (float)(R.y0 + row * step), (float)IS_SLOT,
+                          (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encIn[actual].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encInView[actual], flags,
+                              1000 + actual);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encIn[actual].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encIn[actual].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)actual;
+        }
+      }
+      {
+        unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encOut[0].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, R.outRect, &t->encOutView[0], flags, 2000);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encOut[0].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encOut[0].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(1 << 16);
+        }
+      }
+      if (t->encOutOffset < 0)
+        t->encOutOffset = 0;
+      if (t->encOutOffset > IS_PATTERN_MAX_OUT - 4)
+        t->encOutOffset = IS_PATTERN_MAX_OUT - 4;
+      for (int i = 0; i < 3; i++) {
+        int actual = 1 + t->encOutOffset + i;
+        if (actual >= IS_PATTERN_MAX_OUT)
+          break;
+        Rectangle rect = {R.extraOutRect.x, R.y0 + (float)(i * step),
+                          (float)IS_SLOT, (float)IS_SLOT};
+        unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
+        if (t->encOut[actual].kind == IS_PAT_KIND_FLUID)
+          flags |= GUI_SLOT_FLAG_FLUID_LIST;
+        int idx = Gui_AddSlot(s, rect, &t->encOutView[actual], flags,
+                              2000 + actual);
+        if (idx >= 0) {
+          GuiSlot *sl = &s->slots[idx];
+          if (t->encOut[actual].kind == IS_PAT_KIND_FLUID)
+            sl->fluidEntry = (FluidId)t->encOut[actual].id;
+          sl->onClick = IS_EncoderSlotClick;
+          sl->user = (void *)(intptr_t)(1 << 16 | actual);
+        }
+      }
+    }
+    int encIdx = Gui_AddSlot(s, R.encOutRect, &t->encEncodedOut, 0, 4000);
+    if (encIdx >= 0) {
+      ItemId pat = Item_FromName("Encoded Pattern");
+      if (pat != ITEM_NONE)
+        s->slots[encIdx].ghost = (ItemStack){pat, 1, {0, 0}};
+    }
+  } else {
+    int craftX = t->cx + (t->gridW - 4 * step + IS_PAD) / 2;
+    for (int c = 0; c < 9; c++) {
+      int col = c % 3, row = c / 3;
+      Rectangle rect = {(float)(craftX + col * step),
+                        (float)(t->craftY + row * step), (float)IS_SLOT,
+                        (float)IS_SLOT};
+      Gui_AddSlot(s, rect, &t->craft[c], 0, 100 + c);
+    }
+    Rectangle outRect = {(float)(craftX + 3 * step + IS_PAD),
+                         (float)(t->craftY + step), (float)IS_SLOT,
+                         (float)IS_SLOT};
+    int outIdx =
+        Gui_AddSlot(s, outRect, NULL,
+                    GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_OUTPUT |
+                        GUI_SLOT_FLAG_NO_QUICK,
+                    200);
+    if (outIdx >= 0) {
+      s->slots[outIdx].onClick = IS_CraftResultClick;
+      s->slots[outIdx].user = t;
+    }
   }
   Gui_AppendInventory(s, t->game->mainInv, INV_SLOTS, t->cx, t->invY,
                       IS_SLOT, IS_PAD);
@@ -3598,7 +3621,8 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
   ISTerminalCtx *t = &termCtx;
   Vector2 m = GetMousePosition();
   if (t->patternMode) {
-    isEncodeBtn = IS_GetEncLayout(t).encodeBtn;
+    ISPatternRects R = IS_GetPatternRects(t);
+    isEncodeBtn = R.arrowRect;
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
         CheckCollisionPointRec(m, isEncodeBtn)) {
       if (IS_DoEncode()) {
@@ -3608,6 +3632,32 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
         s->scrollY = t->savedScroll;
         if (s->scrollY > s->scrollMax)
           s->scrollY = s->scrollMax;
+      }
+    }
+    if (!Input_ModDown(INPUT_MOD_CTRL)) {
+      float wheel = Ui_WheelMove();
+      if (wheel != 0.0f && !t->encShaped) {
+        if (CheckCollisionPointRec(m, R.inRect)) {
+          int off = t->encInOffset + (wheel > 0 ? -3 : 3);
+          if (off < 0)
+            off = 0;
+          if (off > IS_PATTERN_MAX_IN - 9)
+            off = IS_PATTERN_MAX_IN - 9;
+          if (off != t->encInOffset) {
+            t->encInOffset = off;
+            IS_EncoderRebuild(s);
+          }
+        } else if (CheckCollisionPointRec(m, R.extraOutRect)) {
+          int off = t->encOutOffset + (wheel > 0 ? -1 : 1);
+          if (off < 0)
+            off = 0;
+          if (off > IS_PATTERN_MAX_OUT - 4)
+            off = IS_PATTERN_MAX_OUT - 4;
+          if (off != t->encOutOffset) {
+            t->encOutOffset = off;
+            IS_EncoderRebuild(s);
+          }
+        }
       }
     }
     if (Input_ModDown(INPUT_MOD_CTRL)) {
@@ -3712,26 +3762,17 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
                        isJobsBtn.y + (isJobsBtn.height - Ui_Scale(18)) * 0.5f},
              Ui_Scale(18), 0, WHITE);
   if (t->patternMode) {
-    ISEncLayout L = IS_GetEncLayout(t);
-    if (!t->encShaped) {
-      DrawTextEx(Ui_Font(), "Inputs (scroll)", (Vector2){(float)t->cx, t->gridViewport.y + 2.0f},
-                 Ui_Scale(18), 0, WHITE);
-      DrawTextEx(Ui_Font(), "Outputs", (Vector2){(float)t->cx, L.outputsY - 24.0f},
-                 Ui_Scale(18), 0, WHITE);
-    } else {
-      DrawTextEx(Ui_Font(), "Crafting pattern (execution later)",
-                 (Vector2){(float)t->cx, t->gridViewport.y + 2.0f},
-                 Ui_Scale(18), 0, WHITE);
+    ISPatternRects R = IS_GetPatternRects(t);
+    bool arrowHot = CheckCollisionPointRec(m, R.arrowRect);
+    Color ac = arrowHot ? (Color){195, 195, 195, 255} : (Color){128, 128, 128, 255};
+    float ax = R.arrowRect.x, ay = R.arrowRect.y, aw = R.arrowRect.width;
+    float cx = ax + aw * 0.5f;
+    DrawRectangle((int)(cx - 8.0f), (int)ay, 16, 16, ac);
+    for (int i = 0; i < 6; i++) {
+      float halfW = 18.0f - (float)i * 3.0f;
+      DrawRectangle((int)(cx - halfW), (int)(ay + 16.0f) + i * 4,
+                    (int)(halfW * 2.0f), 4, ac);
     }
-    DrawRectangleRec(L.encodeBtn, CheckCollisionPointRec(m, L.encodeBtn)
-                                      ? (Color){70, 120, 80, 255}
-                                      : (Color){45, 80, 55, 255});
-    DrawTextEx(Ui_Font(), "Encode",
-               (Vector2){L.encodeBtn.x + 8,
-                         L.encodeBtn.y + (L.encodeBtn.height - Ui_Scale(18)) * 0.5f},
-               Ui_Scale(18), 0, WHITE);
-    DrawTextEx(Ui_Font(), "Encoded:", (Vector2){L.encOut.x, L.encOut.y - 20.0f},
-               Ui_Scale(18), 0, WHITE);
   }
 }
 
@@ -3750,6 +3791,7 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
     return false;
   }
   memset(&termCtx, 0, sizeof(termCtx));
+  termCtx.encShaped = true;
   termCtx.game = game;
   termCtx.world = world;
   termCtx.x = x;
