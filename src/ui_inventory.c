@@ -6,6 +6,7 @@ bool IS_InsertHeldButton(GameState *game, int button);
 bool IS_QuickDeposit(GameState *game, GuiSlot *slot);
 bool IS_TerminalGridHit(GameState *game, float x, float y);
 bool IS_TerminalExtractToInv(GameState *game, GuiSlot *slot);
+bool IS_SlotCraftable(GameState *game, GuiSlot *slot);
 #include "colorful.h"
 #include "stats.h"
 #include <math.h>
@@ -497,7 +498,8 @@ void UiInventory_Update(GameState *game) {
         }
       }
     } else if (shift && leftHeld && game->guiOpen && game->gui.screenKind == 110 &&
-               (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->onClick != NULL) {
+               (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->onClick != NULL &&
+               !IS_SlotCraftable(game, sl)) {
       static double isShiftNext = 0.0;
       static int isShiftSlot = -1;
       double now = GetTime();

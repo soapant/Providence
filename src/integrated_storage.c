@@ -400,6 +400,38 @@ ISNetSlot *IS_GetOrCreateNet(int ax, int ay, int az) {
   return idx >= 0 ? &isNetworks[idx] : NULL;
 }
 
+static bool IS_KeyLess(ISKey a, ISKey b) {
+  if (a.x != b.x) return a.x < b.x;
+  if (a.y != b.y) return a.y < b.y;
+  return a.z < b.z;
+}
+
+static bool IS_KeyInNodes(ISNode *nodes, ISKey key) {
+  for (int i = 0; i < arrlen(nodes); i++)
+    if (nodes[i].x == key.x && nodes[i].y == key.y && nodes[i].z == key.z)
+      return true;
+  return false;
+}
+
+static void IS_MergeSlotInto(ISNetSlot *dst, ISNetSlot *src) {
+  for (int i = 0; i < hmlen(src->items); i++) {
+    ISItemEntry e = src->items[i];
+    ptrdiff_t idx = hmgeti(dst->items, e.key);
+    if (idx >= 0)
+      dst->items[idx].value += e.value;
+    else
+      hmput(dst->items, e.key, e.value);
+  }
+  for (int i = 0; i < hmlen(src->fluids); i++) {
+    ISFluidEntry e = src->fluids[i];
+    ptrdiff_t idx = hmgeti(dst->fluids, e.key);
+    if (idx >= 0)
+      dst->fluids[idx].value += e.value;
+    else
+      hmput(dst->fluids, e.key, e.value);
+  }
+}
+
 bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   memset(ctx, 0, sizeof(*ctx));
   if (w == NULL)
@@ -408,20 +440,75 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   ctx->nodes = IS_CollectNodes(w, x, y, z);
   if (arrlen(ctx->nodes) == 0)
     return false;
-  ISNode anchor = ctx->nodes[0];
   bool hasController = false;
+  ISKey controllerAnchor = IS_MakeKey(x, y, z);
+  bool haveControllerAnchor = false;
   for (int i = 0; i < arrlen(ctx->nodes); i++) {
     ISNode n = ctx->nodes[i];
-    if (n.x < anchor.x ||
-        (n.x == anchor.x &&
-         (n.y < anchor.y || (n.y == anchor.y && n.z < anchor.z))))
-      anchor = n;
-    if (IS_IsRole((BlockId)World_GetBlock(w, n.x, n.y, n.z), isController))
+    if (IS_IsRole((BlockId)World_GetBlock(w, n.x, n.y, n.z), isController)) {
       hasController = true;
+      ISKey ck = IS_MakeKey(n.x, n.y, n.z);
+      if (!haveControllerAnchor || IS_KeyLess(ck, controllerAnchor)) {
+        controllerAnchor = ck;
+        haveControllerAnchor = true;
+      }
+    }
   }
   if (!hasController)
     return false;
+  /* Network identity: reuse an existing store whose anchor block is still
+     part of this network (stable when cables/blocks are added anywhere),
+     merging nets if two stores became connected. Fall back to the
+     smallest controller coordinate for brand-new networks. */
+  ISKey anchor = controllerAnchor;
+  bool haveAnchor = false;
+  ISKey *others = NULL;
+  for (int i = 0; i < hmlen(isNetworks); i++) {
+    ISKey k = isNetworks[i].key;
+    if (!IS_KeyInNodes(ctx->nodes, k))
+      continue;
+    if (!haveAnchor || IS_KeyLess(k, anchor)) {
+      if (haveAnchor && !(k.x == anchor.x && k.y == anchor.y && k.z == anchor.z))
+        arrput(others, anchor);
+      anchor = k;
+      haveAnchor = true;
+    } else if (!(k.x == anchor.x && k.y == anchor.y && k.z == anchor.z)) {
+      arrput(others, k);
+    }
+  }
   ctx->net = IS_GetOrCreateNet(anchor.x, anchor.y, anchor.z);
+  if (!ctx->net)
+    return false;
+  for (int oi = 0; oi < arrlen(others); oi++) {
+    ISKey ok = others[oi];
+    ptrdiff_t sidx = hmgeti(isNetworks, ok);
+    if (sidx >= 0) {
+      IS_MergeSlotInto(ctx->net, &isNetworks[sidx]);
+      hmfree(isNetworks[sidx].items);
+      hmfree(isNetworks[sidx].fluids);
+      isNetworks[sidx].items = NULL;
+      isNetworks[sidx].fluids = NULL;
+      (void)hmdel(isNetworks, ok);
+      ctx->net = IS_GetOrCreateNet(anchor.x, anchor.y, anchor.z);
+    }
+    ptrdiff_t sjidx = hmgeti(isJobNetworks, ok);
+    if (sjidx >= 0) {
+      ptrdiff_t didx = hmgeti(isJobNetworks, anchor);
+      if (didx < 0) {
+        ISJobNetSlot empty = {0};
+        empty.key = anchor;
+        hmputs(isJobNetworks, empty);
+        didx = hmgeti(isJobNetworks, anchor);
+      }
+      if (didx >= 0) {
+        for (int ji = 0; ji < arrlen(isJobNetworks[sjidx].jobs); ji++)
+          arrput(isJobNetworks[didx].jobs, isJobNetworks[sjidx].jobs[ji]);
+      }
+      arrfree(isJobNetworks[sjidx].jobs);
+      (void)hmdel(isJobNetworks, ok);
+    }
+  }
+  arrfree(others);
   ctx->online = ctx->net != NULL;
   return ctx->online;
 }
@@ -600,6 +687,8 @@ typedef struct {
   int priority;
   ISPattern pat;
 } ISPatInst;
+
+static bool IS_EntryHasPattern(ISPatInst *pats, int pc, ISTerminalEntry *e);
 
 static int IS_PatInstCompare(const void *a, const void *b) {
   const ISPatInst *pa = (const ISPatInst *)a;
@@ -2414,6 +2503,20 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
              CheckCollisionPointRec(GetMousePosition(), slot->rect);
   if (hit) {
     ISTerminalEntry *e = &isTerminalView[vidx];
+    if (button == MOUSE_BUTTON_LEFT && Input_ModDown(INPUT_MOD_SHIFT)) {
+      int pc = 0;
+      ISPatInst *pats = IS_CollectPatterns(&ctx, &pc);
+      bool craftable = IS_EntryHasPattern(pats, pc, e);
+      arrfree(pats);
+      if (craftable) {
+        IS_Close(&ctx);
+        if (e->fluid)
+          IS_OpenConfirm(t->game, IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)e->id);
+        else
+          IS_OpenConfirm(t->game, IS_PAT_KIND_ITEM, e->id, FLUID_NONE);
+        return;
+      }
+    }
     Item *heldItem = Item_Get(cursor->id);
     bool heldCell = heldItem != NULL && heldItem->fluidCapacity > 0;
     if (e->fluid) {
@@ -2792,6 +2895,7 @@ typedef struct {
   ItemId item;
   FluidId fluid;
   int amountIdx;
+  U128 stockCount;
   ISPlanResult plan;
 } ISConfirmCtx;
 
@@ -2821,11 +2925,16 @@ static U128 IS_ConfirmAmount(void) {
 
 static void IS_RebuildConfirmPlan(GameState *game) {
   IS_FreePlan(&isConfirm.plan);
+  isConfirm.stockCount = 0;
   ISContext ctx;
   if (!IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z)) {
     IS_Close(&ctx);
     return;
   }
+  isConfirm.stockCount =
+      isConfirm.targetKind == IS_PAT_KIND_FLUID
+          ? IS_StoreFluid(&ctx, isConfirm.fluid)
+          : IS_StoreItem(&ctx, isConfirm.item);
   isConfirm.plan = IS_PlanJob(&ctx, isConfirm.targetKind, isConfirm.item,
                               isConfirm.fluid, IS_ConfirmAmount());
   IS_Close(&ctx);
@@ -2849,8 +2958,17 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
   char amtBuf[64];
   U128_Format(amtBuf, sizeof(amtBuf), IS_ConfirmAmount());
   char line[256];
+  {
+    ItemStack iconSt = {0};
+    if (isConfirm.targetKind == IS_PAT_KIND_FLUID)
+      iconSt = (ItemStack){IS_FirstFluidContainer(), 1, {isConfirm.fluid, 1000}};
+    else
+      iconSt = (ItemStack){isConfirm.item, 1, {FLUID_NONE, 0}};
+    if (iconSt.id != ITEM_NONE)
+      DrawStackIcon(&iconSt, scr->panelX + 16, scr->panelY + 40, 40.0f, false);
+  }
   snprintf(line, sizeof(line), "Craft %s x %s", IS_TargetName(isConfirm.targetKind, isConfirm.item, isConfirm.fluid), amtBuf);
-  DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(22), 0, WHITE);
+  DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 64, y + 8}, Ui_Scale(22), 0, WHITE);
   y += Ui_Scale(36);
   isConfirmMinus = (Rectangle){scr->panelX + 16, y, 48, 36};
   isConfirmPlus = (Rectangle){scr->panelX + 72, y, 48, 36};
@@ -2858,6 +2976,12 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
   DrawRectangleRec(isConfirmPlus, CheckCollisionPointRec(m, isConfirmPlus) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
   DrawTextEx(Ui_Font(), "-", (Vector2){isConfirmMinus.x + 18, isConfirmMinus.y + 6}, Ui_Scale(24), 0, WHITE);
   DrawTextEx(Ui_Font(), "+", (Vector2){isConfirmPlus.x + 16, isConfirmPlus.y + 6}, Ui_Scale(24), 0, WHITE);
+  {
+    char sb[64], nb[48];
+    U128_Format(nb, sizeof(nb), isConfirm.stockCount);
+    snprintf(sb, sizeof(sb), "In storage: %s", nb);
+    DrawTextEx(Ui_Font(), sb, (Vector2){isConfirmPlus.x + 56, isConfirmPlus.y + 8}, Ui_Scale(20), 0, WHITE);
+  }
   y += 52.0f;
   int missCount = arrlen(isConfirm.plan.missing);
   if (missCount > 0) {
@@ -3094,6 +3218,31 @@ static void IS_OpenJobs(GameState *game) {
   game->guiBlockY = termCtx.y;
   game->guiBlockZ = termCtx.z;
   Game_EnterGuiMode(game);
+}
+
+bool IS_SlotCraftable(GameState *game, GuiSlot *slot) {
+  if (!game || !slot || slot->index < 0 ||
+      slot->index >= arrlen(isTerminalView))
+    return false;
+  ISTerminalEntry *e = &isTerminalView[slot->index];
+  ISContext ctx;
+  if (!IS_Open(&ctx, &game->world, termCtx.x, termCtx.y, termCtx.z))
+    return false;
+  int pc = 0;
+  ISPatInst *pats = IS_CollectPatterns(&ctx, &pc);
+  bool has = false;
+  for (int i = 0; i < pc && !has; i++) {
+    for (uint32_t o = 0; o < pats[i].pat.outCount; o++) {
+      const ISPatternIO *io = &pats[i].pat.out[o];
+      if (e->fluid && io->kind == IS_PAT_KIND_FLUID && io->id == (uint32_t)e->id)
+        has = true;
+      if (!e->fluid && io->kind == IS_PAT_KIND_ITEM && io->id == (uint32_t)e->id)
+        has = true;
+    }
+  }
+  arrfree(pats);
+  IS_Close(&ctx);
+  return has;
 }
 
 static bool IS_EntryHasPattern(ISPatInst *pats, int pc, ISTerminalEntry *e) {

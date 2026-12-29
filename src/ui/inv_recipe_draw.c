@@ -992,8 +992,10 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         (void)canFill;
         if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
           if (patMode) {
-            if (IS_PatternFillFromRecipe(game, r))
+            if (IS_PatternFillFromRecipe(game, r)) {
+              game->recipeView.open = false;
               return;
+            }
           } else {
             char miss2[512];
             if (RecipeView_FillBack(game, r, shift, miss2, sizeof(miss2)))
