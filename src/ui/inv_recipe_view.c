@@ -279,6 +279,11 @@ bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen, ItemId *item,
     if (slScreen != NULL && slScreen->itemList != NULL && sl->index >= 0 &&
         sl->index < slScreen->itemListCount)
       id = slScreen->itemList[sl->index].id;
+    if (id == ITEM_NONE) {
+      ItemStack st = Gui_GetSlotStack(sl);
+      if (st.count > 0)
+        id = st.id;
+    }
   } else {
     ItemStack st = Gui_GetSlotStack(sl);
     if (st.count > 0)
