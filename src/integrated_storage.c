@@ -3342,11 +3342,11 @@ typedef struct {
   int kind;
   ItemId item;
   FluidId fluid;
-  U128 need;
-  U128 have;
-  bool missing;
+  U128 stored;
+  U128 crafting;
+  U128 scheduled;
+  U128 missing;
   ItemStack stack;
-  char label[32];
 } ISJobViewNode;
 
 static ISJobViewNode *isJobNodes;
@@ -3364,28 +3364,6 @@ static void IS_FormatU128Short(char *buf, size_t cap, U128 v) {
     U128_Format(buf, (int)cap, v);
 }
 
-static void IS_FormatJobNodeLabel(ISJobViewNode *n) {
-  n->label[0] = 0;
-  char hb[24], nb[24];
-  IS_FormatU128Short(hb, sizeof(hb), n->have);
-  IS_FormatU128Short(nb, sizeof(nb), n->need);
-  if (n->missing) {
-    snprintf(n->label, sizeof(n->label), "%s/%s", hb, nb);
-  } else {
-    U128 pct = (n->have == 0) ? (U128)999 : (n->need * 100 / n->have);
-    unsigned long long p = (uint64_t)(pct >> 64) ? 999ULL : (unsigned long long)(uint64_t)pct;
-    if (p > 999) p = 999;
-    snprintf(n->label, sizeof(n->label), "%llu%%", p);
-  }
-}
-
-static U128 IS_StepRemainingOut(const ISJobStep *s, int outIdx) {
-  U128 rem = s->expOut[outIdx];
-  if (s->runsRemaining > 0)
-    rem += s->out[outIdx].amount * s->runsRemaining;
-  return rem;
-}
-
 static int IS_FindProducerStep(ISJob *job, int kind, uint32_t id, bool *used) {
   for (int i = 0; i < arrlen(job->steps); i++) {
     if (used && used[i])
@@ -3399,6 +3377,19 @@ static int IS_FindProducerStep(ISJob *job, int kind, uint32_t id, bool *used) {
   return -1;
 }
 
+static void IS_JobStepRemainingForOut(ISJobStep *s, int kind, uint32_t id, U128 *crafting, U128 *scheduled) {
+  U128 c = 0, p = 0;
+  for (int o = 0; o < s->outCount; o++) {
+    if (s->out[o].kind != kind || s->out[o].id != id)
+      continue;
+    c += s->expOut[o];
+    if (s->runsRemaining > 0)
+      p += s->out[o].amount * s->runsRemaining;
+  }
+  if (crafting) *crafting = c;
+  if (scheduled) *scheduled = p;
+}
+
 static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *used, int stepCount);
 
 static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, FluidId fluid, U128 need, bool *used, int stepCount) {
@@ -3406,19 +3397,33 @@ static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, Flu
   n.kind = kind;
   n.item = item;
   n.fluid = fluid;
-  n.need = need;
-  if (kind == IS_PAT_KIND_FLUID) {
-    n.have = IS_StoreFluid(ctx, fluid);
-    n.stack = (ItemStack){IS_FirstFluidContainer(), 1, {fluid, need > 0 ? need : 1}};
-  } else {
-    n.have = IS_StoreItem(ctx, item);
-    n.stack = (ItemStack){item, 1, {FLUID_NONE, 0}};
-  }
-  n.missing = n.have < n.need;
-  IS_FormatJobNodeLabel(&n);
-  arrput(isJobNodes, n);
   uint32_t id = (kind == IS_PAT_KIND_FLUID) ? (uint32_t)fluid : (uint32_t)item;
   int psi = IS_FindProducerStep(job, kind, id, used);
+  if (psi >= 0) {
+    IS_JobStepRemainingForOut(&job->steps[psi], kind, id, &n.crafting, &n.scheduled);
+  } else {
+    n.scheduled = 0;
+    n.crafting = 0;
+  }
+  U128 total = n.crafting + n.scheduled;
+  if (total == 0)
+    total = need;
+  U128 have = 0;
+  if (kind == IS_PAT_KIND_FLUID) {
+    have = IS_StoreFluid(ctx, fluid);
+    n.stack = (ItemStack){IS_FirstFluidContainer(), 1, {fluid, total > 0 ? total : 1}};
+  } else {
+    have = IS_StoreItem(ctx, item);
+    n.stack = (ItemStack){item, 1, {FLUID_NONE, 0}};
+  }
+  if (psi >= 0) {
+    n.stored = (have < total) ? have : total;
+  } else {
+    n.stored = (have < total) ? have : total;
+    if (total > n.stored)
+      n.missing = total - n.stored;
+  }
+  arrput(isJobNodes, n);
   if (psi >= 0)
     IS_JobAddStepInputs(ctx, job, psi, used, stepCount);
 }
@@ -3440,11 +3445,8 @@ static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *u
     } else if (in->kind == IS_PAT_KIND_TAG) {
       ISJobViewNode n = {0};
       n.kind = IS_PAT_KIND_TAG;
-      n.need = need;
-      n.have = 0;
-      n.missing = need > 0;
+      n.missing = need;
       n.stack = (ItemStack){0};
-      snprintf(n.label, sizeof(n.label), "?");
       arrput(isJobNodes, n);
     }
   }
@@ -3461,39 +3463,17 @@ static void IS_BuildJobNodes(ISContext *ctx, ISJob *job) {
     if (!used)
       return;
   }
-  U128 targetNeed = 0;
-  for (int i = 0; i < stepCount; i++) {
-    ISJobStep *s = &job->steps[i];
-    for (int o = 0; o < s->outCount; o++) {
-      if (s->out[o].kind == job->targetKind &&
-          ((job->targetKind == IS_PAT_KIND_FLUID &&
-            s->out[o].id == (uint32_t)job->targetFluid) ||
-           (job->targetKind != IS_PAT_KIND_FLUID &&
-            s->out[o].id == (uint32_t)job->targetItem)))
-        targetNeed += IS_StepRemainingOut(s, o);
-    }
-  }
-  if (targetNeed == 0)
-    targetNeed = job->targetAmount;
-  ISJobViewNode root = {0};
-  root.kind = job->targetKind;
-  root.item = job->targetItem;
-  root.fluid = job->targetFluid;
-  root.need = targetNeed;
-  if (root.kind == IS_PAT_KIND_FLUID) {
-    root.have = IS_StoreFluid(ctx, root.fluid);
-    root.stack = (ItemStack){IS_FirstFluidContainer(), 1, {root.fluid, targetNeed > 0 ? targetNeed : 1}};
-  } else {
-    root.have = IS_StoreItem(ctx, root.item);
-    root.stack = (ItemStack){root.item, 1, {FLUID_NONE, 0}};
-  }
-  root.missing = root.have < root.need;
-  IS_FormatJobNodeLabel(&root);
-  arrput(isJobNodes, root);
-  uint32_t tid = (root.kind == IS_PAT_KIND_FLUID) ? (uint32_t)root.fluid : (uint32_t)root.item;
-  int psi = IS_FindProducerStep(job, root.kind, tid, used);
+  uint32_t tid = (job->targetKind == IS_PAT_KIND_FLUID) ? (uint32_t)job->targetFluid : (uint32_t)job->targetItem;
+  U128 crafting = 0, scheduled = 0;
+  int psi = IS_FindProducerStep(job, job->targetKind, tid, NULL);
   if (psi >= 0)
-    IS_JobAddStepInputs(ctx, job, psi, used, stepCount);
+    IS_JobStepRemainingForOut(&job->steps[psi], job->targetKind, tid, &crafting, &scheduled);
+  U128 need = job->targetAmount;
+  if (crafting + scheduled > need) need = crafting + scheduled;
+  if (job->targetKind == IS_PAT_KIND_FLUID)
+    IS_JobAddNode(ctx, job, IS_PAT_KIND_FLUID, ITEM_NONE, job->targetFluid, need, used, stepCount);
+  else
+    IS_JobAddNode(ctx, job, IS_PAT_KIND_ITEM, job->targetItem, FLUID_NONE, need, used, stepCount);
   free(used);
 }
 
@@ -3568,19 +3548,24 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
   int gridX = (int)s->panelX + IS_PAD;
   int gridY = (int)s->panelY + 52;
   int gridW = (int)s->panelW - IS_PAD * 2;
-  int cols = gridW / step;
+  int cols = gridW / (IS_SLOT + (int)Ui_Scale(150));
   if (cols < 1) cols = 1;
+  if (cols > 3) cols = 3;
+  int cellW = gridW / cols;
+  int maxCellW = IS_SLOT + (int)Ui_Scale(170);
+  if (cellW > maxCellW) cellW = maxCellW;
+  int cellH = IS_SLOT + 16;
   int cancelH = 66;
   int gridH = (int)s->panelH - (gridY - (int)s->panelY) - IS_PAD - cancelH - 8;
-  if (gridH < step) gridH = step;
-  int rowsVis = gridH / step;
+  if (gridH < cellH) gridH = cellH;
+  int rowsVis = gridH / cellH;
   if (rowsVis < 1) rowsVis = 1;
   int totalRows = (arrlen(isJobNodes) + cols - 1) / cols;
   int maxScroll = totalRows - rowsVis;
   if (maxScroll < 0) maxScroll = 0;
   if (isJobScroll < 0) isJobScroll = 0;
   if (isJobScroll > maxScroll) isJobScroll = maxScroll;
-  Rectangle gridRect = {(float)gridX, (float)gridY, (float)(cols * step), (float)(rowsVis * step)};
+  Rectangle gridRect = {(float)gridX, (float)gridY, (float)(cols * cellW), (float)(rowsVis * cellH)};
   if (CheckCollisionPointRec(m, gridRect)) {
     float wheel = Ui_WheelMove();
     if (wheel > 0 && isJobScroll > 0) isJobScroll--;
@@ -3592,28 +3577,93 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
     int row = i / cols - isJobScroll;
     int col = i % cols;
     if (row < -1 || row > rowsVis) continue;
-    Rectangle r = {(float)(gridX + col * step), (float)(gridY + row * step), (float)IS_SLOT, (float)IS_SLOT};
+    Rectangle r = {(float)(gridX + col * cellW), (float)(gridY + row * cellH), (float)(cellW - 2), (float)(cellH - 2)};
     ISJobViewNode *n = &isJobNodes[i];
     bool hot = CheckCollisionPointRec(m, r);
     Ui_DrawPanel(UI_PANEL_SLOT, r, WHITE);
+    if (n->crafting > 0)
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){40, 120, 40, 90});
+    else if (n->scheduled > 0)
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){120, 110, 30, 90});
+    if (n->missing > 0)
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){180, 40, 40, 90});
     if (hot)
       DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){255, 255, 255, 20});
+
+    int iconSz = IS_SLOT - 8;
+    int iconX = (int)r.x + (int)r.width - iconSz - 6;
+    int iconY = (int)r.y + ((int)r.height - iconSz) / 2;
     if (n->stack.id != ITEM_NONE)
-      DrawStackIcon(&n->stack, r.x + 4, r.y + 4, (float)IS_SLOT - 8, false);
-    if (n->missing)
-      DrawRectangle((int)r.x + 2, (int)r.y + 2, IS_SLOT - 4, IS_SLOT - 4, (Color){180, 40, 40, 90});
-    if (n->label[0]) {
-      float fs = Ui_Scale(16);
-      Vector2 ts = MeasureTextEx(Ui_Font(), n->label, fs, 0);
-      Color lc = n->missing ? (Color){255, 120, 120, 255} : (Color){180, 255, 180, 255};
-      DrawTextEx(Ui_Font(), n->label, (Vector2){r.x + ((float)IS_SLOT - ts.x) * 0.5f, r.y + (float)IS_SLOT - ts.y - 2.0f}, fs, 0, lc);
+      DrawStackIcon(&n->stack, (float)iconX, (float)iconY, (float)iconSz, false);
+
+    float fs = Ui_Scale(18);
+    float lineH = fs + 3.0f;
+    char lines[4][64];
+    Color lcolors[4];
+    int lc = 0;
+    if (n->stored > 0) {
+      char v[24]; IS_FormatU128Short(v, sizeof(v), n->stored);
+      snprintf(lines[lc], sizeof(lines[lc]), "Stored: %s", v);
+      lcolors[lc++] = (Color){210, 210, 210, 255};
     }
-    if (hot)
+    if (n->crafting > 0) {
+      char v[24]; IS_FormatU128Short(v, sizeof(v), n->crafting);
+      snprintf(lines[lc], sizeof(lines[lc]), "Crafting: %s", v);
+      lcolors[lc++] = (Color){120, 255, 120, 255};
+    }
+    if (n->scheduled > 0) {
+      char v[24]; IS_FormatU128Short(v, sizeof(v), n->scheduled);
+      snprintf(lines[lc], sizeof(lines[lc]), "Scheduled: %s", v);
+      lcolors[lc++] = (Color){255, 230, 120, 255};
+    }
+    if (n->missing > 0) {
+      char v[24]; IS_FormatU128Short(v, sizeof(v), n->missing);
+      snprintf(lines[lc], sizeof(lines[lc]), "Missing: %s", v);
+      lcolors[lc++] = (Color){255, 120, 120, 255};
+    }
+    float textH = (lc > 0) ? (lc * lineH - 3.0f) : 0.0f;
+    float ty = r.y + ((float)r.height - textH) * 0.5f;
+    float textX = r.x + 8.0f;
+    for (int li = 0; li < lc; li++) {
+      DrawTextEx(Ui_Font(), lines[li], (Vector2){textX, ty + li * lineH}, fs, 0, lcolors[li]);
+    }
+
+    if (hot) {
       DrawRectangleLinesEx(r, 1.0f, YELLOW);
+      static char tipLines[5][64];
+      const char *tlines[5];
+      Color tcolors[5];
+      int tl = 0;
+      const char *name = (n->kind == IS_PAT_KIND_FLUID) ? Fluid_Get(n->fluid)->name : Item_Get(n->item)->name;
+      if (!name) name = "?";
+      snprintf(tipLines[tl], sizeof(tipLines[tl]), "%s", name);
+      tlines[tl] = tipLines[tl]; tcolors[tl] = WHITE; tl++;
+      if (n->stored > 0) {
+        char v[40]; U128_Format(v, sizeof(v), n->stored);
+        snprintf(tipLines[tl], sizeof(tipLines[tl]), "Stored: %s", v);
+        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){210,210,210,255}; tl++;
+      }
+      if (n->crafting > 0) {
+        char v[40]; U128_Format(v, sizeof(v), n->crafting);
+        snprintf(tipLines[tl], sizeof(tipLines[tl]), "Crafting: %s", v);
+        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){120,255,120,255}; tl++;
+      }
+      if (n->scheduled > 0) {
+        char v[40]; U128_Format(v, sizeof(v), n->scheduled);
+        snprintf(tipLines[tl], sizeof(tipLines[tl]), "Scheduled: %s", v);
+        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){255,230,120,255}; tl++;
+      }
+      if (n->missing > 0) {
+        char v[40]; U128_Format(v, sizeof(v), n->missing);
+        snprintf(tipLines[tl], sizeof(tipLines[tl]), "Missing: %s", v);
+        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){255,120,120,255}; tl++;
+      }
+      Gui_QueueTooltip((Rectangle){m.x + 12.0f, m.y + 12.0f, 280.0f, 10.0f + 18.0f * (float)tl}, tlines, tcolors, tl);
+    }
   }
   EndScissorMode();
 
-  isJobCancelBtn = (Rectangle){(float)gridX, (float)(gridY + rowsVis * step + 8), 180.0f, 54.0f};
+  isJobCancelBtn = (Rectangle){(float)gridX, (float)(gridY + rowsVis * cellH + 8), 180.0f, 54.0f};
   bool chot = CheckCollisionPointRec(m, isJobCancelBtn);
   DrawRectangleRec(isJobCancelBtn, chot ? (Color){120, 60, 60, 255} : (Color){80, 45, 45, 255});
   DrawRectangleLinesEx(isJobCancelBtn, 1.0f, (Color){160, 100, 100, 255});
