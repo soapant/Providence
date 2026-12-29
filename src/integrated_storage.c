@@ -4295,6 +4295,7 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
   if (cableShape) {
     b.connectThickness = 6.0f / 16.0f;
     b.boxSize = b.connectThickness;
+    b.armTex = "assets/item/is_cable_connector.png";
   }
   if (controller) {
     b.energyPortCount = 1;
