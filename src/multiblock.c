@@ -482,22 +482,31 @@ static uint32_t MultiblockRequiredBusMask(const MachineDef *m) {
   return mask;
 }
 
+static bool MultiblockChunkLoadedNoLock(struct World *world, int x, int y, int z) {
+  if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return true;
+  Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+  return c != NULL && c->state != CHUNK_QUEUED;
+}
+
 static int MultiblockCountBuses(struct World *world, int x, int y, int z,
                                 const Multiblock *pattern, int facing, int rot,
                                 uint32_t *outMask) {
   int count = 0;
   uint32_t mask = 0;
+  WORLD_LOCK(world);
   for (int i = 0; i < pattern->cellCount; i++) {
     int px, py, pz;
     Multiblock_CellPos(world, x, y, z, pattern, &pattern->cells[i], facing, rot,
                        &px, &py, &pz);
-    BlockType *bt = Block_GetType((BlockId)World_GetBlock(world, px, py, pz));
+    BlockType *bt = Block_GetType((BlockId)World_GetBlockNoLock(world, px, py, pz));
     if (bt != NULL && bt->busKind != BUS_NONE) {
       count++;
       if (bt->busKind > 0 && bt->busKind < 32)
         mask |= 1u << bt->busKind;
     }
   }
+  WORLD_UNLOCK(world);
   if (outMask != NULL)
     *outMask = mask;
   return count;
@@ -514,6 +523,7 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
   const MachineDef *ctrlDef =
       Block_GetMachineDef((BlockId)World_GetBlock(world, x, y, z));
   uint32_t requiredBuses = MultiblockRequiredBusMask(ctrlDef);
+  int busLimit = MultiblockBusLimit(pattern);
   if (pattern->anyOrientation) {
     MultiblockInitRotations();
     int order[24];
@@ -527,12 +537,15 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
         order[orderN++] = r;
     bool anyUnavailable = false;
     bool busCheckFailed = false;
-    int lastCx = INT_MIN, lastCz = INT_MIN;
-    bool lastLoaded = false;
     for (int oi = 0; oi < orderN; oi++) {
       int r = order[oi];
       bool incomplete = false;
       bool unavailable = false;
+      uint32_t presentBuses = 0;
+      int busCount = 0;
+      int lastCx = INT_MIN, lastCz = INT_MIN;
+      bool lastLoaded = false;
+      WORLD_LOCK(world);
       for (int i = 0; i < pattern->cellCount; i++) {
         const MultiblockCell *cell = &pattern->cells[i];
         int px, py, pz;
@@ -544,7 +557,7 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
         } else {
           int ccx = ChunkCoord(px), ccz = ChunkCoord(pz);
           if (ccx != lastCx || ccz != lastCz) {
-            lastLoaded = MultiblockChunkLoaded(world, px, py, pz);
+            lastLoaded = MultiblockChunkLoadedNoLock(world, px, py, pz);
             lastCx = ccx;
             lastCz = ccz;
           }
@@ -554,17 +567,21 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
           unavailable = true;
           continue;
         }
-        BlockId actual = (BlockId)World_GetBlock(world, px, py, pz);
+        BlockId actual = (BlockId)World_GetBlockNoLock(world, px, py, pz);
         if (!Multiblock_CellMatches(cell, actual) && !cell->optional) {
           incomplete = true;
           break;
         }
+        BlockType *bt = Block_GetType(actual);
+        if (bt != NULL && bt->busKind != BUS_NONE) {
+          busCount++;
+          if (bt->busKind > 0 && bt->busKind < 32)
+            presentBuses |= 1u << bt->busKind;
+        }
       }
+      WORLD_UNLOCK(world);
       if (!incomplete && !unavailable) {
-        uint32_t presentBuses = 0;
-        if (MultiblockCountBuses(world, x, y, z, pattern, facing, r,
-                                 &presentBuses) <= MultiblockBusLimit(pattern) &&
-            (requiredBuses & ~presentBuses) == 0) {
+        if (busCount <= busLimit && (requiredBuses & ~presentBuses) == 0) {
           if (outRot != NULL)
             *outRot = r;
           return MB_OK;
@@ -577,8 +594,11 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
     return anyUnavailable && !busCheckFailed ? MB_UNAVAILABLE : MB_INCOMPLETE;
   }
   bool unavailable = false;
+  uint32_t presentBuses = 0;
+  int busCount = 0;
   int lastCx = INT_MIN, lastCz = INT_MIN;
   bool lastLoaded = false;
+  WORLD_LOCK(world);
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
@@ -590,7 +610,7 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
     } else {
       int ccx = ChunkCoord(px), ccz = ChunkCoord(pz);
       if (ccx != lastCx || ccz != lastCz) {
-        lastLoaded = MultiblockChunkLoaded(world, px, py, pz);
+        lastLoaded = MultiblockChunkLoadedNoLock(world, px, py, pz);
         lastCx = ccx;
         lastCz = ccz;
       }
@@ -600,16 +620,22 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
       unavailable = true;
       continue;
     }
-    BlockId actual = (BlockId)World_GetBlock(world, px, py, pz);
-    if (!Multiblock_CellMatches(cell, actual) && !cell->optional)
+    BlockId actual = (BlockId)World_GetBlockNoLock(world, px, py, pz);
+    if (!Multiblock_CellMatches(cell, actual) && !cell->optional) {
+      WORLD_UNLOCK(world);
       return MB_INCOMPLETE;
+    }
+    BlockType *bt = Block_GetType(actual);
+    if (bt != NULL && bt->busKind != BUS_NONE) {
+      busCount++;
+      if (bt->busKind > 0 && bt->busKind < 32)
+        presentBuses |= 1u << bt->busKind;
+    }
   }
+  WORLD_UNLOCK(world);
   if (unavailable)
     return MB_UNAVAILABLE;
-  uint32_t presentBuses = 0;
-  if (MultiblockCountBuses(world, x, y, z, pattern, facing, -1, &presentBuses) >
-          MultiblockBusLimit(pattern) ||
-      (requiredBuses & ~presentBuses) != 0)
+  if (busCount > busLimit || (requiredBuses & ~presentBuses) != 0)
     return MB_INCOMPLETE;
   return MB_OK;
 }
@@ -957,6 +983,12 @@ static void MultiblockPumpItemsOut(struct World *world, int bx, int by, int bz,
   }
 }
 
+typedef struct {
+  int x, y, z;
+  BlockId bid;
+  uint8_t busKind;
+} MbBusHit;
+
 bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                             const Multiblock *pattern, int matchedRot,
                             struct BlockState *ctrlState) {
@@ -982,33 +1014,54 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   uint64_t amps[VOLT_COUNT] = {0};
   int providenceGrade = 0;
   int parallelMax = 0;
+  MbBusHit stackHits[32];
+  MbBusHit *hits = stackHits;
+  int hitCount = 0;
+  int hitCap = (int)(sizeof(stackHits) / sizeof(stackHits[0]));
+  WORLD_LOCK(world);
   for (int i = 0; i < pattern->cellCount; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
     Multiblock_CellPos(world, x, y, z, pattern, cell, facing, matchedRot, &px,
                        &py, &pz);
-    BlockId bid = (BlockId)World_GetBlock(world, px, py, pz);
+    BlockId bid = (BlockId)World_GetBlockNoLock(world, px, py, pz);
     if (bid == BLOCK_AIR)
       continue;
     BlockType *bt = Block_GetType(bid);
     if (bt == NULL || bt->busKind == BUS_NONE)
       continue;
-    switch (bt->busKind) {
+    if (hitCount >= hitCap) {
+      int newCap = hitCap * 2;
+      MbBusHit *next = (MbBusHit *)malloc((size_t)newCap * sizeof(MbBusHit));
+      if (next == NULL)
+        break;
+      memcpy(next, hits, (size_t)hitCount * sizeof(MbBusHit));
+      if (hits != stackHits)
+        free(hits);
+      hits = next;
+      hitCap = newCap;
+    }
+    hits[hitCount++] = (MbBusHit){px, py, pz, bid, (uint8_t)bt->busKind};
+  }
+  WORLD_UNLOCK(world);
+  for (int i = 0; i < hitCount; i++) {
+    MbBusHit *h = &hits[i];
+    switch (h->busKind) {
     case BUS_ITEM_INPUT:
-      MultiblockPumpItemsIn(world, px, py, pz, ctrlState, ctrlDef);
+      MultiblockPumpItemsIn(world, h->x, h->y, h->z, ctrlState, ctrlDef);
       break;
     case BUS_ITEM_OUTPUT:
-      MultiblockPumpItemsOut(world, px, py, pz, ctrlState, ctrlDef);
+      MultiblockPumpItemsOut(world, h->x, h->y, h->z, ctrlState, ctrlDef);
       break;
     case BUS_PARALLEL: {
-      const MachineDef *busDef = Block_GetMachineDef(bid);
+      const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && busDef->parallelCapacity > parallelMax)
         parallelMax = busDef->parallelCapacity;
       break;
     }
     case BUS_PROVIDENCE: {
       ItemStack core = {0};
-      if (World_BlockStateGetSlot(world, px, py, pz, 0, &core) &&
+      if (World_BlockStateGetSlot(world, h->x, h->y, h->z, 0, &core) &&
           core.id != ITEM_NONE && core.count > 0) {
         Item *ci = Item_Get(core.id);
         if (ci != NULL) {
@@ -1022,8 +1075,8 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
     default:
       break;
     }
-    if (bt->busKind == BUS_ENERGY_INPUT) {
-      const MachineDef *busDef = Block_GetMachineDef(bid);
+    if (h->busKind == BUS_ENERGY_INPUT) {
+      const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && busDef->voltageTier < VOLT_COUNT) {
         int t = (int)busDef->voltageTier;
         uint64_t eu = VoltageTier_EuPerTick((VoltageTier)t);
@@ -1033,12 +1086,14 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
           a = 1;
         amps[t] = amps[t] > UINT64_MAX - a ? UINT64_MAX : amps[t] + a;
       }
-    } else if (bt->busKind == BUS_ENERGY_OUTPUT) {
-      const MachineDef *busDef = Block_GetMachineDef(bid);
+    } else if (h->busKind == BUS_ENERGY_OUTPUT) {
+      const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && (int)busDef->voltageTier > outputTier)
         outputTier = (int)busDef->voltageTier;
     }
   }
+  if (hits != stackHits)
+    free(hits);
   for (int t = 0; t + 1 < VOLT_COUNT; t++) {
     uint64_t carries = amps[t] / 4;
     if (carries == 0)

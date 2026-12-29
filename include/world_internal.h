@@ -57,6 +57,7 @@ int ChunkCoord(int v);
 int LocalCoord(int v);
 int ChunkMap_FindIndex(const World *world, int cx, int cz);
 Chunk *ChunkMap_Find(const World *world, int cx, int cz);
+int World_GetBlockNoLock(World *world, int x, int y, int z);
 void ChunkMap_Grow(World *world);
 void ChunkMap_Insert(World *world, Chunk *chunk);
 void ChunkMap_RemoveAt(World *world, int idx);

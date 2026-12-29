@@ -1519,17 +1519,20 @@ static void DrainCompleted(World *world, int budget) {
   }
 }
 
+int World_GetBlockNoLock(World *world, int x, int y, int z) {
+  if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return 0;
+  Chunk *chunk = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+  if (chunk == NULL || chunk->state == CHUNK_QUEUED)
+    return 0;
+  return chunk->blocks[LocalCoord(x)][y - WORLD_HEIGHT_BASE][LocalCoord(z)];
+}
+
 int World_GetBlock(World *world, int x, int y, int z) {
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
     return 0;
-  int cx = ChunkCoord(x);
-  int cz = ChunkCoord(z);
   WORLD_LOCK(world);
-  Chunk *chunk = ChunkMap_Find(world, cx, cz);
-  int out = 0;
-  if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
-    out = chunk->blocks[LocalCoord(x)][y - WORLD_HEIGHT_BASE][LocalCoord(z)];
-  }
+  int out = World_GetBlockNoLock(world, x, y, z);
   WORLD_UNLOCK(world);
   return out;
 }
