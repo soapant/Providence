@@ -678,10 +678,13 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
-    if (draw->count == 0 && (s->flags & GUI_SLOT_FLAG_GHOST) &&
-        s->ghost.count > 0) {
+    bool hintDraw = false;
+    if (draw->count == 0 && s->ghost.count > 0) {
       draw = &s->ghost;
-      ghostDraw = true;
+      if (s->flags & GUI_SLOT_FLAG_GHOST)
+        ghostDraw = true;
+      else
+        hintDraw = true;
     }
     if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
       FluidStack fs = {0, 0};
@@ -733,12 +736,23 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                      Ui_Scale(18), 0, WHITE);
         }
       } else {
-        DrawStackIcon(
-            draw, (float)x + 4, (float)y + 4, (float)(w - 8),
-            (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
-                (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
-        if (ghostDraw)
-          DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
+        if (hintDraw) {
+          BeginScissorMode(x + 4, y + 4, w - 8, h - 8);
+          DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8), false);
+          EndScissorMode();
+          if (clip)
+            BeginScissorMode((int)screen->scrollRect.x, (int)screen->scrollRect.y,
+                             (int)screen->scrollRect.width,
+                             (int)screen->scrollRect.height);
+          DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){18, 18, 18, 185});
+        } else {
+          DrawStackIcon(
+              draw, (float)x + 4, (float)y + 4, (float)(w - 8),
+              (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
+                  (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
+          if (ghostDraw)
+            DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
+        }
         if (draw->count > 1) {
           char countText[48];
           FormatCount(countText, sizeof(countText), draw->count);

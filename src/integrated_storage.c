@@ -70,7 +70,7 @@ typedef struct {
 #define IS_PAT_KIND_TAG 3
 #define IS_PATTERN_MAX_IN 81
 #define IS_PATTERN_MAX_OUT 26
-#define IS_PROVIDER_SLOTS 9
+#define IS_PROVIDER_SLOTS 216
 #define IS_PROVIDER_PRIORITY_KEY "is_provider_priority"
 #define IS_PROVIDER_TX_KEY "is_provider_tx"
 #define IS_PROVIDER_TY_KEY "is_provider_ty"
@@ -1571,18 +1571,6 @@ static void IS_ControllerTick(World *w, int x, int y, int z, BlockId id,
 }
 
 
-static int IS_ProviderPriority(World *w, int x, int y, int z) {
-  BlockState *st = World_GetBlockState(w, x, y, z);
-  return st ? BlockState_GetInt(st, IS_PROVIDER_PRIORITY_KEY, 0) : 0;
-}
-
-static void IS_ProviderSetPriority(World *w, int x, int y, int z, int prio) {
-  BlockState *st = World_EnsureBlockState(w, x, y, z);
-  if (st != NULL) {
-    BlockState_SetInt(st, IS_PROVIDER_PRIORITY_KEY, prio);
-    w->stateChanges++;
-  }
-}
 
 static bool IS_ProviderGetTarget(World *w, int x, int y, int z, int *tx,
                                  int *ty, int *tz, int *face) {
@@ -1973,67 +1961,36 @@ static bool IS_StepDone(ISJobStep *step) {
   return true;
 }
 
-static void IS_ProviderPriorityClick(GuiSlot *slot, ItemStack *cursor,
-                                     int button, GuiScreen *screen,
-                                     void *user) {
-  (void)cursor; (void)screen; (void)user;
-  if (!slot || !slot->world)
-    return;
-  int stepv = Input_ModDown(INPUT_MOD_SHIFT) ? 10 : 1;
-  int cur = IS_ProviderPriority(slot->world, slot->wx, slot->wy, slot->wz);
-  cur += (button == GUI_MOUSE_RIGHT ? -stepv : stepv);
-  IS_ProviderSetPriority(slot->world, slot->wx, slot->wy, slot->wz, cur);
-}
 
-static void IS_ProviderBuildGuiExtras(GuiScreen *scr, GuiLayout *l,
-                                      struct GameState *game,
-                                      const MachineDef *m, ItemStack *previewSlots,
-                                      bool bound);
 static void IS_ProviderBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
                                      struct GameState *game,
                                      const MachineDef *m,
                                      ItemStack *previewSlots, bool bound) {
   (void)game; (void)previewSlots; (void)bound;
+  int cols = 9;
   int step = l->slotSize + l->pad;
-  int gx = l->panelX + (l->panelW - 3 * step + l->pad) / 2;
-  int gy = l->contentY + 8;
-  for (int i = 0; i < IS_PROVIDER_SLOTS; i++) {
-    int col = i % 3, row = i / 3;
+  int rows = (m->slotCount + cols - 1) / cols;
+  int gx = l->panelX + l->pad;
+  int gy = l->contentY;
+  int availH = l->mainY - l->contentY - 8;
+  if (availH < l->slotSize) availH = l->slotSize;
+  Rectangle viewport = {(float)gx, (float)gy, (float)(cols * step),
+                        (float)availH};
+  Gui_BeginScrollArea(scr, viewport);
+  ItemId pat = Item_FromName("Encoded Pattern");
+  for (int i = 0; i < m->slotCount; i++) {
+    int col = i % cols, row = i / cols;
     Rectangle rect = {(float)(gx + col * step), (float)(gy + row * step),
                       (float)l->slotSize, (float)l->slotSize};
-    Gui_AddMachineSlotBound(scr, rect, m, i);
+    int idx = Gui_AddMachineSlotBound(scr, rect, m, i);
+    if (idx >= 0) {
+      scr->slots[idx].scrolled = true;
+      if (pat != ITEM_NONE)
+        scr->slots[idx].ghost = (ItemStack){pat, 1, {0, 0}};
+    }
   }
-  IS_ProviderBuildGuiExtras(scr, l, game, m, previewSlots, bound);
-}
-
-static char isProviderPrioText[64];
-
-static void IS_ProviderBuildGuiExtras(GuiScreen *scr, GuiLayout *l,
-                                      struct GameState *game,
-                                      const MachineDef *m, ItemStack *previewSlots,
-                                      bool bound) {
-  (void)game; (void)m; (void)previewSlots; (void)bound;
-  int step = l->slotSize + l->pad;
-  int gx = l->panelX + (l->panelW - 3 * step + l->pad) / 2;
-  int gy = l->contentY + 8 + 3 * step + 8;
-  Rectangle rect = {(float)gx, (float)gy, (float)(3 * step - l->pad),
-                    (float)l->slotSize};
-  int idx = Gui_AddSlot(scr, rect, NULL,
-                        GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, 0);
-  if (idx >= 0) {
-    GuiSlot *sl = &scr->slots[idx];
-    sl->onClick = IS_ProviderPriorityClick;
-    sl->world = scr->boundWorld;
-    sl->wx = scr->boundX; sl->wy = scr->boundY; sl->wz = scr->boundZ;
-    sl->worldBound = true;
-    int prio = scr->boundWorld
-                   ? IS_ProviderPriority(scr->boundWorld, scr->boundX,
-                                         scr->boundY, scr->boundZ)
-                   : 0;
-    snprintf(isProviderPrioText, sizeof(isProviderPrioText), "Priority: %d",
-             prio);
-    sl->cornerText = isProviderPrioText;
-  }
+  scr->scrollContentH = rows * step;
+  Gui_EndScrollArea(scr);
 }
 
 static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
@@ -4363,7 +4320,6 @@ static void IS_RegisterProvider(void) {
   def.slots = provSlots;
   def.slotCount = IS_PROVIDER_SLOTS;
   def.buildGuiSlots = IS_ProviderBuildGuiSlots;
-  def.buildGuiExtras = IS_ProviderBuildGuiExtras;
   def.noRecipeOverlay = true;
   BlockDef b = {0};
   b.name = def.name;
