@@ -4845,7 +4845,7 @@ static void IS_Init(void) {
     ItemDef pdef = {0};
     pdef.name = "Encoded Pattern";
     pdef.displayName = "Encoded Pattern";
-    pdef.icon = "assets/item/is_provider.png";
+    pdef.icon = "assets/item/is_pattern.png";
     pdef.maxStack = 1;
     pdef.type = ITEM_TYPE_MATERIAL;
     pdef.instanceKind = "is_pattern";
