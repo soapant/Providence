@@ -8,7 +8,7 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " Past the basics, everything unlocks through Science: craft a science"
         " pack, then use it to raise your tech tier."
         " Explore for ore veins and gas nodes at the start, automate everything, and climb"
-        " from ULV to MAX and through providences custom machinery.");
+        " from ULV to MAX and through Providence's custom machinery.");
 
   quest("tech | Tech Tiers | icon:LV Science | pos:2,1 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
@@ -49,9 +49,9 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
   quest("nearby | Nearby Storage | icon:Chest | pos:1,3 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
         " desc: C on the targeted block pulls its item to your hotbar."
-        " C on a hovererd item pulls that item."
+        " C on a hovered item pulls that item."
         " P pushes the hovered item; Ctrl+P pushes the stack."
-        " Ctrl+LMB bulk-extracts outputs; Alt+LMB also takes inputs.");
+        " Ctrl+LMB bulk-extracts outputs; Alt+LMB also bulk-extracts inputs.");
 
   quest("chains | Craft Chains | icon:ULV Circuit | pos:1,2 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"

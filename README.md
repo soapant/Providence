@@ -2,16 +2,16 @@
 
 A solo, hardcoded, no-mod **voxel automation game** built around one merged recipe economy: realistic recipes from **GregTech New Horizons (GTNH)** and **Pyanodons**, with **GTNH-style energy** and a custom **Providence** output-multiplication system on top.
 
-> **Status: early development.** There are no releases yet,Almost everything below is the **design plan**, not what exists today. Expect it to change.
+> **Status: early playable prototype.** Progression currently runs roughly from ULV through MV; quests, UI polish, and upper tiers are still being built out.
 
 Works on **Linux and Windows**.
 
 ## About this project
 
-Providence is a **side project**. My main project is [Skald](https://github.com/soapant/Skald)e. Providence is where I build fast and experiment with a game I want to play.
+Providence is a side project alongside [Skald](https://github.com/soapant/Skald), used to test heavy automation mechanics in a native C voxel engine.
 
-- **Built quickly, with AI assistance.** I read and understand the code the AI produces and don't merge things blindly, but I'm not strict about it.
-- **The code is early and rough.** Expect messy parts and half-finished systems. See [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions the code is moving toward.
+- **AI-assisted, human-verified:** LLMs are used to draft boilerplate and speed up iteration, while core systems, build scripts, and changes are reviewed and tested directly.
+- **Rough edges expected:** Expect unfinished UI, placeholder assets, and breaking changes while the progression spine settles. See [CONTRIBUTING.md](CONTRIBUTING.md) for current conventions.
 
 ## Building
 
