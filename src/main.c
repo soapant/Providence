@@ -82,6 +82,7 @@ static int RunCheckChain(const char *tierName, char **targets,
   return failures > 0 ? 1 : 0;
 }
 
+
 static int RunCheckRecipes(void) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Recipe Check");
@@ -300,6 +301,7 @@ static int RunCookRegistries(const char *outPath, const char *hashPath,
 }
 
 int main(int argc, char **argv) {
+  Platform_ResolveWorkingDir("core/blocks_data.json");
   SetTraceLogLevel(LOG_WARNING);
   const char *dumpPath = NULL;
   GameDumpOptions dumpOpts = {0};

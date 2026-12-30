@@ -495,6 +495,29 @@ static void gen_sb_append_u64le(Nob_String_Builder *sb, uint64_t v) {
   nob_sb_append_buf(sb, b, sizeof(b));
 }
 
+static bool copy_file_to(const char *src, const char *dst) {
+  return nob_copy_file(src, dst);
+}
+
+static bool copy_dir_recursive(const char *srcDir, const char *dstDir) {
+  if (!nob_mkdir_if_not_exists(dstDir)) return false;
+  Nob_File_Paths children = {0};
+  if (!nob_read_entire_dir(srcDir, &children)) return false;
+  for (size_t i = 0; i < children.count; i++) {
+    const char *name = children.items[i];
+    if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue;
+    const char *src = nob_temp_sprintf("%s/%s", srcDir, name);
+    const char *dst = nob_temp_sprintf("%s/%s", dstDir, name);
+    Nob_File_Type t = nob_get_file_type(src);
+    if (t == NOB_FILE_DIRECTORY) {
+      if (!copy_dir_recursive(src, dst)) return false;
+    } else if (t == NOB_FILE_REGULAR) {
+      if (!copy_file_to(src, dst)) return false;
+    }
+  }
+  return true;
+}
+
 static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
   char pngPath[256], rawPath[256], metaPath[256];
   snprintf(pngPath, sizeof(pngPath), "build/atlas/%s.png", name);
@@ -884,7 +907,7 @@ static bool build_link_game(Nob_File_Paths *objs) {
                  "-static");
 #else
   nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-  nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
+  nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN");
   nob_cmd_append(&cmd, "-pthread");
 #endif
   nob_cmd_append(&cmd, "-lm");
@@ -892,6 +915,24 @@ static bool build_link_game(Nob_File_Paths *objs) {
   if (!nob_cmd_run(&cmd)) {
     return false;
   }
+#ifndef _WIN32
+  {
+    Nob_File_Paths ex = {0};
+    if (nob_read_entire_dir("external", &ex)) {
+      for (size_t i = 0; i < ex.count; i++) {
+        const char *p = ex.items[i];
+        if (strcmp(p, ".") == 0 || strcmp(p, "..") == 0)
+          continue;
+        if (strstr(p, "libraylib") == NULL)
+          continue;
+        const char *src = nob_temp_sprintf("external/%s", p);
+        if (nob_get_file_type(src) == NOB_FILE_DIRECTORY)
+          continue;
+        nob_copy_file(src, nob_temp_sprintf("build/%s", p));
+      }
+    }
+  }
+#endif
   return true;
 }
 
@@ -961,6 +1002,8 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
 static void print_usage(const char *prog) {
   printf("Usage: %s [options] \n", prog);
   printf("  -r, --run           Build and run \n");
+  printf("  -R, --release       Build release (O3) and stage release/<platform>/ \n");
+  printf("  -w, --windows       Target windows release folder (with -R) \n");
   printf("  -d, --dump [path]   Build and dump all registered game data to "
          "JSON\n");
   printf("      Dump filters: --kind item|fluid|both --tier <tier> --only "
@@ -1156,6 +1199,12 @@ int main(int argc, char **argv) {
   NOB_GO_REBUILD_URSELF(argc, argv);
   bool do_run = false;
   bool do_release = false;
+  bool target_windows =
+#ifdef _WIN32
+      true;
+#else
+      false;
+#endif
   bool do_dump = false;
   bool do_check = false;
   bool check_update_baseline = false;
@@ -1189,6 +1238,8 @@ int main(int argc, char **argv) {
       do_run = true;
     else if (strcmp("-R", arg) == 0 || strcmp("--release", arg) == 0)
       do_release = true;
+    else if (strcmp("-w", arg) == 0 || strcmp("--windows", arg) == 0)
+      { do_release = true; target_windows = true; }
     else if (strcmp("-d", arg) == 0 || strcmp("--dump", arg) == 0) {
       do_dump = true;
       if (i + 1 < argc && argv[i + 1][0] != '-') {
@@ -1294,7 +1345,7 @@ int main(int argc, char **argv) {
     else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
       print_usage(argv[0]);
       return 0;
-    } else if (strncmp(arg, "-W", 2) == 0 || strncmp(arg, "-w", 2) == 0 ||
+    } else if (strncmp(arg, "-W", 2) == 0 ||
                (arg[0] == '-' && arg[1] != '-' &&
                 strchr(arg + 1, '-') != NULL) ||
                strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
@@ -1712,6 +1763,48 @@ int main(int argc, char **argv) {
     }
     if (!nob_procs_wait_and_reset(&test_procs))
       return 1;
+  }
+
+  if (do_release) {
+    const char *platform = target_windows ? "windows" : "linux";
+    const char *outDir = nob_temp_sprintf("release/%s", platform);
+    const char *exeName = target_windows ? "providence.exe" : "providence";
+    if (!nob_mkdir_if_not_exists("release")) return 1;
+    if (!nob_mkdir_if_not_exists(outDir)) return 1;
+    if (!nob_mkdir_if_not_exists(nob_temp_sprintf("%s/core", outDir))) return 1;
+
+    if (!nob_copy_file(BIN_OUTPUT, nob_temp_sprintf("%s/%s", outDir, exeName))) return 1;
+    {
+      Nob_File_Paths core = {0};
+      if (nob_read_entire_dir("core", &core)) {
+        for (size_t i = 0; i < core.count; i++) {
+          const char *p = core.items[i];
+          if (strcmp(p, ".") == 0 || strcmp(p, "..") == 0) continue;
+          const char *src = nob_temp_sprintf("core/%s", p);
+          if (nob_get_file_type(src) != NOB_FILE_REGULAR) continue;
+          if (!nob_copy_file(src, nob_temp_sprintf("%s/core/%s", outDir, p))) return 1;
+        }
+      }
+    }
+    if (!copy_dir_recursive("assets", nob_temp_sprintf("%s/assets", outDir)))
+      return 1;
+    if (nob_file_exists("build/assets.pack")) {
+      if (!nob_copy_file("build/assets.pack", nob_temp_sprintf("%s/assets.pack", outDir))) return 1;
+    }
+    if (!target_windows) {
+      Nob_File_Paths ex = {0};
+      if (nob_read_entire_dir("external", &ex)) {
+        for (size_t i = 0; i < ex.count; i++) {
+          const char *p = ex.items[i];
+          if (strcmp(p, ".") == 0 || strcmp(p, "..") == 0) continue;
+          if (strstr(p, "libraylib") == NULL) continue;
+          const char *src = nob_temp_sprintf("external/%s", p);
+          if (nob_get_file_type(src) == NOB_FILE_DIRECTORY) continue;
+          if (!nob_copy_file(src, nob_temp_sprintf("%s/%s", outDir, p))) return 1;
+        }
+      }
+    }
+
   }
 
   if (do_dump) {

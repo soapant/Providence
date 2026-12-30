@@ -39,6 +39,9 @@ void PlatformThreadJoin(PlatformThread thread);
 
 bool Platform_ReplaceFile(const char *src, const char *dst);
 bool Platform_MakeDirectory(const char *path);
+bool Platform_FileExists(const char *path);
+void Platform_ChangeDir(const char *path);
+void Platform_ResolveWorkingDir(const char *marker);
 
 uint64_t Platform_NowMicros(void);
 uint64_t Platform_NowNanos(void);

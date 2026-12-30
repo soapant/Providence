@@ -18,3 +18,5 @@ game_dump.json
 /world.save.bak3
 /world.save.bak4
 !data_check_baseline.txt
+
+/release/
