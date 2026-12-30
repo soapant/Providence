@@ -4655,6 +4655,53 @@ static void IS_InterfaceSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
   scr->boundWorld->stateChanges++;
 }
 
+static bool IS_InterfaceSlotWheel(GuiSlot *slot, int dir, GuiScreen *scr) {
+  if (slot == NULL || scr == NULL || scr->boundWorld == NULL || dir == 0)
+    return false;
+  bool fluid = (slot->flags & GUI_SLOT_FLAG_FLUID_TANK) != 0;
+  char idKey[IS_IF_KEY_MAX];
+  char amtKey[IS_IF_KEY_MAX];
+  if (fluid) {
+    IS_InterfaceFluidIdKey(slot->index, idKey, sizeof(idKey));
+    IS_InterfaceFluidAmtKey(slot->index, amtKey, sizeof(amtKey));
+  } else {
+    IS_InterfaceItemIdKey(slot->index, idKey, sizeof(idKey));
+    IS_InterfaceItemAmtKey(slot->index, amtKey, sizeof(amtKey));
+  }
+  BlockState *st = World_GetBlockState(scr->boundWorld, scr->boundX,
+                                       scr->boundY, scr->boundZ);
+  if (st == NULL)
+    return false;
+  int32_t amt = BlockState_GetInt(st, amtKey, 0);
+  if (amt <= 0)
+    amt = 1;
+  amt += dir;
+  if (!fluid) {
+    ItemId want = (ItemId)BlockState_GetItem(st, idKey, ITEM_NONE);
+    if (want == ITEM_NONE)
+      return false;
+    int32_t maxAmt = U128_ToInt(ItemStack_Max(want));
+    if (amt < 1)
+      amt = 1;
+    if (maxAmt > 0 && amt > maxAmt)
+      amt = maxAmt;
+    BlockState_SetInt(st, amtKey, amt);
+    slot->ghost = (ItemStack){want, (U128)amt, {FLUID_NONE, 0}};
+  } else {
+    FluidId want = (FluidId)BlockState_GetFluid(st, idKey, FLUID_NONE);
+    if (want == FLUID_NONE)
+      return false;
+    if (amt < 1)
+      amt = 1;
+    if (amt > IS_IF_TANK_CAPACITY)
+      amt = IS_IF_TANK_CAPACITY;
+    BlockState_SetInt(st, amtKey, amt);
+    slot->ghostFluid = (FluidStack){want, (U128)amt};
+  }
+  scr->boundWorld->stateChanges++;
+  return true;
+}
+
 static void IS_InterfaceDrawFilters(GuiScreen *scr,
                                     const struct MachineDef *m) {
   (void)m;
@@ -4717,6 +4764,7 @@ static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
       GuiSlot *s = &scr->slots[idx];
       s->scrolled = true;
       s->onClick = IS_InterfaceSlotClick;
+      s->onWheel = IS_InterfaceSlotWheel;
       s->fluidTank = i;
       s->fluidCapacity = IS_IF_TANK_CAPACITY;
       char idKey[IS_IF_KEY_MAX];
@@ -4755,6 +4803,7 @@ static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
       GuiSlot *s = &scr->slots[idx];
       s->scrolled = true;
       s->onClick = IS_InterfaceSlotClick;
+      s->onWheel = IS_InterfaceSlotWheel;
       s->stack = &s->ghost;
       char idKey[IS_IF_KEY_MAX];
       char amtKey[IS_IF_KEY_MAX];

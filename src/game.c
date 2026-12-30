@@ -1836,7 +1836,13 @@ static void DrawTargetInfo(GameState *game) {
                statusColor, statusName);
   }
   if (st) {
-    for (int i = 0; i < st->slotCount && lineCount < 16; i++) {
+    int slotMax = mbDef != NULL ? mbDef->slotCount : st->slotCount;
+    int energyMax = mbDef != NULL ? mbDef->energyStorageCount
+                                  : (bt != NULL ? bt->energyPortCount : 0);
+    int fluidMax = mbDef != NULL ? mbDef->fluidTankCount
+                                 : (bt != NULL ? bt->fluidPortCount
+                                               : st->fluidCount);
+    for (int i = 0; i < st->slotCount && i < slotMax && lineCount < 16; i++) {
       if (st->slots[i].id == 0 || st->slots[i].count == 0)
         continue;
       if (Item_HasTag(st->slots[i].id, "providence_core"))
@@ -1847,7 +1853,8 @@ static void DrawTargetInfo(GameState *game) {
       snprintf(lines[lineCount++], sizeof(lines[0]), "%s x%s",
                (it && it->name) ? it->name : "item", countText);
     }
-    for (int i = 0; i < st->energyCount && lineCount < 16; i++) {
+    for (int i = 0; i < st->energyCount && i < energyMax && lineCount < 16;
+         i++) {
       U128 a = st->energy[i].amount, c = st->energy[i].capacity;
       if (c == 0 && a == 0)
         continue;
@@ -1856,7 +1863,7 @@ static void DrawTargetInfo(GameState *game) {
       U128_Format(cText, sizeof(cText), c);
       snprintf(lines[lineCount++], sizeof(lines[0]), "EU: %s/%s", aText, cText);
     }
-    for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
+    for (int i = 0; i < st->fluidCount && i < fluidMax && lineCount < 16; i++) {
       FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};
       U128 cap = st->fluids[i].capacity;
       if (fs.amount == 0)

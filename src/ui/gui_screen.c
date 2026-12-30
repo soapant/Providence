@@ -109,6 +109,16 @@ void Gui_EndScrollArea(GuiScreen *screen) {
 void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
   if (screen == NULL || !screen->hasScrollArea)
     return;
+  if (CheckCollisionPointRec(mouse, screen->scrollRect) &&
+      Input_ModDown(INPUT_MOD_CTRL)) {
+    float wheel = Ui_WheelMove();
+    if (wheel != 0.0f) {
+      GuiSlot *hit = Gui_HitTest(screen, mouse, NULL);
+      if (hit != NULL && hit->onWheel != NULL &&
+          hit->onWheel(hit, wheel > 0 ? 1 : -1, screen))
+        return;
+    }
+  }
   if (screen->scrollMax <= 0) {
     screen->scrollY = 0;
     return;

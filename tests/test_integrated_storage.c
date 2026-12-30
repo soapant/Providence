@@ -62,6 +62,28 @@ int main(void) {
   FluidId water = Fluid_FromName("water");
   assert(iron != ITEM_NONE && copper != ITEM_NONE && water != FLUID_NONE);
 
+  {
+    char buf[48];
+    FormatCount(buf, sizeof(buf), 999);
+    assert(strcmp(buf, "999") == 0);
+    FormatCount(buf, sizeof(buf), 1000);
+    assert(strcmp(buf, "1.00K") == 0);
+    FormatCount(buf, sizeof(buf), 1500);
+    assert(strcmp(buf, "1.50K") == 0);
+    FormatCount(buf, sizeof(buf), 1234567);
+    assert(strcmp(buf, "1.23M") == 0);
+    U128 e18 = (U128)1000 * 1000 * 1000 * 1000 * 1000 * 1000;
+    FormatCount(buf, sizeof(buf), e18);
+    assert(strcmp(buf, "1.00Qi") == 0);
+    U128 e33 = e18 * 1000 * 1000 * 1000 * 1000 * 1000;
+    FormatCount(buf, sizeof(buf), e33);
+    assert(strcmp(buf, "1.00Dc") == 0);
+    FormatCount(buf, sizeof(buf), e33 * 1000);
+    assert(strcmp(buf, "1.00e+36") == 0);
+    FormatCount(buf, sizeof(buf), (U128)1 << 122);
+    assert(strcmp(buf, "5.31e+36") == 0);
+  }
+
   Place(0, -20, 0, "Integrated Storage Controller");
   Place(1, -20, 0, "Integrated Storage Cable");
   Place(2, -20, 0, "Integrated Storage Terminal");
@@ -142,6 +164,29 @@ int main(void) {
     cursor = (ItemStack){iron, 37, {FLUID_NONE, 0}};
     GuiSlot_Click(cfgItem, &cursor, GUI_MOUSE_LEFT, &scr);
     assert(BlockState_GetItem(st, "is_if_i0", ITEM_NONE) == iron);
+    assert(cfgItem->onWheel != NULL && cfgFluid->onWheel != NULL);
+    assert(cfgItem->onWheel(cfgItem, 1, &scr));
+    assert(BlockState_GetInt(st, "is_if_n0", 0) == 38);
+    assert(cfgItem->onWheel(cfgItem, -1, &scr));
+    assert(BlockState_GetInt(st, "is_if_n0", 0) == 37);
+    for (int i = 0; i < 50; i++)
+      assert(cfgItem->onWheel(cfgItem, -1, &scr));
+    assert(BlockState_GetInt(st, "is_if_n0", 0) == 1);
+    for (int i = 0; i < 36; i++)
+      assert(cfgItem->onWheel(cfgItem, 1, &scr));
+    assert(BlockState_GetInt(st, "is_if_n0", 0) == 37);
+    assert(cfgFluid->onWheel(cfgFluid, 1, &scr));
+    assert(BlockState_GetInt(st, "is_if_m0", 0) == 2501);
+    for (int i = 0; i < 2000; i++)
+      assert(cfgFluid->onWheel(cfgFluid, 1, &scr));
+    assert(BlockState_GetInt(st, "is_if_m0", 0) == 4000);
+    for (int i = 0; i < 1500; i++)
+      assert(cfgFluid->onWheel(cfgFluid, -1, &scr));
+    assert(BlockState_GetInt(st, "is_if_m0", 0) == 2500);
+    GuiSlot *cfgItem1 = FindSlot(&scr, GUI_SLOT_FLAG_GHOST,
+                                 GUI_SLOT_FLAG_FLUID_TANK, 1);
+    assert(cfgItem1 != NULL && cfgItem1->onWheel != NULL);
+    assert(!cfgItem1->onWheel(cfgItem1, 1, &scr));
     GuiScreen_Free(&scr);
   }
   {

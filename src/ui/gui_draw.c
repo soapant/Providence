@@ -637,26 +637,52 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
 }
 
 
-static void FormatCount(char *buf, int cap, U128 v) {
-  static const char suffixes[] = "kMBTqQsS";
-  if (cap <= 0) return;
-  if (v < 1000) { U128_Format(buf, cap, v); return; }
+void FormatCount(char *buf, int cap, U128 v) {
+  static const char *const suffixes[] = {"K",  "M", "B", "T", "Qa", "Qi",
+                                         "Sx", "Sp", "Oc", "No", "Dc"};
+  if (cap <= 0)
+    return;
+  if (v < 1000) {
+    U128_Format(buf, cap, v);
+    return;
+  }
+  int tiers = (int)(sizeof(suffixes) / sizeof(suffixes[0]));
   U128 div = 1000;
   int si = 0;
-  while (si < (int)sizeof(suffixes) - 2 && v >= div * 1000) {
+  while (si < tiers - 1 && v >= div * 1000) {
     div *= 1000;
     si++;
+  }
+  if (v >= div * 1000) {
+    int digits = 0;
+    U128 t = v;
+    while (t >= 10) {
+      t /= 10;
+      digits++;
+    }
+    int exp10 = digits;
+    U128 scale = 1;
+    for (int i = 0; i < exp10 - 2; i++)
+      scale *= 10;
+    U128 sig = v / scale;
+    snprintf(buf, (size_t)cap, "%llu.%02llue+%d",
+             (unsigned long long)(sig / 100), (unsigned long long)(sig % 100),
+             exp10);
+    return;
   }
   U128 whole = v / div;
   U128 rem = v % div;
   if (whole >= 100) {
-    snprintf(buf, (size_t)cap, "%llu%c", (unsigned long long)whole, suffixes[si]);
+    snprintf(buf, (size_t)cap, "%llu%s", (unsigned long long)whole,
+             suffixes[si]);
   } else if (whole >= 10) {
     U128 d1 = (rem * 10) / div;
-    snprintf(buf, (size_t)cap, "%llu.%llu%c", (unsigned long long)whole, (unsigned long long)d1, suffixes[si]);
+    snprintf(buf, (size_t)cap, "%llu.%llu%s", (unsigned long long)whole,
+             (unsigned long long)d1, suffixes[si]);
   } else {
     U128 d2 = (rem * 100) / div;
-    snprintf(buf, (size_t)cap, "%llu.%02llu%c", (unsigned long long)whole, (unsigned long long)d2, suffixes[si]);
+    snprintf(buf, (size_t)cap, "%llu.%02llu%s", (unsigned long long)whole,
+             (unsigned long long)d2, suffixes[si]);
   }
 }
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {

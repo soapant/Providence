@@ -90,6 +90,7 @@ typedef struct GuiScreen GuiScreen;
 typedef void (*GuiSlotHoverFn)(GuiSlot *slot, GuiScreen *screen, void *user);
 typedef void (*GuiSlotClickFn)(GuiSlot *slot, ItemStack *cursor, int button,
                                GuiScreen *screen, void *user);
+typedef bool (*GuiSlotWheelFn)(GuiSlot *slot, int dir, GuiScreen *screen);
 
 struct GuiSlot {
   Rectangle rect;
@@ -104,6 +105,7 @@ struct GuiSlot {
   void *user;
   GuiSlotHoverFn onHover;
   GuiSlotClickFn onClick;
+  GuiSlotWheelFn onWheel;
   const char *acceptTag;
   struct World *world;
   int wx, wy, wz, wslot;
@@ -225,6 +227,7 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
 ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen);
+void FormatCount(char *buf, int cap, U128 v);
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size,
                    bool allowFullDurabilityBar);
