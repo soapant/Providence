@@ -21,7 +21,7 @@ static const char *BinPath(bool windows) {
 }
 
 #define CC_COMMON_FLAGS                                                        \
-  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-Iinclude",          \
+  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-g", "-Iinclude",     \
       "-Wno-format-truncation"
 
 static const char *embedded_stub_c =
@@ -906,9 +906,13 @@ static bool build_link_game(Nob_File_Paths *objs, bool target_windows) {
   nob_cmd_append(&cmd, "-o", BinPath(target_windows));
   for (size_t i = 0; i < objs->count; ++i) nob_cmd_append(&cmd, objs->items[i]);
   if (target_windows) {
-    nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-    nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
-    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+    nob_cmd_append(&cmd, "external/libraylib.a");
+    if (!HOST_WINDOWS) {
+      nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
+      nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+    } else {
+      nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm");
+    }
   } else {
     nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
     nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN");
@@ -928,6 +932,9 @@ static bool build_link_game(Nob_File_Paths *objs, bool target_windows) {
         nob_copy_file(src, nob_temp_sprintf("build/%s", p));
       }
     }
+  } else {
+    if (nob_file_exists("external/raylib.dll"))
+      nob_copy_file("external/raylib.dll", "build/raylib.dll");
   }
   return true;
 }

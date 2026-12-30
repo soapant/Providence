@@ -98,6 +98,7 @@ static bool PlatformDirHasData(const char *dir, const char *marker) {
 
 void Platform_ResolveWorkingDir(const char *marker) {
   if (marker == NULL) return;
+  if (Platform_FileExists(marker)) return;
   {
     char buf[MAX_PATH];
     DWORD n = GetModuleFileNameA(NULL, buf, sizeof(buf));
@@ -111,7 +112,6 @@ void Platform_ResolveWorkingDir(const char *marker) {
       }
     }
   }
-  if (Platform_FileExists(marker)) return;
 }
 
 static uint64_t Platform_QpcFrequency(void) {
@@ -225,6 +225,7 @@ static bool PlatformDirHasData(const char *dir, const char *marker) {
 
 void Platform_ResolveWorkingDir(const char *marker) {
   if (marker == NULL) return;
+  if (Platform_FileExists(marker)) return;
   {
     char buf[PATH_MAX];
     ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
@@ -239,7 +240,6 @@ void Platform_ResolveWorkingDir(const char *marker) {
       }
     }
   }
-  if (Platform_FileExists(marker)) return;
 }
 
 uint64_t Platform_NowMicros(void) {
