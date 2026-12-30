@@ -22,6 +22,7 @@ enum { QUEST_PROGRESS_DONE = 1, QUEST_PROGRESS_CLAIMED = 2 };
 typedef struct {
   uint8_t type;
   ItemId item;
+  char tag[32];
   double count;
 } QuestTask;
 
@@ -103,6 +104,10 @@ void Quests_Evaluate(GameState *game);
 bool Quests_Submit(GameState *game, int quest);
 bool Quests_Claim(GameState *game, int quest, int choice);
 uint64_t Quests_HaveCount(const ItemStack *inv, int invCount, ItemId item);
+uint64_t Quests_HaveCountTag(const ItemStack *inv, int invCount,
+                             const char *tag);
+uint64_t Quests_TaskHaveCount(const ItemStack *inv, int invCount,
+                              const QuestTask *t);
 
 int Quest_QueryPrint(const char *name);
 

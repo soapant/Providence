@@ -282,7 +282,11 @@ static void ParseTasks(char *list, Quest *q) {
     if (q->taskCount >= QUEST_MAX_TASKS)
       break;
     if (strcmp(tok, "check") == 0 || strcmp(tok, "checkbox") == 0) {
-      q->tasks[q->taskCount++] = (QuestTask){QUEST_TASK_CHECKBOX, ITEM_NONE, 1};
+      QuestTask qt = {0};
+      qt.type = QUEST_TASK_CHECKBOX;
+      qt.item = ITEM_NONE;
+      qt.count = 1;
+      q->tasks[q->taskCount++] = qt;
       continue;
     }
     char *p = tok;
@@ -302,12 +306,21 @@ static void ParseTasks(char *list, Quest *q) {
     char *name = NULL;
     if (!ParseCountAndName(p, &count, &name))
       continue;
-    ItemId id = Item_FromName(name);
-    if (id == ITEM_NONE) {
-      fprintf(stderr, "[quests] unknown task item '%s'\n", name);
-      continue;
+    QuestTask qt = {0};
+    qt.type = type;
+    qt.item = ITEM_NONE;
+    qt.count = count;
+    if (strncmp(name, "tag:", 4) == 0 || strncmp(name, "#", 1) == 0) {
+      const char *tag = name[0] == '#' ? name + 1 : name + 4;
+      snprintf(qt.tag, sizeof(qt.tag), "%s", tag);
+    } else {
+      qt.item = Item_FromName(name);
+      if (qt.item == ITEM_NONE) {
+        fprintf(stderr, "[quests] unknown task item '%s'\n", name);
+        continue;
+      }
     }
-    q->tasks[q->taskCount++] = (QuestTask){type, id, count};
+    q->tasks[q->taskCount++] = qt;
   }
 }
 
@@ -619,6 +632,47 @@ uint64_t Quests_HaveCount(const ItemStack *inv, int invCount, ItemId item) {
   return U128_ToU64(total);
 }
 
+uint64_t Quests_HaveCountTag(const ItemStack *inv, int invCount,
+                             const char *tag) {
+  if (inv == NULL || tag == NULL || tag[0] == '\0')
+    return 0;
+  U128 total = 0;
+  for (int i = 0; i < invCount; i++) {
+    if (inv[i].id == ITEM_NONE)
+      continue;
+    if (Item_HasTag(inv[i].id, tag))
+      total = U128_Add(total, inv[i].count);
+  }
+  return U128_ToU64(total);
+}
+
+uint64_t Quests_TaskHaveCount(const ItemStack *inv, int invCount,
+                              const QuestTask *t) {
+  if (t == NULL)
+    return 0;
+  if (t->tag[0] != '\0')
+    return Quests_HaveCountTag(inv, invCount, t->tag);
+  return Quests_HaveCount(inv, invCount, t->item);
+}
+
+static U128 InvTakeTag(ItemStack *inv, int count, const char *tag, U128 amount) {
+  if (inv == NULL || tag == NULL || tag[0] == '\0' || amount == 0)
+    return 0;
+  U128 remaining = amount;
+  U128 taken = 0;
+  for (int i = 0; i < count && remaining > 0; i++) {
+    if (inv[i].id == ITEM_NONE || !Item_HasTag(inv[i].id, tag))
+      continue;
+    U128 give = inv[i].count < remaining ? inv[i].count : remaining;
+    inv[i].count = inv[i].count - give;
+    remaining = remaining - give;
+    taken = taken + give;
+    if (inv[i].count == 0)
+      ItemStack_Clear(&inv[i]);
+  }
+  return taken;
+}
+
 void Quests_Evaluate(GameState *game) {
   if (game == NULL)
     return;
@@ -640,8 +694,7 @@ void Quests_Evaluate(GameState *game) {
       }
       if (q->tasks[t].type == QUEST_TASK_CONSUME)
         needsSubmit = true;
-      if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) +
-              1e-9 <
+      if ((double)Quests_TaskHaveCount(game->mainInv, INV_SLOTS, &q->tasks[t]) + 1e-9 <
           q->tasks[t].count)
         ok = false;
     }
@@ -671,14 +724,20 @@ bool Quests_Submit(GameState *game, int index) {
         return false;
       continue;
     }
-    if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) +
-            1e-9 <
+    if ((double)Quests_TaskHaveCount(game->mainInv, INV_SLOTS, &q->tasks[t]) + 1e-9 <
         q->tasks[t].count)
       return false;
   }
-  for (int t = 0; t < q->taskCount; t++)
-    if (q->tasks[t].type == QUEST_TASK_CONSUME)
-      Inv_Take(game->mainInv, INV_SLOTS, q->tasks[t].item, q->tasks[t].count);
+  for (int t = 0; t < q->taskCount; t++) {
+    if (q->tasks[t].type != QUEST_TASK_CONSUME)
+      continue;
+    if (q->tasks[t].tag[0] != '\0')
+      InvTakeTag(game->mainInv, INV_SLOTS, q->tasks[t].tag,
+                 (U128)(uint64_t)q->tasks[t].count);
+    else
+      Inv_Take(game->mainInv, INV_SLOTS, q->tasks[t].item,
+               (U128)(uint64_t)q->tasks[t].count);
+  }
   struct QuestProgress *p = ProgressEnsure(&game->world, q->id);
   if (p == NULL)
     return false;

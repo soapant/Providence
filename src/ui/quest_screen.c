@@ -118,24 +118,45 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
     }
     return;
   }
-  uint64_t have = Quests_HaveCount(game->mainInv, INV_SLOTS, task->item);
+  uint64_t have = Quests_TaskHaveCount(game->mainInv, INV_SLOTS, task);
   uint64_t need = (uint64_t)task->count;
   if (have > need)
     have = need;
-  ItemStack st = {task->item, 1, {0, 0}};
-  DrawStackIcon(&st, x, y - Ui_Scale(4), Ui_Scale(36), false);
+  ItemId iconId = task->item;
+  const char *name = "?";
+  if (task->tag[0] != '\0') {
+    name = task->tag;
+    for (int i = 1; i < Item_Count(); i++) {
+      if (Item_HasTag((ItemId)i, task->tag)) {
+        iconId = (ItemId)i;
+        const Item *it = Item_Get(iconId);
+        if (it != NULL && it->name != NULL)
+          name = it->name;
+        break;
+      }
+    }
+  } else {
+    const Item *it = Item_Get(task->item);
+    if (it != NULL && it->name != NULL)
+      name = it->name;
+  }
+  if (iconId != ITEM_NONE) {
+    ItemStack st = {iconId, 1, {0, 0}};
+    DrawStackIcon(&st, x, y - Ui_Scale(4), Ui_Scale(36), false);
+  }
   char text[160];
-  const Item *it = Item_Get(task->item);
   char needBuf[32];
   if (task->count == (double)need)
     snprintf(needBuf, sizeof(needBuf), "%llu", (unsigned long long)need);
   else
     snprintf(needBuf, sizeof(needBuf), "%g", task->count);
-  snprintf(text, sizeof(text), "%s %llu / %s", it != NULL ? it->name : "?",
-           (unsigned long long)have, needBuf);
-  Color col = Quests_HaveCount(game->mainInv, INV_SLOTS, task->item) >= need
-                  ? (Color){110, 220, 110, 255}
-                  : WHITE;
+  if (task->tag[0] != '\0')
+    snprintf(text, sizeof(text), "Any %s %llu / %s", name,
+             (unsigned long long)have, needBuf);
+  else
+    snprintf(text, sizeof(text), "%s %llu / %s", name,
+             (unsigned long long)have, needBuf);
+  Color col = have >= need ? (Color){110, 220, 110, 255} : WHITE;
   DrawTextEx(Ui_Font(), text, (Vector2){x + Ui_Scale(42), y + Ui_Scale(6)},
              Ui_Scale(24), 0, col);
   if (task->type == QUEST_TASK_CONSUME)

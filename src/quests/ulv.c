@@ -25,15 +25,26 @@ QUEST_CHAPTER(ULVQuests, "ulv", "ULV: The Beginning", "ULV Circuit", VOLT_ULV) {
         "and the vein doesn't run out. Smelt up some copper, tin, and lead."
         "If you dont want to explore in the Optional Chapter there are repeatable quests to get infinite ore block for any ore");
 
-  quest("hand_tools | Hand Tools | icon:Copper Hammer | pos:4,2 |"
-        " dep:ore_veins | tasks: have 1 Copper Hammer; have 1 Copper Wire Cutter;"
-        " have 1 Copper Mortar | rewards: 4 Copper Plate |"
-        " desc: Make a hammer, wire cutter, and mortar. Hammer makes plates "
-        "and foil, wire cutters make wire, and the mortar grinds soft stuff "
-        "into dust.");
+  quest("hammer | Hammer | icon:Copper Hammer | pos:3,1 |"
+        " dep:ore_veins | tasks: have 1 tag:tool:hammer |"
+        " rewards: 4 Copper Ingot |"
+        " desc: Make a hammer from ingots and a stick. You'll use it to make "
+        "plates, foil, and to crush some ores by hand.");
+
+  quest("wire_cutter | Wire Cutter | icon:Copper Wire Cutter | pos:4,2 |"
+        " dep:ore_veins | tasks: have 1 tag:tool:wire_cutter |"
+        " rewards: 4 Copper Ingot |"
+        " desc: Make wire cutters. They turn ingots into wire, which shows up "
+        "in a lot of early recipes.");
+
+  quest("mortar | Mortar | icon:Copper Mortar | pos:3,3 |"
+        " dep:ore_veins | tasks: have 1 tag:tool:mortar |"
+        " rewards: 4 Copper Ingot |"
+        " desc: Make a mortar. It grinds soft materials into dust, like logs "
+        "into wood dust for resin.");
 
   quest("circuit_board | Circuit Board | icon:Circuit Board | pos:5,2 |"
-        " dep:hand_tools | tasks: have 1 Circuit Board |"
+        " dep:hammer,wire_cutter,mortar | tasks: have 1 Circuit Board |"
         " rewards: 4 Copper 2x Wire |"
         " desc: Cut copper into 2x wire and combine it with resin for a board. "
         "For resin, mortar a log into wood dust, then mortar the dust.");
