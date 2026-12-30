@@ -662,11 +662,11 @@ void FormatCount(char *buf, int cap, U128 v) {
     }
     int exp10 = digits;
     U128 scale = 1;
-    for (int i = 0; i < exp10 - 2; i++)
+    for (int i = 0; i < exp10 - 1; i++)
       scale *= 10;
     U128 sig = v / scale;
-    snprintf(buf, (size_t)cap, "%llu.%02llue+%d",
-             (unsigned long long)(sig / 100), (unsigned long long)(sig % 100),
+    snprintf(buf, (size_t)cap, "%llu.%llue+%d",
+             (unsigned long long)(sig / 10), (unsigned long long)(sig % 10),
              exp10);
     return;
   }
@@ -806,10 +806,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         if (draw->count > 1) {
           char countText[48];
           FormatCount(countText, sizeof(countText), draw->count);
-          float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
+          float cfs = Ui_Scale(20);
+          float tw = MeasureTextEx(Ui_Font(), countText, cfs, 0).x;
+          while (tw > (float)(w - 8) && cfs > Ui_Scale(8)) {
+            cfs -= Ui_Scale(1);
+            tw = MeasureTextEx(Ui_Font(), countText, cfs, 0).x;
+          }
           DrawTextEx(Ui_Font(), countText,
                      (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},
-                     Ui_Scale(20), 0, WHITE);
+                     cfs, 0, WHITE);
         }
       }
     }

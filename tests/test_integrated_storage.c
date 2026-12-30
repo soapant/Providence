@@ -79,9 +79,9 @@ int main(void) {
     FormatCount(buf, sizeof(buf), e33);
     assert(strcmp(buf, "1.00Dc") == 0);
     FormatCount(buf, sizeof(buf), e33 * 1000);
-    assert(strcmp(buf, "1.00e+36") == 0);
+    assert(strcmp(buf, "1.0e+36") == 0);
     FormatCount(buf, sizeof(buf), (U128)1 << 122);
-    assert(strcmp(buf, "5.31e+36") == 0);
+    assert(strcmp(buf, "5.3e+36") == 0);
   }
 
   Place(0, -20, 0, "Integrated Storage Controller");
