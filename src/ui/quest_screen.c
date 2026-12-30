@@ -3,6 +3,9 @@
 #include "items.h"
 #include "quests.h"
 #include "world.h"
+#include "input.h"
+
+void RecipeView_BookmarkTarget(GameState *game, ItemId item, FluidId fluid);
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -127,6 +130,17 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
   return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
+static void QuestItemActions(GameState *game, Rectangle r, ItemId id) {
+  if (id == ITEM_NONE || !CheckCollisionPointRec(GetMousePosition(), r))
+    return;
+  if (Input_ActionDown(INPUT_BOOKMARK))
+    RecipeView_BookmarkTarget(game, id, FLUID_NONE);
+  if (Input_ActionPressed(INPUT_RECIPE))
+    RecipeView_OpenTarget(game, id, FLUID_NONE, 0);
+  else if (Input_ActionPressed(INPUT_USES))
+    RecipeView_OpenTarget(game, id, FLUID_NONE, 1);
+}
+
 static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
                         const QuestTask *task, float x, float y, float w) {
   if (task->type == QUEST_TASK_CHECKBOX) {
@@ -186,9 +200,11 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
     if (it != NULL && it->name != NULL)
       name = it->name;
   }
+  Rectangle iconRect = {x, y - Ui_Scale(4), Ui_Scale(36), Ui_Scale(36)};
   if (iconId != ITEM_NONE) {
     ItemStack st = {iconId, 1, {0, 0}};
-    DrawStackIcon(&st, x, y - Ui_Scale(4), Ui_Scale(36), false);
+    DrawStackIcon(&st, iconRect.x, iconRect.y, iconRect.width, false);
+    QuestItemActions(game, iconRect, iconId);
   }
   char text[160];
   char needBuf[32];
@@ -418,8 +434,10 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     DrawRectangleRec(nodeRects[i], (Color){34, 34, 48, 255});
     if (q->icon != ITEM_NONE) {
       ItemStack st = {q->icon, 1, {0, 0}};
-      DrawStackIconSmooth(&st, nodeRects[i].x + 4, nodeRects[i].y + 4,
-                          nodeRects[i].width - 8, false);
+      Rectangle ir = {nodeRects[i].x + 4, nodeRects[i].y + 4,
+                      nodeRects[i].width - 8, nodeRects[i].height - 8};
+      DrawStackIconSmooth(&st, ir.x, ir.y, ir.width, false);
+      QuestItemActions(game, ir, q->icon);
     }
     DrawRectangleLinesEx(nodeRects[i],
                          nodes[i].quest == selectedQuest ? 3.0f : 2.0f, border);
@@ -465,7 +483,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       DrawRectangleLinesEx(r, 1, sel ? YELLOW : (Color){90, 90, 110, 255});
       if (c->icon != ITEM_NONE) {
         ItemStack st = {c->icon, 1, {0, 0}};
-        DrawStackIcon(&st, r.x + 4, r.y + 2, 32, false);
+        Rectangle ir = {r.x + 4, r.y + 2, 32, 32};
+        DrawStackIcon(&st, ir.x, ir.y, ir.width, false);
+        QuestItemActions(game, ir, c->icon);
       }
       DrawTextEx(Ui_Font(), c->name, (Vector2){r.x + 42, r.y + 10}, fs20, 0,
                  WHITE);
@@ -512,7 +532,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
                                   : (Color){40, 40, 56, 255});
         DrawRectangleLinesEx(opt, 1, sel ? YELLOW : (Color){90, 90, 110, 255});
         ItemStack st = {rw->options[o], 1, {0, 0}};
-        DrawStackIcon(&st, opt.x + 2, opt.y + 1, 28, false);
+        Rectangle ir = {opt.x + 2, opt.y + 1, 28, 28};
+        DrawStackIcon(&st, ir.x, ir.y, ir.width, false);
+        QuestItemActions(game, ir, rw->options[o]);
         char text[128];
         const Item *it = Item_Get(rw->options[o]);
         snprintf(text, sizeof(text), "%g %s", rw->optionCounts[o],
@@ -526,7 +548,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       }
     } else {
       ItemStack st = {rw->options[0], 1, {0, 0}};
-      DrawStackIcon(&st, dx, dy - Ui_Scale(4), Ui_Scale(32), false);
+      Rectangle ir = {dx, dy - Ui_Scale(4), Ui_Scale(32), Ui_Scale(32)};
+      DrawStackIcon(&st, ir.x, ir.y, ir.width, false);
+      QuestItemActions(game, ir, rw->options[0]);
       char text[128];
       const Item *it = Item_Get(rw->options[0]);
       snprintf(text, sizeof(text), "%g %s", rw->optionCounts[0],
