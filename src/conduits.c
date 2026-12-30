@@ -290,8 +290,8 @@ static void ConduitPull(World *world, int x, int y, int z,
           continue;
         {
           ConduitSink sinks[1];
-          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, sinks,
-                                  1) == 0)
+          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, sinks, 1) ==
+              0)
             continue;
         }
         FluidCap_TransferOnSide(&nb, t, &selfFluid, 0, def->rate, nbSide, face);

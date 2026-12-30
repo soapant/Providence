@@ -77,5 +77,8 @@ A merged Factorio and GTNH model with **one science pack per era** as currency: 
 ## Contributing
 Pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first so you know what the game is going for.
 
+## Docs
+- [Recipe authoring](docs/recipes.md)
+
 ## License
 MPL-2.0. See [LICENSE](LICENSE). Some assets are from [Weft](https://github.com/Weft-Rust/Weft); see [NOTICE.md](NOTICE.md).
