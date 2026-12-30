@@ -6,6 +6,8 @@ A solo, hardcoded, no-mod **voxel automation game** built around one merged reci
 
 Works on **Linux and Windows**.
 
+![Ragged ULV factory base with conduits and machines](docs/screenshots/1.png)
+
 ## About this project
 
 Providence is a side project alongside [Skald](https://github.com/soapant/Skald), used to test heavy automation mechanics in a native C voxel engine.
@@ -39,6 +41,14 @@ gcc -o nob nob.c
 - **Vanilla survival complexity:** hunger, health, day/night, mob-combat gating, water flow physics, per-block-type breaking , manual crafting burden and chunk-loading.
 - **Adventuring:** no survival, combat or loot layer. Development time goes into automation.
 - **Modding:** the game is hardcoded, with no mod support.
+
+## Screenshots
+
+| Automation & UI | What it shows |
+|---|---|
+| ![ULV starter chain](docs/screenshots/2.png) | Early ULV chain with machines, conduits, and cables |
+| ![Recipe viewer](docs/screenshots/3.png) | LV Science recipe, bookmarks, and tiered item list |
+| ![Production screen](docs/screenshots/4.png) | Production and consumption overview |
 
 ## Planned design
 
