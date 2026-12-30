@@ -13,6 +13,7 @@ typedef enum UiPanelKind {
   UI_PANEL_SLOT,
   UI_PANEL_TARGET_INFO,
   UI_PANEL_SEARCH,
+  UI_PANEL_FLUID_SLOT,
 } UiPanelKind;
 
 Font Ui_Font(void);

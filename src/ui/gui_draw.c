@@ -720,7 +720,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
             : drawStack.id != ITEM_NONE && drawStack.count > 0;
     if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || (hot && hasContent)) {
       Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
-      Ui_DrawPanel(UI_PANEL_SLOT, view, tint);
+      Ui_DrawPanel((s->flags & GUI_SLOT_FLAG_FLUID_TANK) ? UI_PANEL_FLUID_SLOT
+                                                         : UI_PANEL_SLOT,
+                   view, tint);
       if ((s->flags & GUI_SLOT_FLAG_OUTPUT) != 0)
         DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){60, 70, 60, 90});
       if (hot)
@@ -742,8 +744,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       GuiSlot_Fluid(s, &fs, &cap);
       if (fs.amount > 0) {
         Fluid *fl = Fluid_Get(fs.id);
-        Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8),
-                         (float)(h - 8)};
+        int innerH = h - 8;
+        int fillH = innerH;
+        if (s->world != NULL && cap > 0 && fs.amount < cap) {
+          fillH = (int)((double)innerH * ((double)fs.amount / (double)cap));
+          if (fillH < 2)
+            fillH = 2;
+        }
+        Rectangle dst = {(float)x + 4, (float)(y + 4 + (innerH - fillH)),
+                         (float)(w - 8), (float)fillH};
         if (fl && Fluid_Texture(fs.id).id != 0)
           DrawFluidTexture(fs.id, dst);
         else

@@ -34,6 +34,16 @@ void Ui_DrawPanel(UiPanelKind kind, Rectangle dst, Color tint) {
     }
     borderW = 1.0f;
     break;
+  case UI_PANEL_FLUID_SLOT:
+    if (highlighted) {
+      fill = (Color){30, 54, 78, 255};
+      border = (Color){140, 190, 230, 255};
+    } else {
+      fill = (Color){22, 38, 52, 255};
+      border = (Color){96, 150, 190, 255};
+    }
+    borderW = 1.0f;
+    break;
   case UI_PANEL_SEARCH:
     fill = (Color){70, 71, 92, 255};
     border = (Color){39, 40, 59, 255};
