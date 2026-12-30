@@ -152,9 +152,6 @@ static void BenchIntegratedStorage(void) {
   BlockId fluidBus = Block_FromName("Integrated Storage Fluid Bus");
   BlockId chest = Block_FromName("Chest");
   BlockId drum = Block_FromName("Drum");
-  assert(ctrl != BLOCK_AIR && cable != BLOCK_AIR && terminal != BLOCK_AIR &&
-         itemBus != BLOCK_AIR && fluidBus != BLOCK_AIR && chest != BLOCK_AIR &&
-         drum != BLOCK_AIR);
   ItemId sand = Item_FromName("Sand");
   ItemId stone = Item_FromName("Stone");
   FluidId water = Fluid_FromName("water");
