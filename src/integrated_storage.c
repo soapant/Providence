@@ -16,6 +16,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <ctype.h>
 
 bool CanAddToInventory(const ItemStack *inv, int n, ItemStack item);
 
@@ -2184,6 +2185,23 @@ void IS_RebuildTerminalView(ISContext *ctx) {
         isTerminalSort == 0 ? IS_CompareNames : IS_CompareQuantity);
 }
 
+static bool IS_StrCaseContains(const char *hay, const char *needle) {
+  if (hay == NULL || needle == NULL)
+    return false;
+  size_t nlen = strlen(needle);
+  if (nlen == 0)
+    return true;
+  for (const char *p = hay; *p != '\0'; p++) {
+    size_t i = 0;
+    while (needle[i] != '\0' && p[i] != '\0' &&
+           tolower((unsigned char)p[i]) == tolower((unsigned char)needle[i]))
+      i++;
+    if (needle[i] == '\0')
+      return true;
+  }
+  return false;
+}
+
 static bool IS_MatchSearch(const ISTerminalEntry *e, const char *needle) {
   if (needle == NULL || needle[0] == '\0')
     return true;
@@ -2195,7 +2213,7 @@ static bool IS_MatchSearch(const ISTerminalEntry *e, const char *needle) {
     Item *it = Item_Get(e->id);
     name = it && it->displayName ? it->displayName : (it ? it->name : "");
   }
-  return strcasestr(name, needle) != NULL;
+  return IS_StrCaseContains(name, needle);
 }
 
 static bool IS_IngredientMatches(const Ingredient *ing, ItemId id) {
