@@ -86,6 +86,7 @@ Pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first 
 
 ## Docs
 - [Recipe authoring](docs/recipes.md)
+- [Quests](docs/quests.md)
 
 ## License
 MPL-2.0. See [LICENSE](LICENSE). Some assets are from [Weft](https://github.com/Weft-Rust/Weft); see [NOTICE.md](NOTICE.md).
