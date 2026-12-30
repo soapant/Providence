@@ -6,6 +6,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 static int selectedChapter = -1;
 static int selectedQuest = -1;
@@ -32,6 +33,43 @@ static Color StatusColor(GameState *game, int quest) {
   if (Quests_IsUnlocked(&game->world, quest))
     return WHITE;
   return (Color){130, 130, 140, 255};
+}
+
+static void TagLabel(const char *tag, char *out, size_t cap) {
+  if (out == NULL || cap == 0)
+    return;
+  out[0] = '\0';
+  if (tag == NULL)
+    return;
+  const char *p = tag;
+  const char *colon = strrchr(p, ':');
+  if (colon != NULL && colon[1] != '\0')
+    p = colon + 1;
+  size_t n = 0;
+  for (size_t i = 0; p[i] != '\0' && n + 1 < cap; i++) {
+    char c = p[i];
+    if (c == '_' || c == '-' || c == '.')
+      c = ' ';
+    if (n == 0)
+      c = (char)toupper((unsigned char)c);
+    out[n++] = c;
+  }
+  out[n] = '\0';
+}
+
+static ItemId TagIconForTier(const char *tag, uint8_t tier) {
+  ItemId match = ITEM_NONE;
+  ItemId fallback = ITEM_NONE;
+  for (int i = 1; i < Item_Count(); i++) {
+    Item *it = Item_Get((ItemId)i);
+    if (it == NULL || !Item_HasTag((ItemId)i, tag))
+      continue;
+    if (fallback == ITEM_NONE)
+      fallback = (ItemId)i;
+    if (it->scienceTier <= tier)
+      match = (ItemId)i;
+  }
+  return match != ITEM_NONE ? match : fallback;
 }
 
 static void DrawWrappedText(const char *text, float x, float *y, float maxW,
@@ -124,17 +162,25 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
     have = need;
   ItemId iconId = task->item;
   const char *name = "?";
+  char tagName[64];
   if (task->tag[0] != '\0') {
-    name = task->tag;
-    for (int i = 1; i < Item_Count(); i++) {
-      if (Item_HasTag((ItemId)i, task->tag)) {
-        iconId = (ItemId)i;
-        const Item *it = Item_Get(iconId);
-        if (it != NULL && it->name != NULL)
-          name = it->name;
-        break;
-      }
+    TagLabel(task->tag, tagName, sizeof(tagName));
+    name = tagName[0] != '\0' ? tagName : task->tag;
+    uint8_t tier = game->world.techTier;
+    ItemId ids[256];
+    int n = 0;
+    for (int i = 1; i < Item_Count() && n < (int)(sizeof(ids) / sizeof(ids[0]));
+         i++) {
+      Item *it = Item_Get((ItemId)i);
+      if (it == NULL || !Item_HasTag((ItemId)i, task->tag))
+        continue;
+      if (it->scienceTier <= tier)
+        ids[n++] = (ItemId)i;
     }
+    if (n > 0)
+      iconId = ids[((int)(GetTime() * 1.5)) % n];
+    else
+      iconId = TagIconForTier(task->tag, tier);
   } else {
     const Item *it = Item_Get(task->item);
     if (it != NULL && it->name != NULL)
