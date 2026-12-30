@@ -25,9 +25,9 @@ static void OreMillInit(void) {
               {.output = true},
           },
       .defaultTime = 120,
-        .multiblockCasing = "Milling Casing",
+      .multiblockCasing = "Milling Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

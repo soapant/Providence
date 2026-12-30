@@ -396,7 +396,8 @@ static void ParseQuest(char *str, int chapter) {
                strcmp(seg, "repeatable:true") == 0 ||
                strcmp(seg, "repeatable:1") == 0) {
       q.repeatable = true;
-      if (q.repeatCooldownSec <= 0.0f) q.repeatCooldownSec = 1.0f;
+      if (q.repeatCooldownSec <= 0.0f)
+        q.repeatCooldownSec = 1.0f;
     } else if (strncmp(seg, "repeatable:", 11) == 0) {
       q.repeatable = true;
       q.repeatCooldownSec = 1.0f;
@@ -603,7 +604,8 @@ void Quests_Evaluate(GameState *game) {
       }
       if (q->tasks[t].type == QUEST_TASK_CONSUME)
         needsSubmit = true;
-      if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) + 1e-9 <
+      if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) +
+              1e-9 <
           q->tasks[t].count)
         ok = false;
     }
@@ -631,7 +633,8 @@ bool Quests_Submit(GameState *game, int index) {
         return false;
       continue;
     }
-    if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) + 1e-9 <
+    if ((double)Quests_HaveCount(game->mainInv, INV_SLOTS, q->tasks[t].item) +
+            1e-9 <
         q->tasks[t].count)
       return false;
   }
@@ -670,9 +673,8 @@ bool Quests_Claim(GameState *game, int index, int choice) {
         return false;
       opt = choice;
     }
-    granted[grantedCount++] =
-        (ItemStack){rw->options[opt], (U128)(uint64_t)rw->optionCounts[opt],
-                    {0, 0}};
+    granted[grantedCount++] = (ItemStack){
+        rw->options[opt], (U128)(uint64_t)rw->optionCounts[opt], {0, 0}};
   }
   ItemStack tmp[INV_SLOTS];
   memcpy(tmp, game->mainInv, sizeof(tmp));
@@ -710,8 +712,8 @@ bool Quests_CanClaim(GameState *game, int index, int choice) {
         return false;
       opt = choice;
     }
-    ItemStack add = {rw->options[opt],
-                     (U128)(uint64_t)rw->optionCounts[opt], {0, 0}};
+    ItemStack add = {
+        rw->options[opt], (U128)(uint64_t)rw->optionCounts[opt], {0, 0}};
     if (!Inv_Add(tmp, INV_SLOTS, add))
       return false;
   }

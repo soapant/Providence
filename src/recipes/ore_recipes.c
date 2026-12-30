@@ -256,7 +256,7 @@ static const StageOffset stageOffsets[] = {
 };
 
 static const double tierYield[VOLT_COUNT] = {
-    2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0,  5.5,
+    2.0, 2.5, 3.0, 3.5, 4.0,  4.5,  5.0,  5.5,
     6.0, 6.5, 7.0, 7.5, 10.0, 11.0, 13.0, 14.0,
 };
 
@@ -505,7 +505,8 @@ static void RefinedOreSmeltMaterial(const MaterialData *mat, void *user) {
   char refined[128];
   char ingot[128];
   char recipe[320];
-  snprintf(refined, sizeof(refined), "%s", Material_FormName("crushed_refined", mat->name));
+  snprintf(refined, sizeof(refined), "%s",
+           Material_FormName("crushed_refined", mat->name));
   snprintf(ingot, sizeof(ingot), "%s", Material_FormName("ingot", mat->name));
   snprintf(recipe, sizeof(recipe), "1 %s -> 1 %s", refined, ingot);
   Recipes_SetContext("furnace", VOLT_ULV);

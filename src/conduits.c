@@ -290,7 +290,8 @@ static void ConduitPull(World *world, int x, int y, int z,
           continue;
         {
           ConduitSink sinks[1];
-          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, sinks, 1) == 0)
+          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, sinks,
+                                  1) == 0)
             continue;
         }
         FluidCap_TransferOnSide(&nb, t, &selfFluid, 0, def->rate, nbSide, face);
@@ -359,8 +360,8 @@ static void VoidConduitTick(World *world, int x, int y, int z,
     if (World_GetFluidCapabilityOnSide(world, nx, ny, nz, nbSide, &nbFluid)) {
       int tanks = FluidCap_TankCount(&nbFluid);
       for (int i = 0; i < tanks; i++) {
-        U128 moved = FluidCap_TransferOnSide(
-            &nbFluid, i, &selfFluid, 0, def->rate, nbSide, face);
+        U128 moved = FluidCap_TransferOnSide(&nbFluid, i, &selfFluid, 0,
+                                             def->rate, nbSide, face);
         if (moved > 0) {
           FluidStack cur = {0};
           U128 cap = 0;
@@ -399,9 +400,8 @@ static BlockId Conduit_Register(const ConduitDef *def) {
   for (int f = 0; f < 6; f++)
     b.tex[f] = def->tex;
   b.armTex = def->armTex;
-  b.connectKindMask = def->connectMask != 0
-                          ? def->connectMask
-                          : CONNECT_KIND_MASK(def->kind);
+  b.connectKindMask =
+      def->connectMask != 0 ? def->connectMask : CONNECT_KIND_MASK(def->kind);
   b.connectThickness = 6.0f / 16.0f;
   b.boxSize = b.connectThickness;
   b.connectInputTint = (Color){80, 140, 255, 255};

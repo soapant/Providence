@@ -7,7 +7,8 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " You build and feed machines."
         " Past the basics, everything unlocks through Science: craft a science"
         " pack, then use it to raise your tech tier."
-        " Explore for ore veins and gas nodes at the start, automate everything, and climb"
+        " Explore for ore veins and gas nodes at the start, automate "
+        "everything, and climb"
         " from ULV to MAX and through Providence's custom machinery.");
 
   quest("tech | Tech Tiers | icon:LV Science | pos:2,1 | dep:intr |"
@@ -16,7 +17,8 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " Items and recipes stay hidden until your tier reaches them."
         " Voltage is a separate ladder and quadruples each tier: ULV 2 EU/t,"
         " LV 8, MV 32, up to MAX. GT-style energy will feel familiar."
-        " Each science pack needs the previous one, so automation is encouraged.");
+        " Each science pack needs the previous one, so automation is "
+        "encouraged.");
 
   quest("controls | Controls | icon:Chest | pos:3,1 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
@@ -68,5 +70,6 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         "(redstone, tool tiers, day/night cycles, enemies, and hunger) "
         "to go all in on factory building. "
         "Built for deeper complexity than both GTNH and Pyanodons, "
-        "with modern QoL and native performance so you can scale as big as you want.");
+        "with modern QoL and native performance so you can scale as big as you "
+        "want.");
 }

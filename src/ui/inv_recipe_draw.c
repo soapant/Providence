@@ -251,7 +251,8 @@ static Rectangle RecipeMachineStrip_Rect(const RecipeMachineStrip *s,
                                          int index) {
   int col = index / s->rows;
   int row = index % s->rows;
-  float x = s->panel.x - s->pad - (float)(col + 1) * (s->icon + s->pad) + s->pad;
+  float x =
+      s->panel.x - s->pad - (float)(col + 1) * (s->icon + s->pad) + s->pad;
   float y = s->startY + (float)row * (s->icon + s->pad);
   return (Rectangle){x, y, s->icon, s->icon};
 }
@@ -639,10 +640,12 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   int procSelected = -1;
   if (r != NULL) {
     procMachineCount = RecipeView_CollectProcessors(
-        r->machine, procMachines, (int)(sizeof(procMachines) / sizeof(procMachines[0])));
+        r->machine, procMachines,
+        (int)(sizeof(procMachines) / sizeof(procMachines[0])));
     for (int i = 0; i < procMachineCount; i++) {
       procIcons[i] = RecipeView_MachineBlockItem(procMachines[i]);
-      const char *sel = nav.machineCount > 0 ? nav.machines[nav.machineIndex] : r->machine;
+      const char *sel =
+          nav.machineCount > 0 ? nav.machines[nav.machineIndex] : r->machine;
       if (procSelected < 0 &&
           (strcmp(procMachines[i], sel) == 0 ||
            RecipeMachineSupportsRecipeId(procMachines[i], sel) ||
@@ -655,7 +658,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   RecipeMachineStrip vstrip = RecipeMachineStrip_Make(panel);
   DrawRectangle(0, 0, w, h, (Color){0, 0, 0, 120});
   Ui_DrawPanel(UI_PANEL_MAIN, panel, WHITE);
-  RecipeView_DrawMachineStrip(&vstrip, procIcons, procMachineCount, procSelected);
+  RecipeView_DrawMachineStrip(&vstrip, procIcons, procMachineCount,
+                              procSelected);
   if (nav.index < infoCount) {
     RecipeInfoPage *info = &infos[nav.index];
     RecipeViewHeaderDraw(&hd, info->header, icons, tabCount, tab, 0, 1);
@@ -921,7 +925,9 @@ void RecipeView_Draw(GameState *game, int w, int h) {
         bool shift = Input_ModDown(INPUT_MOD_SHIFT);
         char missing[512];
         missing[0] = '\0';
-        bool canFill = patMode ? true : RecipeView_CanFill(game, r, missing, sizeof(missing));
+        bool canFill =
+            patMode ? true
+                    : RecipeView_CanFill(game, r, missing, sizeof(missing));
         if (missing[0] != '\0') {
           float fontSize = Ui_Scale(20);
           float lineH = fontSize * 1.35f;

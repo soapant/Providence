@@ -18,7 +18,7 @@ static void PushTankToNeighbors(MachineContext *ctx, BlockFluidTank *tank) {
     BlockDir_Delta(dir, &dx, &dy, &dz);
     FluidCapability nb = {0};
     if (!World_GetFluidCapability(ctx->world, ctx->x + dx, ctx->y + dy,
-                                 ctx->z + dz, &nb))
+                                  ctx->z + dz, &nb))
       continue;
     for (int t = 0; t < nb.tankCount && tank->amount > 0; t++) {
       if (!FluidCap_TankAllowsSide(&nb, t, BlockDir_Opposite(dir)))

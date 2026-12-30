@@ -168,7 +168,8 @@ void Tech_Init(void) {
   int fcount = (int)Fluid_Count();
   free(authoredItemTier);
   free(authoredFluidTier);
-  authoredItemTier = malloc(sizeof(uint8_t) * (size_t)(icount > 0 ? icount : 1));
+  authoredItemTier =
+      malloc(sizeof(uint8_t) * (size_t)(icount > 0 ? icount : 1));
   authoredFluidTier =
       malloc(sizeof(uint8_t) * (size_t)(fcount > 0 ? fcount : 1));
   authoredItemCount = icount;

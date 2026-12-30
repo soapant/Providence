@@ -114,7 +114,9 @@ static void CollectNamed(World *w, const char *name, OreFound **out,
   *outCount = count;
 }
 
-static int FloorChunkCoord(int v) { return v >= 0 ? v / 16 : -((-v + 15) / 16); }
+static int FloorChunkCoord(int v) {
+  return v >= 0 ? v / 16 : -((-v + 15) / 16);
+}
 
 static bool ChunkSetsEqual(const OreFound *a, int aCount, const OreFound *b,
                            int bCount) {

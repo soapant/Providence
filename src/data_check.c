@@ -25,30 +25,14 @@ typedef struct {
 } CheckCtx;
 
 static const char *checkCategories[] = {
-    "recipe-machine",
-    "recipe-empty-slot",
-    "recipe-empty",
-    "recipe-shaped",
-    "tag-unknown",
-    "machine-capacity",
-    "duplicate-recipe",
-    "recipe-overlap",
-    "item-tier",
-    "fluid-tier",
-    "item-no-producer",
-    "item-no-consumer",
-    "item-orphan",
-    "fluid-no-producer",
-    "fluid-no-consumer",
-    "fluid-orphan",
-    "machine-no-recipes",
-    "machine-no-producer",
-    "recipe-shadowed",
-    "recipe-tier",
-    "recipe-ingredient",
-    "machine-tier",
-    "machine-self-input",
-    "quest",
+    "recipe-machine",   "recipe-empty-slot",  "recipe-empty",
+    "recipe-shaped",    "tag-unknown",        "machine-capacity",
+    "duplicate-recipe", "recipe-overlap",     "item-tier",
+    "fluid-tier",       "item-no-producer",   "item-no-consumer",
+    "item-orphan",      "fluid-no-producer",  "fluid-no-consumer",
+    "fluid-orphan",     "machine-no-recipes", "machine-no-producer",
+    "recipe-shadowed",  "recipe-tier",        "recipe-ingredient",
+    "machine-tier",     "machine-self-input", "quest",
 };
 static const char *checkOnly[32];
 static int checkOnlyCount;
@@ -157,12 +141,14 @@ void Game_CheckFilterArg(const char *arg) {
     return;
   if (strcmp(spec, "content") == 0) {
     static const char *const contentCats[] = {
-        "recipe-machine",   "recipe-empty-slot", "recipe-empty",
-        "recipe-shaped",    "tag-unknown",       "machine-capacity",
-        "duplicate-recipe", "recipe-overlap",    "recipe-shadowed",
-        "recipe-tier",      "recipe-ingredient", "machine-tier",
-        "machine-self-input", "item-tier",      "fluid-tier",
-        "quest"};
+        "recipe-machine",     "recipe-empty-slot",
+        "recipe-empty",       "recipe-shaped",
+        "tag-unknown",        "machine-capacity",
+        "duplicate-recipe",   "recipe-overlap",
+        "recipe-shadowed",    "recipe-tier",
+        "recipe-ingredient",  "machine-tier",
+        "machine-self-input", "item-tier",
+        "fluid-tier",         "quest"};
     for (size_t i = 0; i < sizeof(contentCats) / sizeof(contentCats[0]); i++) {
       if (suppress)
         CheckAddSuppress(contentCats[i]);
@@ -722,10 +708,10 @@ static void CheckOrphans(CheckCtx *c) {
       // Temporary until recipes exist for all components/tier parts.
       const char *name = ItemName((ItemId)i);
       if (!ItemHasVoltageTierName(name)) {
-        Err(c, "item-no-producer", "item '%s' is used but never produced", name);
+        Err(c, "item-no-producer", "item '%s' is used but never produced",
+            name);
       }
-    }
-    else if (prod && !cons && !isMachine)
+    } else if (prod && !cons && !isMachine)
       Warn(c, "item-no-consumer", "item '%s' is produced but never used",
            ItemName((ItemId)i));
     else if (!prod && !cons)
@@ -1448,6 +1434,7 @@ static void CheckMachineSelfInput(CheckCtx *c) {
     char *key;
     int value;
   } *idOwner = NULL;
+
   for (int i = 0; i < machineCount; i++) {
     const MachineDef *m = Machine_Get(i);
     int idCount = Machine_RecipeIdCount(m) + 1;
@@ -1467,6 +1454,7 @@ static void CheckMachineSelfInput(CheckCtx *c) {
     char *key;
     int value;
   } *idGroup = NULL;
+
   for (int i = 0; i < hmlen(idOwner); i++)
     shput(idGroup, idOwner[i].key, SelfInputFind(parent, idOwner[i].value));
 
@@ -1493,10 +1481,10 @@ static void CheckMachineSelfInput(CheckCtx *c) {
 
   int itemCount = (int)Item_Count();
   int fluidCount = (int)Fluid_Count();
-  int **itemProducers = calloc((size_t)(itemCount > 0 ? itemCount : 1),
-                               sizeof(int *));
-  int **fluidProducers = calloc((size_t)(fluidCount > 0 ? fluidCount : 1),
-                                sizeof(int *));
+  int **itemProducers =
+      calloc((size_t)(itemCount > 0 ? itemCount : 1), sizeof(int *));
+  int **fluidProducers =
+      calloc((size_t)(fluidCount > 0 ? fluidCount : 1), sizeof(int *));
   if (itemProducers == NULL || fluidProducers == NULL) {
     free(itemProducers);
     free(fluidProducers);
@@ -1536,7 +1524,8 @@ static void CheckMachineSelfInput(CheckCtx *c) {
     if (n == 0)
       continue;
     unsigned char *reachable = calloc((size_t)n, 1);
-    unsigned char *itemAvail = calloc((size_t)(itemCount > 0 ? itemCount : 1), 1);
+    unsigned char *itemAvail =
+        calloc((size_t)(itemCount > 0 ? itemCount : 1), 1);
     unsigned char *fluidAvail =
         calloc((size_t)(fluidCount > 0 ? fluidCount : 1), 1);
     if (reachable == NULL || itemAvail == NULL || fluidAvail == NULL) {
@@ -1578,6 +1567,7 @@ static void CheckMachineSelfInput(CheckCtx *c) {
       char *key;
       int value;
     } *reported = NULL;
+
     for (int p = 0; p < n; p++) {
       if (reachable[p])
         continue;

@@ -4,7 +4,8 @@
 RECIPE_MODULE(TmahChainRecipes, "large_chemical_reactor", VOLT_LV) {
   recipe("2000 mB Methane + 1000 mB Oxygen -> 1000 mB Acetylene + "
          "1000 mB Hydrogen + 2000 mB Water | 5s");
-  recipe("1000 mB Carbon Monoxide + 2000 mB Hydrogen -> 1000 mB Methanol | 10s");
+  recipe(
+      "1000 mB Carbon Monoxide + 2000 mB Hydrogen -> 1000 mB Methanol | 10s");
   recipe("1000 mB Ammonia + 1000 mB Methanol -> 1000 mB Methylamine + "
          "1000 mB Water | 5s");
   recipe("1000 mB Methylamine + 1000 mB Methanol -> 1000 mB Dimethylamine + "
@@ -19,4 +20,3 @@ RECIPE_MODULE(TmahChainRecipes, "large_chemical_reactor", VOLT_LV) {
          "2000 mB tetramethylammonium_hydroxide + 1000 mB Hydrogen + "
          "1000 mB Chlorine | 20s");
 }
-

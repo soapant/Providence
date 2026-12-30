@@ -811,8 +811,8 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
 
   float fs = Ui_Scale(30);
   float lh = fs * 1.3f;
-  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f -
-              Ui_Scale(146);
+  float cx =
+      (float)screen->panelX + (float)screen->panelW * 0.5f - Ui_Scale(146);
   float ty = (float)screen->contentY + Ui_Scale(8);
   float maxW = (float)screen->panelW - Ui_Scale(32);
 
@@ -854,9 +854,8 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
     if (fullTime > 0) {
       float hz = world->tickHz > 0.0f ? world->tickHz : (float)TICK_HZ;
       char progressText[96];
-      snprintf(progressText, sizeof(progressText),
-               "Progress: %.1f / %.1f s", (float)st->progress / hz,
-               (float)fullTime / hz);
+      snprintf(progressText, sizeof(progressText), "Progress: %.1f / %.1f s",
+               (float)st->progress / hz, (float)fullTime / hz);
       GuiDrawCenteredMarkup(progressText, cx, ty, fs, WHITE);
       ty += lh;
     }

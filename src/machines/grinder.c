@@ -24,9 +24,9 @@ static void GrinderInit(void) {
               {.input = true},
           },
       .defaultTime = 120,
-        .multiblockCasing = "Grinding Casing",
+      .multiblockCasing = "Grinding Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

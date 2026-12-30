@@ -264,9 +264,9 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
   def.machine.energyStorages[0].input = !d->energyOutput;
   def.machine.energyStorages[0].output = d->energyOutput;
   def.machine.recipeId = d->recipeId;
-  def.machine.extraRecipeIdCount = d->extraRecipeIdCount < MACHINE_RECIPE_IDS_MAX
-                                      ? d->extraRecipeIdCount
-                                      : MACHINE_RECIPE_IDS_MAX;
+  def.machine.extraRecipeIdCount =
+      d->extraRecipeIdCount < MACHINE_RECIPE_IDS_MAX ? d->extraRecipeIdCount
+                                                     : MACHINE_RECIPE_IDS_MAX;
   for (int i = 0; i < def.machine.extraRecipeIdCount; i++)
     def.machine.extraRecipeIds[i] = d->extraRecipeIds[i];
   def.machine.defaultTime = d->defaultTime;
@@ -280,7 +280,8 @@ bool Machine_RegisterSimple(const SimpleMachineDef *d) {
     char mbName[128];
     snprintf(mbName, sizeof(mbName), "Large %s", d->baseName);
     char mbId[128];
-    snprintf(mbId, sizeof(mbId), "large_%s", d->recipeId != NULL ? d->recipeId : "machine");
+    snprintf(mbId, sizeof(mbId), "large_%s",
+             d->recipeId != NULL ? d->recipeId : "machine");
 
     VoltageTier mbTier = d->minTier < VOLT_LV ? VOLT_LV : d->minTier;
     MachineDef mbDef = def.machine;

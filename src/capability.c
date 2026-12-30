@@ -416,8 +416,8 @@ bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out,
                                   capacity);
 }
 
-bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
-                  U128 amount, U128 capacity) {
+bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, U128 amount,
+                  U128 capacity) {
   return cap && cap->world &&
          World_BlockStateSetFluid(cap->world, cap->x, cap->y, cap->z, tank, id,
                                   amount, capacity);
@@ -491,11 +491,11 @@ static const char *FluidTankTag(const CapCtx *ctx, int tank) {
 }
 
 static U128 FluidTransferWithCtx(const CapCtx *srcCtx,
-                                const FluidCapability *src, int srcTank,
-                                const CapCtx *dstCtx,
-                                const FluidCapability *dst, int dstTank,
-                                U128 amount, BlockDir srcSide,
-                                BlockDir dstSide) {
+                                 const FluidCapability *src, int srcTank,
+                                 const CapCtx *dstCtx,
+                                 const FluidCapability *dst, int dstTank,
+                                 U128 amount, BlockDir srcSide,
+                                 BlockDir dstSide) {
   if (!FluidPortAllowsSide(srcCtx, srcTank, srcSide))
     return 0;
   if (!FluidPortAllowsSide(dstCtx, dstTank, dstSide))
@@ -536,9 +536,8 @@ static U128 FluidTransferWithCtx(const CapCtx *srcCtx,
   return added;
 }
 
-U128 FluidCap_DrainInto(const FluidCapability *cap, int tank,
-                      FluidStack *dst, U128 dstCapacity,
-                      U128 max) {
+U128 FluidCap_DrainInto(const FluidCapability *cap, int tank, FluidStack *dst,
+                        U128 dstCapacity, U128 max) {
   if (cap == NULL || dst == NULL || max == 0)
     return 0;
   FluidStack cur = {0};
@@ -561,8 +560,8 @@ U128 FluidCap_DrainInto(const FluidCapability *cap, int tank,
   return moved;
 }
 
-U128 FluidCap_FillFrom(const FluidCapability *cap, int tank,
-                     FluidStack *src, U128 max) {
+U128 FluidCap_FillFrom(const FluidCapability *cap, int tank, FluidStack *src,
+                       U128 max) {
   if (cap == NULL || src == NULL || src->id == FLUID_NONE || src->amount == 0 ||
       max == 0)
     return 0;
@@ -577,9 +576,8 @@ U128 FluidCap_FillFrom(const FluidCapability *cap, int tank,
 }
 
 U128 FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
-                           const FluidCapability *dst, int dstTank,
-                           U128 amount, BlockDir srcSide,
-                           BlockDir dstSide) {
+                             const FluidCapability *dst, int dstTank,
+                             U128 amount, BlockDir srcSide, BlockDir dstSide) {
   if (!src || !dst || !src->world || src->world != dst->world || amount == 0)
     return 0;
   if (srcSide < 0 || srcSide >= BLOCK_DIR_COUNT || dstSide < 0 ||
@@ -773,8 +771,7 @@ static U128 EnergyCapTransferOnSideImpl(const EnergyCapability *src,
                                         const EnergyCapability *dst,
                                         int dstStorage, U128 amount,
                                         BlockDir srcSide, BlockDir dstSide,
-                                        uint32_t srcBurst,
-                                        uint32_t dstBurst) {
+                                        uint32_t srcBurst, uint32_t dstBurst) {
   if (!src || !dst || !src->world || src->world != dst->world)
     return 0;
   if (amount == 0)
@@ -803,8 +800,7 @@ static U128 EnergyCapTransferOnSideImpl(const EnergyCapability *src,
 
 U128 EnergyCap_TransferOnSide(const EnergyCapability *src, int srcStorage,
                               const EnergyCapability *dst, int dstStorage,
-                              U128 amount, BlockDir srcSide,
-                              BlockDir dstSide) {
+                              U128 amount, BlockDir srcSide, BlockDir dstSide) {
   return EnergyCapTransferOnSideImpl(src, srcStorage, dst, dstStorage, amount,
                                      srcSide, dstSide, 1, 1);
 }
@@ -844,7 +840,7 @@ U128 EnergyCap_PushToNeighbors(const EnergyCapability *src, int srcStorage,
 }
 
 U128 FluidCap_PushToNeighbors(const FluidCapability *src, int srcTank,
-                            U128 amount) {
+                              U128 amount) {
   if (!src || !src->world || amount == 0)
     return 0;
   CapCtx srcCtx;

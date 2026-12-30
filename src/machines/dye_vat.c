@@ -6,11 +6,8 @@
 #define DYE_VAT_RECIPE_ID "dye_vat"
 
 static MachineSlot dyeVatSlots[] = {
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_IN,
-    MACHINE_SLOT_OUT,
-    MACHINE_SLOT_END,
+    MACHINE_SLOT_IN,  MACHINE_SLOT_IN,  MACHINE_SLOT_IN,
+    MACHINE_SLOT_OUT, MACHINE_SLOT_END,
 };
 
 static void DyeVatInit(void) {
@@ -22,9 +19,9 @@ static void DyeVatInit(void) {
       .minTier = VOLT_ULV,
       .slots = dyeVatSlots,
       .defaultTime = 100,
-        .multiblockCasing = "Chemical Casing",
+      .multiblockCasing = "Chemical Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

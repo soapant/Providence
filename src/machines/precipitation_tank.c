@@ -27,9 +27,9 @@ static void PrecipitationTankInit(void) {
               {.output = true},
           },
       .defaultTime = 400,
-        .multiblockCasing = "Precipitation Casing",
+      .multiblockCasing = "Precipitation Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

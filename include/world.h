@@ -401,13 +401,13 @@ bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
                               FluidId id, U128 amount, U128 capacity);
 U128 World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
                               FluidId id, U128 amount);
-U128 World_BlockStateRemoveFluid(World *world, int x, int y, int z,
-                                 int tank, FluidId id, U128 amount);
+U128 World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank,
+                                 FluidId id, U128 amount);
 uint64_t FluidCell_MoveStack(BlockFluidTank *tank, ItemStack *cells,
                              ItemStack *out);
 U128 World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
-                                   int sTank, int dx, int dy, int dz,
-                                   int dTank, U128 amount);
+                                   int sTank, int dx, int dy, int dz, int dTank,
+                                   U128 amount);
 bool World_BlockStateEnsureEnergy(World *world, int x, int y, int z, int count);
 bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
                                U128 *amount, U128 *capacity);

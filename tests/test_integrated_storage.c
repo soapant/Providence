@@ -92,7 +92,10 @@ int main(void) {
   assert(World_GetEnergyCapability(&w, 0, -20, 0, &ecap));
   assert(EnergyCap_Add(&ecap, 0, 1000) > 0);
 
-  struct { unsigned char pad[256]; } ctx;
+  struct {
+    unsigned char pad[256];
+  } ctx;
+
   memset(&ctx, 0, sizeof(ctx));
   assert(IS_Open(&ctx, &w, 2, -20, 0));
   assert(IS_AddItem(&ctx, iron, 0, 1000) == 1000);
@@ -112,10 +115,12 @@ int main(void) {
   ItemStack craft[9] = {0};
   ItemStack cursor = {0};
   int hotbar = 0;
-  assert(World_Save(&w, ppos, yaw, pitch, path, main, INV_SLOTS, craft, 9, &cursor, hotbar));
+  assert(World_Save(&w, ppos, yaw, pitch, path, main, INV_SLOTS, craft, 9,
+                    &cursor, hotbar));
   World_Unload(&w);
   InitWorld();
-  assert(World_Load(&w, &ppos, &yaw, &pitch, path, main, INV_SLOTS, craft, 9, &cursor, &hotbar));
+  assert(World_Load(&w, &ppos, &yaw, &pitch, path, main, INV_SLOTS, craft, 9,
+                    &cursor, &hotbar));
 
   Place(1, -20, 0, "Integrated Storage Cable");
   EnergyCapability e2 = {0};
@@ -142,11 +147,10 @@ int main(void) {
     scr.contentY = l.contentY;
     scr.mainY = l.mainY;
     idef->buildGuiSlots(&scr, &l, &game, idef, NULL, true);
-    GuiSlot *cfgItem = FindSlot(&scr, GUI_SLOT_FLAG_GHOST,
-                                GUI_SLOT_FLAG_FLUID_TANK, 0);
-    GuiSlot *cfgFluid = FindSlot(&scr,
-                                 GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_FLUID_TANK,
-                                 0, 0);
+    GuiSlot *cfgItem =
+        FindSlot(&scr, GUI_SLOT_FLAG_GHOST, GUI_SLOT_FLAG_FLUID_TANK, 0);
+    GuiSlot *cfgFluid =
+        FindSlot(&scr, GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_FLUID_TANK, 0, 0);
     assert(cfgItem != NULL && cfgFluid != NULL);
     ItemStack cursor = {iron, 37, {FLUID_NONE, 0}};
     GuiSlot_Click(cfgItem, &cursor, GUI_MOUSE_LEFT, &scr);
@@ -183,8 +187,8 @@ int main(void) {
     for (int i = 0; i < 1500; i++)
       assert(cfgFluid->onWheel(cfgFluid, -1, &scr));
     assert(BlockState_GetInt(st, "is_if_m0", 0) == 2500);
-    GuiSlot *cfgItem1 = FindSlot(&scr, GUI_SLOT_FLAG_GHOST,
-                                 GUI_SLOT_FLAG_FLUID_TANK, 1);
+    GuiSlot *cfgItem1 =
+        FindSlot(&scr, GUI_SLOT_FLAG_GHOST, GUI_SLOT_FLAG_FLUID_TANK, 1);
     assert(cfgItem1 != NULL && cfgItem1->onWheel != NULL);
     assert(!cfgItem1->onWheel(cfgItem1, 1, &scr));
     GuiScreen_Free(&scr);
@@ -225,8 +229,7 @@ int main(void) {
 
   BlockId bus = Place(4, -20, 0, "Integrated Storage Output Bus");
   const struct MachineDef *bdef = Block_GetMachineDef(bus);
-  assert(bdef != NULL && bdef->slotCount == 54 &&
-         bdef->fluidTankCount == 18);
+  assert(bdef != NULL && bdef->slotCount == 54 && bdef->fluidTankCount == 18);
   assert(World_BlockStateEnsureSlots(&w, 4, -20, 0, 54));
   assert(World_BlockStateEnsureFluids(&w, 4, -20, 0, 18));
   assert(World_BlockStateSetSlot(&w, 4, -20, 0, 0,

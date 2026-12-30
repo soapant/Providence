@@ -25,9 +25,9 @@ static void LatheInit(void) {
               {.input = true},
           },
       .defaultTime = 100,
-        .multiblockCasing = "Lathe Casing",
+      .multiblockCasing = "Lathe Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

@@ -76,7 +76,8 @@ static void LargeMinerTick(MachineContext *ctx) {
       if (Block_MinerGatherable(here, &out) != NULL)
         found = index;
     }
-    if (found < 0 || out == ITEM_NONE || Machine_OutputSlot(ctx, 0, out) == NULL)
+    if (found < 0 || out == ITEM_NONE ||
+        Machine_OutputSlot(ctx, 0, out) == NULL)
       break;
     Machine_ProduceItem(ctx, 0, out,
                         Machine_ApplyProvidence(ctx, 1u + (uint32_t)tier / 4u,

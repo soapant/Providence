@@ -25,9 +25,9 @@ static void CokeOvenInit(void) {
               {.output = true},
           },
       .defaultTime = 1200,
-        .multiblockCasing = "Smelting Casing",
+      .multiblockCasing = "Smelting Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

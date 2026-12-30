@@ -257,9 +257,12 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     float ns = floorf(baseSize * Quests_ByIndex(nodes[i].quest)->scale);
     if (ns < 4.0f)
       ns = 4.0f;
-    float cx = canvas.x + graphPanX + (float)nodes[i].x * graphZoom + baseSize * 0.5f;
-    float cy = canvas.y + graphPanY + (float)nodes[i].y * graphZoom + baseSize * 0.5f;
-    nodeRects[i] = (Rectangle){floorf(cx - ns * 0.5f), floorf(cy - ns * 0.5f), ns, ns};
+    float cx =
+        canvas.x + graphPanX + (float)nodes[i].x * graphZoom + baseSize * 0.5f;
+    float cy =
+        canvas.y + graphPanY + (float)nodes[i].y * graphZoom + baseSize * 0.5f;
+    nodeRects[i] =
+        (Rectangle){floorf(cx - ns * 0.5f), floorf(cy - ns * 0.5f), ns, ns};
   }
   int hovered = -1;
   if (inCanvas && !chapterClick && !game->guiSearchActive)
@@ -279,9 +282,12 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     graphPanY += mouse.y - graphLastMouse.y;
     for (int i = 0; i < nodeCount; i++) {
       float ns = floorf(baseSize * Quests_ByIndex(nodes[i].quest)->scale);
-      if (ns < 4.0f) ns = 4.0f;
-      float cx = canvas.x + graphPanX + (float)nodes[i].x * graphZoom + baseSize * 0.5f;
-      float cy = canvas.y + graphPanY + (float)nodes[i].y * graphZoom + baseSize * 0.5f;
+      if (ns < 4.0f)
+        ns = 4.0f;
+      float cx = canvas.x + graphPanX + (float)nodes[i].x * graphZoom +
+                 baseSize * 0.5f;
+      float cy = canvas.y + graphPanY + (float)nodes[i].y * graphZoom +
+                 baseSize * 0.5f;
       nodeRects[i].x = floorf(cx - ns * 0.5f);
       nodeRects[i].y = floorf(cy - ns * 0.5f);
       nodeRects[i].width = ns;
@@ -494,8 +500,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       snprintf(label, sizeof(label), "Repeatable (%.0fs)", rem);
     else
       snprintf(label, sizeof(label), "Repeatable");
-    DrawTextEx(Ui_Font(), label, (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)},
-               Ui_Scale(20), 0, (Color){180, 210, 255, 255});
+    DrawTextEx(Ui_Font(), label,
+               (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)}, Ui_Scale(20), 0,
+               (Color){180, 210, 255, 255});
   }
 }
 

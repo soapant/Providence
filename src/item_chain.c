@@ -563,8 +563,8 @@ bool ItemChain_Build(uint8_t targetKind, ItemId targetItem, FluidId targetFluid,
           uint64_t inputCost = 0;
           for (int ii2 = 0; ii2 < cand->inputCount; ii2++) {
             uint64_t add = cand->inputs[ii2].amount;
-            inputCost = inputCost > UINT64_MAX - add ? UINT64_MAX
-                                                     : inputCost + add;
+            inputCost =
+                inputCost > UINT64_MAX - add ? UINT64_MAX : inputCost + add;
           }
 
           int eff = ChainRecipeEffectiveTier(cand);
@@ -779,7 +779,8 @@ int ItemChain_ScanDepth(int depth, ChainScanFn fn, void *user) {
           Item_FindTagPrefix((ItemId)id, "colorful:") != NULL)
         continue;
       if (ChainEnsureDepths(itemCount, fluidCount, recipeCount)) {
-        int d = kind == CHAIN_KIND_ITEM ? chainItemDepth[id] : chainFluidDepth[id];
+        int d =
+            kind == CHAIN_KIND_ITEM ? chainItemDepth[id] : chainFluidDepth[id];
         if (d < depth)
           continue;
       }

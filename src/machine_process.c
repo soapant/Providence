@@ -224,8 +224,8 @@ U128 Machine_GenerateEu(MachineContext *ctx, int storage, U128 baseEu) {
   BlockEnergyStorage *e = NULL;
   U128 space = 0;
   if (multiblock) {
-    space = Multiblock_EnergySpace(ctx->world, ctx->x, ctx->y, ctx->z,
-                                   ctx->state);
+    space =
+        Multiblock_EnergySpace(ctx->world, ctx->x, ctx->y, ctx->z, ctx->state);
   } else {
     e = MachineCtx_Energy(ctx, storage);
     if (e == NULL || e->capacity == 0)
@@ -289,8 +289,8 @@ U128 Machine_BurnFluidEu(MachineContext *ctx, int tank, U128 euPerTick) {
   if (euPerTick > U128_FromU64(UINT32_MAX))
     return 0;
   if (ctx->def != NULL && ctx->def->multiblock != NULL) {
-    if (Multiblock_EnergySpace(ctx->world, ctx->x, ctx->y, ctx->z,
-                               ctx->state) < euPerTick)
+    if (Multiblock_EnergySpace(ctx->world, ctx->x, ctx->y, ctx->z, ctx->state) <
+        euPerTick)
       return 0;
   } else {
     BlockEnergyStorage *e = MachineCtx_Energy(ctx, 0);
@@ -432,8 +432,8 @@ static uint32_t Machine_OcMinTicks(MachineContext *ctx, uint32_t baseTime,
   return VoltageTier_OcMinTicks(baseTime, steps);
 }
 
-static uint64_t MachineEuPerTickForSteps(MachineContext *ctx,
-                                         const Recipe *r, int steps) {
+static uint64_t MachineEuPerTickForSteps(MachineContext *ctx, const Recipe *r,
+                                         int steps) {
   if (ctx == NULL || r == NULL || steps < 0)
     return 0;
   uint64_t euPerTick64 =
@@ -890,8 +890,6 @@ static bool Machine_OutputPassSlots(MachineContext *ctx, const Recipe *r,
   return true;
 }
 
-
-
 static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
   int32_t carry = BlockState_GetInt(ctx->state, key, 0);
   return (carry < 0 || carry >= (int32_t)PROVIDENCE_MULT_SCALE) ? 0 : carry;
@@ -909,14 +907,14 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
 
   int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
-  if (!Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, false,
-                          false, outMult, outCarry, NULL))
+  if (!Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN,
+                               false, false, outMult, outCarry, NULL))
     return false;
   int32_t newOutCarry = outCarry;
-  Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, false, true,
-                     outMult, outCarry, &newOutCarry);
-  Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, true, true,
-                     outMult, outCarry, NULL);
+  Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, false,
+                          true, outMult, outCarry, &newOutCarry);
+  Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, true,
+                          true, outMult, outCarry, NULL);
   BlockState_SetInt(ctx->state, MACHINE_PROV_OUT_CARRY_KEY, newOutCarry);
 
   int32_t inCarry = Machine_LoadCarry(ctx, MACHINE_PROV_IN_CARRY_KEY);
@@ -1101,7 +1099,7 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
   if (power != NULL && power->useEu) {
     int baseTier = (int)ctx->def->voltageTier;
     int maxSteps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                               (VoltageTier)baseTier);
+                                              (VoltageTier)baseTier);
     steps = maxSteps;
     int parallel = 1;
     int lockedParallel = BlockState_GetInt(ctx->state, MACHINE_PARALLEL_KEY, 0);
@@ -1144,8 +1142,7 @@ bool Machine_TickPowered(MachineContext *ctx, uint32_t fallbackCycle,
           }
           speed *= mult;
         }
-        U128 score =
-            U128_Mul(U128_FromU64(affordable), U128_FromU64(speed));
+        U128 score = U128_Mul(U128_FromU64(affordable), U128_FromU64(speed));
         int cmp = found ? U128_Cmp(score, bestScore) : 1;
         if (cmp > 0 || (cmp == 0 && affordable > (uint64_t)bestParallel)) {
           found = true;
@@ -1318,8 +1315,11 @@ static int MachineHatchItemSlots(MachineContext *ctx, int busKind,
       const MachineDef *busDef = Block_GetMachineDef(hits[i].bid);
       int slots = busDef != NULL ? busDef->slotCount : 0;
       for (int s = 0; s < slots && n < max; s++) {
-        out[n].x = hits[i].x; out[n].y = hits[i].y; out[n].z = hits[i].z;
-        out[n].slot = s; out[n].stack = (ItemStack){0};
+        out[n].x = hits[i].x;
+        out[n].y = hits[i].y;
+        out[n].z = hits[i].z;
+        out[n].slot = s;
+        out[n].stack = (ItemStack){0};
         World_BlockStateGetSlot(ctx->world, out[n].x, out[n].y, out[n].z, s,
                                 &out[n].stack);
         n++;
@@ -1339,8 +1339,11 @@ static int MachineHatchItemSlots(MachineContext *ctx, int busKind,
     const MachineDef *busDef = Block_GetMachineDef(bid);
     int slots = busDef != NULL ? busDef->slotCount : 0;
     for (int s = 0; s < slots && n < max; s++) {
-      out[n].x = px; out[n].y = py; out[n].z = pz;
-      out[n].slot = s; out[n].stack = (ItemStack){0};
+      out[n].x = px;
+      out[n].y = py;
+      out[n].z = pz;
+      out[n].slot = s;
+      out[n].stack = (ItemStack){0};
       World_BlockStateGetSlot(ctx->world, px, py, pz, s, &out[n].stack);
       n++;
     }
@@ -1365,8 +1368,7 @@ static int MachineHatchFluids(MachineContext *ctx, int busKind,
   int n = 0;
   MbBusHit hits[MULTIBLOCK_CACHE_MAX_BUS_HITS];
   int hitCount = Multiblock_BusHits(ctx->world, ctx->x, ctx->y, ctx->z, pattern,
-                                    rot, hits,
-                                    MULTIBLOCK_CACHE_MAX_BUS_HITS);
+                                    rot, hits, MULTIBLOCK_CACHE_MAX_BUS_HITS);
   if (hitCount >= 0) {
     for (int i = 0; i < hitCount && n < max; i++) {
       if (busKind >= 0 && busKind < 32 &&
@@ -1481,7 +1483,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     return false;
   }
   int maxSteps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                             (VoltageTier)r->voltageFloor);
+                                            (VoltageTier)r->voltageFloor);
   int steps = maxSteps;
   int parallel = 1;
   {
@@ -1495,11 +1497,10 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     } else {
       int desired = 1;
       if (hatch > 1) {
-        int maxCopies = useBusItems
-                            ? Machine_MaxCopies(r, busInputs, busMatchN, fluids,
-                                                inTankN, hatch)
-                            : Machine_MaxCopies(r, inputs, matchN, fluids,
-                                                inTankN, hatch);
+        int maxCopies = useBusItems ? Machine_MaxCopies(r, busInputs, busMatchN,
+                                                        fluids, inTankN, hatch)
+                                    : Machine_MaxCopies(r, inputs, matchN,
+                                                        fluids, inTankN, hatch);
         desired = maxCopies > 0 ? maxCopies : 1;
       }
       U128 budget = MachineInputEnergy(ctx);
@@ -1526,8 +1527,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
           }
           speed *= mult;
         }
-        U128 score =
-            U128_Mul(U128_FromU64(affordable), U128_FromU64(speed));
+        U128 score = U128_Mul(U128_FromU64(affordable), U128_FromU64(speed));
         int cmp = found ? U128_Cmp(score, bestScore) : 1;
         if (cmp > 0 || (cmp == 0 && affordable > (uint64_t)bestParallel)) {
           found = true;
@@ -1558,12 +1558,15 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
 
   ItemStack *activeIn[64];
   int activeInN = useBusItems ? inItemN : inN;
-  if (activeInN > 64) activeInN = 64;
+  if (activeInN > 64)
+    activeInN = 64;
   for (int i = 0; i < activeInN; i++)
-    activeIn[i] = useBusItems ? &inItemSlots[i].stack : MachineCtx_Slot(ctx, inputSlots[i]);
+    activeIn[i] = useBusItems ? &inItemSlots[i].stack
+                              : MachineCtx_Slot(ctx, inputSlots[i]);
   ItemStack *activeOut[64];
   int activeOutN = (m->multiblock != NULL && outItemN > 0) ? outItemN : outN;
-  if (activeOutN > 64) activeOutN = 64;
+  if (activeOutN > 64)
+    activeOutN = 64;
   for (int i = 0; i < activeOutN; i++)
     activeOut[i] = (m->multiblock != NULL && outItemN > 0)
                        ? &outItemSlots[i].stack
@@ -1573,8 +1576,9 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
     uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
     int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
-    if (!Machine_OutputPassSlots(ctx, r, activeOut, activeOutN, outTanks, outTankN,
-                            false, false, outMult, outCarry, NULL)) {
+    if (!Machine_OutputPassSlots(ctx, r, activeOut, activeOutN, outTanks,
+                                 outTankN, false, false, outMult, outCarry,
+                                 NULL)) {
       MachineSetStatus(ctx, MACHINE_STATUS_OUTPUT_FULL);
       return false;
     }
@@ -1613,20 +1617,20 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime) {
-      bool ok = Machine_FinishRecipe(ctx, r, activeIn, activeInN, nonConsumableSlots,
-                                     ncN, activeOut, activeOutN, inTanks, inTankN,
-                                     outTanks, outTankN, NULL, NULL);
+      bool ok = Machine_FinishRecipe(
+          ctx, r, activeIn, activeInN, nonConsumableSlots, ncN, activeOut,
+          activeOutN, inTanks, inTankN, outTanks, outTankN, NULL, NULL);
       if (ok && m->multiblock != NULL) {
         if (useBusItems)
           for (int i = 0; i < inItemN; i++)
-            World_BlockStateSetSlot(ctx->world, inItemSlots[i].x, inItemSlots[i].y,
-                                    inItemSlots[i].z, inItemSlots[i].slot,
-                                    inItemSlots[i].stack);
+            World_BlockStateSetSlot(ctx->world, inItemSlots[i].x,
+                                    inItemSlots[i].y, inItemSlots[i].z,
+                                    inItemSlots[i].slot, inItemSlots[i].stack);
         if (outItemN > 0)
           for (int i = 0; i < outItemN; i++)
-            World_BlockStateSetSlot(ctx->world, outItemSlots[i].x, outItemSlots[i].y,
-                                    outItemSlots[i].z, outItemSlots[i].slot,
-                                    outItemSlots[i].stack);
+            World_BlockStateSetSlot(
+                ctx->world, outItemSlots[i].x, outItemSlots[i].y,
+                outItemSlots[i].z, outItemSlots[i].slot, outItemSlots[i].stack);
       }
       return ok;
     }
@@ -1646,20 +1650,20 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
     ctx->state->progress += 1;
     if ((uint32_t)ctx->state->progress >= fullTime) {
-      bool ok = Machine_FinishRecipe(ctx, r, activeIn, activeInN, nonConsumableSlots,
-                                     ncN, activeOut, activeOutN, inTanks, inTankN,
-                                     outTanks, outTankN, NULL, NULL);
+      bool ok = Machine_FinishRecipe(
+          ctx, r, activeIn, activeInN, nonConsumableSlots, ncN, activeOut,
+          activeOutN, inTanks, inTankN, outTanks, outTankN, NULL, NULL);
       if (ok && m->multiblock != NULL) {
         if (useBusItems)
           for (int i = 0; i < inItemN; i++)
-            World_BlockStateSetSlot(ctx->world, inItemSlots[i].x, inItemSlots[i].y,
-                                    inItemSlots[i].z, inItemSlots[i].slot,
-                                    inItemSlots[i].stack);
+            World_BlockStateSetSlot(ctx->world, inItemSlots[i].x,
+                                    inItemSlots[i].y, inItemSlots[i].z,
+                                    inItemSlots[i].slot, inItemSlots[i].stack);
         if (outItemN > 0)
           for (int i = 0; i < outItemN; i++)
-            World_BlockStateSetSlot(ctx->world, outItemSlots[i].x, outItemSlots[i].y,
-                                    outItemSlots[i].z, outItemSlots[i].slot,
-                                    outItemSlots[i].stack);
+            World_BlockStateSetSlot(
+                ctx->world, outItemSlots[i].x, outItemSlots[i].y,
+                outItemSlots[i].z, outItemSlots[i].slot, outItemSlots[i].stack);
       }
       return ok;
     }

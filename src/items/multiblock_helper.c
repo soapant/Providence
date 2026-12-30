@@ -72,7 +72,6 @@ static void AppendChar(char **buf, size_t *len, size_t *cap, char c) {
   AppendStr(buf, len, cap, s);
 }
 
-
 static void CopyMultiblock(GameState *game) {
   if (game == NULL)
     return;
@@ -95,6 +94,7 @@ static void CopyMultiblock(GameState *game) {
     int count;
     char ch;
   } Entry;
+
   Entry entries[256];
   int entryCount = 0;
 
@@ -105,7 +105,8 @@ static void CopyMultiblock(GameState *game) {
         if (id == BLOCK_AIR)
           continue;
         const BlockDef *def = Block_GetDef(id);
-        const char *name = (def != NULL && def->name[0] != '\0') ? def->name : NULL;
+        const char *name =
+            (def != NULL && def->name[0] != '\0') ? def->name : NULL;
         if (name == NULL)
           continue;
         int found = -1;
@@ -182,7 +183,8 @@ static void CopyMultiblock(GameState *game) {
     AppendStr(&buf, &len, &cap, "\n");
   }
   AppendStr(&buf, &len, &cap, "};\n\n");
-  AppendStr(&buf, &len, &cap, "static const MbLegendEntry multiblockLegend[] = {\n");
+  AppendStr(&buf, &len, &cap,
+            "static const MbLegendEntry multiblockLegend[] = {\n");
   for (int i = 0; i < entryCount; i++) {
     snprintf(line, sizeof(line), "    MB_MAP('%c', .name = \"%s\"",
              entries[i].ch, entries[i].name);

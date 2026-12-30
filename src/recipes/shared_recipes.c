@@ -42,14 +42,17 @@ static const SharedRecipe sharedRecipes[] = {
     {"1 Advanced Circuit Board + 4 SMD Resistor + 1 SMD Capacitor + 2 SMD "
      "Inductor + 6 Bismuth Fine Wire -> 1 LV Circuit | 15s",
      VOLT_ULV, VOLT_LV},
-    {"1 HDI Board + 1 Microcontroller + 4 Tantalum Resistor + 1 Tantalum Capacitor + 2 Tantalum "
+    {"1 HDI Board + 1 Microcontroller + 4 Tantalum Resistor + 1 Tantalum "
+     "Capacitor + 2 Tantalum "
      "Inductor + 6 Tantalum Fine Wire -> 1 MV Circuit | 35s",
      VOLT_LV, VOLT_MV},
     {"1 Advanced Circuit Board + 2 SMD Resistor + 2 SMD Capacitor + 1 SMD "
      "Inductor + 1 SMD Transistor + 1 SMD Diode -> 2 LV Circuit | 5s",
      VOLT_ULV, VOLT_LV},
-    {"1 HDI Board + 1 Microcontroller + 2 Tantalum Resistor + 2 Tantalum Capacitor + 1 Tantalum "
-     "Inductor + 1 Tantalum Transistor + 1 Tantalum Diode -> 2 MV Circuit | 10s",
+    {"1 HDI Board + 1 Microcontroller + 2 Tantalum Resistor + 2 Tantalum "
+     "Capacitor + 1 Tantalum "
+     "Inductor + 1 Tantalum Transistor + 1 Tantalum Diode -> 2 MV Circuit | "
+     "10s",
      VOLT_LV, VOLT_MV},
     {"2 Steel Plate + 2 PVC Sheet + 1 Gasket -> 2 Chemical Casing | 20s",
      VOLT_LV, VOLT_LV},
@@ -78,11 +81,15 @@ static const SharedRecipe sharedRecipes[] = {
      "2 LV Electric Pump + 2 Gasket + 1 LV Gas Burner + 1 Steel Baffles + "
      "1 Ceramic Fibre Insulation + 1 LV Circuit -> 1 Large Gas Burner | 90s",
      VOLT_LV, VOLT_LV},
-    {"4 Tin 2x Wire + 4 Tin Coil + 2 Tin Frame + 1 LV Machine Hull + 1 Graphite Anode -> 1 LV Energy Input Hatch | 20s",
+    {"4 Tin 2x Wire + 4 Tin Coil + 2 Tin Frame + 1 LV Machine Hull + 1 "
+     "Graphite Anode -> 1 LV Energy Input Hatch | 20s",
      VOLT_LV, VOLT_LV},
-    {"4 Tin 2x Wire + 4 Tin Coil + 2 Tin Frame + 1 LV Machine Hull + 1 Copper Cathode Blank -> 1 LV Energy Output Hatch | 20s",
+    {"4 Tin 2x Wire + 4 Tin Coil + 2 Tin Frame + 1 LV Machine Hull + 1 Copper "
+     "Cathode Blank -> 1 LV Energy Output Hatch | 20s",
      VOLT_LV, VOLT_LV},
-    {"2 LV Energy Input Hatch + 2 LV Energy Output Hatch + 2 LV Input Bus + 2 LV Input Hatch + 2 LV Output Bus + 2 LV Output Hatch -> 1 LV Parallel Hatch | 60s",
+    {"2 LV Energy Input Hatch + 2 LV Energy Output Hatch + 2 LV Input Bus + 2 "
+     "LV Input Hatch + 2 LV Output Bus + 2 LV Output Hatch -> 1 LV Parallel "
+     "Hatch | 60s",
      VOLT_LV, VOLT_LV},
 };
 

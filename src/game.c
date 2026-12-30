@@ -1616,7 +1616,8 @@ void Game_Draw3D(GameState *game) {
     }
     {
       ItemStack *held = Game_HeldStack(game);
-      Item *heldItem = (held != NULL && held->count > 0) ? Item_Get(held->id) : NULL;
+      Item *heldItem =
+          (held != NULL && held->count > 0) ? Item_Get(held->id) : NULL;
       int radius = heldItem != NULL ? heldItem->breakRadius : 0;
       int bx = (int)game->targetBlock.x, by = (int)game->targetBlock.y,
           bz = (int)game->targetBlock.z;
@@ -1735,9 +1736,10 @@ void Game_DrawHotbar(GameState *game) {
     int x = startX + i * (slotSize + padding);
     bool selected = (i == game->hotbarSlot);
     Color tint = Ui_Tint(selected);
-    Ui_DrawPanel(UI_PANEL_SLOT,
-                 (Rectangle){(float)x, (float)y, (float)slotSize, (float)slotSize},
-                 tint);
+    Ui_DrawPanel(
+        UI_PANEL_SLOT,
+        (Rectangle){(float)x, (float)y, (float)slotSize, (float)slotSize},
+        tint);
     if (selected)
       DrawRectangleLines(x, y, slotSize, slotSize, WHITE);
 
@@ -1839,9 +1841,9 @@ static void DrawTargetInfo(GameState *game) {
     int slotMax = mbDef != NULL ? mbDef->slotCount : st->slotCount;
     int energyMax = mbDef != NULL ? mbDef->energyStorageCount
                                   : (bt != NULL ? bt->energyPortCount : 0);
-    int fluidMax = mbDef != NULL ? mbDef->fluidTankCount
-                                 : (bt != NULL ? bt->fluidPortCount
-                                               : st->fluidCount);
+    int fluidMax = mbDef != NULL
+                       ? mbDef->fluidTankCount
+                       : (bt != NULL ? bt->fluidPortCount : st->fluidCount);
     for (int i = 0; i < st->slotCount && i < slotMax && lineCount < 16; i++) {
       if (st->slots[i].id == 0 || st->slots[i].count == 0)
         continue;
@@ -1874,7 +1876,8 @@ static void DrawTargetInfo(GameState *game) {
       char abuf[48], cbuf[48];
       U128_Format(abuf, sizeof(abuf), fs.amount);
       U128_Format(cbuf, sizeof(cbuf), cap);
-      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %s/%s", fn, abuf, cbuf);
+      snprintf(lines[lineCount++], sizeof(lines[0]), "%s: %s/%s", fn, abuf,
+               cbuf);
     }
     if (recipeTime > 0 && lineCount < 16) {
       int pct = (int)((long long)st->progress * 100 / recipeTime);
@@ -1939,7 +1942,8 @@ static void DrawTargetInfo(GameState *game) {
     h = pad + iconSize + pad;
   int x = game->w / 2 - (int)(w / 2);
   int y = 18;
-  Ui_DrawPanel(UI_PANEL_TARGET_INFO, (Rectangle){(float)x, (float)y, w, h}, WHITE);
+  Ui_DrawPanel(UI_PANEL_TARGET_INFO, (Rectangle){(float)x, (float)y, w, h},
+               WHITE);
 
   ItemId iconItem = Item_ForBlock(bid);
   if (iconItem != ITEM_NONE) {
@@ -2046,8 +2050,7 @@ static void Game_DrawPauseMenu(GameState *game) {
   int pw = 420, ph = 330;
   int px = game->w / 2 - pw / 2, py = game->h / 2 - ph / 2;
   Ui_DrawPanel(UI_PANEL_MAIN,
-               (Rectangle){(float)px, (float)py, (float)pw, (float)ph},
-               WHITE);
+               (Rectangle){(float)px, (float)py, (float)pw, (float)ph}, WHITE);
   const char *title = "Paused";
   Vector2 ts = MeasureTextEx(Ui_Font(), title, Ui_Scale(32), 0);
   DrawTextEx(Ui_Font(), title,
@@ -2215,8 +2218,7 @@ static void DebugDetailSample(void) {
   debugDetail.max = debugDetail.frameMax;
   if (debugDetail.cpuUs != 0 && cpuUs >= debugDetail.cpuUs) {
     uint64_t delta = cpuUs - debugDetail.cpuUs;
-    debugDetail.cpuPct =
-        (float)((double)delta / (elapsed * 1000000.0) * 100.0);
+    debugDetail.cpuPct = (float)((double)delta / (elapsed * 1000000.0) * 100.0);
     debugDetail.cpuMs =
         (float)((double)delta / 1000.0 / (double)debugDetail.frames);
   } else {
@@ -2236,16 +2238,14 @@ static void DrawDebugDetailOverlay(GameState *game) {
     return;
   DebugDetailSample();
   World *world = &game->world;
-  double tickAvgMs =
-      world->profileTickCount > 0
-          ? (double)world->profileTickUsTotal /
-                (double)world->profileTickCount / 1000.0
-          : 0.0;
-  double machineAvgMs =
-      world->profileTickCount > 0
-          ? (double)world->profileMachineUsTotal /
-                (double)world->profileTickCount / 1000.0
-          : 0.0;
+  double tickAvgMs = world->profileTickCount > 0
+                         ? (double)world->profileTickUsTotal /
+                               (double)world->profileTickCount / 1000.0
+                         : 0.0;
+  double machineAvgMs = world->profileTickCount > 0
+                            ? (double)world->profileMachineUsTotal /
+                                  (double)world->profileTickCount / 1000.0
+                            : 0.0;
   float frameMs = GetFrameTime() * 1000.0f;
   float gpuMs = frameMs - debugDetail.cpuMs;
   if (gpuMs < 0.0f)
@@ -2285,26 +2285,23 @@ static void DrawDebugDetailOverlay(GameState *game) {
   snprintf(lines[n++], sizeof(lines[0]),
            "Chunks: %d loaded   %d drawn   render distance %d", world->count,
            world->drawCap, world->render_distance);
-  snprintf(lines[n++], sizeof(lines[0]),
-           "Autosave: %.2f ms   Minimap: %.2f ms", game->debugSaveMs,
-           game->debugMapMs);
+  snprintf(lines[n++], sizeof(lines[0]), "Autosave: %.2f ms   Minimap: %.2f ms",
+           game->debugSaveMs, game->debugMapMs);
   snprintf(lines[n++], sizeof(lines[0]),
            "World: seed %llu   tick %llu   edits %d   drops %d",
-           (unsigned long long)world->seed,
-           (unsigned long long)world->tickTime, world->editCount,
-           (int)arrlen(game->drops));
+           (unsigned long long)world->seed, (unsigned long long)world->tickTime,
+           world->editCount, (int)arrlen(game->drops));
   snprintf(lines[n++], sizeof(lines[0]), "Player: %d / %d / %d", px, py, pz);
-  snprintf(lines[n++], sizeof(lines[0]), "Chunk: %d %d   local %d %d", ccx,
-           ccz, px - ccx * CHUNK_SIZE, pz - ccz * CHUNK_SIZE);
+  snprintf(lines[n++], sizeof(lines[0]), "Chunk: %d %d   local %d %d", ccx, ccz,
+           px - ccx * CHUNK_SIZE, pz - ccz * CHUNK_SIZE);
   if (game->hasTarget) {
     int bx = (int)game->targetBlock.x;
     int by = (int)game->targetBlock.y;
     int bz = (int)game->targetBlock.z;
     BlockId bid = (BlockId)World_GetBlock(world, bx, by, bz);
     BlockType *bt = Block_GetType(bid);
-    snprintf(lines[n++], sizeof(lines[0]),
-             "Target: %d / %d / %d   %s (id %u)", bx, by, bz,
-             bt != NULL && bt->name != NULL ? bt->name : "Unknown",
+    snprintf(lines[n++], sizeof(lines[0]), "Target: %d / %d / %d   %s (id %u)",
+             bx, by, bz, bt != NULL && bt->name != NULL ? bt->name : "Unknown",
              (unsigned)bid);
   } else {
     snprintf(lines[n++], sizeof(lines[0]), "Target: none");

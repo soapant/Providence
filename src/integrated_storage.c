@@ -136,8 +136,10 @@ static void IS_PatternSerialize(const void *payload, SaveBuf *b) {
   const ISPattern *pat = (const ISPattern *)payload;
   if (!b || !pat)
     return;
-  uint32_t inCount = pat->inCount > IS_PATTERN_MAX_IN ? IS_PATTERN_MAX_IN : pat->inCount;
-  uint32_t outCount = pat->outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT : pat->outCount;
+  uint32_t inCount =
+      pat->inCount > IS_PATTERN_MAX_IN ? IS_PATTERN_MAX_IN : pat->inCount;
+  uint32_t outCount =
+      pat->outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT : pat->outCount;
   SaveBuf_U32(b, pat->shaped);
   SaveBuf_U32(b, inCount);
   SaveBuf_U32(b, outCount);
@@ -220,8 +222,7 @@ static bool IS_MakeEncodedPattern(const ISPattern *pat, ItemStack *out) {
   if (pat == NULL || out == NULL || IS_PatternItemId() == ITEM_NONE)
     return false;
   *out = (ItemStack){IS_PatternItemId(), 1, {FLUID_NONE, 0}};
-  ISPattern *payload =
-      (ISPattern *)ItemInstance_Get("is_pattern", out);
+  ISPattern *payload = (ISPattern *)ItemInstance_Get("is_pattern", out);
   if (payload == NULL)
     return false;
   memset(payload, 0, sizeof(*payload));
@@ -247,9 +248,8 @@ bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
         *outFluid = (FluidId)io->id;
       return true;
     }
-    ItemId id = io->kind == IS_PAT_KIND_TAG
-                    ? Recipe_FindItemForTag(io->tag)
-                    : (ItemId)io->id;
+    ItemId id = io->kind == IS_PAT_KIND_TAG ? Recipe_FindItemForTag(io->tag)
+                                            : (ItemId)io->id;
     if (id == ITEM_NONE)
       continue;
     if (outItem)
@@ -271,8 +271,7 @@ static void IS_AppendPatternLine(char *buf, size_t cap, const char *line) {
     strncat(buf + len, line, cap - len - 1);
 }
 
-static void IS_FormatPatternIO(char *line, size_t cap,
-                               const ISPatternIO *io) {
+static void IS_FormatPatternIO(char *line, size_t cap, const ISPatternIO *io) {
   char amt[48];
   U128_Format(amt, sizeof(amt), io->amount);
   char namebuf[64];
@@ -408,8 +407,10 @@ static Rectangle isJobsBtn;
 static Rectangle isEncodeBtn;
 
 static void IS_BuildTerminalSlots(GuiScreen *s);
-static bool IS_TerminalInteract(World *world, int x, int y, int z, struct GameState *game);
-static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item, FluidId fluid);
+static bool IS_TerminalInteract(World *world, int x, int y, int z,
+                                struct GameState *game);
+static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item,
+                           FluidId fluid);
 static void IS_OpenJobs(GameState *game);
 
 static void IS_InvAdd(GameState *game, ItemStack *stack);
@@ -439,8 +440,10 @@ static ISItemKey IS_ItemKeySimple(ItemId id, uint32_t instanceId) {
 }
 
 static ISItemKey IS_NormalizeKey(ISItemKey k);
+
 static ISItemKey IS_ItemKeyOf(const ItemStack *s) {
-  if (!s) return IS_ItemKeySimple(ITEM_NONE, 0);
+  if (!s)
+    return IS_ItemKeySimple(ITEM_NONE, 0);
   return IS_NormalizeKey(
       IS_ItemKey(s->id, s->instanceId, s->fluid.id, s->fluid.amount));
 }
@@ -450,8 +453,8 @@ static U128 IS_ItemKeyFluidAmount(ISItemKey k) {
 }
 
 static ISItemKey IS_NormalizeKey(ISItemKey k) {
-  ISItemKey out = IS_ItemKey(k.id, k.instanceId, k.fluidId,
-                             IS_ItemKeyFluidAmount(k));
+  ISItemKey out =
+      IS_ItemKey(k.id, k.instanceId, k.fluidId, IS_ItemKeyFluidAmount(k));
   const Item *it = out.id != ITEM_NONE ? Item_Get(out.id) : NULL;
   if (it != NULL) {
     if (it->instanceKind == NULL)
@@ -522,7 +525,6 @@ static ISNode *IS_CollectNodes(World *w, int sx, int sy, int sz) {
   return q;
 }
 
-
 ISNetSlot *IS_GetOrCreateNet(int ax, int ay, int az) {
   ISKey k = IS_MakeKey(ax, ay, az);
   ptrdiff_t idx = hmgeti(isNetworks, k);
@@ -538,8 +540,10 @@ ISNetSlot *IS_GetOrCreateNet(int ax, int ay, int az) {
 }
 
 static bool IS_KeyLess(ISKey a, ISKey b) {
-  if (a.x != b.x) return a.x < b.x;
-  if (a.y != b.y) return a.y < b.y;
+  if (a.x != b.x)
+    return a.x < b.x;
+  if (a.y != b.y)
+    return a.y < b.y;
   return a.z < b.z;
 }
 
@@ -660,7 +664,6 @@ U128 IS_StoreItem(ISContext *ctx, ItemId id) {
   return idx >= 0 ? ctx->net->items[idx].value : 0;
 }
 
-
 static U128 IS_AddItemKey(ISContext *ctx, ISItemKey key, U128 amount) {
   key = IS_NormalizeKey(key);
   if (ctx == NULL || ctx->net == NULL || key.id == ITEM_NONE || amount == 0)
@@ -731,8 +734,6 @@ U128 IS_RemoveFluid(ISContext *ctx, FluidId id, U128 max) {
   return moved;
 }
 
-
-
 static U128 ISJob_AddItemKey(ISJob *job, ISItemKey key, U128 amount) {
   key = IS_NormalizeKey(key);
   if (!job || key.id == ITEM_NONE || amount == 0)
@@ -801,7 +802,6 @@ static U128 ISJob_CountFluid(ISJob *job, FluidId id) {
   ptrdiff_t idx = hmgeti(job->bufferFluids, id);
   return idx >= 0 ? job->bufferFluids[idx].value : 0;
 }
-
 
 static U128 ISJob_AddPhysItem(ISJob *job, ISItemKey key, U128 amount) {
   if (!job || key.id == ITEM_NONE || amount == 0)
@@ -922,13 +922,16 @@ static ISPatInst *IS_CollectPatterns(ISContext *ctx, int *outCount) {
     int prio = pst ? BlockState_GetInt(pst, IS_PROVIDER_PRIORITY_KEY, 0) : 0;
     for (int slot = 0; slot < IS_PROVIDER_SLOTS; slot++) {
       ItemStack st = {0};
-      if (!World_BlockStateGetSlot(ctx->world, node.x, node.y, node.z, slot, &st))
+      if (!World_BlockStateGetSlot(ctx->world, node.x, node.y, node.z, slot,
+                                   &st))
         continue;
       ISPattern *pat = IS_PatternOfStack(&st);
       if (!pat || pat->shaped)
         continue;
       ISPatInst inst = {0};
-      inst.px = node.x; inst.py = node.y; inst.pz = node.z;
+      inst.px = node.x;
+      inst.py = node.y;
+      inst.pz = node.z;
       inst.slot = slot;
       inst.priority = prio;
       inst.pat = *pat;
@@ -994,14 +997,15 @@ static void IS_PoolAdd(ISPoolEntry **pool, uint32_t id, U128 amt) {
   arrput(*pool, e);
 }
 
-static void IS_PlannerAddMissing(ISPlanner *pl, ISPatternIO *io, U128 shortfall) {
+static void IS_PlannerAddMissing(ISPlanner *pl, ISPatternIO *io,
+                                 U128 shortfall) {
   if (!pl || !io || io->kind == IS_PAT_KIND_EMPTY || shortfall == 0)
     return;
   for (int i = 0; i < arrlen(pl->missing); i++) {
     ISPatternIO *m = &pl->missing[i];
     if (m->kind == io->kind && m->id == io->id &&
-        strcmp(m->tag, io->tag) == 0 && (io->kind != IS_PAT_KIND_ITEM ||
-                                         m->amount == io->amount)) {
+        strcmp(m->tag, io->tag) == 0 &&
+        (io->kind != IS_PAT_KIND_ITEM || m->amount == io->amount)) {
       m->amount += shortfall;
       return;
     }
@@ -1089,7 +1093,9 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
   if (IS_VisitingHas(pl, IS_PAT_KIND_ITEM, (uint32_t)id) ||
       pl->visitCount >= 500) {
     ISPatternIO io = {0};
-    io.kind = IS_PAT_KIND_ITEM; io.id = (uint32_t)id; io.amount = need;
+    io.kind = IS_PAT_KIND_ITEM;
+    io.id = (uint32_t)id;
+    io.amount = need;
     IS_PlannerAddMissing(pl, &io, need);
     return satisfied;
   }
@@ -1097,7 +1103,9 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
   const ISPatInst *pat = IS_FindPatternItem(pl, id, &outAmt);
   if (!pat || outAmt == 0) {
     ISPatternIO io = {0};
-    io.kind = IS_PAT_KIND_ITEM; io.id = (uint32_t)id; io.amount = need;
+    io.kind = IS_PAT_KIND_ITEM;
+    io.id = (uint32_t)id;
+    io.amount = need;
     IS_PlannerAddMissing(pl, &io, need);
     return satisfied;
   }
@@ -1106,7 +1114,9 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
   pl->visitId[pl->visitCount] = (uint32_t)id;
   pl->visitCount++;
   ISJobStep step = {0};
-  step.providerX = pat->px; step.providerY = pat->py; step.providerZ = pat->pz;
+  step.providerX = pat->px;
+  step.providerY = pat->py;
+  step.providerZ = pat->pz;
   step.providerSlot = pat->slot;
   step.runsRemaining = runs;
   for (uint32_t ii = 0; ii < pat->pat.inCount; ii++) {
@@ -1117,15 +1127,20 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
     U128 want = pio->amount * runs;
     if (pio->kind == IS_PAT_KIND_ITEM) {
       IS_PlanDemandItem(pl, (ItemId)pio->id, want);
-      conc.kind = IS_PAT_KIND_ITEM; conc.id = pio->id; conc.amount = pio->amount;
+      conc.kind = IS_PAT_KIND_ITEM;
+      conc.id = pio->id;
+      conc.amount = pio->amount;
     } else if (pio->kind == IS_PAT_KIND_FLUID) {
       IS_PlanDemandFluid(pl, (FluidId)pio->id, want);
-      conc.kind = IS_PAT_KIND_FLUID; conc.id = pio->id; conc.amount = pio->amount;
+      conc.kind = IS_PAT_KIND_FLUID;
+      conc.id = pio->id;
+      conc.amount = pio->amount;
     } else if (pio->kind == IS_PAT_KIND_TAG) {
       ItemId cid = ITEM_NONE;
       IS_PlanDemandTag(pl, pio->tag, want, &cid);
       if (cid != ITEM_NONE) {
-        conc.kind = IS_PAT_KIND_ITEM; conc.id = (uint32_t)cid;
+        conc.kind = IS_PAT_KIND_ITEM;
+        conc.id = (uint32_t)cid;
       } else {
         conc = *pio;
       }
@@ -1137,9 +1152,8 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
       step.in[step.inCount++] = conc;
   }
   pl->visitCount--;
-  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT
-                     ? IS_PATTERN_MAX_OUT
-                     : pat->pat.outCount;
+  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT
+                                                       : pat->pat.outCount;
   step.outCount = (int)oc;
   for (uint32_t o = 0; o < oc; o++)
     step.out[o] = pat->pat.out[o];
@@ -1170,7 +1184,9 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
   if (IS_VisitingHas(pl, IS_PAT_KIND_FLUID, (uint32_t)id) ||
       pl->visitCount >= 500) {
     ISPatternIO io = {0};
-    io.kind = IS_PAT_KIND_FLUID; io.id = (uint32_t)id; io.amount = need;
+    io.kind = IS_PAT_KIND_FLUID;
+    io.id = (uint32_t)id;
+    io.amount = need;
     IS_PlannerAddMissing(pl, &io, need);
     return satisfied;
   }
@@ -1178,7 +1194,9 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
   const ISPatInst *pat = IS_FindPatternFluid(pl, id, &outAmt);
   if (!pat || outAmt == 0) {
     ISPatternIO io = {0};
-    io.kind = IS_PAT_KIND_FLUID; io.id = (uint32_t)id; io.amount = need;
+    io.kind = IS_PAT_KIND_FLUID;
+    io.id = (uint32_t)id;
+    io.amount = need;
     IS_PlannerAddMissing(pl, &io, need);
     return satisfied;
   }
@@ -1187,7 +1205,9 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
   pl->visitId[pl->visitCount] = (uint32_t)id;
   pl->visitCount++;
   ISJobStep step = {0};
-  step.providerX = pat->px; step.providerY = pat->py; step.providerZ = pat->pz;
+  step.providerX = pat->px;
+  step.providerY = pat->py;
+  step.providerZ = pat->pz;
   step.providerSlot = pat->slot;
   step.runsRemaining = runs;
   for (uint32_t ii = 0; ii < pat->pat.inCount; ii++) {
@@ -1198,15 +1218,20 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
     U128 want = pio->amount * runs;
     if (pio->kind == IS_PAT_KIND_ITEM) {
       IS_PlanDemandItem(pl, (ItemId)pio->id, want);
-      conc.kind = IS_PAT_KIND_ITEM; conc.id = pio->id; conc.amount = pio->amount;
+      conc.kind = IS_PAT_KIND_ITEM;
+      conc.id = pio->id;
+      conc.amount = pio->amount;
     } else if (pio->kind == IS_PAT_KIND_FLUID) {
       IS_PlanDemandFluid(pl, (FluidId)pio->id, want);
-      conc.kind = IS_PAT_KIND_FLUID; conc.id = pio->id; conc.amount = pio->amount;
+      conc.kind = IS_PAT_KIND_FLUID;
+      conc.id = pio->id;
+      conc.amount = pio->amount;
     } else if (pio->kind == IS_PAT_KIND_TAG) {
       ItemId cid = ITEM_NONE;
       IS_PlanDemandTag(pl, pio->tag, want, &cid);
       if (cid != ITEM_NONE) {
-        conc.kind = IS_PAT_KIND_ITEM; conc.id = (uint32_t)cid;
+        conc.kind = IS_PAT_KIND_ITEM;
+        conc.id = (uint32_t)cid;
       } else {
         conc = *pio;
       }
@@ -1218,9 +1243,8 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
       step.in[step.inCount++] = conc;
   }
   pl->visitCount--;
-  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT
-                     ? IS_PATTERN_MAX_OUT
-                     : pat->pat.outCount;
+  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT
+                                                       : pat->pat.outCount;
   step.outCount = (int)oc;
   for (uint32_t o = 0; o < oc; o++)
     step.out[o] = pat->pat.out[o];
@@ -1244,7 +1268,10 @@ static U128 IS_PlanDemandTag(ISPlanner *pl, const char *tag, U128 need,
       continue;
     bool seen = false;
     for (int j = 0; j < arrlen(cands); j++)
-      if (cands[j] == id) { seen = true; break; }
+      if (cands[j] == id) {
+        seen = true;
+        break;
+      }
     if (!seen)
       arrput(cands, id);
   }
@@ -1258,7 +1285,10 @@ static U128 IS_PlanDemandTag(ISPlanner *pl, const char *tag, U128 need,
         continue;
       bool seen = false;
       for (int j = 0; j < arrlen(cands); j++)
-        if (cands[j] == id) { seen = true; break; }
+        if (cands[j] == id) {
+          seen = true;
+          break;
+        }
       if (!seen)
         arrput(cands, id);
     }
@@ -1284,7 +1314,9 @@ static U128 IS_PlanDemandTag(ISPlanner *pl, const char *tag, U128 need,
         better = true;
     }
     if (better) {
-      best = id; bestStock = stock; bestHasPat = hasPat;
+      best = id;
+      bestStock = stock;
+      bestHasPat = hasPat;
     }
     (void)bestHasPat;
   }
@@ -1327,8 +1359,11 @@ static ISPlanResult IS_PlanJob(ISContext *ctx, int targetKind, ItemId tItem,
   }
   pl.job = (ISJob *)calloc(1, sizeof(ISJob));
   if (!pl.job) {
-    arrfree(pl.pats); arrfree(pl.stockItems); arrfree(pl.prodItems);
-    arrfree(pl.stockFluids); arrfree(pl.prodFluids);
+    arrfree(pl.pats);
+    arrfree(pl.stockItems);
+    arrfree(pl.prodItems);
+    arrfree(pl.stockFluids);
+    arrfree(pl.prodFluids);
     return res;
   }
   pl.job->targetKind = targetKind;
@@ -1545,17 +1580,19 @@ static void IS_ControllerTick(World *w, int x, int y, int z, BlockId id,
   }
 }
 
-
-
 static bool IS_ProviderGetTarget(World *w, int x, int y, int z, int *tx,
                                  int *ty, int *tz, int *face) {
   BlockState *st = World_GetBlockState(w, x, y, z);
   if (st == NULL || BlockState_GetInt(st, "is_provider_has_target", 0) == 0)
     return false;
-  if (tx) *tx = BlockState_GetInt(st, IS_PROVIDER_TX_KEY, x);
-  if (ty) *ty = BlockState_GetInt(st, IS_PROVIDER_TY_KEY, y);
-  if (tz) *tz = BlockState_GetInt(st, IS_PROVIDER_TZ_KEY, z);
-  if (face) *face = BlockState_GetInt(st, IS_PROVIDER_FACE_KEY, 0);
+  if (tx)
+    *tx = BlockState_GetInt(st, IS_PROVIDER_TX_KEY, x);
+  if (ty)
+    *ty = BlockState_GetInt(st, IS_PROVIDER_TY_KEY, y);
+  if (tz)
+    *tz = BlockState_GetInt(st, IS_PROVIDER_TZ_KEY, z);
+  if (face)
+    *face = BlockState_GetInt(st, IS_PROVIDER_FACE_KEY, 0);
   return true;
 }
 
@@ -1637,7 +1674,8 @@ static void IS_RefundStepInputs(ISJob *job, ISJobStep *step,
     if (io->kind == IS_PAT_KIND_ITEM) {
       ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
       if (physRemoved && physRemoved[i] > 0)
-        ISJob_AddPhysItem(job, IS_ItemKeySimple((ItemId)io->id, 0), physRemoved[i]);
+        ISJob_AddPhysItem(job, IS_ItemKeySimple((ItemId)io->id, 0),
+                          physRemoved[i]);
     } else if (io->kind == IS_PAT_KIND_FLUID) {
       ISJob_AddFluid(job, (FluidId)io->id, io->amount);
       if (physRemoved && physRemoved[i] > 0)
@@ -1684,7 +1722,10 @@ static bool IS_SimPushItems(World *w, int tx, int ty, int tz, int face,
                             ISJobStep *step) {
   bool any = false;
   for (int i = 0; i < step->inCount; i++)
-    if (step->in[i].kind == IS_PAT_KIND_ITEM) { any = true; break; }
+    if (step->in[i].kind == IS_PAT_KIND_ITEM) {
+      any = true;
+      break;
+    }
   if (!any)
     return true;
   ItemCapability cap = {0};
@@ -1710,15 +1751,18 @@ static bool IS_SimPushItems(World *w, int tx, int ty, int tz, int face,
     U128 maxStack = (U128)ItemStack_Max((ItemId)io->id);
     for (int sl = 0; sl < n && left > 0; sl++) {
       ItemStack *cur = &sim[sl];
-      if (cur->count > 0 && (cur->id != (ItemId)io->id || cur->instanceId != 0 ||
-                             cur->fluid.id != FLUID_NONE))
+      if (cur->count > 0 &&
+          (cur->id != (ItemId)io->id || cur->instanceId != 0 ||
+           cur->fluid.id != FLUID_NONE))
         continue;
-      U128 space = cur->count == 0 ? maxStack
-                   : (cur->count < maxStack ? maxStack - cur->count : 0);
+      U128 space = cur->count == 0
+                       ? maxStack
+                       : (cur->count < maxStack ? maxStack - cur->count : 0);
       if (space == 0)
         continue;
       U128 move = left < space ? left : space;
-      if (m != NULL && !Machine_SlotAccept(m, sl, (ItemId)io->id, cur->count + move))
+      if (m != NULL &&
+          !Machine_SlotAccept(m, sl, (ItemId)io->id, cur->count + move))
         continue;
       cur->id = (ItemId)io->id;
       cur->count += move;
@@ -1735,7 +1779,10 @@ static bool IS_SimPushFluids(World *w, int tx, int ty, int tz, int face,
                              ISJobStep *step) {
   bool any = false;
   for (int i = 0; i < step->inCount; i++)
-    if (step->in[i].kind == IS_PAT_KIND_FLUID) { any = true; break; }
+    if (step->in[i].kind == IS_PAT_KIND_FLUID) {
+      any = true;
+      break;
+    }
   if (!any)
     return true;
   FluidCapability cap = {0};
@@ -1936,19 +1983,21 @@ static bool IS_StepDone(ISJobStep *step) {
   return true;
 }
 
-
 static void IS_ProviderBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
                                      struct GameState *game,
                                      const MachineDef *m,
                                      ItemStack *previewSlots, bool bound) {
-  (void)game; (void)previewSlots; (void)bound;
+  (void)game;
+  (void)previewSlots;
+  (void)bound;
   int cols = 9;
   int step = l->slotSize + l->pad;
   int rows = (m->slotCount + cols - 1) / cols;
   int gx = l->panelX + l->pad;
   int gy = l->contentY;
   int availH = l->mainY - l->contentY - 8;
-  if (availH < l->slotSize) availH = l->slotSize;
+  if (availH < l->slotSize)
+    availH = l->slotSize;
   Rectangle viewport = {(float)gx, (float)gy, (float)(cols * step),
                         (float)availH};
   Gui_BeginScrollArea(scr, viewport);
@@ -1970,7 +2019,8 @@ static void IS_ProviderBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
 
 static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
                             uint64_t tickTime) {
-  (void)id; (void)tickTime;
+  (void)id;
+  (void)tickTime;
   ISContext ctx;
   if (!IS_Open(&ctx, w, x, y, z)) {
     IS_Close(&ctx);
@@ -1998,8 +2048,8 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
           continue;
         if (primaryPending && step->runsRemaining > 0) {
           if (step->hasTarget &&
-              IS_MachineBusyForStep(w, step->tx, step->ty, step->tz,
-                                    step->face, step))
+              IS_MachineBusyForStep(w, step->tx, step->ty, step->tz, step->face,
+                                    step))
             continue;
           if (!step->hasTarget)
             continue;
@@ -2018,7 +2068,8 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
             int dx, dy, dz;
             BlockDir_Delta((BlockDir)f, &dx, &dy, &dz);
             int nx = x + dx, ny = y + dy, nz = z + dz;
-            if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+            if (ny < WORLD_HEIGHT_BASE ||
+                ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
               continue;
             if (IS_IsNetworkBlock(
                     Block_GetType((BlockId)World_GetBlock(w, nx, ny, nz))))
@@ -2026,7 +2077,10 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
             if (!IS_SimPushItems(w, nx, ny, nz, f, step) ||
                 !IS_SimPushFluids(w, nx, ny, nz, f, step))
               continue;
-            tx = nx; ty = ny; tz = nz; face = f;
+            tx = nx;
+            ty = ny;
+            tz = nz;
+            face = f;
             found = true;
           }
           if (!found)
@@ -2050,7 +2104,10 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
         for (int oi = 0; oi < step->outCount; oi++)
           step->expOut[oi] += step->out[oi].amount;
         step->hasTarget = true;
-        step->tx = tx; step->ty = ty; step->tz = tz; step->face = face;
+        step->tx = tx;
+        step->ty = ty;
+        step->tz = tz;
+        step->face = face;
         IS_ProviderSetTarget(w, x, y, z, tx, ty, tz, face);
       }
       bool allDone = arrlen(job->steps) > 0;
@@ -2109,7 +2166,8 @@ void IS_RebuildTerminalView(ISContext *ctx) {
     ISItemEntry e = ctx->net->items[i];
     if (e.value == 0)
       continue;
-    ItemStack st = {e.key.id, e.value, {e.key.fluidId, IS_ItemKeyFluidAmount(e.key)}};
+    ItemStack st = {
+        e.key.id, e.value, {e.key.fluidId, IS_ItemKeyFluidAmount(e.key)}};
     st.instanceId = e.key.instanceId;
     ISTerminalEntry te = {false, st.id, st.instanceId, st.count, st};
     arrput(isTerminalView, te);
@@ -2122,8 +2180,7 @@ void IS_RebuildTerminalView(ISContext *ctx) {
     ISTerminalEntry te = {true, (ItemId)e.key, 0, e.value, fst};
     arrput(isTerminalView, te);
   }
-  qsort(isTerminalView, (size_t)arrlen(isTerminalView),
-        sizeof(ISTerminalEntry),
+  qsort(isTerminalView, (size_t)arrlen(isTerminalView), sizeof(ISTerminalEntry),
         isTerminalSort == 0 ? IS_CompareNames : IS_CompareQuantity);
 }
 
@@ -2221,8 +2278,8 @@ static void IS_CraftResultClick(GuiSlot *slot, ItemStack *cursor, int button,
     ItemStack res = {0};
     if (Ingredient_ToStack(Recipe_Output(r), &res) && res.count > 0) {
       bool fits = cursor->count == 0 ||
-                  (cursor->id == res.id && cursor->count + res.count <=
-                                               (U128)ItemStack_Max(res.id));
+                  (cursor->id == res.id &&
+                   cursor->count + res.count <= (U128)ItemStack_Max(res.id));
       if (fits) {
         Recipes_Consume(r, t->craft, 9);
         if (cursor->count == 0)
@@ -2237,7 +2294,6 @@ static void IS_CraftResultClick(GuiSlot *slot, ItemStack *cursor, int button,
   }
   IS_Close(&ctx);
 }
-
 
 static void IS_InsertFromCursor(ISContext *ctx, ItemStack *cursor) {
   if (cursor == NULL || cursor->count == 0)
@@ -2263,21 +2319,27 @@ static void IS_RefreshTerminalGui(GameState *game) {
 }
 
 bool IS_TerminalGridHit(GameState *game, float x, float y) {
-  if (game == NULL || !game->guiOpen || game->gui.screenKind != IS_TERMINAL_SCREEN_KIND)
+  if (game == NULL || !game->guiOpen ||
+      game->gui.screenKind != IS_TERMINAL_SCREEN_KIND)
     return false;
   Vector2 p = {x, y};
   return CheckCollisionPointRec(p, termCtx.gridViewport);
 }
 
 bool IS_TerminalExtractToInv(GameState *game, GuiSlot *slot) {
-  if (game == NULL || slot == NULL) return false;
-  if ((slot->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0) return false;
+  if (game == NULL || slot == NULL)
+    return false;
+  if ((slot->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0)
+    return false;
   int vidx = slot->index;
-  if (vidx < 0 || vidx >= arrlen(isTerminalView)) return false;
+  if (vidx < 0 || vidx >= arrlen(isTerminalView))
+    return false;
   ISTerminalEntry *e = &isTerminalView[vidx];
-  if (e->fluid) return false;
+  if (e->fluid)
+    return false;
   ISContext ctx;
-  if (!IS_Open(&ctx, &game->world, game->guiBlockX, game->guiBlockY, game->guiBlockZ))
+  if (!IS_Open(&ctx, &game->world, game->guiBlockX, game->guiBlockY,
+               game->guiBlockZ))
     return false;
   U128 max = ItemStack_Max(e->id);
   U128 moved = IS_RemoveItemKey(&ctx, IS_ItemKeyOf(&e->stack), max);
@@ -2295,7 +2357,8 @@ bool IS_TerminalExtractToInv(GameState *game, GuiSlot *slot) {
   }
   IS_RebuildTerminalView(&ctx);
   IS_Close(&ctx);
-  if (changed) IS_RefreshTerminalGui(game);
+  if (changed)
+    IS_RefreshTerminalGui(game);
   return changed;
 }
 
@@ -2326,9 +2389,11 @@ bool IS_InsertHeldButton(GameState *game, int button) {
           cur->fluid = (FluidStack){FLUID_NONE, 0};
         } else {
           ItemStack empties = {cur->id, full, {FLUID_NONE, 0}};
-          if (full > 0) IS_InvAdd(game, &empties);
+          if (full > 0)
+            IS_InvAdd(game, &empties);
           if (empties.count > 0)
-            World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
+            World_SpawnDrop(&game->world, game->player.camera.position, cur->id,
+                            U128_ToInt(empties.count));
           cur->count = remain;
         }
       } else {
@@ -2338,23 +2403,27 @@ bool IS_InsertHeldButton(GameState *game, int button) {
           ItemStack empties = {cur->id, drainedFull, {FLUID_NONE, 0}};
           IS_InvAdd(game, &empties);
           if (empties.count > 0)
-            World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(empties.count));
+            World_SpawnDrop(&game->world, game->player.camera.position, cur->id,
+                            U128_ToInt(empties.count));
         }
         if (remainFull > 0) {
           ItemStack stillFull = {cur->id, remainFull, {beforeFid, perCell}};
           IS_InvAdd(game, &stillFull);
           if (stillFull.count > 0)
-            World_SpawnDrop(&game->world, game->player.camera.position, cur->id, U128_ToInt(stillFull.count));
+            World_SpawnDrop(&game->world, game->player.camera.position, cur->id,
+                            U128_ToInt(stillFull.count));
         }
         cur->count = 1;
         cur->fluid.amount = perCell - partial;
-        if (cur->fluid.amount == 0) cur->fluid.id = FLUID_NONE;
+        if (cur->fluid.amount == 0)
+          cur->fluid.id = FLUID_NONE;
       }
     }
   } else {
     IS_InsertFromCursor(&ctx, cur);
   }
-  bool changed = cur->count != beforeCount || cur->fluid.amount != beforeFluid || cur->fluid.id != beforeFid;
+  bool changed = cur->count != beforeCount ||
+                 cur->fluid.amount != beforeFluid || cur->fluid.id != beforeFid;
   IS_Close(&ctx);
   if (changed)
     IS_RefreshTerminalGui(game);
@@ -2362,7 +2431,8 @@ bool IS_InsertHeldButton(GameState *game, int button) {
 }
 
 bool IS_InsertHeld(GameState *game) {
-  bool right = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) || IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
+  bool right = IsMouseButtonPressed(MOUSE_BUTTON_RIGHT) ||
+               IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
   return IS_InsertHeldButton(game, right ? GUI_MOUSE_RIGHT : GUI_MOUSE_LEFT);
 }
 
@@ -2375,7 +2445,8 @@ bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
     if (!slot->worldBound || slot->world == NULL)
       return false;
     ItemCapability ic = {0};
-    if (!World_GetItemCapability(slot->world, slot->wx, slot->wy, slot->wz, &ic))
+    if (!World_GetItemCapability(slot->world, slot->wx, slot->wy, slot->wz,
+                                 &ic))
       return false;
     ItemCap_Get(&ic, slot->wslot, &tmp);
     st = &tmp;
@@ -2390,7 +2461,8 @@ bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
   IS_InsertFromCursor(&ctx, st);
   bool changed = st->count != before;
   IS_Close(&ctx);
-  if (changed && slot->stack == NULL && slot->worldBound && slot->world != NULL) {
+  if (changed && slot->stack == NULL && slot->worldBound &&
+      slot->world != NULL) {
     ItemCapability ic = {0};
     if (World_GetItemCapability(slot->world, slot->wx, slot->wy, slot->wz, &ic))
       ItemCap_Set(&ic, slot->wslot, tmp);
@@ -2401,23 +2473,27 @@ bool IS_QuickDeposit(GameState *game, GuiSlot *slot) {
 }
 
 void IS_InvAdd(GameState *game, ItemStack *stack) {
-  if (game == NULL || stack == NULL || stack->count == 0) return;
+  if (game == NULL || stack == NULL || stack->count == 0)
+    return;
   ItemStack *inv = game->mainInv;
   int n = INV_SLOTS;
   uint64_t maxs = (uint64_t)ItemStack_Max(stack->id);
   for (int i = 0; i < n && stack->count > 0; i++) {
     ItemStack *dst = &inv[i];
-    if (dst->count == 0 || dst->id != stack->id || dst->fluid.id != stack->fluid.id ||
-        dst->fluid.amount != stack->fluid.amount || dst->instanceId != stack->instanceId ||
-        dst->count >= maxs)
+    if (dst->count == 0 || dst->id != stack->id ||
+        dst->fluid.id != stack->fluid.id ||
+        dst->fluid.amount != stack->fluid.amount ||
+        dst->instanceId != stack->instanceId || dst->count >= maxs)
       continue;
-    U128 take = (U128)maxs - dst->count < stack->count ? (U128)maxs - dst->count : stack->count;
+    U128 take = (U128)maxs - dst->count < stack->count ? (U128)maxs - dst->count
+                                                       : stack->count;
     dst->count += take;
     stack->count -= take;
   }
   for (int i = 0; i < n && stack->count > 0; i++) {
     ItemStack *dst = &inv[i];
-    if (dst->count != 0) continue;
+    if (dst->count != 0)
+      continue;
     U128 place = (U128)maxs < stack->count ? (U128)maxs : stack->count;
     *dst = *stack;
     dst->count = place;
@@ -2435,15 +2511,18 @@ static bool IS_TakeEmptyCellFromMain(GameState *game, ItemStack *out) {
       continue;
     *out = *sl;
     out->count = 1;
-    if (sl->count > 1) sl->count--;
-    else ItemStack_Clear(sl);
+    if (sl->count > 1)
+      sl->count--;
+    else
+      ItemStack_Clear(sl);
     return true;
   }
   return false;
 }
 
 static bool IS_TakeEmptyCellFromStore(ISContext *ctx, ItemStack *out) {
-  if (ctx == NULL || ctx->net == NULL) return false;
+  if (ctx == NULL || ctx->net == NULL)
+    return false;
   for (int i = 0; i < hmlen(ctx->net->items); i++) {
     ISItemEntry e = ctx->net->items[i];
     if (e.key.instanceId != 0 || e.key.fluidId != FLUID_NONE ||
@@ -2452,7 +2531,8 @@ static bool IS_TakeEmptyCellFromStore(ISContext *ctx, ItemStack *out) {
     Item *it = Item_Get(e.key.id);
     if (it == NULL || it->fluidCapacity == 0 || e.value == 0)
       continue;
-    if (IS_RemoveItemKey(ctx, e.key, 1) == 0) continue;
+    if (IS_RemoveItemKey(ctx, e.key, 1) == 0)
+      continue;
     *out = (ItemStack){e.key.id, 1, {FLUID_NONE, 0}};
     return true;
   }
@@ -2466,7 +2546,8 @@ static void IS_GiveToCursorOrInv(GameState *game, ItemStack stack) {
     return;
   }
   if (cur->id == stack.id && cur->fluid.id == stack.fluid.id &&
-      cur->fluid.amount == stack.fluid.amount && cur->instanceId == stack.instanceId) {
+      cur->fluid.amount == stack.fluid.amount &&
+      cur->instanceId == stack.instanceId) {
     U128 max = (U128)ItemStack_Max(stack.id);
     if (cur->count + stack.count <= max) {
       cur->count += stack.count;
@@ -2594,7 +2675,8 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
         cursor->count = moved;
       }
     } else if (heldCell) {
-      if (button == MOUSE_BUTTON_RIGHT && cursor->fluid.id != FLUID_NONE && cursor->fluid.amount > 0) {
+      if (button == MOUSE_BUTTON_RIGHT && cursor->fluid.id != FLUID_NONE &&
+          cursor->fluid.amount > 0) {
         U128 perCell = cursor->fluid.amount;
         U128 total = perCell * cursor->count;
         U128 moved = IS_AddFluid(&ctx, cursor->fluid.id, total);
@@ -2607,8 +2689,12 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
               cursor->fluid = (FluidStack){FLUID_NONE, 0};
             } else {
               ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
-              if (full > 0) IS_InvAdd(t->game, &empties);
-              if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+              if (full > 0)
+                IS_InvAdd(t->game, &empties);
+              if (empties.count > 0)
+                World_SpawnDrop(&t->game->world,
+                                t->game->player.camera.position, cursor->id,
+                                U128_ToInt(empties.count));
               cursor->count = remain;
             }
           } else {
@@ -2617,12 +2703,19 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
             if (drainedFull > 0) {
               ItemStack empties = {cursor->id, drainedFull, {FLUID_NONE, 0}};
               IS_InvAdd(t->game, &empties);
-              if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+              if (empties.count > 0)
+                World_SpawnDrop(&t->game->world,
+                                t->game->player.camera.position, cursor->id,
+                                U128_ToInt(empties.count));
             }
             if (remainFull > 0) {
-              ItemStack stillFull = {cursor->id, remainFull, {cursor->fluid.id, perCell}};
+              ItemStack stillFull = {
+                  cursor->id, remainFull, {cursor->fluid.id, perCell}};
               IS_InvAdd(t->game, &stillFull);
-              if (stillFull.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(stillFull.count));
+              if (stillFull.count > 0)
+                World_SpawnDrop(&t->game->world,
+                                t->game->player.camera.position, cursor->id,
+                                U128_ToInt(stillFull.count));
             }
             cursor->count = 1;
             cursor->fluid.amount = perCell - partial;
@@ -2647,11 +2740,15 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
         U128 partial = moved % perCell;
         if (partial == 0) {
           U128 remain = cursor->count - full;
-          if (remain == 0) cursor->fluid = (FluidStack){FLUID_NONE, 0};
+          if (remain == 0)
+            cursor->fluid = (FluidStack){FLUID_NONE, 0};
           else {
             ItemStack empties = {cursor->id, full, {FLUID_NONE, 0}};
-            if (full > 0) IS_InvAdd(t->game, &empties);
-            if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+            if (full > 0)
+              IS_InvAdd(t->game, &empties);
+            if (empties.count > 0)
+              World_SpawnDrop(&t->game->world, t->game->player.camera.position,
+                              cursor->id, U128_ToInt(empties.count));
             cursor->count = remain;
           }
         } else {
@@ -2660,12 +2757,17 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
           if (drainedFull > 0) {
             ItemStack empties = {cursor->id, drainedFull, {FLUID_NONE, 0}};
             IS_InvAdd(t->game, &empties);
-            if (empties.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(empties.count));
+            if (empties.count > 0)
+              World_SpawnDrop(&t->game->world, t->game->player.camera.position,
+                              cursor->id, U128_ToInt(empties.count));
           }
           if (remainFull > 0) {
-            ItemStack stillFull = {cursor->id, remainFull, {cursor->fluid.id, perCell}};
+            ItemStack stillFull = {
+                cursor->id, remainFull, {cursor->fluid.id, perCell}};
             IS_InvAdd(t->game, &stillFull);
-            if (stillFull.count > 0) World_SpawnDrop(&t->game->world, t->game->player.camera.position, cursor->id, U128_ToInt(stillFull.count));
+            if (stillFull.count > 0)
+              World_SpawnDrop(&t->game->world, t->game->player.camera.position,
+                              cursor->id, U128_ToInt(stillFull.count));
           }
           cursor->count = 1;
           cursor->fluid.amount = perCell - partial;
@@ -2682,11 +2784,10 @@ static void IS_TerminalSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
     screen->slotCount = 0;
     IS_BuildTerminalSlots(screen);
     screen->scrollY = t->savedScroll;
-    if (screen->scrollY > screen->scrollMax) screen->scrollY = screen->scrollMax;
+    if (screen->scrollY > screen->scrollMax)
+      screen->scrollY = screen->scrollMax;
   }
 }
-
-
 
 static ItemId IS_FirstFluidContainer(void) {
   static ItemId id = ITEM_NONE;
@@ -2909,10 +3010,9 @@ bool IS_PatternFillFromRecipe(GameState *game, const Recipe *r) {
   return true;
 }
 
-
 static const U128 isItemAmounts[] = {1, 10, 64, 256, 1024, 4096, 16384, 65536};
-static const U128 isFluidAmounts[] = {1000, 10000, 64000, 256000,
-                                     1024000, 4096000, 16384000, 65536000};
+static const U128 isFluidAmounts[] = {1000,    10000,   64000,    256000,
+                                      1024000, 4096000, 16384000, 65536000};
 #define IS_AMOUNT_STEPS 8
 #define IS_CONFIRM_SCREEN_KIND 111
 #define IS_JOBS_SCREEN_KIND 112
@@ -2945,8 +3045,10 @@ static void IS_FreePlan(ISPlanResult *pl) {
 
 static U128 IS_ConfirmAmount(void) {
   int idx = isConfirm.amountIdx;
-  if (idx < 0) idx = 0;
-  if (idx >= IS_AMOUNT_STEPS) idx = IS_AMOUNT_STEPS - 1;
+  if (idx < 0)
+    idx = 0;
+  if (idx >= IS_AMOUNT_STEPS)
+    idx = IS_AMOUNT_STEPS - 1;
   return isConfirm.targetKind == IS_PAT_KIND_FLUID ? isFluidAmounts[idx]
                                                    : isItemAmounts[idx];
 }
@@ -2960,10 +3062,9 @@ static void IS_RebuildConfirmPlan(GameState *game) {
     IS_Close(&ctx);
     return;
   }
-  isConfirm.stockCount =
-      isConfirm.targetKind == IS_PAT_KIND_FLUID
-          ? IS_StoreFluid(&ctx, isConfirm.fluid)
-          : IS_StoreItem(&ctx, isConfirm.item);
+  isConfirm.stockCount = isConfirm.targetKind == IS_PAT_KIND_FLUID
+                             ? IS_StoreFluid(&ctx, isConfirm.fluid)
+                             : IS_StoreItem(&ctx, isConfirm.item);
   isConfirm.plan = IS_PlanJob(&ctx, isConfirm.targetKind, isConfirm.item,
                               isConfirm.fluid, IS_ConfirmAmount());
   IS_Close(&ctx);
@@ -2972,10 +3073,12 @@ static void IS_RebuildConfirmPlan(GameState *game) {
 static const char *IS_TargetName(int kind, ItemId item, FluidId fluid) {
   if (kind == IS_PAT_KIND_FLUID) {
     Fluid *f = Fluid_Get(fluid);
-    return f && f->displayName ? f->displayName : (f && f->name ? f->name : "Fluid");
+    return f && f->displayName ? f->displayName
+                               : (f && f->name ? f->name : "Fluid");
   }
   Item *it = Item_Get(item);
-  return it && it->displayName ? it->displayName : (it && it->name ? it->name : "Item");
+  return it && it->displayName ? it->displayName
+                               : (it && it->name ? it->name : "Item");
 }
 
 static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
@@ -2990,26 +3093,40 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
   {
     ItemStack iconSt = {0};
     if (isConfirm.targetKind == IS_PAT_KIND_FLUID)
-      iconSt = (ItemStack){IS_FirstFluidContainer(), 1, {isConfirm.fluid, 1000}};
+      iconSt =
+          (ItemStack){IS_FirstFluidContainer(), 1, {isConfirm.fluid, 1000}};
     else
       iconSt = (ItemStack){isConfirm.item, 1, {FLUID_NONE, 0}};
     if (iconSt.id != ITEM_NONE)
       DrawStackIcon(&iconSt, scr->panelX + 16, scr->panelY + 40, 40.0f, false);
   }
-  snprintf(line, sizeof(line), "Craft %s x %s", IS_TargetName(isConfirm.targetKind, isConfirm.item, isConfirm.fluid), amtBuf);
-  DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 64, y + 8}, Ui_Scale(22), 0, WHITE);
+  snprintf(line, sizeof(line), "Craft %s x %s",
+           IS_TargetName(isConfirm.targetKind, isConfirm.item, isConfirm.fluid),
+           amtBuf);
+  DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 64, y + 8}, Ui_Scale(22),
+             0, WHITE);
   y += Ui_Scale(36);
   isConfirmMinus = (Rectangle){scr->panelX + 16, y, 48, 36};
   isConfirmPlus = (Rectangle){scr->panelX + 72, y, 48, 36};
-  DrawRectangleRec(isConfirmMinus, CheckCollisionPointRec(m, isConfirmMinus) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
-  DrawRectangleRec(isConfirmPlus, CheckCollisionPointRec(m, isConfirmPlus) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
-  DrawTextEx(Ui_Font(), "-", (Vector2){isConfirmMinus.x + 18, isConfirmMinus.y + 6}, Ui_Scale(24), 0, WHITE);
-  DrawTextEx(Ui_Font(), "+", (Vector2){isConfirmPlus.x + 16, isConfirmPlus.y + 6}, Ui_Scale(24), 0, WHITE);
+  DrawRectangleRec(isConfirmMinus, CheckCollisionPointRec(m, isConfirmMinus)
+                                       ? (Color){70, 90, 120, 255}
+                                       : (Color){45, 55, 70, 255});
+  DrawRectangleRec(isConfirmPlus, CheckCollisionPointRec(m, isConfirmPlus)
+                                      ? (Color){70, 90, 120, 255}
+                                      : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), "-",
+             (Vector2){isConfirmMinus.x + 18, isConfirmMinus.y + 6},
+             Ui_Scale(24), 0, WHITE);
+  DrawTextEx(Ui_Font(), "+",
+             (Vector2){isConfirmPlus.x + 16, isConfirmPlus.y + 6}, Ui_Scale(24),
+             0, WHITE);
   {
     char sb[64], nb[48];
     U128_Format(nb, sizeof(nb), isConfirm.stockCount);
     snprintf(sb, sizeof(sb), "In storage: %s", nb);
-    DrawTextEx(Ui_Font(), sb, (Vector2){isConfirmPlus.x + 56, isConfirmPlus.y + 8}, Ui_Scale(20), 0, WHITE);
+    DrawTextEx(Ui_Font(), sb,
+               (Vector2){isConfirmPlus.x + 56, isConfirmPlus.y + 8},
+               Ui_Scale(20), 0, WHITE);
   }
   y += 52.0f;
   int missCount = arrlen(isConfirm.plan.missing);
@@ -3023,7 +3140,8 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
         char rotBuf[64];
         int seen = 0, want = 0, total = 0;
         for (ItemId id = 1; id < (ItemId)Item_Count(); id++)
-          if (Item_HasTag(id, mi->tag)) total++;
+          if (Item_HasTag(id, mi->tag))
+            total++;
         if (total > 0)
           want = (int)(GetTime() * 2.0) % total;
         for (ItemId id = 1; id < (ItemId)Item_Count(); id++) {
@@ -3031,70 +3149,98 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
             continue;
           if (seen == want) {
             Item *it = Item_Get(id);
-            snprintf(rotBuf, sizeof(rotBuf), "%s", it && it->displayName ? it->displayName : mi->tag);
+            snprintf(rotBuf, sizeof(rotBuf), "%s",
+                     it && it->displayName ? it->displayName : mi->tag);
             rot = rotBuf;
             break;
           }
           seen++;
         }
-        snprintf(line, sizeof(line), "Missing: %s (tag %s) x %s", rot, mi->tag, ab);
+        snprintf(line, sizeof(line), "Missing: %s (tag %s) x %s", rot, mi->tag,
+                 ab);
       } else if (mi->kind == IS_PAT_KIND_FLUID) {
-        snprintf(line, sizeof(line), "Missing: %s x %smB", IS_TargetName(IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)mi->id), ab);
+        snprintf(line, sizeof(line), "Missing: %s x %smB",
+                 IS_TargetName(IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)mi->id),
+                 ab);
       } else {
-        snprintf(line, sizeof(line), "Missing: %s x %s", IS_TargetName(IS_PAT_KIND_ITEM, (ItemId)mi->id, FLUID_NONE), ab);
+        snprintf(line, sizeof(line), "Missing: %s x %s",
+                 IS_TargetName(IS_PAT_KIND_ITEM, (ItemId)mi->id, FLUID_NONE),
+                 ab);
       }
-      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, RED);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20),
+                 0, RED);
       y += Ui_Scale(28);
     }
     if (missCount > 10) {
       snprintf(line, sizeof(line), "+%d more missing", missCount - 10);
-      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, RED);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20),
+                 0, RED);
       y += Ui_Scale(28);
     }
   } else {
-    DrawTextEx(Ui_Font(), "All ingredients available (stock + patterns).", (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
+    DrawTextEx(Ui_Font(), "All ingredients available (stock + patterns).",
+               (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
     y += Ui_Scale(28);
   }
   if (isConfirm.plan.job) {
     ISJob *job = isConfirm.plan.job;
     for (int i = 0; i < arrlen(job->steps) && i < 8; i++) {
       ISJobStep *st = &job->steps[i];
-      const char *oname = st->outCount > 0
-                              ? IS_TargetName(st->out[0].kind, (ItemId)st->out[0].id, (FluidId)st->out[0].id)
-                              : "?";
+      const char *oname =
+          st->outCount > 0
+              ? IS_TargetName(st->out[0].kind, (ItemId)st->out[0].id,
+                              (FluidId)st->out[0].id)
+              : "?";
       char rb[48];
       U128_Format(rb, sizeof(rb), st->runsRemaining);
       snprintf(line, sizeof(line), "%s x%s runs @%d,%d,%d slot %d", oname, rb,
                st->providerX, st->providerY, st->providerZ, st->providerSlot);
-      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20),
+                 0, WHITE);
       y += Ui_Scale(28);
     }
     if (arrlen(job->steps) > 8) {
-      snprintf(line, sizeof(line), "+%d more steps", (int)arrlen(job->steps) - 8);
-      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20), 0, WHITE);
+      snprintf(line, sizeof(line), "+%d more steps",
+               (int)arrlen(job->steps) - 8);
+      DrawTextEx(Ui_Font(), line, (Vector2){scr->panelX + 16, y}, Ui_Scale(20),
+                 0, WHITE);
       y += Ui_Scale(28);
     }
     if (arrlen(job->steps) == 0)
       y += Ui_Scale(28);
   }
   if (isConfirm.error[0] != '\0') {
-    DrawTextEx(Ui_Font(), isConfirm.error, (Vector2){scr->panelX + 16, scr->panelY + scr->panelH - 124}, Ui_Scale(20), 0, RED);
+    DrawTextEx(Ui_Font(), isConfirm.error,
+               (Vector2){scr->panelX + 16, scr->panelY + scr->panelH - 124},
+               Ui_Scale(20), 0, RED);
   }
-  isConfirmStart = (Rectangle){cx - 140, scr->panelY + scr->panelH - 76, 128, 40};
-  isConfirmCancel = (Rectangle){cx + 12, scr->panelY + scr->panelH - 76, 128, 40};
+  isConfirmStart =
+      (Rectangle){cx - 140, scr->panelY + scr->panelH - 76, 128, 40};
+  isConfirmCancel =
+      (Rectangle){cx + 12, scr->panelY + scr->panelH - 76, 128, 40};
   bool canStart = missCount == 0 && isConfirm.plan.job != NULL;
-  DrawRectangleRec(isConfirmStart, canStart
-                                       ? (CheckCollisionPointRec(m, isConfirmStart) ? (Color){70, 140, 90, 255} : (Color){45, 95, 60, 255})
-                                       : (Color){90, 50, 50, 255});
-  DrawRectangleRec(isConfirmCancel, CheckCollisionPointRec(m, isConfirmCancel) ? (Color){70, 90, 120, 255} : (Color){45, 55, 70, 255});
-  DrawTextEx(Ui_Font(), "Start", (Vector2){isConfirmStart.x + 36, isConfirmStart.y + 8}, Ui_Scale(22), 0, WHITE);
-  DrawTextEx(Ui_Font(), "Cancel", (Vector2){isConfirmCancel.x + 28, isConfirmCancel.y + 8}, Ui_Scale(22), 0, WHITE);
+  DrawRectangleRec(isConfirmStart,
+                   canStart ? (CheckCollisionPointRec(m, isConfirmStart)
+                                   ? (Color){70, 140, 90, 255}
+                                   : (Color){45, 95, 60, 255})
+                            : (Color){90, 50, 50, 255});
+  DrawRectangleRec(isConfirmCancel, CheckCollisionPointRec(m, isConfirmCancel)
+                                        ? (Color){70, 90, 120, 255}
+                                        : (Color){45, 55, 70, 255});
+  DrawTextEx(Ui_Font(), "Start",
+             (Vector2){isConfirmStart.x + 36, isConfirmStart.y + 8},
+             Ui_Scale(22), 0, WHITE);
+  DrawTextEx(Ui_Font(), "Cancel",
+             (Vector2){isConfirmCancel.x + 28, isConfirmCancel.y + 8},
+             Ui_Scale(22), 0, WHITE);
   if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     if (CheckCollisionPointRec(m, isConfirmMinus)) {
-      if (isConfirm.amountIdx > 0) isConfirm.amountIdx--;
+      if (isConfirm.amountIdx > 0)
+        isConfirm.amountIdx--;
       IS_RebuildConfirmPlan(game);
     } else if (CheckCollisionPointRec(m, isConfirmPlus)) {
-      if (isConfirm.amountIdx < IS_AMOUNT_STEPS - 1) isConfirm.amountIdx++;
+      if (isConfirm.amountIdx < IS_AMOUNT_STEPS - 1)
+        isConfirm.amountIdx++;
       IS_RebuildConfirmPlan(game);
     } else if (CheckCollisionPointRec(m, isConfirmCancel)) {
       IS_FreePlan(&isConfirm.plan);
@@ -3108,7 +3254,8 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
           if (IS_CommitJob(&ctx, job)) {
             IS_FreePlan(&isConfirm.plan);
             IS_Close(&ctx);
-            IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z, game);
+            IS_TerminalInteract(termCtx.world, termCtx.x, termCtx.y, termCtx.z,
+                                game);
           } else {
             isConfirm.plan.job = job;
             IS_Close(&ctx);
@@ -3126,7 +3273,8 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
   }
 }
 
-static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item, FluidId fluid) {
+static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item,
+                           FluidId fluid) {
   if (!game)
     return;
   IS_FreePlan(&isConfirm.plan);
@@ -3191,7 +3339,8 @@ static int IS_FindProducerStep(ISJob *job, int kind, uint32_t id, bool *used) {
   return -1;
 }
 
-static void IS_JobStepRemainingForOut(ISJobStep *s, int kind, uint32_t id, U128 *crafting, U128 *scheduled) {
+static void IS_JobStepRemainingForOut(ISJobStep *s, int kind, uint32_t id,
+                                      U128 *crafting, U128 *scheduled) {
   U128 c = 0, p = 0;
   for (int o = 0; o < s->outCount; o++) {
     if (s->out[o].kind != kind || s->out[o].id != id)
@@ -3200,13 +3349,17 @@ static void IS_JobStepRemainingForOut(ISJobStep *s, int kind, uint32_t id, U128 
     if (s->runsRemaining > 0)
       p += s->out[o].amount * s->runsRemaining;
   }
-  if (crafting) *crafting = c;
-  if (scheduled) *scheduled = p;
+  if (crafting)
+    *crafting = c;
+  if (scheduled)
+    *scheduled = p;
 }
 
-static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *used, int stepCount);
+static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx,
+                                bool *used, int stepCount);
 
-static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, FluidId fluid, U128 need, bool *used, int stepCount) {
+static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item,
+                          FluidId fluid, U128 need, bool *used, int stepCount) {
   ISJobViewNode n = {0};
   n.kind = kind;
   n.item = item;
@@ -3214,7 +3367,8 @@ static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, Flu
   uint32_t id = (kind == IS_PAT_KIND_FLUID) ? (uint32_t)fluid : (uint32_t)item;
   int psi = IS_FindProducerStep(job, kind, id, used);
   if (psi >= 0) {
-    IS_JobStepRemainingForOut(&job->steps[psi], kind, id, &n.crafting, &n.scheduled);
+    IS_JobStepRemainingForOut(&job->steps[psi], kind, id, &n.crafting,
+                              &n.scheduled);
   } else {
     n.scheduled = 0;
     n.crafting = 0;
@@ -3225,7 +3379,8 @@ static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, Flu
   U128 have = 0;
   if (kind == IS_PAT_KIND_FLUID) {
     have = IS_StoreFluid(ctx, fluid);
-    n.stack = (ItemStack){IS_FirstFluidContainer(), 1, {fluid, total > 0 ? total : 1}};
+    n.stack = (ItemStack){
+        IS_FirstFluidContainer(), 1, {fluid, total > 0 ? total : 1}};
   } else {
     have = IS_StoreItem(ctx, item);
     n.stack = (ItemStack){item, 1, {FLUID_NONE, 0}};
@@ -3242,7 +3397,8 @@ static void IS_JobAddNode(ISContext *ctx, ISJob *job, int kind, ItemId item, Flu
     IS_JobAddStepInputs(ctx, job, psi, used, stepCount);
 }
 
-static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *used, int stepCount) {
+static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx,
+                                bool *used, int stepCount) {
   if (stepIdx < 0 || stepIdx >= stepCount || used[stepIdx])
     return;
   used[stepIdx] = true;
@@ -3253,9 +3409,11 @@ static void IS_JobAddStepInputs(ISContext *ctx, ISJob *job, int stepIdx, bool *u
       continue;
     U128 need = in->amount * s->runsRemaining;
     if (in->kind == IS_PAT_KIND_FLUID) {
-      IS_JobAddNode(ctx, job, IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)in->id, need, used, stepCount);
+      IS_JobAddNode(ctx, job, IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)in->id,
+                    need, used, stepCount);
     } else if (in->kind == IS_PAT_KIND_ITEM) {
-      IS_JobAddNode(ctx, job, IS_PAT_KIND_ITEM, (ItemId)in->id, FLUID_NONE, need, used, stepCount);
+      IS_JobAddNode(ctx, job, IS_PAT_KIND_ITEM, (ItemId)in->id, FLUID_NONE,
+                    need, used, stepCount);
     } else if (in->kind == IS_PAT_KIND_TAG) {
       ISJobViewNode n = {0};
       n.kind = IS_PAT_KIND_TAG;
@@ -3277,17 +3435,23 @@ static void IS_BuildJobNodes(ISContext *ctx, ISJob *job) {
     if (!used)
       return;
   }
-  uint32_t tid = (job->targetKind == IS_PAT_KIND_FLUID) ? (uint32_t)job->targetFluid : (uint32_t)job->targetItem;
+  uint32_t tid = (job->targetKind == IS_PAT_KIND_FLUID)
+                     ? (uint32_t)job->targetFluid
+                     : (uint32_t)job->targetItem;
   U128 crafting = 0, scheduled = 0;
   int psi = IS_FindProducerStep(job, job->targetKind, tid, NULL);
   if (psi >= 0)
-    IS_JobStepRemainingForOut(&job->steps[psi], job->targetKind, tid, &crafting, &scheduled);
+    IS_JobStepRemainingForOut(&job->steps[psi], job->targetKind, tid, &crafting,
+                              &scheduled);
   U128 need = job->targetAmount;
-  if (crafting + scheduled > need) need = crafting + scheduled;
+  if (crafting + scheduled > need)
+    need = crafting + scheduled;
   if (job->targetKind == IS_PAT_KIND_FLUID)
-    IS_JobAddNode(ctx, job, IS_PAT_KIND_FLUID, ITEM_NONE, job->targetFluid, need, used, stepCount);
+    IS_JobAddNode(ctx, job, IS_PAT_KIND_FLUID, ITEM_NONE, job->targetFluid,
+                  need, used, stepCount);
   else
-    IS_JobAddNode(ctx, job, IS_PAT_KIND_ITEM, job->targetItem, FLUID_NONE, need, used, stepCount);
+    IS_JobAddNode(ctx, job, IS_PAT_KIND_ITEM, job->targetItem, FLUID_NONE, need,
+                  used, stepCount);
   free(used);
 }
 
@@ -3318,7 +3482,9 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
   if (jn == NULL || arrlen(jn->jobs) == 0) {
     isJobSelectedId = 0;
     arrsetlen(isJobNodes, 0);
-    DrawTextEx(Ui_Font(), "No jobs active", (Vector2){s->panelX + 16, s->panelY + 56}, Ui_Scale(22), 0, WHITE);
+    DrawTextEx(Ui_Font(), "No jobs active",
+               (Vector2){s->panelX + 16, s->panelY + 56}, Ui_Scale(22), 0,
+               WHITE);
     IS_Close(&ctx);
     return;
   }
@@ -3332,13 +3498,17 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
   int maxTabs = 32;
   for (int i = 0; i < arrlen(jn->jobs) && i < maxTabs; i++) {
     ISJob *job = &jn->jobs[i];
-    Rectangle r = {(float)tabsX, (float)(tabsY + i * step), (float)IS_SLOT, (float)IS_SLOT};
+    Rectangle r = {(float)tabsX, (float)(tabsY + i * step), (float)IS_SLOT,
+                   (float)IS_SLOT};
     isJobTabRects[isJobTabCount] = r;
     isJobTabIds[isJobTabCount] = job->id;
     isJobTabCount++;
     bool sel = (job->id == isJobSelectedId);
     bool hot = CheckCollisionPointRec(m, r);
-    Ui_DrawPanel(UI_PANEL_SLOT, r, sel ? WHITE : (hot ? (Color){230, 230, 230, 255} : (Color){190, 190, 190, 255}));
+    Ui_DrawPanel(UI_PANEL_SLOT, r,
+                 sel ? WHITE
+                     : (hot ? (Color){230, 230, 230, 255}
+                            : (Color){190, 190, 190, 255}));
     if (sel)
       DrawRectangleLinesEx(r, 2.0f, YELLOW);
     ItemStack icon = {0};
@@ -3363,52 +3533,71 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
   int gridY = (int)s->panelY + 52;
   int gridW = (int)s->panelW - IS_PAD * 2;
   int cols = gridW / (IS_SLOT + (int)Ui_Scale(150));
-  if (cols < 1) cols = 1;
-  if (cols > 3) cols = 3;
+  if (cols < 1)
+    cols = 1;
+  if (cols > 3)
+    cols = 3;
   int cellW = gridW / cols;
   int maxCellW = IS_SLOT + (int)Ui_Scale(170);
-  if (cellW > maxCellW) cellW = maxCellW;
+  if (cellW > maxCellW)
+    cellW = maxCellW;
   int cellH = IS_SLOT + 16;
   int cancelH = 66;
   int gridH = (int)s->panelH - (gridY - (int)s->panelY) - IS_PAD - cancelH - 8;
-  if (gridH < cellH) gridH = cellH;
+  if (gridH < cellH)
+    gridH = cellH;
   int rowsVis = gridH / cellH;
-  if (rowsVis < 1) rowsVis = 1;
+  if (rowsVis < 1)
+    rowsVis = 1;
   int totalRows = (arrlen(isJobNodes) + cols - 1) / cols;
   int maxScroll = totalRows - rowsVis;
-  if (maxScroll < 0) maxScroll = 0;
-  if (isJobScroll < 0) isJobScroll = 0;
-  if (isJobScroll > maxScroll) isJobScroll = maxScroll;
-  Rectangle gridRect = {(float)gridX, (float)gridY, (float)(cols * cellW), (float)(rowsVis * cellH)};
+  if (maxScroll < 0)
+    maxScroll = 0;
+  if (isJobScroll < 0)
+    isJobScroll = 0;
+  if (isJobScroll > maxScroll)
+    isJobScroll = maxScroll;
+  Rectangle gridRect = {(float)gridX, (float)gridY, (float)(cols * cellW),
+                        (float)(rowsVis * cellH)};
   if (CheckCollisionPointRec(m, gridRect)) {
     float wheel = Ui_WheelMove();
-    if (wheel > 0 && isJobScroll > 0) isJobScroll--;
-    if (wheel < 0 && isJobScroll < maxScroll) isJobScroll++;
+    if (wheel > 0 && isJobScroll > 0)
+      isJobScroll--;
+    if (wheel < 0 && isJobScroll < maxScroll)
+      isJobScroll++;
   }
 
-  BeginScissorMode((int)gridRect.x, (int)gridRect.y, (int)gridRect.width, (int)gridRect.height);
+  BeginScissorMode((int)gridRect.x, (int)gridRect.y, (int)gridRect.width,
+                   (int)gridRect.height);
   for (int i = 0; i < arrlen(isJobNodes); i++) {
     int row = i / cols - isJobScroll;
     int col = i % cols;
-    if (row < -1 || row > rowsVis) continue;
-    Rectangle r = {(float)(gridX + col * cellW), (float)(gridY + row * cellH), (float)(cellW - 2), (float)(cellH - 2)};
+    if (row < -1 || row > rowsVis)
+      continue;
+    Rectangle r = {(float)(gridX + col * cellW), (float)(gridY + row * cellH),
+                   (float)(cellW - 2), (float)(cellH - 2)};
     ISJobViewNode *n = &isJobNodes[i];
     bool hot = CheckCollisionPointRec(m, r);
     Ui_DrawPanel(UI_PANEL_SLOT, r, WHITE);
     if (n->crafting > 0)
-      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){40, 120, 40, 90});
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2,
+                    (int)r.height - 2, (Color){40, 120, 40, 90});
     else if (n->scheduled > 0)
-      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){120, 110, 30, 90});
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2,
+                    (int)r.height - 2, (Color){120, 110, 30, 90});
     if (n->missing > 0)
-      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){180, 40, 40, 90});
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2,
+                    (int)r.height - 2, (Color){180, 40, 40, 90});
     if (hot)
-      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2, (int)r.height - 2, (Color){255, 255, 255, 20});
+      DrawRectangle((int)r.x + 1, (int)r.y + 1, (int)r.width - 2,
+                    (int)r.height - 2, (Color){255, 255, 255, 20});
 
     int iconSz = IS_SLOT - 8;
     int iconX = (int)r.x + (int)r.width - iconSz - 6;
     int iconY = (int)r.y + ((int)r.height - iconSz) / 2;
     if (n->stack.id != ITEM_NONE)
-      DrawStackIcon(&n->stack, (float)iconX, (float)iconY, (float)iconSz, false);
+      DrawStackIcon(&n->stack, (float)iconX, (float)iconY, (float)iconSz,
+                    false);
 
     float fs = Ui_Scale(18);
     float lineH = fs + 3.0f;
@@ -3416,22 +3605,26 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
     Color lcolors[4];
     int lc = 0;
     if (n->stored > 0) {
-      char v[24]; IS_FormatU128Short(v, sizeof(v), n->stored);
+      char v[24];
+      IS_FormatU128Short(v, sizeof(v), n->stored);
       snprintf(lines[lc], sizeof(lines[lc]), "Stored: %s", v);
       lcolors[lc++] = (Color){210, 210, 210, 255};
     }
     if (n->crafting > 0) {
-      char v[24]; IS_FormatU128Short(v, sizeof(v), n->crafting);
+      char v[24];
+      IS_FormatU128Short(v, sizeof(v), n->crafting);
       snprintf(lines[lc], sizeof(lines[lc]), "Crafting: %s", v);
       lcolors[lc++] = (Color){120, 255, 120, 255};
     }
     if (n->scheduled > 0) {
-      char v[24]; IS_FormatU128Short(v, sizeof(v), n->scheduled);
+      char v[24];
+      IS_FormatU128Short(v, sizeof(v), n->scheduled);
       snprintf(lines[lc], sizeof(lines[lc]), "Scheduled: %s", v);
       lcolors[lc++] = (Color){255, 230, 120, 255};
     }
     if (n->missing > 0) {
-      char v[24]; IS_FormatU128Short(v, sizeof(v), n->missing);
+      char v[24];
+      IS_FormatU128Short(v, sizeof(v), n->missing);
       snprintf(lines[lc], sizeof(lines[lc]), "Missing: %s", v);
       lcolors[lc++] = (Color){255, 120, 120, 255};
     }
@@ -3439,7 +3632,8 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
     float ty = r.y + ((float)r.height - textH) * 0.5f;
     float textX = r.x + 8.0f;
     for (int li = 0; li < lc; li++) {
-      DrawTextEx(Ui_Font(), lines[li], (Vector2){textX, ty + li * lineH}, fs, 0, lcolors[li]);
+      DrawTextEx(Ui_Font(), lines[li], (Vector2){textX, ty + li * lineH}, fs, 0,
+                 lcolors[li]);
     }
 
     if (hot) {
@@ -3448,43 +3642,67 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
       const char *tlines[5];
       Color tcolors[5];
       int tl = 0;
-      const char *name = (n->kind == IS_PAT_KIND_FLUID) ? Fluid_Get(n->fluid)->name : Item_Get(n->item)->name;
-      if (!name) name = "?";
+      const char *name = (n->kind == IS_PAT_KIND_FLUID)
+                             ? Fluid_Get(n->fluid)->name
+                             : Item_Get(n->item)->name;
+      if (!name)
+        name = "?";
       snprintf(tipLines[tl], sizeof(tipLines[tl]), "%s", name);
-      tlines[tl] = tipLines[tl]; tcolors[tl] = WHITE; tl++;
+      tlines[tl] = tipLines[tl];
+      tcolors[tl] = WHITE;
+      tl++;
       if (n->stored > 0) {
-        char v[40]; U128_Format(v, sizeof(v), n->stored);
+        char v[40];
+        U128_Format(v, sizeof(v), n->stored);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Stored: %s", v);
-        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){210,210,210,255}; tl++;
+        tlines[tl] = tipLines[tl];
+        tcolors[tl] = (Color){210, 210, 210, 255};
+        tl++;
       }
       if (n->crafting > 0) {
-        char v[40]; U128_Format(v, sizeof(v), n->crafting);
+        char v[40];
+        U128_Format(v, sizeof(v), n->crafting);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Crafting: %s", v);
-        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){120,255,120,255}; tl++;
+        tlines[tl] = tipLines[tl];
+        tcolors[tl] = (Color){120, 255, 120, 255};
+        tl++;
       }
       if (n->scheduled > 0) {
-        char v[40]; U128_Format(v, sizeof(v), n->scheduled);
+        char v[40];
+        U128_Format(v, sizeof(v), n->scheduled);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Scheduled: %s", v);
-        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){255,230,120,255}; tl++;
+        tlines[tl] = tipLines[tl];
+        tcolors[tl] = (Color){255, 230, 120, 255};
+        tl++;
       }
       if (n->missing > 0) {
-        char v[40]; U128_Format(v, sizeof(v), n->missing);
+        char v[40];
+        U128_Format(v, sizeof(v), n->missing);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Missing: %s", v);
-        tlines[tl] = tipLines[tl]; tcolors[tl] = (Color){255,120,120,255}; tl++;
+        tlines[tl] = tipLines[tl];
+        tcolors[tl] = (Color){255, 120, 120, 255};
+        tl++;
       }
-      Gui_QueueTooltip((Rectangle){m.x + 12.0f, m.y + 12.0f, 280.0f, 10.0f + 18.0f * (float)tl}, tlines, tcolors, tl);
+      Gui_QueueTooltip((Rectangle){m.x + 12.0f, m.y + 12.0f, 280.0f,
+                                   10.0f + 18.0f * (float)tl},
+                       tlines, tcolors, tl);
     }
   }
   EndScissorMode();
 
-  isJobCancelBtn = (Rectangle){(float)gridX, (float)(gridY + rowsVis * cellH + 8), 180.0f, 54.0f};
+  isJobCancelBtn = (Rectangle){
+      (float)gridX, (float)(gridY + rowsVis * cellH + 8), 180.0f, 54.0f};
   bool chot = CheckCollisionPointRec(m, isJobCancelBtn);
-  DrawRectangleRec(isJobCancelBtn, chot ? (Color){120, 60, 60, 255} : (Color){80, 45, 45, 255});
+  DrawRectangleRec(isJobCancelBtn,
+                   chot ? (Color){120, 60, 60, 255} : (Color){80, 45, 45, 255});
   DrawRectangleLinesEx(isJobCancelBtn, 1.0f, (Color){160, 100, 100, 255});
   const char *cl = "Cancel";
   float cfs = Ui_Scale(27);
   Vector2 cts = MeasureTextEx(Ui_Font(), cl, cfs, 0);
-  DrawTextEx(Ui_Font(), cl, (Vector2){isJobCancelBtn.x + (isJobCancelBtn.width - cts.x) * 0.5f, isJobCancelBtn.y + (isJobCancelBtn.height - cfs) * 0.5f}, cfs, 0, WHITE);
+  DrawTextEx(Ui_Font(), cl,
+             (Vector2){isJobCancelBtn.x + (isJobCancelBtn.width - cts.x) * 0.5f,
+                       isJobCancelBtn.y + (isJobCancelBtn.height - cfs) * 0.5f},
+             cfs, 0, WHITE);
   if (chot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     uint64_t cancelId = isJobSelectedId;
     IS_CancelJob(&ctx, cancelId);
@@ -3533,7 +3751,6 @@ static void IS_OpenJobs(GameState *game) {
   Game_EnterGuiMode(game);
 }
 
-
 bool IS_SlotCraftable(GameState *game, GuiSlot *slot) {
   if (!game || !slot || slot->index < 0 ||
       slot->index >= arrlen(isTerminalView))
@@ -3548,9 +3765,11 @@ bool IS_SlotCraftable(GameState *game, GuiSlot *slot) {
   for (int i = 0; i < pc && !has; i++) {
     for (uint32_t o = 0; o < pats[i].pat.outCount; o++) {
       const ISPatternIO *io = &pats[i].pat.out[o];
-      if (e->fluid && io->kind == IS_PAT_KIND_FLUID && io->id == (uint32_t)e->id)
+      if (e->fluid && io->kind == IS_PAT_KIND_FLUID &&
+          io->id == (uint32_t)e->id)
         has = true;
-      if (!e->fluid && io->kind == IS_PAT_KIND_ITEM && io->id == (uint32_t)e->id)
+      if (!e->fluid && io->kind == IS_PAT_KIND_ITEM &&
+          io->id == (uint32_t)e->id)
         has = true;
     }
   }
@@ -3577,9 +3796,11 @@ static bool IS_EntryHasPattern(ISPatInst *pats, int pc, ISTerminalEntry *e) {
   for (int i = 0; i < pc; i++) {
     for (uint32_t o = 0; o < pats[i].pat.outCount; o++) {
       const ISPatternIO *io = &pats[i].pat.out[o];
-      if (e->fluid && io->kind == IS_PAT_KIND_FLUID && io->id == (uint32_t)e->id)
+      if (e->fluid && io->kind == IS_PAT_KIND_FLUID &&
+          io->id == (uint32_t)e->id)
         return true;
-      if (!e->fluid && io->kind == IS_PAT_KIND_ITEM && io->id == (uint32_t)e->id)
+      if (!e->fluid && io->kind == IS_PAT_KIND_ITEM &&
+          io->id == (uint32_t)e->id)
         return true;
     }
   }
@@ -3608,8 +3829,7 @@ static ISPatternRects IS_GetPatternRects(ISTerminalCtx *t) {
     R.outRect = (Rectangle){(float)R.outBlockX, R.y0 + (float)step,
                             (float)IS_SLOT, (float)IS_SLOT};
     R.outBlockRect = R.outRect;
-    R.arrowRect = (Rectangle){R.outRect.x,
-                              R.outRect.y + (float)IS_SLOT + 6.0f,
+    R.arrowRect = (Rectangle){R.outRect.x, R.outRect.y + (float)IS_SLOT + 6.0f,
                               (float)IS_SLOT, 40.0f};
     R.encOutRect = (Rectangle){R.outRect.x, R.arrowRect.y + 44.0f,
                                (float)IS_SLOT, (float)IS_SLOT};
@@ -3618,19 +3838,18 @@ static ISPatternRects IS_GetPatternRects(ISTerminalCtx *t) {
     R.y0 = (float)t->craftY - 2.0f * (float)step;
     R.craftX = t->cx + (t->gridW - totalW) / 2;
     R.outBlockX = R.craftX + 4 * step;
-    R.inRect = (Rectangle){(float)R.craftX, R.y0,
-                           (float)(3 * step - IS_PAD),
+    R.inRect = (Rectangle){(float)R.craftX, R.y0, (float)(3 * step - IS_PAD),
                            (float)(3 * step - IS_PAD)};
-    R.outBlockRect = (Rectangle){(float)R.outBlockX, R.y0,
-                                 (float)(3 * step - IS_PAD),
-                                 (float)(3 * step - IS_PAD)};
+    R.outBlockRect =
+        (Rectangle){(float)R.outBlockX, R.y0, (float)(3 * step - IS_PAD),
+                    (float)(3 * step - IS_PAD)};
     R.outRect = R.outBlockRect;
     R.arrowRect = (Rectangle){(float)(R.outBlockX + step),
                               R.y0 + (float)(3 * step - IS_PAD) + 4.0f,
                               (float)IS_SLOT, 40.0f};
-    R.encOutRect = (Rectangle){(float)(R.outBlockX + step),
-                               R.arrowRect.y + 44.0f, (float)IS_SLOT,
-                               (float)IS_SLOT};
+    R.encOutRect =
+        (Rectangle){(float)(R.outBlockX + step), R.arrowRect.y + 44.0f,
+                    (float)IS_SLOT, (float)IS_SLOT};
   }
 
   if (t->encShaped)
@@ -3654,8 +3873,9 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     ISTerminalEntry *e = &isTerminalView[i];
     if (!IS_MatchSearch(e, s->search))
       continue;
-    ItemStack display = e->stack.id != ITEM_NONE ? e->stack
-                       : (ItemStack){e->id, e->amount, {FLUID_NONE, 0}};
+    ItemStack display = e->stack.id != ITEM_NONE
+                            ? e->stack
+                            : (ItemStack){e->id, e->amount, {FLUID_NONE, 0}};
     if (display.id == ITEM_NONE && e->fluid)
       display = (ItemStack){ITEM_NONE, e->amount, {FLUID_NONE, 0}};
     arrput(t->viewStacks, display);
@@ -3679,10 +3899,10 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     if (!IS_MatchSearch(e, s->search))
       continue;
     int col = visible % IS_COLS, row = visible / IS_COLS;
-    Rectangle rect = {(float)(t->cx + IS_PAD + col * (IS_SLOT + IS_PAD)),
-                      (float)(t->gridViewport.y + IS_PAD +
-                              row * (IS_SLOT + IS_PAD)),
-                      (float)IS_SLOT, (float)IS_SLOT};
+    Rectangle rect = {
+        (float)(t->cx + IS_PAD + col * (IS_SLOT + IS_PAD)),
+        (float)(t->gridViewport.y + IS_PAD + row * (IS_SLOT + IS_PAD)),
+        (float)IS_SLOT, (float)IS_SLOT};
     unsigned flags = GUI_SLOT_FLAG_ITEM_LIST | GUI_SLOT_FLAG_NO_QUICK;
     if (e->fluid)
       flags |= GUI_SLOT_FLAG_FLUID_LIST;
@@ -3761,8 +3981,8 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
           unsigned flags = GUI_SLOT_FLAG_NO_QUICK;
           if (t->encIn[actual].kind == IS_PAT_KIND_FLUID)
             flags |= GUI_SLOT_FLAG_FLUID_LIST;
-          int idx = Gui_AddSlot(s, rect, &t->encInView[actual], flags,
-                                1000 + actual);
+          int idx =
+              Gui_AddSlot(s, rect, &t->encInView[actual], flags, 1000 + actual);
           if (idx >= 0) {
             GuiSlot *sl = &s->slots[idx];
             if (t->encIn[actual].kind == IS_PAT_KIND_FLUID)
@@ -3823,18 +4043,17 @@ static void IS_BuildTerminalSlots(GuiScreen *s) {
     Rectangle outRect = {(float)(craftX + 3 * step + IS_PAD),
                          (float)(t->craftY + step), (float)IS_SLOT,
                          (float)IS_SLOT};
-    int outIdx =
-        Gui_AddSlot(s, outRect, NULL,
-                    GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_OUTPUT |
-                        GUI_SLOT_FLAG_NO_QUICK,
-                    200);
+    int outIdx = Gui_AddSlot(s, outRect, NULL,
+                             GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_OUTPUT |
+                                 GUI_SLOT_FLAG_NO_QUICK,
+                             200);
     if (outIdx >= 0) {
       s->slots[outIdx].onClick = IS_CraftResultClick;
       s->slots[outIdx].user = t;
     }
   }
-  Gui_AppendInventory(s, t->game->mainInv, INV_SLOTS, t->cx, t->invY,
-                      IS_SLOT, IS_PAD);
+  Gui_AppendInventory(s, t->game->mainInv, INV_SLOTS, t->cx, t->invY, IS_SLOT,
+                      IS_PAD);
 }
 
 static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
@@ -3862,10 +4081,13 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
         int dir = (wheel > 0.0f) ? -1 : 1;
         if (CheckCollisionPointRec(m, R.inRect)) {
           int maxRow = (IS_PATTERN_MAX_IN / 3) - 3;
-          if (maxRow < 0) maxRow = 0;
+          if (maxRow < 0)
+            maxRow = 0;
           int row = t->encInOffset / step + dir;
-          if (row < 0) row = 0;
-          if (row > maxRow) row = maxRow;
+          if (row < 0)
+            row = 0;
+          if (row > maxRow)
+            row = maxRow;
           int off = row * step;
           if (off != t->encInOffset) {
             t->encInOffset = off;
@@ -3873,10 +4095,13 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
           }
         } else if (CheckCollisionPointRec(m, R.outBlockRect)) {
           int maxRow = ((IS_PATTERN_MAX_OUT + 2) / 3) - 3;
-          if (maxRow < 0) maxRow = 0;
+          if (maxRow < 0)
+            maxRow = 0;
           int row = t->encOutOffset / step + dir;
-          if (row < 0) row = 0;
-          if (row > maxRow) row = maxRow;
+          if (row < 0)
+            row = 0;
+          if (row > maxRow)
+            row = maxRow;
           int off = row * step;
           if (off != t->encOutOffset) {
             t->encOutOffset = off;
@@ -3957,8 +4182,7 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
       IS_Close(&ctx);
     }
   }
-  if (strcmp(s->search, t->lastSearch) != 0 ||
-      isTerminalSort != t->savedSort) {
+  if (strcmp(s->search, t->lastSearch) != 0 || isTerminalSort != t->savedSort) {
     snprintf(t->lastSearch, sizeof(t->lastSearch), "%s", s->search);
     t->savedSort = isTerminalSort;
     t->savedScroll = s->scrollY;
@@ -3975,15 +4199,16 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
   DrawRectangleRec(isPatternBtn, CheckCollisionPointRec(m, isPatternBtn)
                                      ? (Color){70, 90, 120, 255}
                                      : (Color){45, 55, 70, 255});
-  DrawTextEx(Ui_Font(), t->patternMode ? "Storage" : "Pattern",
-             (Vector2){isPatternBtn.x + 8,
-                       isPatternBtn.y +
-                           (isPatternBtn.height - Ui_Scale(18)) * 0.5f},
-             Ui_Scale(18), 0, WHITE);
+  DrawTextEx(
+      Ui_Font(), t->patternMode ? "Storage" : "Pattern",
+      (Vector2){isPatternBtn.x + 8,
+                isPatternBtn.y + (isPatternBtn.height - Ui_Scale(18)) * 0.5f},
+      Ui_Scale(18), 0, WHITE);
   DrawRectangleRec(isJobsBtn, CheckCollisionPointRec(m, isJobsBtn)
                                   ? (Color){70, 90, 120, 255}
                                   : (Color){45, 55, 70, 255});
-  DrawTextEx(Ui_Font(), "Jobs", (Vector2){isJobsBtn.x + 8,
+  DrawTextEx(Ui_Font(), "Jobs",
+             (Vector2){isJobsBtn.x + 8,
                        isJobsBtn.y + (isJobsBtn.height - Ui_Scale(18)) * 0.5f},
              Ui_Scale(18), 0, WHITE);
   {
@@ -3996,7 +4221,8 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
   if (t->patternMode) {
     ISPatternRects R = IS_GetPatternRects(t);
     bool arrowHot = CheckCollisionPointRec(m, R.arrowRect);
-    Color ac = arrowHot ? (Color){195, 195, 195, 255} : (Color){128, 128, 128, 255};
+    Color ac =
+        arrowHot ? (Color){195, 195, 195, 255} : (Color){128, 128, 128, 255};
     float ax = R.arrowRect.x, ay = R.arrowRect.y, aw = R.arrowRect.width;
     float cx = ax + aw * 0.5f;
     DrawRectangle((int)(cx - 8.0f), (int)ay, 16, 16, ac);
@@ -4056,16 +4282,16 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
   s->showItemList = true;
   s->searchPlaceholder = "search...";
   s->searchRect = (Rectangle){(float)termCtx.cx, 24.0f, (float)gridW, 36.0f};
-  isSortBtn = (Rectangle){s->panelX - 126.0f, s->searchRect.y + 4.0f, 120.0f, 28.0f};
+  isSortBtn =
+      (Rectangle){s->panelX - 126.0f, s->searchRect.y + 4.0f, 120.0f, 28.0f};
   isPatternBtn = (Rectangle){isSortBtn.x, isSortBtn.y + 36.0f, 120.0f, 28.0f};
   isJobsBtn = (Rectangle){isSortBtn.x, isPatternBtn.y + 36.0f, 120.0f, 28.0f};
 
   termCtx.invY = (int)s->panelY + (int)s->panelH - IS_PAD - 6 * step - 14;
   termCtx.craftY = termCtx.invY - 3 * step - 8;
   float gridTop = isSortBtn.y + isSortBtn.height + 8.0f;
-  termCtx.gridViewport =
-      (Rectangle){(float)termCtx.cx, gridTop, (float)gridW,
-                  (float)(termCtx.craftY - gridTop - 8.0f)};
+  termCtx.gridViewport = (Rectangle){(float)termCtx.cx, gridTop, (float)gridW,
+                                     (float)(termCtx.craftY - gridTop - 8.0f)};
   if (termCtx.gridViewport.height < (float)(step * 3))
     termCtx.gridViewport.height = (float)(step * 3);
 
@@ -4092,7 +4318,8 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
 
 static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
                              BlockTickFn tick, BlockInteractFn interact,
-                             bool controller, bool cableShape, const char *tooltip) {
+                             bool controller, bool cableShape,
+                             const char *tooltip) {
   BlockDef b = {0};
   b.name = name;
   for (int f = 0; f < 6; f++)
@@ -4104,7 +4331,8 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
   b.tickInterval = 1;
   b.tickOnPlace = tick != NULL;
   b.onInteract = interact;
-  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) | CONNECT_KIND_MASK(CAP_FLUID) |
+  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
+                      CONNECT_KIND_MASK(CAP_FLUID) |
                       CONNECT_KIND_MASK(CAP_ENERGY);
   if (cableShape) {
     b.connectThickness = 6.0f / 16.0f;
@@ -4459,9 +4687,8 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
                         IS_ItemKey((ItemId)iid, inst, (FluidId)fid, famt), val);
               }
             }
-            if (c.ok &&
-                (!SaveCursor_U32(&c, &physFluidCount) ||
-                 physFluidCount > 1000000)) {
+            if (c.ok && (!SaveCursor_U32(&c, &physFluidCount) ||
+                         physFluidCount > 1000000)) {
               c.ok = false;
             } else if (c.ok) {
               for (uint32_t bi = 0; bi < physFluidCount && c.ok; bi++) {
@@ -4489,8 +4716,7 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
                 !SaveCursor_I32(&c, &st.providerY) ||
                 !SaveCursor_I32(&c, &st.providerZ) ||
                 !SaveCursor_I32(&c, &st.providerSlot) ||
-                !SaveCursor_U32(&c, &inCount) ||
-                inCount > IS_PATTERN_MAX_IN) {
+                !SaveCursor_U32(&c, &inCount) || inCount > IS_PATTERN_MAX_IN) {
               c.ok = false;
               break;
             }
@@ -4625,8 +4851,8 @@ static void IS_InterfaceSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
                                           scr->boundY, scr->boundZ);
   if (st == NULL)
     return;
-  bool clear = button == GUI_MOUSE_RIGHT || cursor == NULL ||
-               cursor->count == 0;
+  bool clear =
+      button == GUI_MOUSE_RIGHT || cursor == NULL || cursor->count == 0;
   if (!fluid) {
     if (!clear && cursor->id != ITEM_NONE) {
       U128 amt = cursor->count;
@@ -4721,10 +4947,9 @@ static void IS_InterfaceDrawFilters(GuiScreen *scr,
     float y = s->rect.y - (s->scrolled ? (float)scr->scrollY : 0);
     DrawRectangle((int)s->rect.x + 2, (int)y + 2, (int)s->rect.width - 4,
                   (int)s->rect.height - 4, (Color){255, 255, 255, 80});
-    DrawRectangleLinesEx(
-        (Rectangle){s->rect.x + 2, y + 2, s->rect.width - 4,
-                    s->rect.height - 4},
-        1, (Color){220, 220, 220, 170});
+    DrawRectangleLinesEx((Rectangle){s->rect.x + 2, y + 2, s->rect.width - 4,
+                                     s->rect.height - 4},
+                         1, (Color){220, 220, 220, 170});
   }
   if (scr->hasScrollArea)
     EndScissorMode();
@@ -4749,17 +4974,16 @@ static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   Rectangle viewport = {(float)gx, (float)gy, (float)(cols * step),
                         (float)availH};
   Gui_BeginScrollArea(scr, viewport);
-  BlockState *st =
-      scr->bound ? World_GetBlockState(scr->boundWorld, scr->boundX,
-                                       scr->boundY, scr->boundZ)
-                 : NULL;
+  BlockState *st = scr->bound
+                       ? World_GetBlockState(scr->boundWorld, scr->boundX,
+                                             scr->boundY, scr->boundZ)
+                       : NULL;
   int row = 0;
   for (int i = 0; i < IS_IF_FLUID_SLOTS; i++) {
     int col = i % cols;
     int r = i / cols;
-    Rectangle rect = {(float)(gx + col * step),
-                      (float)(gy + (row + r) * step), (float)l->slotSize,
-                      (float)l->slotSize};
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + (row + r) * step),
+                      (float)l->slotSize, (float)l->slotSize};
     int idx = Gui_AddSlotEx(scr, rect, NULL,
                             GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST |
                                 GUI_SLOT_FLAG_NO_QUICK,
@@ -4778,17 +5002,16 @@ static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
       FluidId want = (FluidId)BlockState_GetFluid(st, idKey, FLUID_NONE);
       int32_t amt = BlockState_GetInt(st, amtKey, 0);
       if (want != FLUID_NONE)
-        s->ghostFluid = (FluidStack){want, amt > 0 ? (U128)amt
-                                                   : IS_IF_TANK_CAPACITY};
+        s->ghostFluid =
+            (FluidStack){want, amt > 0 ? (U128)amt : IS_IF_TANK_CAPACITY};
     }
   }
   row = (IS_IF_FLUID_SLOTS + cols - 1) / cols;
   for (int i = 0; i < IS_IF_FLUID_SLOTS; i++) {
     int col = i % cols;
     int r = i / cols;
-    Rectangle rect = {(float)(gx + col * step),
-                      (float)(gy + (row + r) * step), (float)l->slotSize,
-                      (float)l->slotSize};
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + (row + r) * step),
+                      (float)l->slotSize, (float)l->slotSize};
     int idx = Gui_AddFluidStorage(scr, rect, i, IS_IF_TANK_CAPACITY);
     if (idx >= 0)
       scr->slots[idx].scrolled = true;
@@ -4797,12 +5020,10 @@ static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   for (int i = 0; i < IS_IF_ITEM_SLOTS; i++) {
     int col = i % cols;
     int r = i / cols;
-    Rectangle rect = {(float)(gx + col * step),
-                      (float)(gy + (row + r) * step), (float)l->slotSize,
-                      (float)l->slotSize};
-    int idx = Gui_AddSlotEx(scr, rect, NULL,
-                            GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i,
-                            NULL);
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + (row + r) * step),
+                      (float)l->slotSize, (float)l->slotSize};
+    int idx = Gui_AddSlotEx(
+        scr, rect, NULL, GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i, NULL);
     if (idx >= 0) {
       GuiSlot *s = &scr->slots[idx];
       s->scrolled = true;
@@ -4823,9 +5044,8 @@ static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   for (int i = 0; i < IS_IF_ITEM_SLOTS; i++) {
     int col = i % cols;
     int r = i / cols;
-    Rectangle rect = {(float)(gx + col * step),
-                      (float)(gy + (row + r) * step), (float)l->slotSize,
-                      (float)l->slotSize};
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + (row + r) * step),
+                      (float)l->slotSize, (float)l->slotSize};
     int idx = Gui_AddMachineSlotBound(scr, rect, m, i);
     if (idx >= 0)
       scr->slots[idx].scrolled = true;
@@ -4865,7 +5085,8 @@ static void IS_InterfaceTick(World *w, int x, int y, int z, BlockId id,
       continue;
     bool plain = cur.instanceId == 0 && cur.fluid.id == FLUID_NONE;
     bool match = want != ITEM_NONE && cur.id == want && plain;
-    if (cur.count > 0 && cur.id != ITEM_NONE && (!match || cur.count > wantAmt)) {
+    if (cur.count > 0 && cur.id != ITEM_NONE &&
+        (!match || cur.count > wantAmt)) {
       U128 flush = match ? (cur.count - wantAmt) : cur.count;
       U128 moved = IS_AddItemKey(&ctx, IS_ItemKeyOf(&cur), flush);
       if (moved > 0) {
@@ -4950,9 +5171,8 @@ static void IS_RegisterInterface(void) {
   def.slots = ifSlots;
   def.slotCount = IS_IF_ITEM_SLOTS;
   for (int i = 0; i < IS_IF_FLUID_SLOTS; i++)
-    def.fluidTanks[i] = (MachineFluidTankDef){.capacity = IS_IF_TANK_CAPACITY,
-                                              .input = true,
-                                              .output = true};
+    def.fluidTanks[i] = (MachineFluidTankDef){
+        .capacity = IS_IF_TANK_CAPACITY, .input = true, .output = true};
   def.fluidTankCount = IS_IF_FLUID_SLOTS;
   def.voltageTier = (uint8_t)VOLT_HV;
   def.buildGuiSlots = IS_InterfaceBuildGuiSlots;
@@ -5009,9 +5229,8 @@ static void IS_OutputBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   for (int i = 0; i < IS_OUTPUT_BUS_FLUID_SLOTS; i++) {
     int col = i % cols;
     int r = i / cols;
-    Rectangle rect = {(float)(gx + col * step),
-                      (float)(gy + (row + r) * step), (float)l->slotSize,
-                      (float)l->slotSize};
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + (row + r) * step),
+                      (float)l->slotSize, (float)l->slotSize};
     int idx = Gui_AddFluidStorage(scr, rect, i, IS_OUTPUT_BUS_TANK_CAPACITY);
     if (idx >= 0)
       scr->slots[idx].scrolled = true;
@@ -5020,9 +5239,8 @@ static void IS_OutputBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   for (int i = 0; i < IS_OUTPUT_BUS_SLOTS; i++) {
     int col = i % cols;
     int r = i / cols;
-    Rectangle rect = {(float)(gx + col * step),
-                      (float)(gy + (row + r) * step), (float)l->slotSize,
-                      (float)l->slotSize};
+    Rectangle rect = {(float)(gx + col * step), (float)(gy + (row + r) * step),
+                      (float)l->slotSize, (float)l->slotSize};
     int idx = Gui_AddMachineSlotBound(scr, rect, m, i);
     if (idx >= 0)
       scr->slots[idx].scrolled = true;
@@ -5059,8 +5277,8 @@ static void IS_OutputBusTick(World *w, int x, int y, int z, BlockId id,
   for (int i = 0; i < IS_OUTPUT_BUS_FLUID_SLOTS; i++) {
     FluidStack fs = {0};
     U128 cap = 0;
-    if (!World_BlockStateGetFluid(w, x, y, z, i, &fs, &cap) ||
-        fs.amount == 0 || fs.id == FLUID_NONE)
+    if (!World_BlockStateGetFluid(w, x, y, z, i, &fs, &cap) || fs.amount == 0 ||
+        fs.id == FLUID_NONE)
       continue;
     if (cap == 0)
       cap = IS_OUTPUT_BUS_TANK_CAPACITY;
@@ -5137,7 +5355,8 @@ static void IS_RegisterProvider(void) {
   static MachineDef def = {0};
   def.id[0] = '\0';
   snprintf(def.id, sizeof(def.id), "%s", "integrated_storage_pattern_provider");
-  snprintf(def.name, sizeof(def.name), "%s", "Integrated Storage Pattern Provider");
+  snprintf(def.name, sizeof(def.name), "%s",
+           "Integrated Storage Pattern Provider");
   def.slots = provSlots;
   def.slotCount = IS_PROVIDER_SLOTS;
   def.voltageTier = (uint8_t)VOLT_HV;
@@ -5149,12 +5368,14 @@ static void IS_RegisterProvider(void) {
     b.tex[f] = "assets/item/is_provider.png";
   b.hardness = 2.0f;
   b.minTier = (uint8_t)VOLT_HV;
-  b.tooltip = "Holds patterns for autocrafting; pushes to and pulls from the adjacent machine";
+  b.tooltip = "Holds patterns for autocrafting; pushes to and pulls from the "
+              "adjacent machine";
   b.tick = IS_ProviderTick;
   b.tickInterval = 1;
   b.tickOnPlace = true;
   b.onInteract = MachineInteractDefault;
-  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) | CONNECT_KIND_MASK(CAP_FLUID) |
+  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
+                      CONNECT_KIND_MASK(CAP_FLUID) |
                       CONNECT_KIND_MASK(CAP_ENERGY);
   b.shape = BLOCK_SHAPE_CUBE;
   b.solid = true;
@@ -5170,16 +5391,15 @@ static void IS_RegisterProvider(void) {
 }
 
 static void IS_Init(void) {
-  IS_RegisterBlock("Integrated Storage Cable",
-                   "assets/item/is_cable.png", &isCable, NULL, NULL, false,
-                   true, "Carries the Integrated Storage network");
+  IS_RegisterBlock("Integrated Storage Cable", "assets/item/is_cable.png",
+                   &isCable, NULL, NULL, false, true,
+                   "Carries the Integrated Storage network");
   IS_RegisterBlock("Integrated Storage Controller",
                    "assets/item/is_controller.png", &isController,
                    IS_ControllerTick, NULL, true, false,
                    "HV power input for an Integrated Storage network");
-  IS_RegisterBlock("Integrated Storage Terminal",
-                   "assets/item/is_terminal.png", &isTerminal, NULL,
-                   IS_TerminalInteract, false, false,
+  IS_RegisterBlock("Integrated Storage Terminal", "assets/item/is_terminal.png",
+                   &isTerminal, NULL, IS_TerminalInteract, false, false,
                    "Access items and fluids in the network");
   ItemInstance_RegisterKind(&isPatternKind);
   {

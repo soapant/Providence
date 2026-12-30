@@ -24,9 +24,9 @@ static void FluidHeaterInit(void) {
               {.output = true},
           },
       .defaultTime = 100,
-        .multiblockCasing = "Heated Casing",
+      .multiblockCasing = "Heated Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

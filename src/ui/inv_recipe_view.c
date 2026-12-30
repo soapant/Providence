@@ -546,8 +546,8 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
         continue;
       outTanks[tn++] = (MachineFluidTankDef){
           .input = true,
-          .capacity = ing->amount > UINT32_MAX ? UINT32_MAX
-                                               : (uint32_t)ing->amount};
+          .capacity =
+              ing->amount > UINT32_MAX ? UINT32_MAX : (uint32_t)ing->amount};
     }
     for (int i = 0; i < r->outputCount && tn < BLOCK_FLUID_TANKS_MAX; i++) {
       const Ingredient *ing = &r->outputs[i];
@@ -555,8 +555,8 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
         continue;
       outTanks[tn++] = (MachineFluidTankDef){
           .output = true,
-          .capacity = ing->amount > UINT32_MAX ? UINT32_MAX
-                                               : (uint32_t)ing->amount};
+          .capacity =
+              ing->amount > UINT32_MAX ? UINT32_MAX : (uint32_t)ing->amount};
     }
   } else {
     int inIdx = 0, outIdx = 0;

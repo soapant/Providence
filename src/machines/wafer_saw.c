@@ -26,9 +26,9 @@ static void WaferSawInit(void) {
               {.input = true},
           },
       .defaultTime = 400,
-        .multiblockCasing = "Precision Casing",
+      .multiblockCasing = "Precision Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

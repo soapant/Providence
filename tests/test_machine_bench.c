@@ -138,7 +138,6 @@ static void BenchVariant(const char *label, const char *blockName,
   World_Unload(&w);
 }
 
-
 static double benchIsMs = 0.0;
 static long benchIsTicks = 0;
 
@@ -165,7 +164,8 @@ static void BenchIntegratedStorage(void) {
   World_SetBlock(&w, x + 2, y - 1, z, chest);
   World_SetBlock(&w, x + 1, y + 1, z, fluidBus);
   World_SetBlock(&w, x + 2, y + 1, z, drum);
-  for (int i = 0; i < 20; i++) World_Update(&w, (Vector3){0, 0, 0});
+  for (int i = 0; i < 20; i++)
+    World_Update(&w, (Vector3){0, 0, 0});
   World_EnsureBlockRuntimeState(&w, x, y, z, ctrl);
   World_EnsureBlockRuntimeState(&w, x + 1, y - 1, z, itemBus);
   World_EnsureBlockRuntimeState(&w, x + 1, y + 1, z, fluidBus);
@@ -180,12 +180,16 @@ static void BenchIntegratedStorage(void) {
   assert(World_BlockStateGetEnergyEx(&w, x, y, z, 0, &eam, &ecap, &emr, &eme));
   assert(World_BlockStateSetEnergyEx(&w, x, y, z, 0, ecap, ecap, emr, eme));
 
-  typedef struct { unsigned char pad[256]; } ISCtx;
+  typedef struct {
+    unsigned char pad[256];
+  } ISCtx;
+
   ISCtx ctx;
   memset(&ctx, 0, sizeof(ctx));
   extern bool IS_Open(void *ctx, World *w, int x, int y, int z);
   extern void IS_Close(void *ctx);
-  extern U128 IS_AddItem(void *ctx, ItemId id, uint32_t instanceId, U128 amount);
+  extern U128 IS_AddItem(void *ctx, ItemId id, uint32_t instanceId,
+                         U128 amount);
   extern U128 IS_AddFluid(void *ctx, FluidId id, U128 amount);
   assert(IS_Open(&ctx, &w, x + 2, y, z));
   for (int i = 1; i < 2000; i++)
@@ -219,7 +223,9 @@ static void BenchIntegratedStorage(void) {
   double totalMs = (double)total / 1000.0;
   benchIsMs = totalMs;
   benchIsTicks = ticks;
-  printf("%-28s %d ticks, 2000 item types, 1 fluid, 2 buses: %.2f ms total (%.4g ms/tick), eu_before=%llu eu_after=%llu eu_used=%llu chest_rem=%llu drum_rem=%llu\n",
+  printf("%-28s %d ticks, 2000 item types, 1 fluid, 2 buses: %.2f ms total "
+         "(%.4g ms/tick), eu_before=%llu eu_after=%llu eu_used=%llu "
+         "chest_rem=%llu drum_rem=%llu\n",
          "integrated storage net", ticks, totalMs, totalMs / (double)ticks,
          (unsigned long long)U128_ToU64(eBefore),
          (unsigned long long)U128_ToU64(eAfter),
@@ -228,6 +234,7 @@ static void BenchIntegratedStorage(void) {
          (unsigned long long)U128_ToU64(drumFs.amount));
   World_Unload(&w);
 }
+
 static MultiblockCell dummySmallCells[] = {
     MB_CELL(0, 0, 0, 0), MB_CELL(1, 0, 0, 0),  MB_CELL(-1, 0, 0, 0),
     MB_CELL(0, 0, 1, 0), MB_CELL(0, 0, -1, 0),
@@ -796,7 +803,8 @@ int main(void) {
          (double)ds->recipesUs / 1000.0, (double)ds->techUs / 1000.0,
          (double)ds->totalUs / 1000.0);
   BenchVariant("electric furnace (idle)", "ULV Electric Furnace", 3, 0, NULL);
-  BenchVariant("electric furnace (sand+fuel)", "ULV Electric Furnace", 3, 1, NULL);
+  BenchVariant("electric furnace (sand+fuel)", "ULV Electric Furnace", 3, 1,
+               NULL);
   BenchVariant("electric furnace (+core)", "ULV Electric Furnace", 3, 1,
                "Providence 1 Core");
   BenchVariant("uv smelter (idle)", "UV Smelter", 5, 0, NULL);

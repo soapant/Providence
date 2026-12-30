@@ -587,8 +587,8 @@ U128 World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
   return moved;
 }
 
-U128 World_BlockStateRemoveFluid(World *world, int x, int y, int z,
-                                 int tank, FluidId id, U128 amount) {
+U128 World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank,
+                                 FluidId id, U128 amount) {
   if (amount == 0 || tank < 0 || !WorldYInRange(y))
     return 0;
   WORLD_LOCK(world);
@@ -794,14 +794,14 @@ static U128 TransferEnergyImpl(World *world, int sx, int sy, int sz,
       BlockEnergyStorage *src = &ss->energy[sStorage];
       BlockEnergyStorage *dst = &ds->energy[dStorage];
       U128 srcAvail = src->amount;
-      U128 srcLimit = U128_Mul(src->maxExtract,
-                              U128_FromU64(srcBurst > 0 ? srcBurst : 1));
+      U128 srcLimit =
+          U128_Mul(src->maxExtract, U128_FromU64(srcBurst > 0 ? srcBurst : 1));
       if (srcLimit > 0 && srcAvail > srcLimit)
         srcAvail = srcLimit;
       U128 space =
           dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
-      U128 dstLimit = U128_Mul(dst->maxReceive,
-                              U128_FromU64(dstBurst > 0 ? dstBurst : 1));
+      U128 dstLimit =
+          U128_Mul(dst->maxReceive, U128_FromU64(dstBurst > 0 ? dstBurst : 1));
       if (dstLimit > 0 && space > dstLimit)
         space = dstLimit;
       moved = amount < srcAvail ? amount : srcAvail;
@@ -893,8 +893,8 @@ U128 World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
 }
 
 U128 World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
-                                   int sTank, int dx, int dy, int dz,
-                                   int dTank, U128 amount) {
+                                   int sTank, int dx, int dy, int dz, int dTank,
+                                   U128 amount) {
   if (amount == 0 || sTank < 0 || dTank < 0 || !WorldYInRange(sy) ||
       !WorldYInRange(dy))
     return 0;

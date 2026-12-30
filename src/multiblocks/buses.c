@@ -209,7 +209,7 @@ static void BusRegisterVariant(int variant, VoltageTier tier, uint32_t amps) {
   if (ampVariant) {
     snprintf(ampOverlay, sizeof(ampOverlay), "assets/block/buses/%s_%ua.png",
              variant == BUS_VARIANT_ENERGY_INPUT ? "bus_energy_input"
-                                                : "bus_energy_output",
+                                                 : "bus_energy_output",
              amps);
     overlay = ampOverlay;
   }
@@ -354,7 +354,7 @@ void Buses_Init(void) {
   if (registered)
     return;
   registered = true;
-  static const uint32_t energyAmps[] = {2,   4,   16,  64,  128,
+  static const uint32_t energyAmps[] = {2,   4,   16,   64,  128,
                                         256, 512, 1024, 2048};
   for (int t = 1; t < VOLT_COUNT; t++)
     for (int v = 0; v < BUS_VARIANT_COUNT; v++) {

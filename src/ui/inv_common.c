@@ -130,8 +130,7 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
       U128 perCell = held->fluid.amount;
       U128 cells = held->count;
       U128 requested = perCell * cells;
-      U128 moved =
-          FluidCap_Add(&fc, sl->fluidTank, held->fluid.id, requested);
+      U128 moved = FluidCap_Add(&fc, sl->fluidTank, held->fluid.id, requested);
       if (moved > 0 && perCell > 0) {
         U128 fullMoved = moved / perCell;
         U128 partialMoved = moved % perCell;
@@ -147,11 +146,11 @@ bool InvFluidCellClick(GameState *game, GuiSlot *sl, bool leftPressed,
         } else {
           U128 leftFull = cells - fullMoved - 1;
           if (leftFull > 0) {
-            ItemStack full = {
-                held->id, leftFull, {held->fluid.id, perCell}};
+            ItemStack full = {held->id, leftFull, {held->fluid.id, perCell}};
             Inv_Add(game->mainInv, INV_SLOTS, full);
             if (full.count > 0) {
-              U128 remainTotal = (perCell - partialMoved) + full.count * perCell;
+              U128 remainTotal =
+                  (perCell - partialMoved) + full.count * perCell;
               U128 remainCells = 1 + full.count;
               held->count = remainCells;
               held->fluid.amount = remainTotal / remainCells;

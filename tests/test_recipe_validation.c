@@ -14,8 +14,8 @@ static bool HasGuaranteedItemProducer(ItemId id) {
   for (int i = 0; i < Recipes_Count(); i++) {
     const Recipe *r = Recipes_Get(i);
     for (int k = 0; k < r->outputCount; k++)
-      if (r->outputs[k].kind == INGREDIENT_ITEM &&
-          r->outputs[k].item == id && r->outputs[k].amount > 0 &&
+      if (r->outputs[k].kind == INGREDIENT_ITEM && r->outputs[k].item == id &&
+          r->outputs[k].amount > 0 &&
           (r->outputChance == NULL || r->outputChance[k] >= 100))
         return true;
   }
@@ -27,8 +27,7 @@ static void RegisterMachineRecipe(const char *machine, ItemId in, ItemId out) {
   snprintf(r.machine, sizeof(r.machine), "%s", machine);
   r.inputs = malloc(sizeof(Ingredient));
   assert(r.inputs != NULL);
-  r.inputs[0] =
-      (Ingredient){.kind = INGREDIENT_ITEM, .item = in, .amount = 1};
+  r.inputs[0] = (Ingredient){.kind = INGREDIENT_ITEM, .item = in, .amount = 1};
   r.inputCount = 1;
   r.outputs = calloc(1, sizeof(Ingredient));
   assert(r.outputs != NULL);
@@ -108,9 +107,10 @@ int main(void) {
   snprintf(otherMachine.name, sizeof(otherMachine.name), "Self Test Other");
   otherMachine.recipeId = "self_test_other";
   assert(Machine_Register(otherMachine));
-  RegisterMachineRecipe("self_test_other", Block_FromName("Stone") != BLOCK_AIR
-                                                ? Item_ForBlock(Block_FromName("Stone"))
-                                                : selfA,
+  RegisterMachineRecipe("self_test_other",
+                        Block_FromName("Stone") != BLOCK_AIR
+                            ? Item_ForBlock(Block_FromName("Stone"))
+                            : selfA,
                         selfA);
   assert(!CheckOutputContains("self_test_machine"));
 

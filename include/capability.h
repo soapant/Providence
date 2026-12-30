@@ -73,21 +73,19 @@ int FluidCap_TankCount(const FluidCapability *cap);
 bool FluidCap_Ensure(const FluidCapability *cap, int count);
 bool FluidCap_Get(const FluidCapability *cap, int tank, FluidStack *out,
                   U128 *capacity);
-bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id,
-                  U128 amount, U128 capacity);
+bool FluidCap_Set(const FluidCapability *cap, int tank, FluidId id, U128 amount,
+                  U128 capacity);
 U128 FluidCap_Add(const FluidCapability *cap, int tank, FluidId id,
                   U128 amount);
 U128 FluidCap_Remove(const FluidCapability *cap, int tank, FluidId id,
                      U128 amount);
-U128 FluidCap_DrainInto(const FluidCapability *cap, int tank,
-                        FluidStack *dst, U128 dstCapacity,
-                        U128 max);
-U128 FluidCap_FillFrom(const FluidCapability *cap, int tank,
-                       FluidStack *src, U128 max);
+U128 FluidCap_DrainInto(const FluidCapability *cap, int tank, FluidStack *dst,
+                        U128 dstCapacity, U128 max);
+U128 FluidCap_FillFrom(const FluidCapability *cap, int tank, FluidStack *src,
+                       U128 max);
 U128 FluidCap_TransferOnSide(const FluidCapability *src, int srcTank,
                              const FluidCapability *dst, int dstTank,
-                             U128 amount, BlockDir srcSide,
-                             BlockDir dstSide);
+                             U128 amount, BlockDir srcSide, BlockDir dstSide);
 
 int ItemCap_SlotCount(const ItemCapability *cap);
 bool ItemSlotExtractable(struct World *world, int x, int y, int z, int slot);

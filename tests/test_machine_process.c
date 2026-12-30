@@ -177,8 +177,8 @@ static void TestMultiRecipeTick(MachineContext *ctx) {
 }
 
 REGISTER_MACHINE(test_multi_recipe, "Test Multi Recipe Machine",
-                 (.id = "test_multi_recipe", .name = "Test Multi Recipe Machine",
-                  .slotCount = 2,
+                 (.id = "test_multi_recipe",
+                  .name = "Test Multi Recipe Machine", .slotCount = 2,
                   .slots = MACHINE_SLOTS(MACHINE_SLOT_IN, MACHINE_SLOT_OUT),
                   .recipeId = "test_multi_primary",
                   .extraRecipeIds = {"test_eu_machine"},

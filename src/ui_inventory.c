@@ -220,9 +220,9 @@ void UiInventory_Update(GameState *game) {
       if (hsl != NULL && hsl->listEntry >= 0) {
         ItemBookmarkEntry *bm = &game->world.itemBookmarks[hsl->listEntry];
         long step = ctrlK ? 64L : 1L;
-        long v = (long)(bm->count > 0 ? bm->count : 1) +
-                 (long)(wheel > 0.0f ? 1 : -1) * step *
-                     (long)(fabsf(wheel) + 0.5f);
+        long v =
+            (long)(bm->count > 0 ? bm->count : 1) +
+            (long)(wheel > 0.0f ? 1 : -1) * step * (long)(fabsf(wheel) + 0.5f);
         if (v < 1)
           v = 1;
         if (v > 999999999L)
@@ -502,7 +502,8 @@ void UiInventory_Update(GameState *game) {
                (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->onClick != NULL &&
                IS_SlotCraftable(game, sl)) {
       (void)IS_OpenCraftPopupForSlot(game, sl);
-    } else if (shift && leftHeld && game->guiOpen && game->gui.screenKind == 110 &&
+    } else if (shift && leftHeld && game->guiOpen &&
+               game->gui.screenKind == 110 &&
                (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) && sl->onClick != NULL &&
                !IS_SlotCraftable(game, sl)) {
       static double isShiftNext = 0.0;

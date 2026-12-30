@@ -51,9 +51,12 @@ static void World_CollectSaveRefs(World *world,
         int lx = (int)(k / ((size_t)WORLD_HEIGHT * CHUNK_SIZE));
         int ly = (int)((k / CHUNK_SIZE) % WORLD_HEIGHT);
         int lz = (int)(k % CHUNK_SIZE);
-        SaveStateRef ref = {c->chunkX * CHUNK_SIZE + lx, ly + WORLD_HEIGHT_BASE,
-                            c->chunkZ * CHUNK_SIZE + lz, c->blocks[lx][ly][lz],
-                            st, NULL};
+        SaveStateRef ref = {c->chunkX * CHUNK_SIZE + lx,
+                            ly + WORLD_HEIGHT_BASE,
+                            c->chunkZ * CHUNK_SIZE + lz,
+                            c->blocks[lx][ly][lz],
+                            st,
+                            NULL};
         arrpush(world->saveStates, ref);
       }
     }
@@ -82,8 +85,9 @@ static void World_CollectSaveRefs(World *world,
     }
   }
   for (int i = 0; i < pendStateCount; i++) {
-    SaveStateRef ref = {pendStates[i].x, pendStates[i].y, pendStates[i].z,
-                        BLOCK_AIR, NULL, &pendStates[i]};
+    SaveStateRef ref = {
+        pendStates[i].x, pendStates[i].y, pendStates[i].z, BLOCK_AIR, NULL,
+        &pendStates[i]};
     arrpush(world->saveStates, ref);
   }
   world->saveStateCount = (int)arrlen(world->saveStates);
@@ -163,8 +167,8 @@ static bool SaveReadSettings(World *world, const unsigned char *data,
   return true;
 }
 
-static bool SaveWriteWorldgen(World *world, uint32_t *len,
-                              unsigned char **data, void *ud) {
+static bool SaveWriteWorldgen(World *world, uint32_t *len, unsigned char **data,
+                              void *ud) {
   (void)ud;
   SaveBuf b;
   SaveBuf_Init(&b);
@@ -500,8 +504,7 @@ static bool SaveReadBlockFluids(World *world, const unsigned char *data,
     if (!SaveCursor_I32(&c, &x) || !SaveCursor_I32(&c, &y) ||
         !SaveCursor_I32(&c, &z) || !SaveCursor_I32(&c, &fc) || fc < 0)
       return false;
-    int stored =
-        gSaveLoadVersion >= 13 ? fc : SAVE_LEGACY_FLUID_TANKS_MAX;
+    int stored = gSaveLoadVersion >= 13 ? fc : SAVE_LEGACY_FLUID_TANKS_MAX;
     BlockFluidTank *tanks =
         stored > 0 ? calloc((size_t)stored, sizeof(BlockFluidTank)) : NULL;
     if (stored > 0 && tanks == NULL)
@@ -1179,8 +1182,7 @@ static bool WriteStack(FILE *f, const ItemStack *s) {
          fwrite(&hi, sizeof(hi), 1, f) == 1;
   } else {
     uint64_t legacy = U128_ToU64(famt);
-    ok = ok && WriteStr(f, fname) &&
-         fwrite(&legacy, sizeof(legacy), 1, f) == 1;
+    ok = ok && WriteStr(f, fname) && fwrite(&legacy, sizeof(legacy), 1, f) == 1;
   }
   if (ok && gSaveWriteVersion >= 15)
     ok = fwrite(&dur, sizeof(dur), 1, f) == 1;
@@ -1339,9 +1341,9 @@ static bool SaveWriteStateRecord(FILE *f, int32_t x, int32_t y, int32_t z,
   int32_t slotCount = st->slotCount;
   int32_t kvCount = st->kvCount;
   BlockType *saveBt = pending != NULL ? NULL : Block_GetType(saveId);
-  int32_t schemaVersion =
-      pending != NULL ? pending->schemaVersion
-                      : (saveBt != NULL ? saveBt->schemaVersion : 0);
+  int32_t schemaVersion = pending != NULL
+                              ? pending->schemaVersion
+                              : (saveBt != NULL ? saveBt->schemaVersion : 0);
   bool ok = fwrite(&x, 4, 1, f) == 1 && fwrite(&y, 4, 1, f) == 1 &&
             fwrite(&z, 4, 1, f) == 1 && fwrite(&progress, 4, 1, f) == 1 &&
             fwrite(&slotCount, 4, 1, f) == 1;
@@ -1397,8 +1399,7 @@ static PendingBlockState *CopyPendingBlockStates(World *world, int *outCount) {
              (size_t)src->slotCount * sizeof(ItemStack));
     }
     if (src->slotCount > 0 && src->slotKeys != NULL) {
-      dst->slotKeys =
-          malloc((size_t)src->slotCount * sizeof(*dst->slotKeys));
+      dst->slotKeys = malloc((size_t)src->slotCount * sizeof(*dst->slotKeys));
       if (dst->slotKeys == NULL) {
         ok = false;
         break;
@@ -1442,8 +1443,7 @@ static PendingFluidState *CopyPendingFluids(World *world, int *outCount) {
     *dst = *src;
     dst->fluids = NULL;
     if (src->fluidCount > 0 && src->fluids != NULL) {
-      dst->fluids =
-          malloc((size_t)src->fluidCount * sizeof(BlockFluidTank));
+      dst->fluids = malloc((size_t)src->fluidCount * sizeof(BlockFluidTank));
       if (dst->fluids == NULL) {
         ok = false;
         break;
@@ -1523,7 +1523,8 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   snprintf(tmpPath, sizeof(tmpPath), "%s.tmp", path);
 
   int pendStateCount = 0, pendFluidCount = 0, pendEnergyCount = 0;
-  PendingBlockState *pendStates = CopyPendingBlockStates(world, &pendStateCount);
+  PendingBlockState *pendStates =
+      CopyPendingBlockStates(world, &pendStateCount);
   PendingFluidState *pendFluids = CopyPendingFluids(world, &pendFluidCount);
   PendingEnergyState *pendEnergy = CopyPendingEnergy(world, &pendEnergyCount);
 
@@ -1601,8 +1602,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
               break;
             }
             snap->kvCount = orig->kvCount;
-            memcpy(snap->kv, orig->kv,
-                   (size_t)orig->kvCount * sizeof(BlockKV));
+            memcpy(snap->kv, orig->kv, (size_t)orig->kvCount * sizeof(BlockKV));
           }
           if (orig->fluidCount > 0) {
             if (!BlockStateEnsureFluids(snap, orig->fluidCount)) {
@@ -1693,7 +1693,7 @@ bool World_Save(World *world, Vector3 playerPos, float yaw, float pitch,
   for (int i = 0; ok && i < world->saveStateCount; i++) {
     SaveStateRef *ref = &world->saveStates[i];
     ok = SaveWriteStateRecord(f, ref->x, ref->y, ref->z, ref->id, ref->state,
-                             ref->pending);
+                              ref->pending);
   }
 
   uint32_t auxCount = (uint32_t)world->saveAuxCount;

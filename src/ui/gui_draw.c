@@ -636,9 +636,8 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
                   (float)l->panelY + (float)l->pad, w, h};
 }
 
-
 void FormatCount(char *buf, int cap, U128 v) {
-  static const char *const suffixes[] = {"K",  "M", "B", "T", "Qa", "Qi",
+  static const char *const suffixes[] = {"K",  "M",  "B",  "T",  "Qa", "Qi",
                                          "Sx", "Sp", "Oc", "No", "Dc"};
   if (cap <= 0)
     return;
@@ -665,9 +664,8 @@ void FormatCount(char *buf, int cap, U128 v) {
     for (int i = 0; i < exp10 - 1; i++)
       scale *= 10;
     U128 sig = v / scale;
-    snprintf(buf, (size_t)cap, "%llu.%llue+%d",
-             (unsigned long long)(sig / 10), (unsigned long long)(sig % 10),
-             exp10);
+    snprintf(buf, (size_t)cap, "%llu.%llue+%d", (unsigned long long)(sig / 10),
+             (unsigned long long)(sig % 10), exp10);
     return;
   }
   U128 whole = v / div;
@@ -685,6 +683,7 @@ void FormatCount(char *buf, int cap, U128 v) {
              (unsigned long long)d2, suffixes[si]);
   }
 }
+
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
   Rectangle panel = {(float)screen->panelX, (float)screen->panelY,
                      (float)screen->panelW, (float)screen->panelH};
@@ -714,10 +713,9 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.height);
     }
     ItemStack drawStack = Gui_GetSlotStack(s);
-    bool hasContent =
-        (s->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0
-            ? s->fluidEntry != FLUID_NONE
-            : drawStack.id != ITEM_NONE && drawStack.count > 0;
+    bool hasContent = (s->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0
+                          ? s->fluidEntry != FLUID_NONE
+                          : drawStack.id != ITEM_NONE && drawStack.count > 0;
     if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || (hot && hasContent)) {
       Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
       Ui_DrawPanel((s->flags & GUI_SLOT_FLAG_FLUID_TANK) ? UI_PANEL_FLUID_SLOT
@@ -797,12 +795,13 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
       } else {
         if (hintDraw) {
           BeginScissorMode(x + 4, y + 4, w - 8, h - 8);
-          DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8), false);
+          DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8),
+                        false);
           EndScissorMode();
           if (clip)
-            BeginScissorMode((int)screen->scrollRect.x, (int)screen->scrollRect.y,
-                             (int)screen->scrollRect.width,
-                             (int)screen->scrollRect.height);
+            BeginScissorMode(
+                (int)screen->scrollRect.x, (int)screen->scrollRect.y,
+                (int)screen->scrollRect.width, (int)screen->scrollRect.height);
           DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){18, 18, 18, 185});
         } else {
           DrawStackIcon(
@@ -810,7 +809,8 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
               (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
                   (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
           if (ghostDraw)
-            DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
+            DrawRectangle(x + 2, y + 2, w - 4, h - 4,
+                          (Color){255, 255, 255, 40});
         }
         if (draw->count > 1) {
           char countText[48];

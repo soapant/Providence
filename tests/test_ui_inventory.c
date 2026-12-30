@@ -534,13 +534,13 @@ int main(void) {
                k == 0 ? "ui_test_primary" : "ui_test_extra");
       r.inputs = malloc(sizeof(Ingredient));
       assert(r.inputs != NULL);
-      r.inputs[0] = (Ingredient){
-          .kind = INGREDIENT_ITEM, .item = in, .amount = 1};
+      r.inputs[0] =
+          (Ingredient){.kind = INGREDIENT_ITEM, .item = in, .amount = 1};
       r.inputCount = 1;
       r.outputs = calloc(1, sizeof(Ingredient));
       assert(r.outputs != NULL);
-      r.outputs[0] = (Ingredient){
-          .kind = INGREDIENT_ITEM, .item = out, .amount = 1};
+      r.outputs[0] =
+          (Ingredient){.kind = INGREDIENT_ITEM, .item = out, .amount = 1};
       r.outputCount = 1;
       r.outputChance = calloc(1, 1);
       assert(r.outputChance != NULL);

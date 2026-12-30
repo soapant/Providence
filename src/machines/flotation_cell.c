@@ -27,9 +27,9 @@ static void FlotationCellInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-        .multiblockCasing = "Flotation Casing",
+      .multiblockCasing = "Flotation Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

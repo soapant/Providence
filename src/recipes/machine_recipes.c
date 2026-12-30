@@ -10,14 +10,12 @@ typedef struct {
 } MachineCompExtra;
 
 static const MachineCompExtra kMachineCompExtra[VOLT_COUNT] = {
-    [VOLT_ULV] = {0, 0, 0},   [VOLT_LV] = {1, 1, 0},
-    [VOLT_MV] = {2, 1, 1},    [VOLT_HV] = {3, 2, 1},
-    [VOLT_EV] = {4, 2, 2},    [VOLT_IV] = {5, 3, 2},
-    [VOLT_LUV] = {6, 3, 3},   [VOLT_ZPM] = {7, 4, 3},
-    [VOLT_UV] = {8, 4, 4},    [VOLT_UHV] = {9, 5, 4},
-    [VOLT_UEV] = {10, 5, 5},  [VOLT_UIV] = {11, 6, 5},
-    [VOLT_UMV] = {12, 6, 6},  [VOLT_UXV] = {13, 7, 6},
-    [VOLT_OPV] = {14, 7, 7},  [VOLT_MAX] = {15, 8, 7},
+    [VOLT_ULV] = {0, 0, 0},  [VOLT_LV] = {1, 1, 0},   [VOLT_MV] = {2, 1, 1},
+    [VOLT_HV] = {3, 2, 1},   [VOLT_EV] = {4, 2, 2},   [VOLT_IV] = {5, 3, 2},
+    [VOLT_LUV] = {6, 3, 3},  [VOLT_ZPM] = {7, 4, 3},  [VOLT_UV] = {8, 4, 4},
+    [VOLT_UHV] = {9, 5, 4},  [VOLT_UEV] = {10, 5, 5}, [VOLT_UIV] = {11, 6, 5},
+    [VOLT_UMV] = {12, 6, 6}, [VOLT_UXV] = {13, 7, 6}, [VOLT_OPV] = {14, 7, 7},
+    [VOLT_MAX] = {15, 8, 7},
 };
 
 typedef enum {
@@ -34,11 +32,11 @@ static CompBucket MachineCompBucket(const char *token) {
       "voltage_motor", "voltage_pump", "voltage_piston", "voltage_robot_arm",
       "voltage_conveyor"};
   static const char *const precision[] = {
-      "voltage_sensor", "voltage_emitter", "voltage_field_generator",
+      "voltage_sensor",  "voltage_emitter",   "voltage_field_generator",
       "voltage_breaker", "voltage_contactor", "voltage_fuse"};
-  static const char *const structural[] = {
-      "material_plate", "material_frame", "material_channel", "material_gear",
-      "material_rod", "material_pipe"};
+  static const char *const structural[] = {"material_plate",   "material_frame",
+                                           "material_channel", "material_gear",
+                                           "material_rod",     "material_pipe"};
   for (size_t i = 0; i < sizeof(mechanical) / sizeof(mechanical[0]); i++)
     if (strcmp(token, mechanical[i]) == 0)
       return COMP_BUCKET_MECHANICAL;
@@ -224,8 +222,8 @@ static void MachineRecipeTierInputs(const char *inputs, VoltageTier tier,
                             &counts[0], 32);
   MachineCollectBucketParts(inputs, COMP_BUCKET_STRUCTURAL, parts[1],
                             &counts[1], 32);
-  MachineCollectBucketParts(inputs, COMP_BUCKET_PRECISION, parts[2],
-                            &counts[2], 32);
+  MachineCollectBucketParts(inputs, COMP_BUCKET_PRECISION, parts[2], &counts[2],
+                            32);
   MachineAssignBucketExtras(parts[0], counts[0], extra->mechanical);
   MachineAssignBucketExtras(parts[1], counts[1], extra->structural);
   MachineAssignBucketExtras(parts[2], counts[2], extra->precision);
@@ -275,8 +273,8 @@ static void MachineRecipeTierInputs(const char *inputs, VoltageTier tier,
       MachineTermAddCount(term, add, rewritten, sizeof(rewritten));
       snprintf(term, sizeof(term), "%s", rewritten);
     }
-    int written = snprintf(out + used, cap - used, "%s%s",
-                           used > 0 ? " + " : "", term);
+    int written =
+        snprintf(out + used, cap - used, "%s%s", used > 0 ? " + " : "", term);
     if (written > 0) {
       used += (size_t)written;
       if (used >= cap)
@@ -393,9 +391,8 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeSingle(
       "Drum", "6 material_plate + 2 material_ring + 1 Lip Seal + 1 Gasket");
 
-  MachineRecipeRange("Dye Vat",
-                     "4 Steel Plate + 2 Glass + 1 Agitator + 1 Gasket",
-                     assembler);
+  MachineRecipeRange(
+      "Dye Vat", "4 Steel Plate + 2 Glass + 1 Agitator + 1 Gasket", assembler);
   MachineRecipeSingle("Fluid Cell Buffer",
                       "2 Steel Plate + 2 Glass + 1 Fluid Cell + 1 ULV Circuit");
 
@@ -405,15 +402,15 @@ static void BuildMachineRecipes(bool assembler) {
                       "voltage_circuit + 1 voltage_machine_hull + 1 ULV Fuse + "
                       "1 ULV Contactor");
 
-  MachineRecipeSingle(
-      "Burner Miner",
-      "4 Iron Plate + 1 Iron Pipe + "
-      "2 Iron Rod + 2 Iron Gear + 2 Plain Bushing + "
-      "1 Cotter Pin + 1 ULV Circuit");
+  MachineRecipeSingle("Burner Miner",
+                      "4 Iron Plate + 1 Iron Pipe + "
+                      "2 Iron Rod + 2 Iron Gear + 2 Plain Bushing + "
+                      "1 Cotter Pin + 1 ULV Circuit");
   MachineRecipeRange(
       "Electric Furnace",
       "1 Steel Furnace Shell + 1 Graphite Coil + 1 Ceramic Tiles + 1 Ceramic "
-      "Fibre Insulation + 1 voltage_contactor + 1 material_busbar + 1 ULV Fuse",assembler);
+      "Fibre Insulation + 1 voltage_contactor + 1 material_busbar + 1 ULV Fuse",
+      assembler);
 
   MachineRecipeRange("Bender",
                      "2 material_channel + 1 Steel I Beam + 1 voltage_piston + "

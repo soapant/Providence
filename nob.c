@@ -15,8 +15,9 @@
 #define BIN_OUTPUT BUILD_FOLDER "/providence"
 #endif
 
-#define CC_COMMON_FLAGS \
-  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-Iinclude","-Wno-format-truncation"
+#define CC_COMMON_FLAGS                                                        \
+  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-Iinclude",          \
+      "-Wno-format-truncation"
 
 static const char *embedded_stub_c =
     "const unsigned char *providence_items_atlas_png = 0;\n"
@@ -842,7 +843,8 @@ static bool gen_textures(bool force) {
   }
   Nob_Cmd cmd = {0};
   static const char *gen_skip[] = {"apply_colors.py", "common.py",
-                                   "material_data.py","gen_multiblock.py","gen_machine.py"};
+                                   "material_data.py", "gen_multiblock.py",
+                                   "gen_machine.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;
@@ -959,10 +961,16 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
 static void print_usage(const char *prog) {
   printf("Usage: %s [options] \n", prog);
   printf("  -r, --run           Build and run \n");
-  printf("  -d, --dump [path]   Build and dump all registered game data to JSON\n");
-  printf("      Dump filters: --kind item|fluid|both --tier <tier> --only no-recipe|no-producer|no-consumer|has-recipe|has-producer|has-consumer\n");
-  printf("                    --name <substr> --tag <tag> --machine <id> --produced-by <id> --consumed-by <id>\n");
-  printf("                    --uses-recipes N --producer-recipes N --consumer-recipes N --min-uses N --max-uses N --limit N --format json|txt --include-exempt --summary\n");
+  printf("  -d, --dump [path]   Build and dump all registered game data to "
+         "JSON\n");
+  printf("      Dump filters: --kind item|fluid|both --tier <tier> --only "
+         "no-recipe|no-producer|no-consumer|has-recipe|has-producer|has-"
+         "consumer\n");
+  printf("                    --name <substr> --tag <tag> --machine <id> "
+         "--produced-by <id> --consumed-by <id>\n");
+  printf("                    --uses-recipes N --producer-recipes N "
+         "--consumer-recipes N --min-uses N --max-uses N --limit N --format "
+         "json|txt --include-exempt --summary\n");
   printf("  --dump-multiblock <name>  Print a multiblock's pattern layers\n");
   printf("  --query <kind> <name>  Query item/fluid/machine/block/recipe \n");
   printf(
@@ -1189,18 +1197,25 @@ int main(int argc, char **argv) {
     } else if (strcmp("--dump-mode", arg) == 0 || strcmp("--kind", arg) == 0 ||
                strcmp("--tier", arg) == 0 || strcmp("--only", arg) == 0 ||
                strcmp("--name", arg) == 0 || strcmp("--tag", arg) == 0 ||
-               strcmp("--machine", arg) == 0 || strcmp("--produced-by", arg) == 0 ||
-               strcmp("--consumed-by", arg) == 0 || strcmp("--format", arg) == 0 ||
-               strcmp("--sort", arg) == 0 || strcmp("--uses-recipes", arg) == 0 ||
-               strcmp("--producer-recipes", arg) == 0 || strcmp("--consumer-recipes", arg) == 0 ||
-               strcmp("--min-uses", arg) == 0 || strcmp("--max-uses", arg) == 0 ||
-               strcmp("--limit", arg) == 0) {
-      if (i + 1 >= argc) { nob_log(NOB_ERROR, "%s requires a value", arg); return 1; }
+               strcmp("--machine", arg) == 0 ||
+               strcmp("--produced-by", arg) == 0 ||
+               strcmp("--consumed-by", arg) == 0 ||
+               strcmp("--format", arg) == 0 || strcmp("--sort", arg) == 0 ||
+               strcmp("--uses-recipes", arg) == 0 ||
+               strcmp("--producer-recipes", arg) == 0 ||
+               strcmp("--consumer-recipes", arg) == 0 ||
+               strcmp("--min-uses", arg) == 0 ||
+               strcmp("--max-uses", arg) == 0 || strcmp("--limit", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "%s requires a value", arg);
+        return 1;
+      }
       do_dump = true;
       nob_da_append(&dump_args, strdup(arg));
       nob_da_append(&dump_args, strdup(argv[++i]));
     } else if (strcmp("--desc", arg) == 0 || strcmp("--summary", arg) == 0 ||
-               strcmp("--include-exempt", arg) == 0 || strcmp("--recipe-ids", arg) == 0) {
+               strcmp("--include-exempt", arg) == 0 ||
+               strcmp("--recipe-ids", arg) == 0) {
       do_dump = true;
       nob_da_append(&dump_args, strdup(arg));
     } else if (strcmp("--find", arg) == 0 || strcmp("--find-use", arg) == 0) {
@@ -1387,8 +1402,8 @@ int main(int argc, char **argv) {
       int64_t binMtime = nob_file_mtime("build/registry_cook.bin");
       int64_t srcMtime = nob_file_mtime("build/embedded_data.c");
       int64_t objMtime = nob_file_mtime(OBJ_FOLDER "/embedded_data.c.o");
-      if (binMtime < 0 || srcMtime < 0 || objMtime < 0 ||
-          srcMtime < binMtime || objMtime < srcMtime)
+      if (binMtime < 0 || srcMtime < 0 || objMtime < 0 || srcMtime < binMtime ||
+          objMtime < srcMtime)
         cookStampOk = false;
     }
   }
@@ -1416,9 +1431,10 @@ int main(int argc, char **argv) {
     if (nob_needs_rebuild(obj, inputs.items, inputs.count)) {
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd,CC_COMMON_FLAGS);
+      nob_cmd_append(&cmd, CC_COMMON_FLAGS);
       nob_cmd_append(&cmd, "-Iinclude");
-      if (do_release) nob_cmd_append(&cmd,"-O3");
+      if (do_release)
+        nob_cmd_append(&cmd, "-O3");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
@@ -1460,8 +1476,9 @@ int main(int argc, char **argv) {
         return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
-      nob_cmd_append(&cc,CC_COMMON_FLAGS);
-      if (do_release) nob_cmd_append(&cc,"-O3");
+      nob_cmd_append(&cc, CC_COMMON_FLAGS);
+      if (do_release)
+        nob_cmd_append(&cc, "-O3");
       nob_cmd_append(&cc, "-Iinclude");
 #ifndef _WIN32
       nob_cmd_append(&cc, "-pthread");
@@ -1492,8 +1509,9 @@ int main(int argc, char **argv) {
         return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
-      nob_cmd_append(&cc,CC_COMMON_FLAGS);
-      if (do_release) nob_cmd_append(&cc,"-O3");
+      nob_cmd_append(&cc, CC_COMMON_FLAGS);
+      if (do_release)
+        nob_cmd_append(&cc, "-O3");
       nob_cmd_append(&cc, "-Iinclude");
 #ifndef _WIN32
       nob_cmd_append(&cc, "-pthread");
@@ -1640,8 +1658,9 @@ int main(int argc, char **argv) {
       }
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd,CC_COMMON_FLAGS);
-      if (do_release) nob_cmd_append(&cmd,"-O3");
+      nob_cmd_append(&cmd, CC_COMMON_FLAGS);
+      if (do_release)
+        nob_cmd_append(&cmd, "-O3");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
