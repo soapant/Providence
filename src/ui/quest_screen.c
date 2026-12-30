@@ -130,6 +130,24 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
   return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
+static bool ClaimAllButton(Rectangle r, bool enabled) {
+  Vector2 mouse = GetMousePosition();
+  bool hover = enabled && CheckCollisionPointRec(mouse, r);
+  Color bg = !enabled ? (Color){55, 55, 60, 255}
+             : hover  ? (Color){90, 180, 90, 255}
+                      : (Color){60, 140, 60, 255};
+  DrawRectangleRec(r, bg);
+  DrawRectangleLinesEx(r, 1, enabled ? (Color){180, 255, 180, 255} : GRAY);
+  const char *label = "Claim All";
+  float fs = Ui_Scale(20);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
+  DrawTextEx(
+      Ui_Font(), label,
+      (Vector2){r.x + (r.width - ts.x) * 0.5f, r.y + (r.height - ts.y) * 0.5f},
+      fs, 0, enabled ? WHITE : (Color){160, 160, 160, 255});
+  return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+}
+
 static void QuestItemActions(GameState *game, Rectangle r, ItemId id) {
   if (id == ITEM_NONE || !CheckCollisionPointRec(GetMousePosition(), r))
     return;
@@ -596,6 +614,39 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     DrawTextEx(Ui_Font(), label,
                (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)}, Ui_Scale(20), 0,
                (Color){180, 210, 255, 255});
+  }
+
+  {
+    int canClaimAny = 0;
+    for (int i = 0; i < Quests_Count(); i++) {
+      const Quest *cq = Quests_ByIndex(i);
+      if (cq->chapter != selectedChapter)
+        continue;
+      if (Quests_CanClaim(game, i, 0)) {
+        canClaimAny = 1;
+        break;
+      }
+    }
+    Rectangle claimAll = {(float)detailX - 150.0f,
+                          (float)scr->panelY + (float)scr->panelH - 72.0f,
+                          120.0f, 30.0f};
+    if (ClaimAllButton(claimAll, canClaimAny != 0)) {
+      for (int pass = 0; pass < 8; pass++) {
+        bool claimedAny = false;
+        for (int i = 0; i < Quests_Count(); i++) {
+          const Quest *cq = Quests_ByIndex(i);
+          if (cq->chapter != selectedChapter)
+            continue;
+          if (Quests_CanClaim(game, i, 0)) {
+            if (Quests_Claim(game, i, 0))
+              claimedAny = true;
+          }
+        }
+        if (!claimedAny)
+          break;
+      }
+      Quests_Evaluate(game);
+    }
   }
 }
 
