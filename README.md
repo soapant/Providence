@@ -10,7 +10,7 @@ Works on **Linux and Windows**.
 
 Providence is a side project alongside [Skald](https://github.com/soapant/Skald), used to test heavy automation mechanics in a native C voxel engine.
 
-- **AI-assisted, human-verified:** LLMs are used to draft boilerplate and speed up iteration, while core systems, build scripts, and changes are reviewed and tested directly.
+- **AI-assisted code, human-designed recipes:** LLMs are used to draft boilerplate and speed up C development, but every line is reviewed and tested directly. **Recipes and progression balance are strictly human-designed**—no AI-generated recipe chains.
 - **Rough edges expected:** Expect unfinished UI, placeholder assets, and breaking changes while the progression spine settles. See [CONTRIBUTING.md](CONTRIBUTING.md) for current conventions.
 
 ## Building
@@ -36,7 +36,7 @@ gcc -o nob nob.c
 - **Clear progression.** Recipes are hidden until researched, so you always know exactly what you can make now.
 
 ## What's removed (on purpose)
-- **Vanilla survival complexity:** hunger, health, day/night, mob-combat gating, water flow physics, per-block-type breaking (a shovel breaks a diamond block), manual crafting burden and chunk-loading.
+- **Vanilla survival complexity:** hunger, health, day/night, mob-combat gating, water flow physics, per-block-type breaking , manual crafting burden and chunk-loading.
 - **Adventuring:** no survival, combat or loot layer. Development time goes into automation.
 - **Modding:** the game is hardcoded, with no mod support.
 
@@ -71,7 +71,7 @@ A merged Factorio and GTNH model with **one science pack per era** as currency: 
 
 ## Roadmap
 1. **Backbone:** world and block simplicity, machine runtime, energy, transport, recipe schema.
-2. **Recipe pipeline:** merge the GTNH and Pyanodons recipe sets.
+2. **Recipe pipeline:** merge the GTNH and Pyanodons recipe sets plus more recipes unique to Providence.
 3. **Progression layer:** voltage tiers, then one science pack per era, then the Providence ingot chain, then Providence machine variants.
 
 ## Contributing
