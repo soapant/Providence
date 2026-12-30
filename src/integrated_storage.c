@@ -74,6 +74,9 @@ typedef struct {
 #define IS_IF_FLUID_SLOTS 9
 #define IS_IF_TANK_CAPACITY 4000
 #define IS_IF_KEY_MAX 24
+#define IS_OUTPUT_BUS_SLOTS 54
+#define IS_OUTPUT_BUS_FLUID_SLOTS 18
+#define IS_OUTPUT_BUS_TANK_CAPACITY 64000
 #define IS_PROVIDER_PRIORITY_KEY "is_provider_priority"
 #define IS_PROVIDER_TX_KEY "is_provider_tx"
 #define IS_PROVIDER_TY_KEY "is_provider_ty"
@@ -393,6 +396,7 @@ static BlockId isController;
 static BlockId isTerminal;
 static BlockId isProvider;
 static BlockId isInterface;
+static BlockId isOutputBus;
 static ISNetSlot *isNetworks;
 static ISJobNetSlot *isJobNetworks;
 static uint64_t isNextJobId = 1;
@@ -4982,6 +4986,144 @@ static void IS_RegisterInterface(void) {
   }
 }
 
+static void IS_OutputBusBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
+                                      struct GameState *game,
+                                      const struct MachineDef *m,
+                                      ItemStack *previewSlots, bool bound) {
+  (void)game;
+  (void)previewSlots;
+  (void)bound;
+  if (scr == NULL || l == NULL || m == NULL)
+    return;
+  int cols = 9;
+  int step = l->slotSize + l->pad;
+  int gx = l->panelX + l->pad;
+  int gy = l->contentY;
+  int availH = l->mainY - l->contentY - 8;
+  if (availH < l->slotSize)
+    availH = l->slotSize;
+  Rectangle viewport = {(float)gx, (float)gy, (float)(cols * step),
+                        (float)availH};
+  Gui_BeginScrollArea(scr, viewport);
+  int row = 0;
+  for (int i = 0; i < IS_OUTPUT_BUS_FLUID_SLOTS; i++) {
+    int col = i % cols;
+    int r = i / cols;
+    Rectangle rect = {(float)(gx + col * step),
+                      (float)(gy + (row + r) * step), (float)l->slotSize,
+                      (float)l->slotSize};
+    int idx = Gui_AddFluidStorage(scr, rect, i, IS_OUTPUT_BUS_TANK_CAPACITY);
+    if (idx >= 0)
+      scr->slots[idx].scrolled = true;
+  }
+  row += (IS_OUTPUT_BUS_FLUID_SLOTS + cols - 1) / cols;
+  for (int i = 0; i < IS_OUTPUT_BUS_SLOTS; i++) {
+    int col = i % cols;
+    int r = i / cols;
+    Rectangle rect = {(float)(gx + col * step),
+                      (float)(gy + (row + r) * step), (float)l->slotSize,
+                      (float)l->slotSize};
+    int idx = Gui_AddMachineSlotBound(scr, rect, m, i);
+    if (idx >= 0)
+      scr->slots[idx].scrolled = true;
+  }
+  row += (IS_OUTPUT_BUS_SLOTS + cols - 1) / cols;
+  scr->scrollContentH = row * step;
+  Gui_EndScrollArea(scr);
+}
+
+static void IS_OutputBusTick(World *w, int x, int y, int z, BlockId id,
+                             uint64_t tickTime) {
+  (void)id;
+  (void)tickTime;
+  ISContext ctx;
+  if (!IS_Open(&ctx, w, x, y, z)) {
+    IS_Close(&ctx);
+    return;
+  }
+  World_BlockStateEnsureSlots(w, x, y, z, IS_OUTPUT_BUS_SLOTS);
+  World_BlockStateEnsureFluids(w, x, y, z, IS_OUTPUT_BUS_FLUID_SLOTS);
+  for (int i = 0; i < IS_OUTPUT_BUS_SLOTS; i++) {
+    ItemStack cur = {0};
+    if (!World_BlockStateGetSlot(w, x, y, z, i, &cur) || cur.count == 0 ||
+        cur.id == ITEM_NONE)
+      continue;
+    U128 moved = IS_AddItemKey(&ctx, IS_ItemKeyOf(&cur), cur.count);
+    if (moved > 0) {
+      cur.count -= moved;
+      if (cur.count == 0)
+        ItemStack_Clear(&cur);
+      World_BlockStateSetSlot(w, x, y, z, i, cur);
+    }
+  }
+  for (int i = 0; i < IS_OUTPUT_BUS_FLUID_SLOTS; i++) {
+    FluidStack fs = {0};
+    U128 cap = 0;
+    if (!World_BlockStateGetFluid(w, x, y, z, i, &fs, &cap) ||
+        fs.amount == 0 || fs.id == FLUID_NONE)
+      continue;
+    if (cap == 0)
+      cap = IS_OUTPUT_BUS_TANK_CAPACITY;
+    U128 moved = IS_AddFluid(&ctx, fs.id, fs.amount);
+    if (moved > 0) {
+      fs.amount -= moved;
+      if (fs.amount == 0)
+        fs.id = FLUID_NONE;
+      World_BlockStateSetFluid(w, x, y, z, i, fs.id, fs.amount, cap);
+    }
+  }
+  IS_Close(&ctx);
+}
+
+static void IS_RegisterOutputBus(void) {
+  static MachineSlot busSlots[IS_OUTPUT_BUS_SLOTS];
+  for (int i = 0; i < IS_OUTPUT_BUS_SLOTS; i++)
+    busSlots[i] = (MachineSlot){.role = MACHINE_SLOT_INPUT};
+  static MachineDef def = {0};
+  snprintf(def.id, sizeof(def.id), "%s", "integrated_storage_output_bus");
+  snprintf(def.name, sizeof(def.name), "%s", "Integrated Storage Output Bus");
+  def.slots = busSlots;
+  def.slotCount = IS_OUTPUT_BUS_SLOTS;
+  for (int i = 0; i < IS_OUTPUT_BUS_FLUID_SLOTS; i++)
+    def.fluidTanks[i] = (MachineFluidTankDef){
+        .capacity = IS_OUTPUT_BUS_TANK_CAPACITY, .input = true};
+  def.fluidTankCount = IS_OUTPUT_BUS_FLUID_SLOTS;
+  def.voltageTier = (uint8_t)VOLT_HV;
+  def.buildGuiSlots = IS_OutputBusBuildGuiSlots;
+  def.noRecipeOverlay = true;
+  BlockDef b = {0};
+  b.name = def.name;
+  b.tex[0] = "assets/block/casings/hv_machine_casing_top.png";
+  b.tex[1] = "assets/block/casings/hv_machine_casing_bottom.png";
+  b.tex[2] = "assets/block/casings/hv_machine_casing_side.png";
+  b.tex[3] = "assets/block/casings/hv_machine_casing_side.png";
+  b.tex[4] = "assets/block/casings/hv_machine_casing_side.png";
+  b.tex[5] = "assets/block/casings/hv_machine_casing_side.png";
+  b.overlayTex = "assets/item/is_output_bus.png";
+  b.hardness = 2.0f;
+  b.minTier = (uint8_t)VOLT_HV;
+  b.tooltip =
+      "Outputs items and fluids directly into the Integrated Storage network";
+  b.tick = IS_OutputBusTick;
+  b.tickInterval = 1;
+  b.tickOnPlace = true;
+  b.onInteract = MachineInteractDefault;
+  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
+                      CONNECT_KIND_MASK(CAP_FLUID) |
+                      CONNECT_KIND_MASK(CAP_ENERGY);
+  b.shape = BLOCK_SHAPE_CUBE;
+  b.solid = true;
+  b.transparent = true;
+  b.drop = def.name;
+  b.tags = IS_TAG;
+  isOutputBus = Machine_RegisterBlock(&def, &b, NULL);
+  if (isOutputBus != BLOCK_AIR) {
+    Item *it = Item_Get(Item_FromName(def.name));
+    if (it != NULL)
+      it->scienceTier = (uint8_t)VOLT_HV;
+  }
+}
+
 static void IS_RegisterProvider(void) {
   static MachineSlot provSlots[IS_PROVIDER_SLOTS];
   for (int i = 0; i < IS_PROVIDER_SLOTS; i++) {
@@ -5055,6 +5197,7 @@ static void IS_Init(void) {
   }
   IS_RegisterProvider();
   IS_RegisterInterface();
+  IS_RegisterOutputBus();
   World_RegisterSaveSection("integrated_storage", IS_WriteSave, IS_ReadSave,
                             NULL);
 }

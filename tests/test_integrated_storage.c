@@ -223,6 +223,37 @@ int main(void) {
   assert(IS_RemoveFluid(&ctx, water, 3000) == 2000);
   IS_Close(&ctx);
 
+  BlockId bus = Place(4, -20, 0, "Integrated Storage Output Bus");
+  const struct MachineDef *bdef = Block_GetMachineDef(bus);
+  assert(bdef != NULL && bdef->slotCount == 54 &&
+         bdef->fluidTankCount == 18);
+  assert(World_BlockStateEnsureSlots(&w, 4, -20, 0, 54));
+  assert(World_BlockStateEnsureFluids(&w, 4, -20, 0, 18));
+  assert(World_BlockStateSetSlot(&w, 4, -20, 0, 0,
+                                 (ItemStack){iron, 64, {FLUID_NONE, 0}}));
+  assert(World_BlockStateSetSlot(&w, 4, -20, 0, 53,
+                                 (ItemStack){copper, 5, {FLUID_NONE, 0}}));
+  assert(World_BlockStateSetFluid(&w, 4, -20, 0, 0, water, 3000, 64000));
+  assert(World_BlockStateSetFluid(&w, 4, -20, 0, 17, water, 1000, 64000));
+  for (int i = 0; i < 3; i++)
+    World_Tick(&w);
+  {
+    ItemStack s0 = {0}, s53 = {1};
+    FluidStack f0 = {0}, f17 = {0};
+    U128 cap = 0;
+    assert(World_BlockStateGetSlot(&w, 4, -20, 0, 0, &s0));
+    assert(World_BlockStateGetSlot(&w, 4, -20, 0, 53, &s53));
+    assert(World_BlockStateGetFluid(&w, 4, -20, 0, 0, &f0, &cap));
+    assert(World_BlockStateGetFluid(&w, 4, -20, 0, 17, &f17, &cap));
+    assert(s0.count == 0 && s53.count == 0);
+    assert(f0.amount == 0 && f17.amount == 0);
+  }
+  assert(IS_Open(&ctx, &w, 2, -20, 0));
+  assert(IS_RemoveItem(&ctx, iron, 0, 1000) == 64);
+  assert(IS_RemoveItem(&ctx, copper, 0, 100) == 5);
+  assert(IS_RemoveFluid(&ctx, water, 5000) == 4000);
+  IS_Close(&ctx);
+
   unlink(path);
   unlink("/tmp/opencode/is_save_test.meta");
 
