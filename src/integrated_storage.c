@@ -70,6 +70,10 @@ typedef struct {
 #define IS_PATTERN_MAX_IN 81
 #define IS_PATTERN_MAX_OUT 26
 #define IS_PROVIDER_SLOTS 216
+#define IS_IF_ITEM_SLOTS 9
+#define IS_IF_FLUID_SLOTS 9
+#define IS_IF_TANK_CAPACITY 4000
+#define IS_IF_KEY_MAX 24
 #define IS_PROVIDER_PRIORITY_KEY "is_provider_priority"
 #define IS_PROVIDER_TX_KEY "is_provider_tx"
 #define IS_PROVIDER_TY_KEY "is_provider_ty"
@@ -388,6 +392,7 @@ static BlockId isCable;
 static BlockId isController;
 static BlockId isTerminal;
 static BlockId isProvider;
+static BlockId isInterface;
 static ISNetSlot *isNetworks;
 static ISJobNetSlot *isJobNetworks;
 static uint64_t isNextJobId = 1;
@@ -4581,6 +4586,353 @@ static bool IS_ReadSave(World *w, const unsigned char *data, uint32_t len,
   return true;
 }
 
+static void IS_InterfaceItemIdKey(int i, char *buf, size_t n) {
+  snprintf(buf, n, "is_if_i%d", i);
+}
+
+static void IS_InterfaceItemAmtKey(int i, char *buf, size_t n) {
+  snprintf(buf, n, "is_if_n%d", i);
+}
+
+static void IS_InterfaceFluidIdKey(int i, char *buf, size_t n) {
+  snprintf(buf, n, "is_if_f%d", i);
+}
+
+static void IS_InterfaceFluidAmtKey(int i, char *buf, size_t n) {
+  snprintf(buf, n, "is_if_m%d", i);
+}
+
+static void IS_InterfaceSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
+                                  GuiScreen *scr, void *user) {
+  (void)user;
+  if (slot == NULL || scr == NULL || scr->boundWorld == NULL)
+    return;
+  bool fluid = (slot->flags & GUI_SLOT_FLAG_FLUID_TANK) != 0;
+  char idKey[IS_IF_KEY_MAX];
+  char amtKey[IS_IF_KEY_MAX];
+  if (fluid) {
+    IS_InterfaceFluidIdKey(slot->index, idKey, sizeof(idKey));
+    IS_InterfaceFluidAmtKey(slot->index, amtKey, sizeof(amtKey));
+  } else {
+    IS_InterfaceItemIdKey(slot->index, idKey, sizeof(idKey));
+    IS_InterfaceItemAmtKey(slot->index, amtKey, sizeof(amtKey));
+  }
+  BlockState *st = World_EnsureBlockState(scr->boundWorld, scr->boundX,
+                                          scr->boundY, scr->boundZ);
+  if (st == NULL)
+    return;
+  bool clear = button == GUI_MOUSE_RIGHT || cursor == NULL ||
+               cursor->count == 0;
+  if (!fluid) {
+    if (!clear && cursor->id != ITEM_NONE) {
+      U128 amt = cursor->count;
+      U128 max = ItemStack_Max(cursor->id);
+      if (max > 0 && amt > max)
+        amt = max;
+      BlockState_SetItem(st, idKey, cursor->id);
+      BlockState_SetInt(st, amtKey, U128_ToInt(amt));
+      slot->ghost = (ItemStack){cursor->id, amt, {FLUID_NONE, 0}};
+    } else {
+      BlockState_Clear(st, idKey);
+      BlockState_Clear(st, amtKey);
+      slot->ghost = (ItemStack){0};
+    }
+  } else {
+    FluidId fid = clear ? FLUID_NONE : cursor->fluid.id;
+    if (fid != FLUID_NONE) {
+      U128 amt = cursor->fluid.amount;
+      if (amt == 0 || amt > IS_IF_TANK_CAPACITY)
+        amt = IS_IF_TANK_CAPACITY;
+      BlockState_SetFluid(st, idKey, fid);
+      BlockState_SetInt(st, amtKey, U128_ToInt(amt));
+      slot->ghostFluid = (FluidStack){fid, amt};
+    } else {
+      BlockState_Clear(st, idKey);
+      BlockState_Clear(st, amtKey);
+      slot->ghostFluid = (FluidStack){0};
+    }
+  }
+  scr->boundWorld->stateChanges++;
+}
+
+static void IS_InterfaceDrawFilters(GuiScreen *scr,
+                                    const struct MachineDef *m) {
+  (void)m;
+  if (scr == NULL)
+    return;
+  if (scr->hasScrollArea)
+    BeginScissorMode((int)scr->scrollRect.x, (int)scr->scrollRect.y,
+                     (int)scr->scrollRect.width, (int)scr->scrollRect.height);
+  for (int i = 0; i < scr->slotCount; i++) {
+    GuiSlot *s = &scr->slots[i];
+    if (s->onClick != IS_InterfaceSlotClick)
+      continue;
+    float y = s->rect.y - (s->scrolled ? (float)scr->scrollY : 0);
+    DrawRectangle((int)s->rect.x + 2, (int)y + 2, (int)s->rect.width - 4,
+                  (int)s->rect.height - 4, (Color){255, 255, 255, 80});
+    DrawRectangleLinesEx(
+        (Rectangle){s->rect.x + 2, y + 2, s->rect.width - 4,
+                    s->rect.height - 4},
+        1, (Color){220, 220, 220, 170});
+  }
+  if (scr->hasScrollArea)
+    EndScissorMode();
+}
+
+static void IS_InterfaceBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
+                                      struct GameState *game,
+                                      const struct MachineDef *m,
+                                      ItemStack *previewSlots, bool bound) {
+  (void)game;
+  (void)previewSlots;
+  (void)bound;
+  if (scr == NULL || l == NULL || m == NULL)
+    return;
+  int cols = 9;
+  int step = l->slotSize + l->pad;
+  int gx = l->panelX + l->pad;
+  int gy = l->contentY;
+  int availH = l->mainY - l->contentY - 8;
+  if (availH < l->slotSize)
+    availH = l->slotSize;
+  Rectangle viewport = {(float)gx, (float)gy, (float)(cols * step),
+                        (float)availH};
+  Gui_BeginScrollArea(scr, viewport);
+  BlockState *st =
+      scr->bound ? World_GetBlockState(scr->boundWorld, scr->boundX,
+                                       scr->boundY, scr->boundZ)
+                 : NULL;
+  int row = 0;
+  for (int i = 0; i < IS_IF_FLUID_SLOTS; i++) {
+    int col = i % cols;
+    int r = i / cols;
+    Rectangle rect = {(float)(gx + col * step),
+                      (float)(gy + (row + r) * step), (float)l->slotSize,
+                      (float)l->slotSize};
+    int idx = Gui_AddSlotEx(scr, rect, NULL,
+                            GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_GHOST |
+                                GUI_SLOT_FLAG_NO_QUICK,
+                            i, NULL);
+    if (idx >= 0) {
+      GuiSlot *s = &scr->slots[idx];
+      s->scrolled = true;
+      s->onClick = IS_InterfaceSlotClick;
+      s->fluidTank = i;
+      s->fluidCapacity = IS_IF_TANK_CAPACITY;
+      char idKey[IS_IF_KEY_MAX];
+      char amtKey[IS_IF_KEY_MAX];
+      IS_InterfaceFluidIdKey(i, idKey, sizeof(idKey));
+      IS_InterfaceFluidAmtKey(i, amtKey, sizeof(amtKey));
+      FluidId want = (FluidId)BlockState_GetFluid(st, idKey, FLUID_NONE);
+      int32_t amt = BlockState_GetInt(st, amtKey, 0);
+      if (want != FLUID_NONE)
+        s->ghostFluid = (FluidStack){want, amt > 0 ? (U128)amt
+                                                   : IS_IF_TANK_CAPACITY};
+    }
+  }
+  row = (IS_IF_FLUID_SLOTS + cols - 1) / cols;
+  for (int i = 0; i < IS_IF_FLUID_SLOTS; i++) {
+    int col = i % cols;
+    int r = i / cols;
+    Rectangle rect = {(float)(gx + col * step),
+                      (float)(gy + (row + r) * step), (float)l->slotSize,
+                      (float)l->slotSize};
+    int idx = Gui_AddFluidStorage(scr, rect, i, IS_IF_TANK_CAPACITY);
+    if (idx >= 0)
+      scr->slots[idx].scrolled = true;
+  }
+  row += (IS_IF_FLUID_SLOTS + cols - 1) / cols;
+  for (int i = 0; i < IS_IF_ITEM_SLOTS; i++) {
+    int col = i % cols;
+    int r = i / cols;
+    Rectangle rect = {(float)(gx + col * step),
+                      (float)(gy + (row + r) * step), (float)l->slotSize,
+                      (float)l->slotSize};
+    int idx = Gui_AddSlotEx(scr, rect, NULL,
+                            GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_NO_QUICK, i,
+                            NULL);
+    if (idx >= 0) {
+      GuiSlot *s = &scr->slots[idx];
+      s->scrolled = true;
+      s->onClick = IS_InterfaceSlotClick;
+      s->stack = &s->ghost;
+      char idKey[IS_IF_KEY_MAX];
+      char amtKey[IS_IF_KEY_MAX];
+      IS_InterfaceItemIdKey(i, idKey, sizeof(idKey));
+      IS_InterfaceItemAmtKey(i, amtKey, sizeof(amtKey));
+      ItemId want = (ItemId)BlockState_GetItem(st, idKey, ITEM_NONE);
+      int32_t amt = BlockState_GetInt(st, amtKey, 0);
+      if (want != ITEM_NONE)
+        s->ghost = (ItemStack){want, amt > 0 ? (U128)amt : 1, {FLUID_NONE, 0}};
+    }
+  }
+  row += (IS_IF_ITEM_SLOTS + cols - 1) / cols;
+  for (int i = 0; i < IS_IF_ITEM_SLOTS; i++) {
+    int col = i % cols;
+    int r = i / cols;
+    Rectangle rect = {(float)(gx + col * step),
+                      (float)(gy + (row + r) * step), (float)l->slotSize,
+                      (float)l->slotSize};
+    int idx = Gui_AddMachineSlotBound(scr, rect, m, i);
+    if (idx >= 0)
+      scr->slots[idx].scrolled = true;
+  }
+  row += (IS_IF_ITEM_SLOTS + cols - 1) / cols;
+  scr->scrollContentH = row * step;
+  Gui_EndScrollArea(scr);
+}
+
+static void IS_InterfaceTick(World *w, int x, int y, int z, BlockId id,
+                             uint64_t tickTime) {
+  (void)id;
+  (void)tickTime;
+  ISContext ctx;
+  if (!IS_Open(&ctx, w, x, y, z)) {
+    IS_Close(&ctx);
+    return;
+  }
+  World_BlockStateEnsureSlots(w, x, y, z, IS_IF_ITEM_SLOTS);
+  World_BlockStateEnsureFluids(w, x, y, z, IS_IF_FLUID_SLOTS);
+  for (int i = 0; i < IS_IF_ITEM_SLOTS; i++) {
+    char idKey[IS_IF_KEY_MAX];
+    char amtKey[IS_IF_KEY_MAX];
+    IS_InterfaceItemIdKey(i, idKey, sizeof(idKey));
+    IS_InterfaceItemAmtKey(i, amtKey, sizeof(amtKey));
+    BlockState *st = World_GetBlockState(w, x, y, z);
+    ItemId want = (ItemId)BlockState_GetItem(st, idKey, ITEM_NONE);
+    int32_t wantAmt32 = BlockState_GetInt(st, amtKey, 0);
+    U128 wantAmt = wantAmt32 > 0 ? (U128)wantAmt32 : 0;
+    if (want != ITEM_NONE) {
+      U128 max = ItemStack_Max(want);
+      if (max > 0 && wantAmt > max)
+        wantAmt = max;
+    }
+    ItemStack cur = {0};
+    if (!World_BlockStateGetSlot(w, x, y, z, i, &cur))
+      continue;
+    bool plain = cur.instanceId == 0 && cur.fluid.id == FLUID_NONE;
+    bool match = want != ITEM_NONE && cur.id == want && plain;
+    if (cur.count > 0 && cur.id != ITEM_NONE && (!match || cur.count > wantAmt)) {
+      U128 flush = match ? (cur.count - wantAmt) : cur.count;
+      U128 moved = IS_AddItemKey(&ctx, IS_ItemKeyOf(&cur), flush);
+      if (moved > 0) {
+        cur.count -= moved;
+        if (cur.count == 0)
+          ItemStack_Clear(&cur);
+        World_BlockStateSetSlot(w, x, y, z, i, cur);
+      }
+    }
+    if (want != ITEM_NONE && wantAmt > 0) {
+      ItemStack now = {0};
+      if (World_BlockStateGetSlot(w, x, y, z, i, &now) &&
+          (now.count == 0 || (now.id == want && now.instanceId == 0 &&
+                              now.fluid.id == FLUID_NONE)) &&
+          now.count < wantAmt) {
+        U128 got = IS_RemoveItem(&ctx, want, 0, wantAmt - now.count);
+        if (got > 0) {
+          now.id = want;
+          now.count += got;
+          now.durability = 0;
+          now.instanceId = 0;
+          now.fluid = (FluidStack){0};
+          World_BlockStateSetSlot(w, x, y, z, i, now);
+        }
+      }
+    }
+  }
+  for (int i = 0; i < IS_IF_FLUID_SLOTS; i++) {
+    FluidStack fs = {0};
+    U128 cap = 0;
+    if (!World_BlockStateGetFluid(w, x, y, z, i, &fs, &cap))
+      continue;
+    if (cap == 0)
+      cap = IS_IF_TANK_CAPACITY;
+    char idKey[IS_IF_KEY_MAX];
+    char amtKey[IS_IF_KEY_MAX];
+    IS_InterfaceFluidIdKey(i, idKey, sizeof(idKey));
+    IS_InterfaceFluidAmtKey(i, amtKey, sizeof(amtKey));
+    BlockState *st = World_GetBlockState(w, x, y, z);
+    FluidId want = (FluidId)BlockState_GetFluid(st, idKey, FLUID_NONE);
+    int32_t wantAmt32 = BlockState_GetInt(st, amtKey, 0);
+    U128 wantAmt = wantAmt32 > 0 ? (U128)wantAmt32 : 0;
+    if (wantAmt > cap)
+      wantAmt = cap;
+    bool match = want != FLUID_NONE && fs.id == want;
+    if (fs.amount > 0 && fs.id != FLUID_NONE &&
+        (!match || fs.amount > wantAmt)) {
+      U128 flush = match ? (fs.amount - wantAmt) : fs.amount;
+      U128 moved = IS_AddFluid(&ctx, fs.id, flush);
+      if (moved > 0) {
+        fs.amount -= moved;
+        if (fs.amount == 0)
+          fs.id = FLUID_NONE;
+        World_BlockStateSetFluid(w, x, y, z, i, fs.id, fs.amount, cap);
+      }
+    }
+    if (want != FLUID_NONE && wantAmt > 0) {
+      FluidStack now = {0};
+      U128 cap2 = 0;
+      if (World_BlockStateGetFluid(w, x, y, z, i, &now, &cap2) &&
+          (now.amount == 0 || now.id == want) && now.amount < wantAmt) {
+        U128 got = IS_RemoveFluid(&ctx, want, wantAmt - now.amount);
+        if (got > 0) {
+          now.id = want;
+          now.amount += got;
+          World_BlockStateSetFluid(w, x, y, z, i, now.id, now.amount,
+                                   cap2 > 0 ? cap2 : cap);
+        }
+      }
+    }
+  }
+  IS_Close(&ctx);
+}
+
+static void IS_RegisterInterface(void) {
+  static MachineSlot ifSlots[IS_IF_ITEM_SLOTS];
+  for (int i = 0; i < IS_IF_ITEM_SLOTS; i++)
+    ifSlots[i] = (MachineSlot){.role = MACHINE_SLOT_INPUT};
+  static MachineDef def = {0};
+  snprintf(def.id, sizeof(def.id), "%s", "integrated_storage_interface");
+  snprintf(def.name, sizeof(def.name), "%s", "Integrated Storage Interface");
+  def.slots = ifSlots;
+  def.slotCount = IS_IF_ITEM_SLOTS;
+  for (int i = 0; i < IS_IF_FLUID_SLOTS; i++)
+    def.fluidTanks[i] = (MachineFluidTankDef){.capacity = IS_IF_TANK_CAPACITY,
+                                              .input = true,
+                                              .output = true};
+  def.fluidTankCount = IS_IF_FLUID_SLOTS;
+  def.voltageTier = (uint8_t)VOLT_HV;
+  def.buildGuiSlots = IS_InterfaceBuildGuiSlots;
+  def.onDraw = IS_InterfaceDrawFilters;
+  def.noRecipeOverlay = true;
+  BlockDef b = {0};
+  b.name = def.name;
+  for (int f = 0; f < 6; f++)
+    b.tex[f] = "assets/item/is_interface.png";
+  b.hardness = 2.0f;
+  b.minTier = (uint8_t)VOLT_HV;
+  b.tooltip =
+      "Stocks configured items and fluids from the Integrated Storage network";
+  b.tick = IS_InterfaceTick;
+  b.tickInterval = 1;
+  b.tickOnPlace = true;
+  b.onInteract = MachineInteractDefault;
+  b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
+                      CONNECT_KIND_MASK(CAP_FLUID) |
+                      CONNECT_KIND_MASK(CAP_ENERGY);
+  b.shape = BLOCK_SHAPE_CUBE;
+  b.solid = true;
+  b.transparent = true;
+  b.drop = def.name;
+  b.tags = IS_TAG;
+  isInterface = Machine_RegisterBlock(&def, &b, NULL);
+  if (isInterface != BLOCK_AIR) {
+    Item *it = Item_Get(Item_FromName(def.name));
+    if (it != NULL)
+      it->scienceTier = (uint8_t)VOLT_HV;
+  }
+}
+
 static void IS_RegisterProvider(void) {
   static MachineSlot provSlots[IS_PROVIDER_SLOTS];
   for (int i = 0; i < IS_PROVIDER_SLOTS; i++) {
@@ -4595,6 +4947,7 @@ static void IS_RegisterProvider(void) {
   snprintf(def.name, sizeof(def.name), "%s", "Integrated Storage Pattern Provider");
   def.slots = provSlots;
   def.slotCount = IS_PROVIDER_SLOTS;
+  def.voltageTier = (uint8_t)VOLT_HV;
   def.buildGuiSlots = IS_ProviderBuildGuiSlots;
   def.noRecipeOverlay = true;
   BlockDef b = {0};
@@ -4652,6 +5005,7 @@ static void IS_Init(void) {
       pit->scienceTier = (uint8_t)VOLT_HV;
   }
   IS_RegisterProvider();
+  IS_RegisterInterface();
   World_RegisterSaveSection("integrated_storage", IS_WriteSave, IS_ReadSave,
                             NULL);
 }

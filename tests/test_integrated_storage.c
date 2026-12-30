@@ -5,6 +5,7 @@
 #include "registry_cook.h"
 #include "world.h"
 #include "capability.h"
+#include "machines.h"
 #include "gui.h"
 #include "input.h"
 #include "save_io.h"
@@ -35,6 +36,17 @@ static void InitWorld(void) {
   w.render_distance = 2;
   for (int i = 0; i < 300; i++)
     World_Update(&w, (Vector3){0, 0, 0});
+}
+
+static GuiSlot *FindSlot(GuiScreen *scr, unsigned mustHave, unsigned mustNot,
+                         int index) {
+  for (int i = 0; i < scr->slotCount; i++) {
+    GuiSlot *s = &scr->slots[i];
+    if ((s->flags & mustHave) == mustHave && (s->flags & mustNot) == 0 &&
+        s->index == index)
+      return s;
+  }
+  return NULL;
 }
 
 int main(void) {
@@ -89,6 +101,81 @@ int main(void) {
     EnergyCap_Add(&e2, 0, 1000);
   assert(IS_Open(&ctx, &w, 2, -20, 0));
   assert(IS_RemoveItem(&ctx, copper, 0, 100) == 10);
+  IS_Close(&ctx);
+
+  BlockId iface = Place(3, -20, 0, "Integrated Storage Interface");
+  const struct MachineDef *idef = Block_GetMachineDef(iface);
+  assert(idef != NULL && idef->slotCount == 9 && idef->fluidTankCount == 9);
+  assert(World_BlockStateEnsureSlots(&w, 3, -20, 0, 9));
+  assert(World_BlockStateEnsureFluids(&w, 3, -20, 0, 9));
+  {
+    GuiLayout l = Gui_MakeLayout(1920, 1080);
+    GuiScreen scr;
+    GuiScreen_Init(&scr, l.panelX, l.panelY, l.panelW, l.panelH, "iface");
+    scr.boundWorld = &w;
+    scr.boundX = 3;
+    scr.boundY = -20;
+    scr.boundZ = 0;
+    scr.bound = true;
+    scr.contentY = l.contentY;
+    scr.mainY = l.mainY;
+    idef->buildGuiSlots(&scr, &l, &game, idef, NULL, true);
+    GuiSlot *cfgItem = FindSlot(&scr, GUI_SLOT_FLAG_GHOST,
+                                GUI_SLOT_FLAG_FLUID_TANK, 0);
+    GuiSlot *cfgFluid = FindSlot(&scr,
+                                 GUI_SLOT_FLAG_GHOST | GUI_SLOT_FLAG_FLUID_TANK,
+                                 0, 0);
+    assert(cfgItem != NULL && cfgFluid != NULL);
+    ItemStack cursor = {iron, 37, {FLUID_NONE, 0}};
+    GuiSlot_Click(cfgItem, &cursor, GUI_MOUSE_LEFT, &scr);
+    BlockState *st = World_GetBlockState(&w, 3, -20, 0);
+    assert(st != NULL);
+    assert(BlockState_GetItem(st, "is_if_i0", ITEM_NONE) == iron);
+    assert(BlockState_GetInt(st, "is_if_n0", 0) == 37);
+    ItemStack fcursor = {copper, 1, {water, 2500}};
+    GuiSlot_Click(cfgFluid, &fcursor, GUI_MOUSE_LEFT, &scr);
+    assert(BlockState_GetFluid(st, "is_if_f0", FLUID_NONE) == water);
+    assert(BlockState_GetInt(st, "is_if_m0", 0) == 2500);
+    cursor = (ItemStack){0};
+    GuiSlot_Click(cfgItem, &cursor, GUI_MOUSE_LEFT, &scr);
+    assert(BlockState_GetItem(st, "is_if_i0", ITEM_NONE) == ITEM_NONE);
+    cursor = (ItemStack){iron, 37, {FLUID_NONE, 0}};
+    GuiSlot_Click(cfgItem, &cursor, GUI_MOUSE_LEFT, &scr);
+    assert(BlockState_GetItem(st, "is_if_i0", ITEM_NONE) == iron);
+    GuiScreen_Free(&scr);
+  }
+  {
+    BlockState *st = World_EnsureBlockState(&w, 3, -20, 0);
+    assert(st != NULL);
+    assert(BlockState_SetItem(st, "is_if_i2", iron));
+    assert(BlockState_SetInt(st, "is_if_n2", 5));
+  }
+  assert(World_BlockStateSetSlot(&w, 3, -20, 0, 1,
+                                 (ItemStack){copper, 10, {FLUID_NONE, 0}}));
+  assert(World_BlockStateSetSlot(&w, 3, -20, 0, 2,
+                                 (ItemStack){copper, 7, {FLUID_NONE, 0}}));
+  assert(World_BlockStateSetFluid(&w, 3, -20, 0, 1, water, 500, 4000));
+  for (int i = 0; i < 3; i++)
+    World_Tick(&w);
+  {
+    ItemStack s0 = {0}, s1 = {0}, s2 = {0};
+    assert(World_BlockStateGetSlot(&w, 3, -20, 0, 0, &s0));
+    assert(World_BlockStateGetSlot(&w, 3, -20, 0, 1, &s1));
+    assert(World_BlockStateGetSlot(&w, 3, -20, 0, 2, &s2));
+    assert(s0.id == iron && s0.count == 37);
+    assert(s1.count == 0);
+    assert(s2.id == iron && s2.count == 5);
+    FluidStack f0 = {0}, f1 = {0};
+    U128 cap = 0;
+    assert(World_BlockStateGetFluid(&w, 3, -20, 0, 0, &f0, &cap));
+    assert(World_BlockStateGetFluid(&w, 3, -20, 0, 1, &f1, &cap));
+    assert(f0.id == water && f0.amount == 2500);
+    assert(f1.amount == 0);
+  }
+  assert(IS_Open(&ctx, &w, 2, -20, 0));
+  assert(IS_RemoveItem(&ctx, iron, 0, 1000) == 708);
+  assert(IS_RemoveItem(&ctx, copper, 0, 100) == 17);
+  assert(IS_RemoveFluid(&ctx, water, 3000) == 2000);
   IS_Close(&ctx);
 
   unlink(path);

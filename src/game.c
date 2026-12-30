@@ -1859,7 +1859,7 @@ static void DrawTargetInfo(GameState *game) {
     for (int i = 0; i < st->fluidCount && lineCount < 16; i++) {
       FluidStack fs = {st->fluids[i].id, st->fluids[i].amount};
       U128 cap = st->fluids[i].capacity;
-      if (cap == 0 && fs.amount == 0 && fs.id == 0)
+      if (fs.amount == 0)
         continue;
       Fluid *fl = Fluid_Get(fs.id);
       const char *fn =
