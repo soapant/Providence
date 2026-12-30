@@ -21,6 +21,7 @@
 #include "gas_gen.h"
 #include "science.h"
 #include "quests.h"
+#include "quest_screen.h"
 #include "deps/stb_ds.h"
 #include "module_init.h"
 #include "region_select.h"
@@ -2396,6 +2397,64 @@ static float GameTps(GameState *game) {
   return shown;
 }
 
+static void Game_DrawQuestToast(GameState *game) {
+  QuestToast *t = &game->questToast;
+  if (t == NULL || !t->active)
+    return;
+  if (game->guiOpen && game->gui.screenKind == GUI_SCREEN_KIND_QUESTS) {
+    t->active = false;
+    return;
+  }
+  t->age += GetFrameTime();
+  float total = t->hold + 0.35f;
+  if (t->age >= total) {
+    t->active = false;
+    return;
+  }
+  float alpha = 1.0f;
+  if (t->age < 0.15f)
+    alpha = t->age / 0.15f;
+  else if (t->age > t->hold)
+    alpha = (total - t->age) / 0.35f;
+  if (alpha < 0.0f)
+    alpha = 0.0f;
+  unsigned char a = (unsigned char)(alpha * 255.0f);
+  float titleFs = Ui_Scale(44);
+  float nameFs = Ui_Scale(28);
+  float rewardFs = Ui_Scale(20);
+  const char *title = "Quest Completed";
+  Vector2 tSize = MeasureTextEx(Ui_Font(), title, titleFs, 0);
+  Vector2 nSize = MeasureTextEx(Ui_Font(), t->questName, nameFs, 0);
+  const char *prefix = "Rewards: ";
+  char rewardLine[QUEST_TOAST_REWARD_MAX + 16];
+  snprintf(rewardLine, sizeof(rewardLine), "%s%s", prefix, t->rewards);
+  Vector2 rSize = MeasureTextEx(Ui_Font(), rewardLine, rewardFs, 0);
+  float w = tSize.x;
+  if (nSize.x > w) w = nSize.x;
+  if (rSize.x > w) w = rSize.x;
+  float pad = Ui_Scale(18);
+  float h = tSize.y + Ui_Scale(8) + nameFs + Ui_Scale(6) + rewardFs + pad * 2.0f;
+  w += pad * 2.0f;
+  float x = ((float)game->w - w) * 0.5f;
+  float y = (float)game->h * 0.18f;
+  Color bg = {0, 0, 0, (unsigned char)(170.0f * alpha)};
+  DrawRectangleRounded((Rectangle){x, y, w, h}, 0.2f, 6, bg);
+  DrawRectangleRoundedLinesEx((Rectangle){x, y, w, h}, 0.2f, 6, 2.0f,
+                             (Color){110, 220, 110, a});
+  float cy = y + pad;
+  DrawTextEx(Ui_Font(), title,
+             (Vector2){x + (w - tSize.x) * 0.5f, cy}, titleFs, 0,
+             (Color){120, 255, 120, a});
+  cy += tSize.y + Ui_Scale(8);
+  DrawTextEx(Ui_Font(), t->questName,
+             (Vector2){x + (w - nSize.x) * 0.5f, cy}, nameFs, 0,
+             (Color){255, 255, 255, a});
+  cy += nameFs + Ui_Scale(6);
+  DrawTextEx(Ui_Font(), rewardLine,
+             (Vector2){x + (w - rSize.x) * 0.5f, cy}, rewardFs, 0,
+             (Color){220, 220, 220, a});
+}
+
 void Game_Draw2D(GameState *game) {
   DrawDebugOverlay(game);
   DrawDebugDetailOverlay(game);
@@ -2419,6 +2478,7 @@ void Game_Draw2D(GameState *game) {
     else
       Game_DrawPauseMenu(game);
   }
+  Game_DrawQuestToast(game);
   Gui_FlushTooltips();
 }
 

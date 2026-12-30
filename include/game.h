@@ -45,6 +45,16 @@ typedef struct RecipeViewState {
   int historyPos;
 } RecipeViewState;
 
+#define QUEST_TOAST_REWARD_MAX 256
+
+typedef struct {
+  char questName[64];
+  char rewards[QUEST_TOAST_REWARD_MAX];
+  float age;
+  float hold;
+  bool active;
+} QuestToast;
+
 typedef struct GameState {
   World world;
   Player player;
@@ -78,6 +88,7 @@ typedef struct GameState {
   ItemStack *dragStacks[128];
   ItemStack *dragOrigin;
   RecipeViewState recipeView;
+  QuestToast questToast;
   bool skipMouseDelta;
   bool debugOverlay;
   bool debugDetailOverlay;

@@ -13,6 +13,42 @@
 #include <string.h>
 #include <math.h>
 
+static void QuestToastPush(GameState *game, const Quest *q) {
+  if (game == NULL || q == NULL)
+    return;
+  if (game->guiOpen && game->gui.screenKind == GUI_SCREEN_KIND_QUESTS)
+    return;
+  QuestToast *t = &game->questToast;
+  memset(t, 0, sizeof(*t));
+  snprintf(t->questName, sizeof(t->questName), "%s", q->name);
+  char *out = t->rewards;
+  size_t cap = sizeof(t->rewards);
+  size_t n = 0;
+  for (int r = 0; r < q->rewardCount && n + 1 < cap; r++) {
+    const QuestReward *rw = &q->rewards[r];
+    if (rw->type == QUEST_REWARD_CHOICE) {
+      int w = snprintf(out + n, cap - n, "%sChoice reward", n ? ", " : "");
+      if (w < 0)
+        break;
+      n += (size_t)w < cap - n ? (size_t)w : cap - n - 1;
+      continue;
+    }
+    for (int o = 0; o < rw->optionCount && n + 1 < cap; o++) {
+      const Item *it = Item_Get(rw->options[o]);
+      int w = snprintf(out + n, cap - n, "%s%g %s", n ? ", " : "",
+                       rw->optionCounts[o], it != NULL ? it->name : "?");
+      if (w < 0)
+        break;
+      n += (size_t)w < cap - n ? (size_t)w : cap - n - 1;
+    }
+  }
+  if (n == 0)
+    snprintf(t->rewards, sizeof(t->rewards), "No rewards");
+  t->age = 0.0f;
+  t->hold = 4.0f;
+  t->active = true;
+}
+
 typedef struct {
   char *str;
   int chapter;
@@ -612,8 +648,10 @@ void Quests_Evaluate(GameState *game) {
     if (!ok || needsSubmit)
       continue;
     struct QuestProgress *p = ProgressEnsure(&game->world, q->id);
-    if (p != NULL)
+    if (p != NULL) {
       p->flags |= QUEST_PROGRESS_DONE;
+      QuestToastPush(game, q);
+    }
   }
 }
 
@@ -649,6 +687,7 @@ bool Quests_Submit(GameState *game, int index) {
     p->flags &= (uint8_t)~QUEST_PROGRESS_CLAIMED;
     p->checkedMask = 0;
   }
+  QuestToastPush(game, q);
   return true;
 }
 
