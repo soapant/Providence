@@ -615,8 +615,8 @@ bool ItemSlotExtractable(World *world, int x, int y, int z, int slot) {
   BlockId id = (BlockId)World_GetBlock(world, x, y, z);
   BlockType *bt = Block_GetType(id);
   const MachineDef *m = Block_GetMachineDef(id);
-  if (bt != NULL && bt->busKind != BUS_NONE)
-    return bt->busKind == BUS_ITEM_OUTPUT;
+  if (Block_IsAnyBus(bt))
+    return Block_ActsAsBusKind(bt, BUS_ITEM_OUTPUT);
   if (m == NULL || m->tickFn == NULL)
     return true;
   return slot >= 0 && slot < m->slotCount &&

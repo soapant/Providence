@@ -188,6 +188,8 @@ BlockId Block_Register(BlockDef def) {
         d->connectOutputTint = def.connectOutputTint;
       if (def.busKind != BUS_NONE)
         d->busKind = def.busKind;
+      if (def.busKindMask != 0)
+        d->busKindMask |= def.busKindMask;
       if (def.minTier != 0)
         d->minTier = def.minTier;
       d->hardness = def.hardness;
@@ -514,6 +516,9 @@ void Block_InitRegistry(void) {
     registry[b].connectInputTint = d->connectInputTint;
     registry[b].connectOutputTint = d->connectOutputTint;
     registry[b].busKind = d->busKind;
+    registry[b].busKindMask = d->busKindMask;
+    if (d->busKind != BUS_NONE && d->busKind >= 0 && d->busKind < 32)
+      registry[b].busKindMask |= 1u << d->busKind;
     registry[b].minTier = d->minTier;
     registry[b].materialIndex = d->isOreBlock ? d->materialIndex : -1;
     registry[b].machineIndex =
@@ -561,6 +566,16 @@ bool Block_HasTag(const BlockType *bt, const char *tag) {
 }
 
 bool Block_IsDecor(const BlockType *bt) { return Block_HasTag(bt, "decor"); }
+
+bool Block_IsAnyBus(const BlockType *bt) {
+  return bt != NULL && bt->busKindMask != 0;
+}
+
+bool Block_ActsAsBusKind(const BlockType *bt, BusKind kind) {
+  if (bt == NULL || kind == BUS_NONE || kind < 0 || kind >= 32)
+    return false;
+  return (bt->busKindMask & (1u << kind)) != 0;
+}
 
 bool Block_DecorConnects(const BlockType *self, BlockId neighbor) {
   if (self == NULL || neighbor == BLOCK_AIR)

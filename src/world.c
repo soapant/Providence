@@ -578,7 +578,7 @@ static BlockId MeshBusSkin(World *world, const Chunk *nb[3][3], int x, int iy,
                                  {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
   *outFacing = busFacing;
   BlockType *selfBt = Block_GetType(busId);
-  if (selfBt != NULL && selfBt->busKind == BUS_PROVIDENCE)
+  if (Block_ActsAsBusKind(selfBt, BUS_PROVIDENCE))
     return BLOCK_AIR;
   int ccx = 0, ccy = 0, ccz = 0;
   bool hasCtrl = false;
@@ -597,7 +597,7 @@ static BlockId MeshBusSkin(World *world, const Chunk *nb[3][3], int x, int iy,
         if (nid == BLOCK_AIR)
           continue;
         BlockType *nbt = Block_GetType(nid);
-        if (nbt == NULL || nbt->busKind != BUS_NONE)
+        if (nbt == NULL || Block_IsAnyBus(nbt))
           continue;
         int ncx = 0, ncy = 0, ncz = 0;
         bool nHasCtrl = false, nHasState = false;
@@ -877,7 +877,7 @@ static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
             hasOverlay ? Block_GetOverlayUV(blockId) : (FaceUV){0};
         {
           BlockType *bt = Block_GetType(blockId);
-          if (bt != NULL && bt->busKind != BUS_NONE) {
+          if (Block_IsAnyBus(bt)) {
             int skinFacing = facing;
             BlockId skinId = MeshBusSkin(meshWorld, nb, x, iy, z, gx, y, gz,
                                          facing, blockId, &skinFacing);

@@ -241,7 +241,7 @@ static BlockId MultiblockResolveName(const char *name) {
 }
 
 static bool MultiblockCellMatchesExact(const MultiblockCell *cell,
-                                       BlockId actual) {
+                                        BlockId actual) {
   if (cell->anyOfCount > 0 && cell->anyOf != NULL) {
     for (int i = 0; i < cell->anyOfCount; i++) {
       if (cell->anyOf[i] == MB_ANY_BLOCK) {
@@ -255,7 +255,7 @@ static bool MultiblockCellMatchesExact(const MultiblockCell *cell,
   }
   if (cell->busKind != BUS_NONE) {
     BlockType *bt = Block_GetType(actual);
-    return bt != NULL && bt->busKind == cell->busKind;
+    return Block_ActsAsBusKind(bt, (BusKind)cell->busKind);
   }
   if (cell->name != NULL) {
     BlockId resolvedId = MultiblockResolveName(cell->name);
@@ -274,7 +274,7 @@ bool Multiblock_CellMatches(const MultiblockCell *cell, BlockId actual) {
   if (cell->busKind != BUS_NONE)
     return false;
   BlockType *actualType = Block_GetType(actual);
-  if (actualType == NULL || actualType->busKind == BUS_NONE)
+  if (!Block_IsAnyBus(actualType))
     return false;
   if (cell->anyOfCount == 0 && cell->anyOf == NULL && cell->name == NULL &&
       cell->id == BLOCK_AIR)
@@ -597,10 +597,9 @@ static int MultiblockCountBuses(struct World *world, int x, int y, int z,
     Multiblock_CellPos(world, x, y, z, pattern, &pattern->cells[i], facing, rot,
                        &px, &py, &pz);
     BlockType *bt = Block_GetType((BlockId)World_GetBlockNoLock(world, px, py, pz));
-    if (bt != NULL && bt->busKind != BUS_NONE) {
+    if (Block_IsAnyBus(bt)) {
       count++;
-      if (bt->busKind > 0 && bt->busKind < 32)
-        mask |= 1u << bt->busKind;
+      mask |= bt->busKindMask;
     }
   }
   WORLD_UNLOCK(world);
@@ -676,14 +675,13 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
           break;
         }
         BlockType *bt = Block_GetType(actual);
-        if (bt != NULL && bt->busKind != BUS_NONE) {
+        if (Block_IsAnyBus(bt)) {
           busCount++;
-          if (bt->busKind > 0 && bt->busKind < 32)
-            presentBuses |= 1u << bt->busKind;
+          presentBuses |= bt->busKindMask;
           if (busHits != NULL) {
             if (rotHits < MULTIBLOCK_CACHE_MAX_BUS_HITS)
               busHits[rotHits] =
-                  (MbBusHit){px, py, pz, actual, (uint8_t)bt->busKind};
+                  (MbBusHit){px, py, pz, actual, bt->busKindMask};
             else
               rotOverflow = true;
             rotHits++;
@@ -741,14 +739,13 @@ static MultiblockStatus Multiblock_MatchUncached(struct World *world, int x,
       return MB_INCOMPLETE;
     }
     BlockType *bt = Block_GetType(actual);
-    if (bt != NULL && bt->busKind != BUS_NONE) {
+    if (Block_IsAnyBus(bt)) {
       busCount++;
-      if (bt->busKind > 0 && bt->busKind < 32)
-        presentBuses |= 1u << bt->busKind;
+      presentBuses |= bt->busKindMask;
       if (busHits != NULL) {
         if (hitCount < MULTIBLOCK_CACHE_MAX_BUS_HITS)
           busHits[hitCount] =
-              (MbBusHit){px, py, pz, actual, (uint8_t)bt->busKind};
+              (MbBusHit){px, py, pz, actual, bt->busKindMask};
         else
           hitOverflow = true;
         hitCount++;
@@ -1210,7 +1207,7 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
     if (bid == BLOCK_AIR)
       continue;
     BlockType *bt = Block_GetType(bid);
-    if (bt == NULL || bt->busKind == BUS_NONE)
+    if (!Block_IsAnyBus(bt))
       continue;
     if (hitCount >= hitCap) {
       int newCap = hitCap * 2;
@@ -1223,26 +1220,23 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
       hits = next;
       hitCap = newCap;
     }
-    hits[hitCount++] = (MbBusHit){px, py, pz, bid, (uint8_t)bt->busKind};
+    hits[hitCount++] = (MbBusHit){px, py, pz, bid, bt->busKindMask};
   }
   WORLD_UNLOCK(world);
   }
   for (int i = 0; i < hitCount; i++) {
     MbBusHit *h = &hits[i];
-    switch (h->busKind) {
-    case BUS_ITEM_INPUT:
+    uint32_t mask = h->busKindMask;
+    if (mask & (1u << BUS_ITEM_INPUT))
       MultiblockPumpItemsIn(world, h->x, h->y, h->z, ctrlState, ctrlDef);
-      break;
-    case BUS_ITEM_OUTPUT:
+    if (mask & (1u << BUS_ITEM_OUTPUT))
       MultiblockPumpItemsOut(world, h->x, h->y, h->z, ctrlState, ctrlDef);
-      break;
-    case BUS_PARALLEL: {
+    if (mask & (1u << BUS_PARALLEL)) {
       const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && busDef->parallelCapacity > parallelMax)
         parallelMax = busDef->parallelCapacity;
-      break;
     }
-    case BUS_PROVIDENCE: {
+    if (mask & (1u << BUS_PROVIDENCE)) {
       ItemStack core = {0};
       if (World_BlockStateGetSlot(world, h->x, h->y, h->z, 0, &core) &&
           core.id != ITEM_NONE && core.count > 0) {
@@ -1253,12 +1247,8 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
             providenceGrade = coreGrade;
         }
       }
-      break;
     }
-    default:
-      break;
-    }
-    if (h->busKind == BUS_ENERGY_INPUT) {
+    if (mask & (1u << BUS_ENERGY_INPUT)) {
       const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && busDef->voltageTier < VOLT_COUNT) {
         int t = (int)busDef->voltageTier;
@@ -1269,7 +1259,8 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
           a = 1;
         amps[t] = amps[t] > UINT64_MAX - a ? UINT64_MAX : amps[t] + a;
       }
-    } else if (h->busKind == BUS_ENERGY_OUTPUT) {
+    }
+    if (mask & (1u << BUS_ENERGY_OUTPUT)) {
       const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && (int)busDef->voltageTier > outputTier)
         outputTier = (int)busDef->voltageTier;
@@ -1329,7 +1320,8 @@ static void MultiblockForEachEnergyCell(struct World *world, int x, int y,
                                     MULTIBLOCK_CACHE_MAX_BUS_HITS);
   if (hitCount >= 0) {
     for (int i = 0; i < hitCount; i++) {
-      if (hits[i].busKind != busKind)
+      if (busKind >= 0 && busKind < 32 &&
+          (hits[i].busKindMask & (1u << busKind)) == 0)
         continue;
       BlockState *st = World_GetBlockState(world, hits[i].x, hits[i].y,
                                            hits[i].z);
@@ -1345,7 +1337,7 @@ static void MultiblockForEachEnergyCell(struct World *world, int x, int y,
                        &pz);
     BlockId bid = (BlockId)World_GetBlock(world, px, py, pz);
     BlockType *bt = Block_GetType(bid);
-    if (bt == NULL || bt->busKind != busKind)
+    if (!Block_ActsAsBusKind(bt, (BusKind)busKind))
       continue;
     BlockState *st = World_GetBlockState(world, px, py, pz);
     if (st != NULL)
@@ -1647,7 +1639,7 @@ bool Multiblock_BestView(struct World *world, int x, int y, int z,
         if (loaded) {
           actual = (BlockId)World_GetBlock(world, px, py, pz);
           BlockType *bt = Block_GetType(actual);
-          if (bt != NULL && bt->busKind != BUS_NONE)
+          if (Block_IsAnyBus(bt))
             busCount++;
         }
         if ((!loaded || !Multiblock_CellMatches(cell, actual)) &&
@@ -1707,7 +1699,7 @@ bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
     if (loaded) {
       actual = (BlockId)World_GetBlock(world, px, py, pz);
       BlockType *bt = Block_GetType(actual);
-      if (bt != NULL && bt->busKind != BUS_NONE)
+      if (Block_IsAnyBus(bt))
         busCount++;
     }
     bool bad = !loaded || !Multiblock_CellMatches(cell, actual);

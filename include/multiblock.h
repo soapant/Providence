@@ -39,7 +39,7 @@ typedef struct MbLegendEntry {
 typedef struct MbBusHit {
   int x, y, z;
   BlockId bid;
-  uint8_t busKind;
+  uint32_t busKindMask;
 } MbBusHit;
 
 typedef struct Multiblock {

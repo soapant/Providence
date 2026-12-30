@@ -1306,7 +1306,8 @@ static int MachineHatchFluids(MachineContext *ctx, int busKind,
                                     MULTIBLOCK_CACHE_MAX_BUS_HITS);
   if (hitCount >= 0) {
     for (int i = 0; i < hitCount && n < max; i++) {
-      if (hits[i].busKind != busKind)
+      if (busKind >= 0 && busKind < 32 &&
+          (hits[i].busKindMask & (1u << busKind)) == 0)
         continue;
       BlockState *st =
           World_GetBlockState(ctx->world, hits[i].x, hits[i].y, hits[i].z);
@@ -1323,7 +1324,7 @@ static int MachineHatchFluids(MachineContext *ctx, int busKind,
                        facing, rot, &px, &py, &pz);
     BlockId bid = (BlockId)World_GetBlock(ctx->world, px, py, pz);
     BlockType *bt = Block_GetType(bid);
-    if (bt == NULL || bt->busKind != busKind)
+    if (!Block_ActsAsBusKind(bt, (BusKind)busKind))
       continue;
     BlockState *st = World_GetBlockState(ctx->world, px, py, pz);
     if (st == NULL || st->fluidCount <= 0)

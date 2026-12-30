@@ -5111,6 +5111,8 @@ static void IS_RegisterOutputBus(void) {
   b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
                       CONNECT_KIND_MASK(CAP_FLUID) |
                       CONNECT_KIND_MASK(CAP_ENERGY);
+  b.busKind = BUS_ITEM_OUTPUT;
+  b.busKindMask = (1u << BUS_ITEM_OUTPUT) | (1u << BUS_FLUID_OUTPUT);
   b.shape = BLOCK_SHAPE_CUBE;
   b.solid = true;
   b.transparent = true;
