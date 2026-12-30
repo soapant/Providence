@@ -39,4 +39,4 @@ static void FurnaceInit(void) {
   Machine_RegisterBlock(&m, &b, NULL);
 }
 
-REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, FurnaceInit);
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT - 1, FurnaceInit);
