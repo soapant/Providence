@@ -2105,6 +2105,8 @@ void World_Unload(World *world) {
   world->questProgress = NULL;
   world->questProgressCount = 0;
   world->questProgressCap = 0;
+  free(world->mbCacheHits);
+  world->mbCacheHits = NULL;
   WorldStream *stream = world->stream;
   if (stream == NULL)
     return;

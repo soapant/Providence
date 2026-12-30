@@ -36,6 +36,12 @@ typedef struct MbLegendEntry {
 
 #define MB_MAP(ch_, ...) {.ch = (ch_), __VA_ARGS__}
 
+typedef struct MbBusHit {
+  int x, y, z;
+  BlockId bid;
+  uint8_t busKind;
+} MbBusHit;
+
 typedef struct Multiblock {
   const MultiblockCell *cells;
   int cellCount;
@@ -146,6 +152,9 @@ uint32_t Multiblock_AddFluid(struct World *world, int x, int y, int z,
 bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
                             const Multiblock *pattern, int matchedRot,
                             struct BlockState *ctrlState);
+int Multiblock_BusHits(struct World *world, int x, int y, int z,
+                       const Multiblock *pattern, int rot, MbBusHit *out,
+                       int cap);
 bool Multiblock_ExplainIncomplete(struct World *world, int x, int y, int z,
                                   const MultiblockSet *set, char *out,
                                   size_t outSize);

@@ -180,6 +180,9 @@ typedef struct SaveAuxRef {
 } SaveAuxRef;
 
 #define MULTIBLOCK_CACHE_SIZE 256
+#define MULTIBLOCK_CACHE_MAX_BUS_HITS 32
+
+typedef struct MbBusHit MbBusHit;
 
 typedef struct MultiblockCacheEntry {
   int x, y, z;
@@ -189,6 +192,7 @@ typedef struct MultiblockCacheEntry {
   int8_t rot;
   bool valid;
   bool formed;
+  int busCount;
 } MultiblockCacheEntry;
 
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
@@ -297,6 +301,7 @@ typedef struct World {
   int saveAuxCount;
   uint64_t seed;
   MultiblockCacheEntry mbCache[MULTIBLOCK_CACHE_SIZE];
+  MbBusHit *mbCacheHits;
 } World;
 
 void World_Init(World *world, uint64_t seed);

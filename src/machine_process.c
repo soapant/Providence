@@ -1300,6 +1300,22 @@ static int MachineHatchFluids(MachineContext *ctx, int busKind,
                    ? World_GetBlockFacing(ctx->world, ctx->x, ctx->y, ctx->z)
                    : INT32_MIN;
   int n = 0;
+  MbBusHit hits[MULTIBLOCK_CACHE_MAX_BUS_HITS];
+  int hitCount = Multiblock_BusHits(ctx->world, ctx->x, ctx->y, ctx->z, pattern,
+                                    rot, hits,
+                                    MULTIBLOCK_CACHE_MAX_BUS_HITS);
+  if (hitCount >= 0) {
+    for (int i = 0; i < hitCount && n < max; i++) {
+      if (hits[i].busKind != busKind)
+        continue;
+      BlockState *st =
+          World_GetBlockState(ctx->world, hits[i].x, hits[i].y, hits[i].z);
+      if (st == NULL || st->fluidCount <= 0)
+        continue;
+      out[n++] = &st->fluids[0];
+    }
+    return n;
+  }
   for (int i = 0; i < pattern->cellCount && n < max; i++) {
     const MultiblockCell *cell = &pattern->cells[i];
     int px, py, pz;
