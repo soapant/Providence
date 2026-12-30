@@ -346,12 +346,25 @@ static void GuiDrawLoneSlotProgress(GuiScreen *screen, const MachineDef *m) {
                   (Color){100, 160, 255, 255});
 }
 
+static bool GuiMachineHasOutput(const MachineDef *m) {
+  if (m == NULL)
+    return false;
+  for (int i = 0; i < m->slotCount; i++)
+    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      return true;
+  for (int i = 0; i < m->fluidTankCount; i++)
+    if (m->fluidTanks[i].output)
+      return true;
+  return false;
+}
+
 static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   (void)user;
   const struct MachineDef *m = Machine_Get(screen->machineIndex);
   if (GuiMachineKindIsEu(m) && !GuiMachineIsController(m))
     GuiDrawMachineEnergyBar(screen, m);
-  if (!m->noRecipeOverlay && GuiMachineHasItemInput(m))
+  if (!m->noRecipeOverlay && GuiMachineHasItemInput(m) &&
+      (m->recipeId != NULL || GuiMachineHasOutput(m)))
     Gui_DrawRecipeArrow(screen, NULL);
   if (!m->noRecipeOverlay)
     GuiDrawMachineMode(screen);

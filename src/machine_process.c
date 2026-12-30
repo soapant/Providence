@@ -810,15 +810,15 @@ int Machine_GetOutputRates(MachineContext *ctx, MachineOutputRate *out,
   return n;
 }
 
-static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
-                               const int *outputSlots, int outN,
-                               BlockFluidTank **outTanks, int outTankN,
-                               bool chanced, bool commit, uint32_t outMult,
-                               int32_t carryIn, int32_t *carryOut) {
+static bool Machine_OutputPassSlots(MachineContext *ctx, const Recipe *r,
+                                    ItemStack *const *outputSlots, int outN,
+                                    BlockFluidTank **outTanks, int outTankN,
+                                    bool chanced, bool commit, uint32_t outMult,
+                                    int32_t carryIn, int32_t *carryOut) {
   ItemStack itemTmp[outN > 0 ? outN : 1];
   BlockFluidTank fluidTmp[outTankN > 0 ? outTankN : 1];
   for (int i = 0; i < outN; i++) {
-    ItemStack *s = MachineCtx_Slot(ctx, outputSlots[i]);
+    ItemStack *s = outputSlots[i];
     if (s == NULL)
       return false;
     itemTmp[i] = *s;
@@ -883,12 +883,14 @@ static bool Machine_OutputPass(MachineContext *ctx, const Recipe *r,
 
   if (commit) {
     for (int i = 0; i < outN; i++)
-      *MachineCtx_Slot(ctx, outputSlots[i]) = itemTmp[i];
+      *outputSlots[i] = itemTmp[i];
     for (int i = 0; i < outTankN; i++)
       *outTanks[i] = fluidTmp[i];
   }
   return true;
 }
+
+
 
 static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
   int32_t carry = BlockState_GetInt(ctx->state, key, 0);
@@ -896,9 +898,9 @@ static int32_t Machine_LoadCarry(MachineContext *ctx, const char *key) {
 }
 
 static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
-                                 const int *inputSlots, int inN,
+                                 ItemStack *const *inputSlots, int inN,
                                  const int *nonConsumableSlots, int ncN,
-                                 const int *outputSlots, int outN,
+                                 ItemStack *const *outputSlots, int outN,
                                  BlockFluidTank **inTanks, int inTankN,
                                  BlockFluidTank **outTanks, int outTankN,
                                  ItemStack *fuel, const char *fuelTag) {
@@ -907,23 +909,23 @@ static bool Machine_FinishRecipe(MachineContext *ctx, const Recipe *r,
   uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
 
   int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
-  if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false,
+  if (!Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, false,
                           false, outMult, outCarry, NULL))
     return false;
   int32_t newOutCarry = outCarry;
-  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, false, true,
+  Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, false, true,
                      outMult, outCarry, &newOutCarry);
-  Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN, true, true,
+  Machine_OutputPassSlots(ctx, r, outputSlots, outN, outTanks, outTankN, true, true,
                      outMult, outCarry, NULL);
   BlockState_SetInt(ctx->state, MACHINE_PROV_OUT_CARRY_KEY, newOutCarry);
 
   int32_t inCarry = Machine_LoadCarry(ctx, MACHINE_PROV_IN_CARRY_KEY);
   ItemStack items[inN > 0 ? inN : 1];
   for (int i = 0; i < inN; i++)
-    items[i] = *MachineCtx_Slot(ctx, inputSlots[i]);
+    items[i] = inputSlots[i] ? *inputSlots[i] : (ItemStack){0};
   Recipes_ConsumeProvidence(r, items, inN, inMult, &inCarry);
   for (int i = 0; i < inN; i++) {
-    ItemStack *slot = MachineCtx_Slot(ctx, inputSlots[i]);
+    ItemStack *slot = inputSlots[i];
     if (slot == NULL)
       continue;
     if (slot->id != ITEM_NONE && items[i].count < slot->count) {
@@ -1285,6 +1287,67 @@ static const Recipe *MachineMatchRecipe(MachineContext *ctx,
   return r;
 }
 
+typedef struct {
+  int x, y, z, slot;
+  ItemStack stack;
+} MbItemSlotRef;
+
+static int MachineHatchItemSlots(MachineContext *ctx, int busKind,
+                                 MbItemSlotRef *out, int max) {
+  if (ctx == NULL || ctx->def == NULL || ctx->state == NULL ||
+      ctx->def->multiblock == NULL || out == NULL || max <= 0)
+    return 0;
+  const MachineDef *m = ctx->def;
+  int patternIndex = BlockState_GetInt(ctx->state, BLOCK_MB_PATTERN_KEY, -1);
+  if (patternIndex < 0 || patternIndex >= m->multiblock->patternCount)
+    return 0;
+  const Multiblock *pattern = &m->multiblock->patterns[patternIndex];
+  int rot = BlockState_GetInt(ctx->state, BLOCK_MB_ROT_KEY, -1);
+  int facing = (!pattern->anyOrientation && !pattern->ignoreFacing)
+                   ? World_GetBlockFacing(ctx->world, ctx->x, ctx->y, ctx->z)
+                   : INT32_MIN;
+  int n = 0;
+  MbBusHit hits[MULTIBLOCK_CACHE_MAX_BUS_HITS];
+  int hitCount = Multiblock_BusHits(ctx->world, ctx->x, ctx->y, ctx->z, pattern,
+                                    rot, hits, MULTIBLOCK_CACHE_MAX_BUS_HITS);
+  if (hitCount >= 0) {
+    for (int i = 0; i < hitCount && n < max; i++) {
+      if (busKind >= 0 && busKind < 32 &&
+          (hits[i].busKindMask & (1u << busKind)) == 0)
+        continue;
+      const MachineDef *busDef = Block_GetMachineDef(hits[i].bid);
+      int slots = busDef != NULL ? busDef->slotCount : 0;
+      for (int s = 0; s < slots && n < max; s++) {
+        out[n].x = hits[i].x; out[n].y = hits[i].y; out[n].z = hits[i].z;
+        out[n].slot = s; out[n].stack = (ItemStack){0};
+        World_BlockStateGetSlot(ctx->world, out[n].x, out[n].y, out[n].z, s,
+                                &out[n].stack);
+        n++;
+      }
+    }
+    return n;
+  }
+  for (int i = 0; i < pattern->cellCount && n < max; i++) {
+    const MultiblockCell *cell = &pattern->cells[i];
+    int px, py, pz;
+    Multiblock_CellPos(ctx->world, ctx->x, ctx->y, ctx->z, pattern, cell,
+                       facing, rot, &px, &py, &pz);
+    BlockId bid = (BlockId)World_GetBlock(ctx->world, px, py, pz);
+    BlockType *bt = Block_GetType(bid);
+    if (!Block_ActsAsBusKind(bt, (BusKind)busKind))
+      continue;
+    const MachineDef *busDef = Block_GetMachineDef(bid);
+    int slots = busDef != NULL ? busDef->slotCount : 0;
+    for (int s = 0; s < slots && n < max; s++) {
+      out[n].x = px; out[n].y = py; out[n].z = pz;
+      out[n].slot = s; out[n].stack = (ItemStack){0};
+      World_BlockStateGetSlot(ctx->world, px, py, pz, s, &out[n].stack);
+      n++;
+    }
+  }
+  return n;
+}
+
 static int MachineHatchFluids(MachineContext *ctx, int busKind,
                               BlockFluidTank **out, int max) {
   if (ctx == NULL || ctx->def == NULL || ctx->state == NULL ||
@@ -1360,9 +1423,14 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
   BlockFluidTank *inTanks[tankCap];
   BlockFluidTank *outTanks[tankCap];
   int inTankN = 0, outTankN = 0;
+  MbItemSlotRef inItemSlots[64];
+  MbItemSlotRef outItemSlots[64];
+  int inItemN = 0, outItemN = 0;
   if (m->multiblock != NULL) {
     inTankN = MachineHatchFluids(ctx, BUS_FLUID_INPUT, inTanks, tankCap);
     outTankN = MachineHatchFluids(ctx, BUS_FLUID_OUTPUT, outTanks, tankCap);
+    inItemN = MachineHatchItemSlots(ctx, BUS_ITEM_INPUT, inItemSlots, 64);
+    outItemN = MachineHatchItemSlots(ctx, BUS_ITEM_OUTPUT, outItemSlots, 64);
   } else {
     int tankCount = m->fluidTankCount < ctx->state->fluidCount
                         ? m->fluidTankCount
@@ -1374,7 +1442,7 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
         outTanks[outTankN++] = &ctx->state->fluids[i];
     }
   }
-  if (outN <= 0 && outTankN <= 0)
+  if (outN <= 0 && outTankN <= 0 && outItemN <= 0)
     return false;
 
   int matchN = inN + ncN;
@@ -1387,11 +1455,25 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     ItemStack *s = MachineCtx_Slot(ctx, nonConsumableSlots[i]);
     inputs[inN + i] = s ? *s : (ItemStack){0};
   }
+  int busMatchN = inItemN + ncN;
+  ItemStack busInputs[busMatchN > 0 ? busMatchN : 1];
+  for (int i = 0; i < inItemN; i++)
+    busInputs[i] = inItemSlots[i].stack;
+  for (int i = 0; i < ncN; i++) {
+    ItemStack *s = MachineCtx_Slot(ctx, nonConsumableSlots[i]);
+    busInputs[inItemN + i] = s ? *s : (ItemStack){0};
+  }
   FluidStack fluids[inTankN > 0 ? inTankN : 1];
   for (int i = 0; i < inTankN; i++)
     fluids[i] = (FluidStack){inTanks[i]->id, inTanks[i]->amount};
 
   const Recipe *r = MachineMatchRecipe(ctx, inputs, matchN, fluids, inTankN);
+  bool useBusItems = false;
+  if (!r && m->multiblock != NULL && inItemN > 0) {
+    r = MachineMatchRecipe(ctx, busInputs, busMatchN, fluids, inTankN);
+    if (r != NULL)
+      useBusItems = true;
+  }
   if (!r) {
     MachineSetStatus(ctx, MACHINE_STATUS_NO_RECIPE);
     if (ctx->state->progress != 0)
@@ -1413,8 +1495,11 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     } else {
       int desired = 1;
       if (hatch > 1) {
-        int maxCopies =
-            Machine_MaxCopies(r, inputs, matchN, fluids, inTankN, hatch);
+        int maxCopies = useBusItems
+                            ? Machine_MaxCopies(r, busInputs, busMatchN, fluids,
+                                                inTankN, hatch)
+                            : Machine_MaxCopies(r, inputs, matchN, fluids,
+                                                inTankN, hatch);
         desired = maxCopies > 0 ? maxCopies : 1;
       }
       U128 budget = MachineInputEnergy(ctx);
@@ -1470,11 +1555,25 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
                         scaledOutputs);
     r = &scaledRecipe;
   }
+
+  ItemStack *activeIn[64];
+  int activeInN = useBusItems ? inItemN : inN;
+  if (activeInN > 64) activeInN = 64;
+  for (int i = 0; i < activeInN; i++)
+    activeIn[i] = useBusItems ? &inItemSlots[i].stack : MachineCtx_Slot(ctx, inputSlots[i]);
+  ItemStack *activeOut[64];
+  int activeOutN = (m->multiblock != NULL && outItemN > 0) ? outItemN : outN;
+  if (activeOutN > 64) activeOutN = 64;
+  for (int i = 0; i < activeOutN; i++)
+    activeOut[i] = (m->multiblock != NULL && outItemN > 0)
+                       ? &outItemSlots[i].stack
+                       : MachineCtx_Slot(ctx, outputSlots[i]);
+
   {
     const ProvidenceTier *prov = Providence_Get(Machine_Providence(ctx));
     uint32_t outMult = prov ? prov->outputMult : PROVIDENCE_MULT_SCALE;
     int32_t outCarry = Machine_LoadCarry(ctx, MACHINE_PROV_OUT_CARRY_KEY);
-    if (!Machine_OutputPass(ctx, r, outputSlots, outN, outTanks, outTankN,
+    if (!Machine_OutputPassSlots(ctx, r, activeOut, activeOutN, outTanks, outTankN,
                             false, false, outMult, outCarry, NULL)) {
       MachineSetStatus(ctx, MACHINE_STATUS_OUTPUT_FULL);
       return false;
@@ -1513,10 +1612,24 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
     MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
     ctx->state->progress += 1;
-    if ((uint32_t)ctx->state->progress >= fullTime)
-      return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
-                                  ncN, outputSlots, outN, inTanks, inTankN,
-                                  outTanks, outTankN, NULL, NULL);
+    if ((uint32_t)ctx->state->progress >= fullTime) {
+      bool ok = Machine_FinishRecipe(ctx, r, activeIn, activeInN, nonConsumableSlots,
+                                     ncN, activeOut, activeOutN, inTanks, inTankN,
+                                     outTanks, outTankN, NULL, NULL);
+      if (ok && m->multiblock != NULL) {
+        if (useBusItems)
+          for (int i = 0; i < inItemN; i++)
+            World_BlockStateSetSlot(ctx->world, inItemSlots[i].x, inItemSlots[i].y,
+                                    inItemSlots[i].z, inItemSlots[i].slot,
+                                    inItemSlots[i].stack);
+        if (outItemN > 0)
+          for (int i = 0; i < outItemN; i++)
+            World_BlockStateSetSlot(ctx->world, outItemSlots[i].x, outItemSlots[i].y,
+                                    outItemSlots[i].z, outItemSlots[i].slot,
+                                    outItemSlots[i].stack);
+      }
+      return ok;
+    }
     return true;
   }
 
@@ -1532,10 +1645,24 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
     }
     MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
     ctx->state->progress += 1;
-    if ((uint32_t)ctx->state->progress >= fullTime)
-      return Machine_FinishRecipe(ctx, r, inputSlots, inN, nonConsumableSlots,
-                                  ncN, outputSlots, outN, inTanks, inTankN,
-                                  outTanks, outTankN, NULL, NULL);
+    if ((uint32_t)ctx->state->progress >= fullTime) {
+      bool ok = Machine_FinishRecipe(ctx, r, activeIn, activeInN, nonConsumableSlots,
+                                     ncN, activeOut, activeOutN, inTanks, inTankN,
+                                     outTanks, outTankN, NULL, NULL);
+      if (ok && m->multiblock != NULL) {
+        if (useBusItems)
+          for (int i = 0; i < inItemN; i++)
+            World_BlockStateSetSlot(ctx->world, inItemSlots[i].x, inItemSlots[i].y,
+                                    inItemSlots[i].z, inItemSlots[i].slot,
+                                    inItemSlots[i].stack);
+        if (outItemN > 0)
+          for (int i = 0; i < outItemN; i++)
+            World_BlockStateSetSlot(ctx->world, outItemSlots[i].x, outItemSlots[i].y,
+                                    outItemSlots[i].z, outItemSlots[i].slot,
+                                    outItemSlots[i].stack);
+      }
+      return ok;
+    }
     return true;
   }
 

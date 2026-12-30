@@ -1227,10 +1227,6 @@ bool Multiblock_PumpBusesEx(struct World *world, int x, int y, int z,
   for (int i = 0; i < hitCount; i++) {
     MbBusHit *h = &hits[i];
     uint32_t mask = h->busKindMask;
-    if (mask & (1u << BUS_ITEM_INPUT))
-      MultiblockPumpItemsIn(world, h->x, h->y, h->z, ctrlState, ctrlDef);
-    if (mask & (1u << BUS_ITEM_OUTPUT))
-      MultiblockPumpItemsOut(world, h->x, h->y, h->z, ctrlState, ctrlDef);
     if (mask & (1u << BUS_PARALLEL)) {
       const MachineDef *busDef = Block_GetMachineDef(h->bid);
       if (busDef != NULL && busDef->parallelCapacity > parallelMax)
