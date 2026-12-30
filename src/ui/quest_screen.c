@@ -25,8 +25,10 @@ static Vector2 EdgeToward(Rectangle r, Vector2 dir) {
 }
 
 static Color StatusColor(GameState *game, int quest) {
-  if (Quests_IsCompleted(&game->world, quest))
+  if (Quests_IsClaimed(&game->world, quest))
     return (Color){110, 220, 110, 255};
+  if (Quests_IsCompleted(&game->world, quest))
+    return (Color){170, 170, 180, 255};
   if (Quests_IsUnlocked(&game->world, quest))
     return WHITE;
   return (Color){130, 130, 140, 255};
