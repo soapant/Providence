@@ -18,6 +18,7 @@ static float graphPanX = 0.0f, graphPanY = 0.0f, graphZoom = 1.0f;
 static int graphChapter = -2;
 static Vector2 graphLastMouse = {0};
 static bool graphPanning = false;
+static bool showAllQuests = false;
 
 static Vector2 EdgeToward(Rectangle r, Vector2 dir) {
   Vector2 c = {r.x + r.width * 0.5f, r.y + r.height * 0.5f};
@@ -127,6 +128,24 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
       Ui_Font(), label,
       (Vector2){r.x + (r.width - ts.x) * 0.5f, r.y + (r.height - ts.y) * 0.5f},
       fs, 0, enabled ? WHITE : GRAY);
+  return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+}
+
+static bool ToggleButton(Rectangle r, const char *label, bool active) {
+  Vector2 mouse = GetMousePosition();
+  bool hover = CheckCollisionPointRec(mouse, r);
+  Color bg = active ? (hover ? (Color){90, 130, 180, 255}
+                             : (Color){65, 95, 140, 255})
+                    : (hover ? (Color){75, 75, 100, 255}
+                             : (Color){45, 45, 60, 255});
+  DrawRectangleRec(r, bg);
+  DrawRectangleLinesEx(r, 1, active ? YELLOW : (Color){130, 130, 150, 255});
+  float fs = Ui_Scale(18);
+  Vector2 ts = MeasureTextEx(Ui_Font(), label, fs, 0);
+  DrawTextEx(
+      Ui_Font(), label,
+      (Vector2){r.x + (r.width - ts.x) * 0.5f, r.y + (r.height - ts.y) * 0.5f},
+      fs, 0, WHITE);
   return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }
 
@@ -281,23 +300,31 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     selectedChapter = visibleCount > 0 ? visibleChapters[0] : -1;
 
   bool questValid = false;
-  if (selectedQuest >= 0 && selectedQuest < Quests_Count() &&
-      Quests_ByIndex(selectedQuest)->chapter == selectedChapter &&
-      Quests_IsUnlocked(&game->world, selectedQuest))
-    questValid = true;
+  if (selectedQuest >= 0 && selectedQuest < Quests_Count()) {
+    const Quest *sq = Quests_ByIndex(selectedQuest);
+    if (sq->chapter == selectedChapter &&
+        (showAllQuests ? (sq->minTier <= game->world.techTier)
+                       : Quests_IsUnlocked(&game->world, selectedQuest)))
+      questValid = true;
+  }
   if (!questValid) {
     selectedQuest = -1;
-    for (int i = 0; i < Quests_Count(); i++)
-      if (Quests_ByIndex(i)->chapter == selectedChapter &&
-          Quests_IsUnlocked(&game->world, i)) {
+    for (int i = 0; i < Quests_Count(); i++) {
+      const Quest *qi = Quests_ByIndex(i);
+      if (qi->chapter != selectedChapter)
+        continue;
+      if (showAllQuests ? (qi->minTier <= game->world.techTier)
+                        : Quests_IsUnlocked(&game->world, i)) {
         selectedQuest = i;
         break;
       }
+    }
   }
 
   float fs20 = Ui_Scale(20);
 
   bool chapterClick = false;
+  Rectangle showAllRect = {(float)detailX - 170.0f, (float)y0 + 10.0f, 150.0f, 28.0f};
   if (showChapters && clicked) {
     int ty = y0 + 8;
     for (int i = 0; i < visibleCount; i++) {
@@ -319,9 +346,13 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   QuestGraphNode nodes[QUEST_GRAPH_MAX];
   int nodeCount = Quests_LayoutChapter(selectedChapter, nodes, QUEST_GRAPH_MAX);
   int shownNodes = 0;
-  for (int i = 0; i < nodeCount; i++)
-    if (Quests_IsUnlocked(&game->world, nodes[i].quest))
+  for (int i = 0; i < nodeCount; i++) {
+    const Quest *nq = Quests_ByIndex(nodes[i].quest);
+    bool show = showAllQuests ? (nq->minTier <= game->world.techTier)
+                              : Quests_IsUnlocked(&game->world, nodes[i].quest);
+    if (show)
       nodes[shownNodes++] = nodes[i];
+  }
   nodeCount = shownNodes;
 
   bool inCanvas = CheckCollisionPointRec(mouse, canvas);
@@ -615,6 +646,9 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
                (Vector2){dx + Ui_Scale(140), dy + Ui_Scale(6)}, Ui_Scale(20), 0,
                (Color){180, 210, 255, 255});
   }
+
+  if (ToggleButton(showAllRect, "Show All Quests", showAllQuests))
+    showAllQuests = !showAllQuests;
 
   {
     int canClaimAny = 0;
