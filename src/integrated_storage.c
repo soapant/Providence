@@ -76,7 +76,7 @@ typedef struct {
 #define IS_IF_KEY_MAX 24
 #define IS_OUTPUT_BUS_SLOTS 54
 #define IS_OUTPUT_BUS_FLUID_SLOTS 18
-#define IS_OUTPUT_BUS_TANK_CAPACITY 64000
+#define IS_OUTPUT_BUS_TANK_CAPACITY 1024000
 #define IS_PROVIDER_PRIORITY_KEY "is_provider_priority"
 #define IS_PROVIDER_TX_KEY "is_provider_tx"
 #define IS_PROVIDER_TY_KEY "is_provider_ty"
