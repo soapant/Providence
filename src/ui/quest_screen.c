@@ -198,15 +198,15 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   if (showChapters && clicked) {
     int ty = y0 + 8;
     for (int i = 0; i < visibleCount; i++) {
-      Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 32.0f};
+      Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 40.0f};
       if (CheckCollisionPointRec(mouse, r)) {
         selectedChapter = visibleChapters[i];
         selectedQuest = -1;
         chapterClick = true;
         break;
       }
-      ty += 38;
-      if (ty > y0 + bodyH - 32)
+      ty += 46;
+      if (ty > y0 + bodyH - 40)
         break;
     }
   }
@@ -387,7 +387,7 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
     int ty = y0 + 8;
     for (int i = 0; i < visibleCount; i++) {
       const QuestChapter *c = Quests_ChapterByIndex(visibleChapters[i]);
-      Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 32.0f};
+      Rectangle r = {(float)(x0 + 10), (float)ty, (float)tabW, 40.0f};
       bool sel = visibleChapters[i] == selectedChapter;
       bool hover = CheckCollisionPointRec(mouse, r);
       DrawRectangleRec(r, sel     ? (Color){80, 80, 120, 255}
@@ -396,12 +396,12 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
       DrawRectangleLinesEx(r, 1, sel ? YELLOW : (Color){90, 90, 110, 255});
       if (c->icon != ITEM_NONE) {
         ItemStack st = {c->icon, 1, {0, 0}};
-        DrawStackIcon(&st, r.x + 4, r.y + 2, 28, false);
+        DrawStackIcon(&st, r.x + 4, r.y + 2, 32, false);
       }
-      DrawTextEx(Ui_Font(), c->name, (Vector2){r.x + 38, r.y + 6}, fs20, 0,
+      DrawTextEx(Ui_Font(), c->name, (Vector2){r.x + 42, r.y + 10}, fs20, 0,
                  WHITE);
-      ty += 38;
-      if (ty > y0 + bodyH - 32)
+      ty += 46;
+      if (ty > y0 + bodyH - 40)
         break;
     }
   }
