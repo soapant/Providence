@@ -626,6 +626,40 @@ int main(void) {
                                       sizeof(limitReason)));
   assert(strstr(limitReason, "Item Output Bus") != NULL);
 
+  {
+    const char *rows[] = {"CMC"};
+    char stoneName[32] = "Stone";
+    char ctrlName[32] = "Furnace";
+    MbLegendEntry legend[] = {
+        MB_MAP('C', .name = stoneName),
+        MB_MAP('M', .name = ctrlName, .controller = true),
+    };
+    Multiblock namePattern = {0};
+    assert(Multiblock_FromLayers(rows, 1, 1, legend, 2, &namePattern));
+    memset(stoneName, 'X', sizeof(stoneName));
+    memset(ctrlName, 'X', sizeof(ctrlName));
+    World_SetBlock(&w, 50, -20, 20, furnace);
+    for (int i = 0; i < 600 && World_GetBlockState(&w, 50, -20, 20) == NULL;
+         i++) {
+      World_Update(&w, (Vector3){25.0f, -10.0f, 10.0f});
+      WaitTime(0.002);
+    }
+    World_SetBlockFacing(&w, 50, -20, 20, BLOCK_FACING_NEG_Z);
+    World_SetBlock(&w, 49, -20, 20, stone);
+    World_SetBlock(&w, 51, -20, 20, stone);
+    assert(Multiblock_Check(&w, 50, -20, 20, &namePattern) == MB_OK);
+    World_SetBlock(&w, 51, -20, 20, BLOCK_AIR);
+    assert(Multiblock_Check(&w, 50, -20, 20, &namePattern) == MB_INCOMPLETE);
+    MultiblockSet nameSet = {&namePattern, 1};
+    char nameReason[128];
+    assert(Multiblock_ExplainIncomplete(&w, 50, -20, 20, &nameSet, nameReason,
+                                        sizeof(nameReason)));
+    assert(strstr(nameReason, "Stone") != NULL);
+    assert(strstr(nameReason, "XXXX") == NULL);
+    World_SetBlock(&w, 49, -20, 20, BLOCK_AIR);
+    World_SetBlock(&w, 50, -20, 20, BLOCK_AIR);
+  }
+
   BlockState tierTest = {0};
   MachineContext tierCtx = {0};
   tierCtx.def = Machine_Find("fake_bus_mb");

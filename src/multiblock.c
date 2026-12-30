@@ -84,6 +84,23 @@ bool Multiblock_FromLayers(const char *const *layers, int layerCount,
   MultiblockCell *cells = malloc(sizeof(MultiblockCell) * (size_t)count);
   if (cells == NULL)
     return false;
+  char **legendNames = calloc((size_t)legendCount, sizeof(char *));
+  if (legendNames == NULL) {
+    free(cells);
+    return false;
+  }
+  for (int i = 0; i < legendCount; i++) {
+    if (legend[i].name == NULL)
+      continue;
+    legendNames[i] = strdup(legend[i].name);
+    if (legendNames[i] == NULL) {
+      for (int k = 0; k < i; k++)
+        free(legendNames[k]);
+      free(legendNames);
+      free(cells);
+      return false;
+    }
+  }
   int n = 0;
   for (int li = 0; li < layerCount; li++) {
     for (int ri = 0; ri < layerRows; ri++) {
@@ -93,9 +110,11 @@ bool Multiblock_FromLayers(const char *const *layers, int layerCount,
         if (ch == ' ')
           continue;
         const MbLegendEntry *entry = NULL;
+        int entryIndex = -1;
         for (int k = 0; k < legendCount; k++)
           if (legend[k].ch == ch) {
             entry = &legend[k];
+            entryIndex = k;
             break;
           }
         if (entry == NULL)
@@ -116,7 +135,7 @@ bool Multiblock_FromLayers(const char *const *layers, int layerCount,
           cell.id = MB_ANY_BLOCK;
         } else if (entry->name != NULL) {
           cell.id = BLOCK_AIR;
-          cell.name = entry->name;
+          cell.name = legendNames[entryIndex];
         } else {
           cell.id = entry->id;
         }
@@ -126,6 +145,7 @@ bool Multiblock_FromLayers(const char *const *layers, int layerCount,
   }
   out->cells = cells;
   out->cellCount = n;
+  free(legendNames);
   (void)MultiblockPatternContentHash(out, NULL);
   return true;
 }
@@ -1570,6 +1590,14 @@ static void MultiblockDescribeCell(const MultiblockCell *cell, char *out,
     return;
   }
   if (cell->name != NULL) {
+    if (cell->resolved && cell->resolvedId != BLOCK_AIR &&
+        cell->resolvedId != MB_ANY_BLOCK) {
+      BlockType *bt = Block_GetType(cell->resolvedId);
+      if (bt != NULL && bt->name != NULL) {
+        snprintf(out, outSize, "%s", bt->name);
+        return;
+      }
+    }
     snprintf(out, outSize, "%s", cell->name);
     return;
   }
