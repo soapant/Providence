@@ -13,9 +13,8 @@ RECIPE_MODULE(RoasterRecipes, "roaster", VOLT_ULV) {
   recipe("4 Carbon Dust -> 1 Graphite Ingot");
   recipe("1 Sodium Sulfide Dust + 1 Limestone Dust -> 1 Soda Ash Dust + "
          "1 Tailings Dust");
-  recipe(
-                     "2 Feldspar Dust + 3 Calcite Dust -> "
-                     "1 Potassium Carbonate Dust + 2 Silica Dust | 20s");
+  recipe("2 Feldspar Dust + 3 Calcite Dust -> "
+         "1 Potassium Carbonate Dust + 2 Silica Dust | 20s");
 }
 
 RECIPE_MODULE(RoasterRecipesLV, "roaster", VOLT_LV) {
@@ -31,4 +30,3 @@ RECIPE_MODULE(MvOxideRoasterRecipes, "roaster", VOLT_MV) {
   recipe_tier_scoped(VOLT_LV, VOLT_MV,
                      "1 Zinc Dust + 500 mB Air -> 1 Zinc Oxide Dust | 8s");
 }
-

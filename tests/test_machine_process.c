@@ -177,8 +177,8 @@ static void TestMultiRecipeTick(MachineContext *ctx) {
 }
 
 REGISTER_MACHINE(test_multi_recipe, "Test Multi Recipe Machine",
-                 (.id = "test_multi_recipe", .name = "Test Multi Recipe Machine",
-                  .slotCount = 2,
+                 (.id = "test_multi_recipe",
+                  .name = "Test Multi Recipe Machine", .slotCount = 2,
                   .slots = MACHINE_SLOTS(MACHINE_SLOT_IN, MACHINE_SLOT_OUT),
                   .recipeId = "test_multi_primary",
                   .extraRecipeIds = {"test_eu_machine"},
@@ -384,7 +384,7 @@ int main(void) {
     for (int i = 0; i < 100; i++)
       Machine_ProcessRecipe(&ctx, -1, NULL, 10);
     FluidStack in = {0}, out = {0};
-    uint32_t inCap = 0, outCap = 0;
+    U128 inCap = 0, outCap = 0;
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &in, &inCap));
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 1, &out, &outCap));
     assert(out.id == steam && out.amount == 100);
@@ -412,7 +412,7 @@ int main(void) {
     for (int i = 0; i < 300; i++)
       mc.m->tickFn(&ctx);
     FluidStack fs = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
     assert(fs.amount == 0);
     U128 a = 0, c = 0;
@@ -447,7 +447,7 @@ int main(void) {
     for (int i = 0; i < 3; i++)
       assert(Machine_Edit(&w, mc.x, mc.y, mc.z, mc.m, EditRunTick, NULL));
     FluidStack fs = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
     assert(fs.id == 1 && fs.amount == 30 && cap == 1000);
   }

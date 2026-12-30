@@ -22,9 +22,9 @@ static void AlloySmelterInit(void) {
       .minTier = VOLT_ULV,
       .slots = alloySmelterSlots,
       .defaultTime = 200,
-        .multiblockCasing = "Smelting Casing",
+      .multiblockCasing = "Smelting Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

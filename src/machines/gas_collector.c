@@ -176,9 +176,9 @@ static void GasCollectorInit(void) {
       .tickFn = AirCollectorTick,
       .onDraw = GasCollectorDraw,
       .defaultTime = 200,
-        .multiblockCasing = "Chemical Casing",
+      .multiblockCasing = "Chemical Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&airDef);
   RecipeInfo_Register(GasCollectorInfo);
 }

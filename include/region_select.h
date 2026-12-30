@@ -26,6 +26,8 @@ int Region_CollectBlocks(struct World *world, BlockRegion r, BlockId *out,
 bool Region_SelectStart(RegionSelectFn onDone, void *user);
 bool Region_SelectStartClick(RegionSelectFn onDone, void *user, int x, int y,
                              int z);
+bool Region_SelectStartAtTarget(struct GameState *game, RegionSelectFn onDone,
+                                void *user);
 void Region_SelectCancel(void);
 bool Region_SelectActive(void);
 bool Region_SelectCurrent(BlockRegion *out);

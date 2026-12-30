@@ -2,16 +2,18 @@
 
 A solo, hardcoded, no-mod **voxel automation game** built around one merged recipe economy: realistic recipes from **GregTech New Horizons (GTNH)** and **Pyanodons**, with **GTNH-style energy** and a custom **Providence** output-multiplication system on top.
 
-> **Status: early development.** There are no releases yet,Almost everything below is the **design plan**, not what exists today. Expect it to change.
+> **Status: early playable prototype.** Progression currently runs roughly from ULV through MV; quests, UI polish, and upper tiers are still being built out.
 
 Works on **Linux and Windows**.
 
+![Ragged ULV factory base with conduits and machines](docs/screenshots/1.png)
+
 ## About this project
 
-Providence is a **side project**. My main project is [Skald](https://github.com/soapant/Skald)e. Providence is where I build fast and experiment with a game I want to play.
+Providence is a side project alongside [Skald](https://github.com/soapant/Skald), used to test heavy automation mechanics in a native C voxel engine.
 
-- **Built quickly, with AI assistance.** I read and understand the code the AI produces and don't merge things blindly, but I'm not strict about it.
-- **The code is early and rough.** Expect messy parts and half-finished systems. See [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions the code is moving toward.
+- **AI-assisted code, human-designed recipes:** LLMs are used to draft boilerplate and speed up C development, but every line is reviewed and tested directly. **Recipes and progression balance are strictly human-designed**—no AI-generated recipe chains.
+- **Rough edges expected:** Expect unfinished UI, placeholder assets, and breaking changes while the progression spine settles. See [CONTRIBUTING.md](CONTRIBUTING.md) for current conventions.
 
 ## Building
 
@@ -36,9 +38,14 @@ gcc -o nob nob.c
 - **Clear progression.** Recipes are hidden until researched, so you always know exactly what you can make now.
 
 ## What's removed (on purpose)
-- **Vanilla survival complexity:** hunger, health, day/night, mob-combat gating, water flow physics, per-block-type breaking (a shovel breaks a diamond block), manual crafting burden and chunk-loading.
+- **Vanilla survival complexity:** hunger, health, day/night, mob-combat gating, water flow physics, per-block-type breaking , manual crafting burden and chunk-loading.
 - **Adventuring:** no survival, combat or loot layer. Development time goes into automation.
 - **Modding:** the game is hardcoded, with no mod support.
+
+## Screenshots
+![ULV starter chain](docs/screenshots/2.png) 
+![Recipe viewer](docs/screenshots/3.png) 
+![Production screen](docs/screenshots/4.png) 
 
 ## Planned design
 
@@ -71,11 +78,14 @@ A merged Factorio and GTNH model with **one science pack per era** as currency: 
 
 ## Roadmap
 1. **Backbone:** world and block simplicity, machine runtime, energy, transport, recipe schema.
-2. **Recipe pipeline:** merge the GTNH and Pyanodons recipe sets.
+2. **Recipe pipeline:** merge the GTNH and Pyanodons recipe sets plus more recipes unique to Providence.
 3. **Progression layer:** voltage tiers, then one science pack per era, then the Providence ingot chain, then Providence machine variants.
 
 ## Contributing
 Pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first so you know what the game is going for.
+
+## Docs
+- [Recipe authoring](docs/recipes.md)
 
 ## License
 MPL-2.0. See [LICENSE](LICENSE). Some assets are from [Weft](https://github.com/Weft-Rust/Weft); see [NOTICE.md](NOTICE.md).

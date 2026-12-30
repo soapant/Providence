@@ -78,7 +78,7 @@
     "base": "light_bolted"
   },
   {
-    "name": "Purifing Casing",
+    "name": "Purifying Casing",
     "voltageTier": "LV",
     "hex": "#80cbc4",
     "hue_shift": "174.40",
@@ -104,7 +104,7 @@
     "brightness": "88.24",
     "base": "smooth"
   },
-    {
+  {
     "name": "Stamping Press Casing",
     "voltageTier": "LV",
     "hex": "#90a4ae",
@@ -283,15 +283,6 @@
     "saturation": "18.95",
     "brightness": "60.00",
     "base": "bolted"
-  },
-  {
-    "name": "Washing Casing",
-    "voltageTier": "LV",
-    "hex": "#4f8fa8",
-    "hue_shift": "196.85",
-    "saturation": "52.98",
-    "brightness": "65.88",
-    "base": "smooth"
   },
   {
     "name": "Grinding Casing",

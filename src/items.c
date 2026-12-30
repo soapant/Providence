@@ -1287,7 +1287,10 @@ void ItemStack_SaveToBuf(SaveBuf *buf, const ItemStack *stack) {
     else
       SaveBuf_U64(buf, U128_ToU64(st->count));
     SaveBuf_Str(buf, fl != NULL ? fl->name : "");
-    SaveBuf_U32(buf, st->fluid.amount);
+    if (World_SaveWriteVersion() >= 23)
+      SaveBuf_U128(buf, st->fluid.amount);
+    else
+      SaveBuf_U32(buf, (uint32_t)st->fluid.amount);
   } else {
     SaveBuf_U32(buf, (uint32_t)st->id);
     if (World_SaveWriteVersion() >= 21)
@@ -1323,8 +1326,15 @@ bool ItemStack_LoadFromBuf(SaveCursor *cursor, ItemStack *stack) {
     }
     if (!SaveCursor_Str(cursor, fname, sizeof(fname)))
       return false;
-    if (!SaveCursor_U32(cursor, &stack->fluid.amount))
-      return false;
+    if (World_SaveLoadVersion() >= 23) {
+      if (!SaveCursor_U128(cursor, &stack->fluid.amount))
+        return false;
+    } else {
+      uint32_t famt = 0;
+      if (!SaveCursor_U32(cursor, &famt))
+        return false;
+      stack->fluid.amount = famt;
+    }
     stack->id = name[0] ? Item_FromName(name) : ITEM_NONE;
     stack->fluid.id = fname[0] ? Fluid_FromName(fname) : FLUID_NONE;
     if (stack->id == ITEM_NONE) {

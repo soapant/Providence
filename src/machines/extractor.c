@@ -21,9 +21,9 @@ static void CrystallizerInit(void) {
       .minTier = VOLT_ULV,
       .slots = slots,
       .defaultTime = 600,
-        .multiblockCasing = "Extracting Casing",
+      .multiblockCasing = "Extracting Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

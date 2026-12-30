@@ -116,8 +116,7 @@ static void FakeBusTick(MachineContext *ctx) {
 
 REGISTER_MACHINE(fake_energy_mb, "Fake Energy Controller",
                  (.id = "fake_energy_mb", .name = "Fake Energy Controller",
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.input = true}},
+                  .energyStorageCount = 1, .energyStorages = {{.input = true}},
                   .multiblock = &fakeBusSet),
                  (.name = "Fake Energy Controller",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
@@ -149,8 +148,7 @@ static const MultiblockSet fakeGenSet = {fakeGenPatterns, 1};
 
 REGISTER_MACHINE(fake_gen_mb, "Fake Generator Controller",
                  (.id = "fake_gen_mb", .name = "Fake Generator Controller",
-                  .energyStorageCount = 1,
-                  .energyStorages = {{.output = true}},
+                  .energyStorageCount = 1, .energyStorages = {{.output = true}},
                   .multiblock = &fakeGenSet),
                  (.name = "Fake Generator Controller",
                   .tex = BLOCK_TEX_TBF("assets/block/furnace_top.png",
@@ -626,6 +624,40 @@ int main(void) {
                                       sizeof(limitReason)));
   assert(strstr(limitReason, "Item Output Bus") != NULL);
 
+  {
+    const char *rows[] = {"CMC"};
+    char stoneName[32] = "Stone";
+    char ctrlName[32] = "Furnace";
+    MbLegendEntry legend[] = {
+        MB_MAP('C', .name = stoneName),
+        MB_MAP('M', .name = ctrlName, .controller = true),
+    };
+    Multiblock namePattern = {0};
+    assert(Multiblock_FromLayers(rows, 1, 1, legend, 2, &namePattern));
+    memset(stoneName, 'X', sizeof(stoneName));
+    memset(ctrlName, 'X', sizeof(ctrlName));
+    World_SetBlock(&w, 50, -20, 20, furnace);
+    for (int i = 0; i < 600 && World_GetBlockState(&w, 50, -20, 20) == NULL;
+         i++) {
+      World_Update(&w, (Vector3){25.0f, -10.0f, 10.0f});
+      WaitTime(0.002);
+    }
+    World_SetBlockFacing(&w, 50, -20, 20, BLOCK_FACING_NEG_Z);
+    World_SetBlock(&w, 49, -20, 20, stone);
+    World_SetBlock(&w, 51, -20, 20, stone);
+    assert(Multiblock_Check(&w, 50, -20, 20, &namePattern) == MB_OK);
+    World_SetBlock(&w, 51, -20, 20, BLOCK_AIR);
+    assert(Multiblock_Check(&w, 50, -20, 20, &namePattern) == MB_INCOMPLETE);
+    MultiblockSet nameSet = {&namePattern, 1};
+    char nameReason[128];
+    assert(Multiblock_ExplainIncomplete(&w, 50, -20, 20, &nameSet, nameReason,
+                                        sizeof(nameReason)));
+    assert(strstr(nameReason, "Stone") != NULL);
+    assert(strstr(nameReason, "XXXX") == NULL);
+    World_SetBlock(&w, 49, -20, 20, BLOCK_AIR);
+    World_SetBlock(&w, 50, -20, 20, BLOCK_AIR);
+  }
+
   BlockState tierTest = {0};
   MachineContext tierCtx = {0};
   tierCtx.def = Machine_Find("fake_bus_mb");
@@ -645,8 +677,9 @@ int main(void) {
         World_SetBlock(&w, 34 + dx, -20 + dy, 20 + dz, BLOCK_AIR);
   BlockId fakeEnergyCtrl = Block_FromName("Fake Energy Controller");
   assert(fakeEnergyCtrl != BLOCK_AIR);
-  MultiblockCell tierCells[2] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
-                                 MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT)};
+  MultiblockCell tierCells[2] = {
+      MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
+      MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT)};
   Multiblock tierPattern = MB_PATTERN(tierCells);
   MultiblockSet tierSet = {&tierPattern, 1};
   BlockId ivHatchBlock = Block_FromName("IV Energy Input Hatch");
@@ -676,9 +709,10 @@ int main(void) {
   assert(Multiblock_PumpBuses(&w, 34, -20, 20, &tierSet, tierState));
 
   {
-    MultiblockCell twoCells[3] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
-                                  MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
-                                  MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT)};
+    MultiblockCell twoCells[3] = {
+        MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
+        MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
+        MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT)};
     Multiblock twoPattern = MB_PATTERN(twoCells);
     MultiblockSet twoSet = {&twoPattern, 1};
     World_SetBlock(&w, 35, -20, 20, lvHatchBlock);
@@ -688,11 +722,12 @@ int main(void) {
     assert(Multiblock_PumpBuses(&w, 34, -20, 20, &twoSet, tierState));
     assert(BlockState_GetInt(tierState, BLOCK_MB_TIER_KEY, -1) == VOLT_MV);
 
-    MultiblockCell fourCells[5] = {MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
-                                   MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
-                                   MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT),
-                                   MB_CELL_BUS(-1, 0, 0, BUS_ENERGY_INPUT),
-                                   MB_CELL_BUS(0, -1, 0, BUS_ENERGY_INPUT)};
+    MultiblockCell fourCells[5] = {
+        MB_CELL_NAME(0, 0, 0, "Fake Energy Controller"),
+        MB_CELL_BUS(1, 0, 0, BUS_ENERGY_INPUT),
+        MB_CELL_BUS(0, 1, 0, BUS_ENERGY_INPUT),
+        MB_CELL_BUS(-1, 0, 0, BUS_ENERGY_INPUT),
+        MB_CELL_BUS(0, -1, 0, BUS_ENERGY_INPUT)};
     Multiblock fourPattern = MB_PATTERN(fourCells);
     MultiblockSet fourSet = {&fourPattern, 1};
     World_SetBlock(&w, 33, -20, 20, lvHatchBlock);

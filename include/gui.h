@@ -13,6 +13,7 @@ typedef enum UiPanelKind {
   UI_PANEL_SLOT,
   UI_PANEL_TARGET_INFO,
   UI_PANEL_SEARCH,
+  UI_PANEL_FLUID_SLOT,
 } UiPanelKind;
 
 Font Ui_Font(void);
@@ -90,6 +91,7 @@ typedef struct GuiScreen GuiScreen;
 typedef void (*GuiSlotHoverFn)(GuiSlot *slot, GuiScreen *screen, void *user);
 typedef void (*GuiSlotClickFn)(GuiSlot *slot, ItemStack *cursor, int button,
                                GuiScreen *screen, void *user);
+typedef bool (*GuiSlotWheelFn)(GuiSlot *slot, int dir, GuiScreen *screen);
 
 struct GuiSlot {
   Rectangle rect;
@@ -104,12 +106,13 @@ struct GuiSlot {
   void *user;
   GuiSlotHoverFn onHover;
   GuiSlotClickFn onClick;
+  GuiSlotWheelFn onWheel;
   const char *acceptTag;
   struct World *world;
   int wx, wy, wz, wslot;
   bool worldBound;
   int fluidTank;
-  uint32_t fluidCapacity;
+  U128 fluidCapacity;
   bool scrolled;
   const char *cornerText;
 };
@@ -209,9 +212,9 @@ int Gui_AddMachineDefaultSlots(GuiScreen *screen, GuiLayout *l,
                                ItemStack *previewSlots, bool bound);
 void GuiScreen_BindWorld(GuiScreen *screen, struct World *world, int x, int y,
                          int z);
-bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity);
+bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, U128 *capacity);
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect, int tank,
-                        uint32_t capacity);
+                        U128 capacity);
 int Gui_AddMachineFluidStorages(GuiScreen *screen, GuiLayout *l,
                                 const struct MachineDef *m);
 bool Gui_OpenMachine(struct GameState *game, struct World *w, int x, int y,
@@ -225,6 +228,7 @@ GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
 ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen);
+void FormatCount(char *buf, int cap, U128 v);
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size,
                    bool allowFullDurabilityBar);

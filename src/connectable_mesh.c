@@ -13,8 +13,7 @@ bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
   uint32_t selfMask = Block_GetConnectKindMask(selfId);
   if (selfMask == 0)
     selfMask = (1u << CAP_COUNT) - 1u;
-  if (Block_IsConnectable(nid) &&
-      (selfMask & Block_GetConnectKindMask(nid)) != 0)
+  if ((selfMask & Block_GetConnectKindMask(nid)) != 0)
     return true;
   const MachineDef *m = Block_GetMachineDef(nid);
   if ((selfMask & CONNECT_KIND_MASK(CAP_ENERGY)) != 0) {

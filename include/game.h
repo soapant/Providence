@@ -115,6 +115,7 @@ typedef struct {
 
 const GameInitDataStats *Game_GetInitDataStats(void);
 void Game_Init(GameState *game);
+
 typedef struct {
   const char *path;
   const char *mode;

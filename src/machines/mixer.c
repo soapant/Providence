@@ -27,9 +27,9 @@ static void MixerInit(void) {
               {.output = true},
           },
       .defaultTime = 100,
-        .multiblockCasing = "Mixing Casing",
+      .multiblockCasing = "Mixing Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

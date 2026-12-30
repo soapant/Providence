@@ -9,7 +9,8 @@ Font uiFont;
 
 Font Ui_Font(void) { return uiFont; }
 
-static void DrawPanelRect(Rectangle r, Color fill, Color border, float borderW) {
+static void DrawPanelRect(Rectangle r, Color fill, Color border,
+                          float borderW) {
   DrawRectangleRec(r, fill);
   DrawRectangleLinesEx(r, borderW, border);
 }
@@ -22,7 +23,8 @@ void Ui_DrawPanel(UiPanelKind kind, Rectangle dst, Color tint) {
   Color fill = (Color){70, 71, 92, 255};
   Color border = (Color){39, 40, 59, 255};
   float borderW = 2.0f;
-  bool highlighted = (tint.r != 255 || tint.g != 255 || tint.b != 255 || tint.a != 255);
+  bool highlighted =
+      (tint.r != 255 || tint.g != 255 || tint.b != 255 || tint.a != 255);
   switch (kind) {
   case UI_PANEL_SLOT:
     if (highlighted) {
@@ -31,6 +33,16 @@ void Ui_DrawPanel(UiPanelKind kind, Rectangle dst, Color tint) {
     } else {
       fill = (Color){39, 40, 59, 255};
       border = (Color){84, 85, 107, 255};
+    }
+    borderW = 1.0f;
+    break;
+  case UI_PANEL_FLUID_SLOT:
+    if (highlighted) {
+      fill = (Color){30, 54, 78, 255};
+      border = (Color){140, 190, 230, 255};
+    } else {
+      fill = (Color){22, 38, 52, 255};
+      border = (Color){96, 150, 190, 255};
     }
     borderW = 1.0f;
     break;
@@ -80,9 +92,7 @@ void Ui_InitFont(void) {
   SetTextureFilter(uiFont.texture, TEXTURE_FILTER_TRILINEAR);
 }
 
-void Ui_UnloadFont(void) {
-  UnloadFont(uiFont);
-}
+void Ui_UnloadFont(void) { UnloadFont(uiFont); }
 
 Color Ui_Tint(bool highlighted) {
   return highlighted ? (Color){70, 60, 110, 255} : WHITE;

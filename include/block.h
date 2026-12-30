@@ -7,7 +7,7 @@
 
 #define TEXTURE_SIZE 16
 #define ATLAS_SIZE 256
-#define BLOCK_FLUID_TANKS_MAX 12
+#define BLOCK_FLUID_TANKS_MAX 18
 #define BLOCK_ENERGY_STORAGES_MAX 8
 
 typedef uint16_t BlockId;
@@ -120,7 +120,7 @@ typedef bool (*BlockFluidAcceptFn)(struct World *world, int x, int y, int z,
 
 typedef struct {
   int tank;
-  uint32_t capacity;
+  U128 capacity;
   bool canFill;
   bool canDrain;
   const char *fluidTag;
@@ -190,6 +190,7 @@ typedef struct {
   Color connectInputTint;
   Color connectOutputTint;
   int busKind;
+  uint32_t busKindMask;
   uint8_t minTier;
   bool isOreBlock;
   int32_t materialIndex;
@@ -253,6 +254,7 @@ typedef struct {
   Color connectOutputTint;
   int16_t machineIndex;
   int busKind;
+  uint32_t busKindMask;
   uint8_t minTier;
   int32_t materialIndex;
   Color mapColor;
@@ -315,6 +317,8 @@ uint8_t Block_GetCableMaxTier(BlockId id);
 float Block_GetCableThickness(BlockId id);
 uint8_t Block_GetLight(BlockId id);
 BlockId Block_Count(void);
+bool Block_ActsAsBusKind(const BlockType *bt, BusKind kind);
+bool Block_IsAnyBus(const BlockType *bt);
 void Block_LoadCoreData(const char *handPath);
 void Block_UnloadRegistry(void);
 Texture2D Block_GetAtlasTexture(void);

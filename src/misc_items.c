@@ -37,7 +37,7 @@ static ItemType MiscItemType(const char *type) {
 }
 
 static BlockId MiscRegisterBlock(const Json *j, const char *name,
-                                const char *fallbackIcon) {
+                                 const char *fallbackIcon) {
   const char *blockName = Json_Str(Json_Get(j, "block"));
   if (blockName == NULL || blockName[0] == '\0')
     blockName = name;

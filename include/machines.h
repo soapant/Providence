@@ -46,7 +46,7 @@ typedef struct MachineSlot {
 #define MACHINE_SLOT_END {.role = MACHINE_SLOT_NONE}
 
 typedef struct MachineFluidTankDef {
-  uint32_t capacity;
+  U128 capacity;
   bool input;
   bool output;
   const char *fluidTag;

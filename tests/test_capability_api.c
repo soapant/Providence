@@ -46,7 +46,7 @@ int main(void) {
   assert(FluidCap_Ensure(&fc, 1));
   assert(FluidCap_Add(&fc, 0, water, 500) == 500);
   FluidStack fs = {0, 0};
-  uint32_t cap = 0;
+  U128 cap = 0;
   assert(FluidCap_Get(&fc, 0, &fs, &cap));
   assert(fs.id == water && fs.amount == 500 && cap > 0);
   assert(FluidCap_Remove(&fc, 0, water, 200) == 200);

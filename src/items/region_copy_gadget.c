@@ -277,10 +277,7 @@ static bool GadgetUse(Item *item, ItemStack *stack, GameState *game, int button,
       return true;
     }
     if (!clipboard.valid) {
-      if (game->hasTarget)
-        Region_SelectStartClick(
-            GadgetRegionDone, game, (int)game->targetBlock.x,
-            (int)game->targetBlock.y, (int)game->targetBlock.z);
+      Region_SelectStartAtTarget(game, GadgetRegionDone, game);
       return true;
     }
     if (!game->hasTarget)

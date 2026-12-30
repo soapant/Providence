@@ -502,7 +502,7 @@ bool World_BlockStateEnsureFluids(World *world, int x, int y, int z,
 }
 
 bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank,
-                              FluidStack *out, uint32_t *capacity) {
+                              FluidStack *out, U128 *capacity) {
   if (out != NULL)
     *out = (FluidStack){0, 0};
   if (capacity != NULL)
@@ -528,7 +528,7 @@ bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank,
 }
 
 bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
-                              FluidId id, uint32_t amount, uint32_t capacity) {
+                              FluidId id, U128 amount, U128 capacity) {
   if (tank < 0 || !WorldYInRange(y))
     return false;
   WORLD_LOCK(world);
@@ -557,14 +557,14 @@ bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
   return ok;
 }
 
-uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
-                                  FluidId id, uint32_t amount) {
+U128 World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
+                              FluidId id, U128 amount) {
   if (id == FLUID_NONE || amount == 0 || tank < 0 || !WorldYInRange(y))
     return 0;
   WORLD_LOCK(world);
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
-  uint32_t moved = 0;
+  U128 moved = 0;
   if (c != NULL && c->state != CHUNK_QUEUED && ChunkStatesEnsure(c) != NULL) {
     size_t idx =
         BlockStateIndex(LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z));
@@ -575,7 +575,7 @@ uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
     BlockFluidTank *t = &st->fluids[tank];
     if (t->capacity > 0 &&
         (t->id == FLUID_NONE || t->amount == 0 || t->id == id)) {
-      uint32_t space = t->capacity > t->amount ? t->capacity - t->amount : 0;
+      U128 space = t->capacity > t->amount ? t->capacity - t->amount : 0;
       moved = amount < space ? amount : space;
       if (moved > 0) {
         t->id = id;
@@ -587,14 +587,14 @@ uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
   return moved;
 }
 
-uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z,
-                                     int tank, FluidId id, uint32_t amount) {
+U128 World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank,
+                                 FluidId id, U128 amount) {
   if (amount == 0 || tank < 0 || !WorldYInRange(y))
     return 0;
   WORLD_LOCK(world);
   world->stateChanges++;
   Chunk *c = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
-  uint32_t moved = 0;
+  U128 moved = 0;
   if (c != NULL && c->state != CHUNK_QUEUED && c->states != NULL) {
     BlockState *st = c->states[BlockStateIndex(
         LocalCoord(x), y - WORLD_HEIGHT_BASE, LocalCoord(z))];
@@ -794,14 +794,14 @@ static U128 TransferEnergyImpl(World *world, int sx, int sy, int sz,
       BlockEnergyStorage *src = &ss->energy[sStorage];
       BlockEnergyStorage *dst = &ds->energy[dStorage];
       U128 srcAvail = src->amount;
-      U128 srcLimit = U128_Mul(src->maxExtract,
-                              U128_FromU64(srcBurst > 0 ? srcBurst : 1));
+      U128 srcLimit =
+          U128_Mul(src->maxExtract, U128_FromU64(srcBurst > 0 ? srcBurst : 1));
       if (srcLimit > 0 && srcAvail > srcLimit)
         srcAvail = srcLimit;
       U128 space =
           dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
-      U128 dstLimit = U128_Mul(dst->maxReceive,
-                              U128_FromU64(dstBurst > 0 ? dstBurst : 1));
+      U128 dstLimit =
+          U128_Mul(dst->maxReceive, U128_FromU64(dstBurst > 0 ? dstBurst : 1));
       if (dstLimit > 0 && space > dstLimit)
         space = dstLimit;
       moved = amount < srcAvail ? amount : srcAvail;
@@ -892,9 +892,9 @@ U128 World_BlockStateTransferEnergy(World *world, int sx, int sy, int sz,
                                                 dy, dz, dStorage, amount);
 }
 
-uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
-                                       int sTank, int dx, int dy, int dz,
-                                       int dTank, uint32_t amount) {
+U128 World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
+                                   int sTank, int dx, int dy, int dz, int dTank,
+                                   U128 amount) {
   if (amount == 0 || sTank < 0 || dTank < 0 || !WorldYInRange(sy) ||
       !WorldYInRange(dy))
     return 0;
@@ -902,7 +902,7 @@ uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
   world->stateChanges++;
   Chunk *sc = ChunkMap_Find(world, ChunkCoord(sx), ChunkCoord(sz));
   Chunk *dc = ChunkMap_Find(world, ChunkCoord(dx), ChunkCoord(dz));
-  uint32_t moved = 0;
+  U128 moved = 0;
   if (sc != NULL && dc != NULL && sc->state != CHUNK_QUEUED &&
       dc->state != CHUNK_QUEUED && sc->states != NULL && dc->states != NULL) {
     BlockState *ss = sc->states[BlockStateIndex(
@@ -918,7 +918,7 @@ uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
       BlockFluidTank *dst = &ds->fluids[dTank];
       if (src->amount > 0 && dst->capacity > 0 &&
           (dst->id == FLUID_NONE || dst->amount == 0 || dst->id == src->id)) {
-        uint32_t space =
+        U128 space =
             dst->capacity > dst->amount ? dst->capacity - dst->amount : 0;
         moved = amount < src->amount ? amount : src->amount;
         if (moved > space)

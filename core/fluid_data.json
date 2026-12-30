@@ -2021,7 +2021,7 @@
     "hex": "#d6ddd4",
     "displayName": "Barren Cyanide Solution",
     "tooltip": "NaCN (spent)",
-    "voltageTier": "LuV",
+    "voltageTier": "MV",
     "timeValue": 1.5
   },
   {
@@ -2029,7 +2029,7 @@
     "hex": "#d8d8d0",
     "displayName": "Spent Lye",
     "tooltip": "NaOH (spent)",
-    "voltageTier": "LuV",
+    "voltageTier": "MV",
     "timeValue": 1.5
   },
   {
@@ -2058,7 +2058,7 @@
     "brightness": "86.00",
     "displayName": "Zinc Sulfate Solution",
     "tooltip": "ZnSO4",
-    "voltageTier": "HV",
+    "voltageTier": "MV",
     "timeValue": 1.5
   },
   {
@@ -2082,7 +2082,7 @@
     "hex": "#e2d58a",
     "displayName": "Pregnant Gold Solution",
     "tooltip": "Au(CN)2-",
-    "voltageTier": "LuV",
+    "voltageTier": "MV",
     "timeValue": 1.75
   },
   {
@@ -2090,7 +2090,7 @@
     "hex": "#d9dde2",
     "displayName": "Pregnant Silver Solution",
     "tooltip": "Ag(CN)2-",
-    "voltageTier": "LuV",
+    "voltageTier": "MV",
     "timeValue": 1.75
   },
   {
@@ -2877,7 +2877,7 @@
     "name": "niobium_pregnant_leach_solution",
     "displayName": "Niobium Pregnant Leach Solution",
     "tooltip": "Metal-bearing solution",
-    "voltageTier": "ZPM"
+    "voltageTier": "HV"
   },
   {
     "name": "thorium_pregnant_leach_solution",

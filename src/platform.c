@@ -7,6 +7,8 @@
 #include <sys/stat.h>
 #if !defined(_WIN32)
 #include <sys/resource.h>
+#include <unistd.h>
+#include <limits.h>
 #endif
 
 #if defined(_WIN32)
@@ -74,6 +76,42 @@ bool Platform_ReplaceFile(const char *src, const char *dst) {
 bool Platform_MakeDirectory(const char *path) {
   return CreateDirectoryA(path, NULL) != 0 ||
          GetLastError() == ERROR_ALREADY_EXISTS;
+}
+
+bool Platform_FileExists(const char *path) {
+  FILE *f = fopen(path, "rb");
+  if (!f) return false;
+  fclose(f);
+  return true;
+}
+
+void Platform_ChangeDir(const char *path) {
+  if (path && path[0] != '\0')
+    SetCurrentDirectoryA(path);
+}
+
+static bool PlatformDirHasData(const char *dir, const char *marker) {
+  char path[4096];
+  snprintf(path, sizeof(path), "%s/%s", dir, marker);
+  return Platform_FileExists(path);
+}
+
+void Platform_ResolveWorkingDir(const char *marker) {
+  if (marker == NULL) return;
+  {
+    char buf[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, buf, sizeof(buf));
+    if (n > 0 && n < sizeof(buf)) {
+      for (int i = (int)n - 1; i >= 0; i--) {
+        if (buf[i] == '\\' || buf[i] == '/') { buf[i] = '\0'; break; }
+      }
+      if (PlatformDirHasData(buf, marker)) {
+        SetCurrentDirectoryA(buf);
+        return;
+      }
+    }
+  }
+  if (Platform_FileExists(marker)) return;
 }
 
 static uint64_t Platform_QpcFrequency(void) {
@@ -165,6 +203,43 @@ bool Platform_ReplaceFile(const char *src, const char *dst) {
 
 bool Platform_MakeDirectory(const char *path) {
   return mkdir(path, 0755) == 0 || errno == EEXIST;
+}
+
+bool Platform_FileExists(const char *path) {
+  FILE *f = fopen(path, "rb");
+  if (!f) return false;
+  fclose(f);
+  return true;
+}
+
+void Platform_ChangeDir(const char *path) {
+  if (path && path[0] != '\0')
+    chdir(path);
+}
+
+static bool PlatformDirHasData(const char *dir, const char *marker) {
+  char path[4096];
+  snprintf(path, sizeof(path), "%s/%s", dir, marker);
+  return Platform_FileExists(path);
+}
+
+void Platform_ResolveWorkingDir(const char *marker) {
+  if (marker == NULL) return;
+  {
+    char buf[PATH_MAX];
+    ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
+    if (n > 0) {
+      buf[n] = '\0';
+      for (ssize_t i = n - 1; i >= 0; i--) {
+        if (buf[i] == '/') { buf[i] = '\0'; break; }
+      }
+      if (PlatformDirHasData(buf, marker)) {
+        chdir(buf);
+        return;
+      }
+    }
+  }
+  if (Platform_FileExists(marker)) return;
 }
 
 uint64_t Platform_NowMicros(void) {

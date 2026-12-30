@@ -21,9 +21,9 @@ static void CompressorInit(void) {
       .minTier = VOLT_ULV,
       .slots = slots,
       .defaultTime = 300,
-        .multiblockCasing = "Compressing Casing",
+      .multiblockCasing = "Compressing Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

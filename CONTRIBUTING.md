@@ -12,10 +12,11 @@ If a change doesn't fit that, it probably won't be merged, however well it's wri
 
 ## Design principles (non-negotiable)
 1. **Simplicity wins.** Cut anything that doesn't inform a build decision.
-2. **No vanilla-Minecraft tax.** No hunger or survival, no water-flow physics, no per-block-type breaking, no manual crafting burden, no tick acceleration, no chunk-loading games().
+2. **No vanilla-Minecraft tax.** No hunger or survival, no water-flow physics, no per-block-type breaking, no manual crafting burden, no tick acceleration, no chunk-loading games.
 3. **No adventure or combat layer.** Development time goes to automation.
 4. **No mod support.** There is no plugin or modding API.
 5. **Realism from Pyanodons, structure from GTNH.** Keeping both in full just clutters the game.
+6. **No AI-generated recipes.** Every recipe, byproduct, and progression step must be designed by a human. AI is bad at balancing factory loops and makes dull, broken chains—PRs with AI-authored recipe design will be rejected.
 
 ## Code conventions
 
@@ -31,4 +32,4 @@ The game is written in **C**.
 
 ### Hardcoded content, generic engine
 
-Content (the tech tree, items, machines, energy, Providence) is hardcoded, and there is no plugin architecture. The engine code that runs that content stays generic. Adding a machine should mean adding a file, not editing the internals(most of the time).
+Content (the tech tree, items, machines, energy, Providence) is hardcoded, and there is no plugin architecture. The engine code that runs that content stays generic. Adding a machine should mean adding a file, not editing the internals (most of the time).

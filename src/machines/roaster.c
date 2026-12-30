@@ -28,9 +28,9 @@ static void RoasterInit(void) {
               {.output = true},
           },
       .defaultTime = 120,
-        .multiblockCasing = "Roasting Casing",
+      .multiblockCasing = "Roasting Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

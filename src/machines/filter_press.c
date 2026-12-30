@@ -26,9 +26,9 @@ static void FilterPressInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-        .multiblockCasing = "Filter Press Casing",
+      .multiblockCasing = "Filter Press Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

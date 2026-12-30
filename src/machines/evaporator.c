@@ -26,9 +26,9 @@ static void EvaporatorInit(void) {
               {.output = true},
           },
       .defaultTime = 220,
-        .multiblockCasing = "Evaporating Casing",
+      .multiblockCasing = "Evaporating Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

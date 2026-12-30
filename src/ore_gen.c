@@ -85,8 +85,7 @@ static uint64_t DepositStableKey(const DepositEntry *e) {
   char buf[256];
   snprintf(buf, sizeof(buf), "%s|%s|%d",
            bt != NULL && bt->name != NULL ? bt->name : "?",
-           ht != NULL && ht->name != NULL ? ht->name : "?",
-           e->patch ? 1 : 0);
+           ht != NULL && ht->name != NULL ? ht->name : "?", e->patch ? 1 : 0);
   return OreMix(OreStringHash(buf));
 }
 
@@ -140,9 +139,8 @@ static void DepositLoadData(const char *path) {
   depositCount = 0;
   depositTotalWeight = 0;
 
-  Json *root =
-      Json_ParseFile(path != NULL && path[0] != '\0' ? path
-                                                    : "core/worldgen.json");
+  Json *root = Json_ParseFile(
+      path != NULL && path[0] != '\0' ? path : "core/worldgen.json");
   if (root != NULL) {
     const Json *arr = Json_Get(root, "deposits");
     int n = Json_Len(arr);
@@ -378,13 +376,13 @@ static void DepositPlaceInChunk(World *world, Chunk *chunk) {
     for (int dsz = -1; dsz <= 1; dsz++) {
       const DepositEntry *e = NULL;
       int cx = 0, cz = 0, cy = 0, radius = 0;
-      bool rolled = world->worldgenVersion != 0
-                        ? DepositRollChunkStable(world, chunk->chunkX + dsx,
-                                                 chunk->chunkZ + dsz, &e, &cx,
-                                                 &cz, &cy, &radius)
-                        : DepositRollChunk(seed, chunk->chunkX + dsx,
-                                           chunk->chunkZ + dsz, &e, &cx, &cz,
-                                           &cy, &radius);
+      bool rolled =
+          world->worldgenVersion != 0
+              ? DepositRollChunkStable(world, chunk->chunkX + dsx,
+                                       chunk->chunkZ + dsz, &e, &cx, &cz, &cy,
+                                       &radius)
+              : DepositRollChunk(seed, chunk->chunkX + dsx, chunk->chunkZ + dsz,
+                                 &e, &cx, &cz, &cy, &radius);
       if (!rolled)
         continue;
       if (e->patch)
@@ -421,6 +419,7 @@ void OreGen_PlaceInChunk(World *world, Chunk *chunk) {
     return;
   DepositPlaceInChunk(world, chunk);
 }
+
 bool OreGen_FindDepositForBlock(BlockId block, OreGenDepositInfo *out) {
   if (block == BLOCK_AIR || out == NULL)
     return false;

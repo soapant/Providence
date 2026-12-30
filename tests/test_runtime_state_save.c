@@ -135,7 +135,7 @@ int main(void) {
   assert(cap == 2000);
 
   FluidStack fs = {0};
-  uint32_t fcap = 0;
+  U128 fcap = 0;
   assert(World_BlockStateGetFluid(&w, bx, by, bz, 0, &fs, &fcap));
   assert(fs.id == Fluid_FromName("water"));
   assert(fs.amount == 321);

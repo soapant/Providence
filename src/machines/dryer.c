@@ -26,9 +26,9 @@ static void DryerInit(void) {
               {.output = true},
           },
       .defaultTime = 200,
-        .multiblockCasing = "Dryer Casing",
+      .multiblockCasing = "Dryer Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

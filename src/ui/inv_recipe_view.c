@@ -279,6 +279,11 @@ bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen, ItemId *item,
     if (slScreen != NULL && slScreen->itemList != NULL && sl->index >= 0 &&
         sl->index < slScreen->itemListCount)
       id = slScreen->itemList[sl->index].id;
+    if (id == ITEM_NONE) {
+      ItemStack st = Gui_GetSlotStack(sl);
+      if (st.count > 0)
+        id = st.id;
+    }
   } else {
     ItemStack st = Gui_GetSlotStack(sl);
     if (st.count > 0)
@@ -541,8 +546,8 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
         continue;
       outTanks[tn++] = (MachineFluidTankDef){
           .input = true,
-          .capacity = ing->amount > UINT32_MAX ? UINT32_MAX
-                                               : (uint32_t)ing->amount};
+          .capacity =
+              ing->amount > UINT32_MAX ? UINT32_MAX : (uint32_t)ing->amount};
     }
     for (int i = 0; i < r->outputCount && tn < BLOCK_FLUID_TANKS_MAX; i++) {
       const Ingredient *ing = &r->outputs[i];
@@ -550,8 +555,8 @@ bool RecipeViewBuildFilteredDef(const Recipe *r, const MachineDef *m,
         continue;
       outTanks[tn++] = (MachineFluidTankDef){
           .output = true,
-          .capacity = ing->amount > UINT32_MAX ? UINT32_MAX
-                                               : (uint32_t)ing->amount};
+          .capacity =
+              ing->amount > UINT32_MAX ? UINT32_MAX : (uint32_t)ing->amount};
     }
   } else {
     int inIdx = 0, outIdx = 0;

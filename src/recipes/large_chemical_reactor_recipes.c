@@ -1,8 +1,7 @@
 #include "recipes.h"
 #include "module_init.h"
 
-RECIPE_MODULE(LargeChemicalReactorRecipes, "large_chemical_reactor",
-              VOLT_LV) {
+RECIPE_MODULE(LargeChemicalReactorRecipes, "large_chemical_reactor", VOLT_LV) {
   recipe("500 mB Sulfur Dioxide + 250 mB Oxygen + 500 mB Water + ~1 Catalyst "
          "-> 1000 mB Sulfuric Acid | 10s");
   recipe("1000mb Acetylene + 1000mb Hydrochloric Acid + 1000mb Water + "

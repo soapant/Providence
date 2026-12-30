@@ -25,9 +25,9 @@ static void CastingMachineInit(void) {
               {.input = true},
           },
       .defaultTime = 200,
-        .multiblockCasing = "Casting Casing",
+      .multiblockCasing = "Casting Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

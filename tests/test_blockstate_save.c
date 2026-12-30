@@ -158,7 +158,7 @@ int main(void) {
       assert(BlockState_GetItem(lst, "filter0", ITEM_NONE) ==
              Item_FromName("Cobblestone"));
       FluidStack fs = {0};
-      uint32_t fcap = 0;
+      U128 fcap = 0;
       assert(World_BlockStateGetFluid(&lw, x, y, z, 0, &fs, &fcap));
       assert(fs.id == water && fs.amount == 1234);
       U128 ea = 0, ec = 0;

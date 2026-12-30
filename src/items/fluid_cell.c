@@ -8,8 +8,8 @@
 #include "module_init.h"
 #include <string.h>
 
-static uint64_t CellSlotRoom(const ItemStack *slot, ItemId id,
-                             FluidStack fluid, uint64_t want) {
+static uint64_t CellSlotRoom(const ItemStack *slot, ItemId id, FluidStack fluid,
+                             uint64_t want) {
   if (want == 0)
     return 0;
   uint64_t max = (uint64_t)ItemStack_Max(id);
@@ -29,13 +29,13 @@ static void CellMergeInto(ItemStack *slot, ItemId id, uint64_t count,
   ItemStack_MergeStack(slot, &add, U128_MAX);
 }
 
-static uint32_t CellTankAdd(BlockFluidTank *tank, FluidId id,
-                            uint32_t amount) {
+static uint32_t CellTankAdd(BlockFluidTank *tank, FluidId id, uint32_t amount) {
   if (tank == NULL || id == FLUID_NONE || amount == 0)
     return 0;
   if (tank->amount > 0 && tank->id != id)
     return 0;
-  uint32_t space = tank->capacity > tank->amount ? tank->capacity - tank->amount : 0;
+  uint32_t space =
+      tank->capacity > tank->amount ? tank->capacity - tank->amount : 0;
   uint32_t moved = amount < space ? amount : space;
   if (moved > 0) {
     tank->id = id;
@@ -75,8 +75,7 @@ uint64_t FluidCell_MoveStack(BlockFluidTank *tank, ItemStack *cells,
     uint64_t full = perCell > 0 ? space / perCell : 0;
     if (full > count)
       full = count;
-    uint64_t room =
-        CellSlotRoom(out, id, (FluidStack){FLUID_NONE, 0}, full);
+    uint64_t room = CellSlotRoom(out, id, (FluidStack){FLUID_NONE, 0}, full);
     if (room > 0) {
       uint32_t moved =
           CellTankAdd(tank, cells->fluid.id, (uint32_t)(room * perCell));
@@ -86,14 +85,12 @@ uint64_t FluidCell_MoveStack(BlockFluidTank *tank, ItemStack *cells,
         cells->count -= (U128)movedCells;
         if (cells->count == 0)
           ItemStack_Clear(cells);
-        CellMergeInto(out, id, movedCells,
-                      (FluidStack){FLUID_NONE, 0});
+        CellMergeInto(out, id, movedCells, (FluidStack){FLUID_NONE, 0});
       }
     }
     if (cells->count == 1 && cells->fluid.amount > 0) {
-      uint32_t space2 = tank->capacity > tank->amount
-                            ? tank->capacity - tank->amount
-                            : 0;
+      uint32_t space2 =
+          tank->capacity > tank->amount ? tank->capacity - tank->amount : 0;
       uint32_t partial =
           cells->fluid.amount < space2 ? cells->fluid.amount : space2;
       if (partial > 0 &&
@@ -124,15 +121,13 @@ uint64_t FluidCell_MoveStack(BlockFluidTank *tank, ItemStack *cells,
         cells->count -= (U128)movedCells;
         if (cells->count == 0)
           ItemStack_Clear(cells);
-        CellMergeInto(out, id, movedCells,
-                      (FluidStack){stored.id, perCell});
+        CellMergeInto(out, id, movedCells, (FluidStack){stored.id, perCell});
       }
     }
     if (cells->count == 1 && tank->id != FLUID_NONE && tank->amount > 0) {
       uint32_t partial = tank->amount < perCell ? tank->amount : perCell;
       if (partial > 0 &&
-          CellSlotRoom(out, id, (FluidStack){tank->id, partial}, 1) >
-              0) {
+          CellSlotRoom(out, id, (FluidStack){tank->id, partial}, 1) > 0) {
         FluidId filledId = tank->id;
         uint32_t moved = CellTankRemove(tank, filledId, partial);
         total += moved;

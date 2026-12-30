@@ -346,12 +346,25 @@ static void GuiDrawLoneSlotProgress(GuiScreen *screen, const MachineDef *m) {
                   (Color){100, 160, 255, 255});
 }
 
+static bool GuiMachineHasOutput(const MachineDef *m) {
+  if (m == NULL)
+    return false;
+  for (int i = 0; i < m->slotCount; i++)
+    if (m->slots[i].role == MACHINE_SLOT_OUTPUT)
+      return true;
+  for (int i = 0; i < m->fluidTankCount; i++)
+    if (m->fluidTanks[i].output)
+      return true;
+  return false;
+}
+
 static void GuiDrawMachineOverlay(GuiScreen *screen, void *user) {
   (void)user;
   const struct MachineDef *m = Machine_Get(screen->machineIndex);
   if (GuiMachineKindIsEu(m) && !GuiMachineIsController(m))
     GuiDrawMachineEnergyBar(screen, m);
-  if (!m->noRecipeOverlay && GuiMachineHasItemInput(m))
+  if (!m->noRecipeOverlay && GuiMachineHasItemInput(m) &&
+      (m->recipeId != NULL || GuiMachineHasOutput(m)))
     Gui_DrawRecipeArrow(screen, NULL);
   if (!m->noRecipeOverlay)
     GuiDrawMachineMode(screen);
@@ -798,8 +811,8 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
 
   float fs = Ui_Scale(30);
   float lh = fs * 1.3f;
-  float cx = (float)screen->panelX + (float)screen->panelW * 0.5f -
-              Ui_Scale(146);
+  float cx =
+      (float)screen->panelX + (float)screen->panelW * 0.5f - Ui_Scale(146);
   float ty = (float)screen->contentY + Ui_Scale(8);
   float maxW = (float)screen->panelW - Ui_Scale(32);
 
@@ -841,9 +854,8 @@ void Gui_DrawMultiblockControllerInfo(GuiScreen *screen, const MachineDef *m) {
     if (fullTime > 0) {
       float hz = world->tickHz > 0.0f ? world->tickHz : (float)TICK_HZ;
       char progressText[96];
-      snprintf(progressText, sizeof(progressText),
-               "Progress: %.1f / %.1f s", (float)st->progress / hz,
-               (float)fullTime / hz);
+      snprintf(progressText, sizeof(progressText), "Progress: %.1f / %.1f s",
+               (float)st->progress / hz, (float)fullTime / hz);
       GuiDrawCenteredMarkup(progressText, cx, ty, fs, WHITE);
       ty += lh;
     }

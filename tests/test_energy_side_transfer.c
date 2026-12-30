@@ -35,7 +35,7 @@ int main(void) {
   int gx = 0, gy = -20, gz = 0;
   int fx = 1, fy = -20, fz = 0;
   BlockId gen = Block_FromName("Burner Generator");
-  BlockId ef = Block_FromName("Electric Furnace");
+  BlockId ef = Block_FromName("ULV Electric Furnace");
   assert(gen != BLOCK_AIR && ef != BLOCK_AIR);
   World_SetBlock(&w, gx, gy, gz, gen);
   World_SetBlock(&w, fx, fy, fz, ef);

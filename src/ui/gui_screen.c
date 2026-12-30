@@ -109,6 +109,16 @@ void Gui_EndScrollArea(GuiScreen *screen) {
 void Gui_UpdateScroll(GuiScreen *screen, Vector2 mouse) {
   if (screen == NULL || !screen->hasScrollArea)
     return;
+  if (CheckCollisionPointRec(mouse, screen->scrollRect) &&
+      Input_ModDown(INPUT_MOD_CTRL)) {
+    float wheel = Ui_WheelMove();
+    if (wheel != 0.0f) {
+      GuiSlot *hit = Gui_HitTest(screen, mouse, NULL);
+      if (hit != NULL && hit->onWheel != NULL &&
+          hit->onWheel(hit, wheel > 0 ? 1 : -1, screen))
+        return;
+    }
+  }
   if (screen->scrollMax <= 0) {
     screen->scrollY = 0;
     return;
@@ -160,7 +170,7 @@ static void GuiSlotWrite(GuiSlot *slot, ItemStack st) {
 }
 
 int Gui_AddFluidStorage(GuiScreen *screen, Rectangle rect, int tank,
-                        uint32_t capacity) {
+                        U128 capacity) {
   int idx = Gui_AddSlotEx(screen, rect, NULL,
                           GUI_SLOT_FLAG_FLUID_TANK | GUI_SLOT_FLAG_NO_QUICK,
                           tank, NULL);

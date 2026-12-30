@@ -16,6 +16,11 @@
 #include <math.h>
 #include <ctype.h>
 
+bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
+                           FluidId *outFluid);
+bool IS_PatternTooltipText(const ItemStack *st, char *buf, size_t cap);
+static void DrawFluidTexture(FluidId id, Rectangle dst);
+
 #define GUI_QUEUED_TOOLTIP_LINES (GUI_TOOLTIP_EXTRA_LINES + 8)
 #define GUI_QUEUED_TOOLTIP_TEXT 512
 
@@ -290,6 +295,25 @@ static void DrawStackIconEx(const ItemStack *st, float x, float y, float size,
                             bool allowFullDurabilityBar, bool snap) {
   if (st == NULL || st->id == ITEM_NONE)
     return;
+  if (Input_ModDown(INPUT_MOD_SHIFT)) {
+    ItemStack outItem = {0};
+    FluidId outFluid = FLUID_NONE;
+    if (IS_PatternFirstOutput(st, &outItem, &outFluid)) {
+      bool handled = false;
+      if (outFluid != FLUID_NONE) {
+        DrawFluidTexture(outFluid, (Rectangle){x, y, size, size});
+        handled = true;
+      } else if (outItem.id != ITEM_NONE && outItem.id != st->id) {
+        DrawStackIconEx(&outItem, x, y, size, allowFullDurabilityBar, snap);
+        handled = true;
+      }
+      if (handled) {
+        DrawRectangle((int)x, (int)y, (int)size, (int)size,
+                      (Color){25, 25, 25, 160});
+        return;
+      }
+    }
+  }
   Item *it = Item_Get(st->id);
   float drawn = size;
   float inset = 0.0f;
@@ -444,11 +468,11 @@ void DrawItemWorld(const ItemStack *st, Camera3D camera, Vector3 pos,
   }
 }
 
-bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, uint32_t *capacity) {
+bool GuiSlot_Fluid(GuiSlot *slot, FluidStack *out, U128 *capacity) {
   if (slot == NULL)
     return false;
   FluidStack fs = {0, 0};
-  uint32_t cap = slot->fluidCapacity;
+  U128 cap = slot->fluidCapacity;
   if (slot->flags & GUI_SLOT_FLAG_FLUID_LIST) {
     if (slot->fluidEntry == FLUID_NONE) {
       if (out)
@@ -585,7 +609,7 @@ static bool GuiSlotMatchesSearch(GuiSlot *s, const char *needle) {
     return false;
   if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
     FluidStack fs = {0, 0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     GuiSlot_Fluid(s, &fs, &cap);
     if (fs.id == FLUID_NONE || fs.amount == 0)
       return false;
@@ -610,6 +634,54 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
   screen->searchRect =
       (Rectangle){(float)(l->panelX + l->panelW) - w - (float)l->pad,
                   (float)l->panelY + (float)l->pad, w, h};
+}
+
+void FormatCount(char *buf, int cap, U128 v) {
+  static const char *const suffixes[] = {"K",  "M",  "B",  "T",  "Qa", "Qi",
+                                         "Sx", "Sp", "Oc", "No", "Dc"};
+  if (cap <= 0)
+    return;
+  if (v < 1000) {
+    U128_Format(buf, cap, v);
+    return;
+  }
+  int tiers = (int)(sizeof(suffixes) / sizeof(suffixes[0]));
+  U128 div = 1000;
+  int si = 0;
+  while (si < tiers - 1 && v >= div * 1000) {
+    div *= 1000;
+    si++;
+  }
+  if (v >= div * 1000) {
+    int digits = 0;
+    U128 t = v;
+    while (t >= 10) {
+      t /= 10;
+      digits++;
+    }
+    int exp10 = digits;
+    U128 scale = 1;
+    for (int i = 0; i < exp10 - 1; i++)
+      scale *= 10;
+    U128 sig = v / scale;
+    snprintf(buf, (size_t)cap, "%llu.%llue+%d", (unsigned long long)(sig / 10),
+             (unsigned long long)(sig % 10), exp10);
+    return;
+  }
+  U128 whole = v / div;
+  U128 rem = v % div;
+  if (whole >= 100) {
+    snprintf(buf, (size_t)cap, "%llu%s", (unsigned long long)whole,
+             suffixes[si]);
+  } else if (whole >= 10) {
+    U128 d1 = (rem * 10) / div;
+    snprintf(buf, (size_t)cap, "%llu.%llu%s", (unsigned long long)whole,
+             (unsigned long long)d1, suffixes[si]);
+  } else {
+    U128 d2 = (rem * 100) / div;
+    snprintf(buf, (size_t)cap, "%llu.%02llu%s", (unsigned long long)whole,
+             (unsigned long long)d2, suffixes[si]);
+  }
 }
 
 void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
@@ -641,13 +713,14 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                        (int)screen->scrollRect.height);
     }
     ItemStack drawStack = Gui_GetSlotStack(s);
-    bool hasContent =
-        (s->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0
-            ? s->fluidEntry != FLUID_NONE
-            : drawStack.id != ITEM_NONE && drawStack.count > 0;
+    bool hasContent = (s->flags & GUI_SLOT_FLAG_FLUID_LIST) != 0
+                          ? s->fluidEntry != FLUID_NONE
+                          : drawStack.id != ITEM_NONE && drawStack.count > 0;
     if ((s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 || (hot && hasContent)) {
       Color tint = (s->flags & GUI_SLOT_FLAG_INFO) ? WHITE : Ui_Tint(hot);
-      Ui_DrawPanel(UI_PANEL_SLOT, view, tint);
+      Ui_DrawPanel((s->flags & GUI_SLOT_FLAG_FLUID_TANK) ? UI_PANEL_FLUID_SLOT
+                                                         : UI_PANEL_SLOT,
+                   view, tint);
       if ((s->flags & GUI_SLOT_FLAG_OUTPUT) != 0)
         DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){60, 70, 60, 90});
       if (hot)
@@ -655,28 +728,42 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     }
     ItemStack *draw = &drawStack;
     bool ghostDraw = false;
-    if (draw->count == 0 && (s->flags & GUI_SLOT_FLAG_GHOST) &&
-        s->ghost.count > 0) {
+    bool hintDraw = false;
+    if (draw->count == 0 && s->ghost.count > 0) {
       draw = &s->ghost;
-      ghostDraw = true;
+      if (s->flags & GUI_SLOT_FLAG_GHOST)
+        ghostDraw = true;
+      else
+        hintDraw = true;
     }
     if (s->flags & GUI_SLOT_FLAG_FLUID_TANK) {
       FluidStack fs = {0, 0};
-      uint32_t cap = 0;
+      U128 cap = 0;
       GuiSlot_Fluid(s, &fs, &cap);
       if (fs.amount > 0) {
         Fluid *fl = Fluid_Get(fs.id);
-        Rectangle dst = {(float)x + 4, (float)y + 4, (float)(w - 8),
-                         (float)(h - 8)};
+        int innerH = h - 8;
+        int fillH = innerH;
+        if (s->world != NULL && cap > 0 && fs.amount < cap) {
+          fillH = (int)((double)innerH * ((double)fs.amount / (double)cap));
+          if (fillH < 2)
+            fillH = 2;
+        }
+        Rectangle dst = {(float)x + 4, (float)(y + 4 + (innerH - fillH)),
+                         (float)(w - 8), (float)fillH};
         if (fl && Fluid_Texture(fs.id).id != 0)
           DrawFluidTexture(fs.id, dst);
         else
           DrawRectangleRec(dst, (Color){60, 120, 200, 220});
-        char amt[24];
-        if (fs.amount % 1000 == 0)
-          snprintf(amt, sizeof(amt), "%ub", (unsigned)(fs.amount / 1000));
-        else
-          snprintf(amt, sizeof(amt), "%umb", (unsigned)fs.amount);
+        char amt[64];
+        if (fs.amount % 1000 == 0) {
+          char num[48];
+          U128_Format(num, sizeof(num), fs.amount / 1000);
+          snprintf(amt, sizeof(amt), "%sb", num);
+        } else {
+          U128_Format(amt, sizeof(amt), fs.amount);
+          strncat(amt, "mb", sizeof(amt) - strlen(amt) - 1);
+        }
         float fsiz = Ui_Scale(20);
         Vector2 ts = MeasureTextEx(Ui_Font(), amt, fsiz, 0);
         DrawTextEx(Ui_Font(), amt,
@@ -690,20 +777,53 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         DrawFluidTexture(s->fluidEntry,
                          (Rectangle){(float)x + 4, (float)y + 4, (float)(w - 8),
                                      (float)(h - 8)});
+        if (draw->count > 0 && screen->screenKind == 110) {
+          char amt[64];
+          if (draw->count % 1000 == 0) {
+            char num[48];
+            U128_Format(num, sizeof(num), draw->count / 1000);
+            snprintf(amt, sizeof(amt), "%sB", num);
+          } else {
+            U128_Format(amt, sizeof(amt), draw->count);
+            strncat(amt, "mB", sizeof(amt) - strlen(amt) - 1);
+          }
+          float tw = MeasureTextEx(Ui_Font(), amt, Ui_Scale(18), 0).x;
+          DrawTextEx(Ui_Font(), amt,
+                     (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},
+                     Ui_Scale(18), 0, WHITE);
+        }
       } else {
-        DrawStackIcon(
-            draw, (float)x + 4, (float)y + 4, (float)(w - 8),
-            (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
-                (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
-        if (ghostDraw)
-          DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){255, 255, 255, 40});
+        if (hintDraw) {
+          BeginScissorMode(x + 4, y + 4, w - 8, h - 8);
+          DrawStackIcon(draw, (float)x + 4, (float)y + 4, (float)(w - 8),
+                        false);
+          EndScissorMode();
+          if (clip)
+            BeginScissorMode(
+                (int)screen->scrollRect.x, (int)screen->scrollRect.y,
+                (int)screen->scrollRect.width, (int)screen->scrollRect.height);
+          DrawRectangle(x + 2, y + 2, w - 4, h - 4, (Color){18, 18, 18, 185});
+        } else {
+          DrawStackIcon(
+              draw, (float)x + 4, (float)y + 4, (float)(w - 8),
+              (s->flags & GUI_SLOT_FLAG_ITEM_LIST) == 0 &&
+                  (s->worldBound || (s->flags & GUI_SLOT_FLAG_TAKE_ONLY) == 0));
+          if (ghostDraw)
+            DrawRectangle(x + 2, y + 2, w - 4, h - 4,
+                          (Color){255, 255, 255, 40});
+        }
         if (draw->count > 1) {
           char countText[48];
-          U128_Format(countText, sizeof(countText), draw->count);
-          float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
+          FormatCount(countText, sizeof(countText), draw->count);
+          float cfs = Ui_Scale(20);
+          float tw = MeasureTextEx(Ui_Font(), countText, cfs, 0).x;
+          while (tw > (float)(w - 8) && cfs > Ui_Scale(8)) {
+            cfs -= Ui_Scale(1);
+            tw = MeasureTextEx(Ui_Font(), countText, cfs, 0).x;
+          }
           DrawTextEx(Ui_Font(), countText,
                      (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},
-                     Ui_Scale(20), 0, WHITE);
+                     cfs, 0, WHITE);
         }
       }
     }
@@ -757,7 +877,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
 
   if (hotSlot != NULL && (hotSlot->flags & GUI_SLOT_FLAG_FLUID_TANK)) {
     FluidStack fs = {0, 0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     GuiSlot_Fluid(hotSlot, &fs, &cap);
     const char *name = "Empty";
     char amtBuf[64];
@@ -834,8 +954,15 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
     const char *extraLines[GUI_TOOLTIP_EXTRA_LINES];
     int extraCount = 0;
     char extraBuf[GUI_TOOLTIP_EXTRA_BYTES];
+    bool hasExtraText = false;
     if ((hotSlot->flags & GUI_SLOT_FLAG_BOOKMARK) && hotSlot->user != NULL) {
       snprintf(extraBuf, sizeof(extraBuf), "%s", (const char *)hotSlot->user);
+      hasExtraText = true;
+    } else if (Input_ModDown(INPUT_MOD_SHIFT) &&
+               IS_PatternTooltipText(&hotStack, extraBuf, sizeof(extraBuf))) {
+      hasExtraText = true;
+    }
+    if (hasExtraText) {
       char *ep = extraBuf;
       while (ep != NULL && *ep != '\0' &&
              extraCount < GUI_TOOLTIP_EXTRA_LINES) {
@@ -914,7 +1041,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                   false);
     if (cursor->count > 1) {
       char countText[48];
-      U128_Format(countText, sizeof(countText), cursor->count);
+      FormatCount(countText, sizeof(countText), cursor->count);
       float tw = MeasureTextEx(Ui_Font(), countText, Ui_Scale(20), 0).x;
       DrawTextEx(Ui_Font(), countText,
                  (Vector2){(float)((int)m.x + GUI_SLOT_SIZE - 21) - tw,

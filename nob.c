@@ -9,14 +9,20 @@
 #define SRC_FOLDER "src"
 #define BUILD_FOLDER "build"
 #define OBJ_FOLDER BUILD_FOLDER "/obj"
+#define OBJ_FOLDER_WIN BUILD_FOLDER "/obj-win"
 #ifdef _WIN32
-#define BIN_OUTPUT BUILD_FOLDER "/providence.exe"
+#define HOST_WINDOWS 1
 #else
-#define BIN_OUTPUT BUILD_FOLDER "/providence"
+#define HOST_WINDOWS 0
 #endif
 
-#define CC_COMMON_FLAGS \
-  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-Iinclude","-Wno-format-truncation"
+static const char *BinPath(bool windows) {
+  return windows ? BUILD_FOLDER "/providence.exe" : BUILD_FOLDER "/providence";
+}
+
+#define CC_COMMON_FLAGS                                                        \
+  "-Wall", "-Wextra", "-Wno-missing-field-initializers", "-Iinclude",          \
+      "-Wno-format-truncation"
 
 static const char *embedded_stub_c =
     "const unsigned char *providence_items_atlas_png = 0;\n"
@@ -65,9 +71,12 @@ static bool collect_header(Nob_Walk_Entry entry) {
   return true;
 }
 
-static const char *get_obj_path(const char *src) {
+static const char *get_obj_path_for(const char *src, bool target_windows) {
+  if (target_windows)
+    return nob_temp_sprintf(OBJ_FOLDER_WIN "/%s.o", nob_path_name(src));
   return nob_temp_sprintf(OBJ_FOLDER "/%s.o", nob_path_name(src));
 }
+
 
 typedef struct {
   const char *dir;
@@ -494,6 +503,29 @@ static void gen_sb_append_u64le(Nob_String_Builder *sb, uint64_t v) {
   nob_sb_append_buf(sb, b, sizeof(b));
 }
 
+static bool copy_file_to(const char *src, const char *dst) {
+  return nob_copy_file(src, dst);
+}
+
+static bool copy_dir_recursive(const char *srcDir, const char *dstDir) {
+  if (!nob_mkdir_if_not_exists(dstDir)) return false;
+  Nob_File_Paths children = {0};
+  if (!nob_read_entire_dir(srcDir, &children)) return false;
+  for (size_t i = 0; i < children.count; i++) {
+    const char *name = children.items[i];
+    if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0) continue;
+    const char *src = nob_temp_sprintf("%s/%s", srcDir, name);
+    const char *dst = nob_temp_sprintf("%s/%s", dstDir, name);
+    Nob_File_Type t = nob_get_file_type(src);
+    if (t == NOB_FILE_DIRECTORY) {
+      if (!copy_dir_recursive(src, dst)) return false;
+    } else if (t == NOB_FILE_REGULAR) {
+      if (!copy_file_to(src, dst)) return false;
+    }
+  }
+  return true;
+}
+
 static bool gen_emit_atlas(Nob_String_Builder *lines, const char *name) {
   char pngPath[256], rawPath[256], metaPath[256];
   snprintf(pngPath, sizeof(pngPath), "build/atlas/%s.png", name);
@@ -842,7 +874,8 @@ static bool gen_textures(bool force) {
   }
   Nob_Cmd cmd = {0};
   static const char *gen_skip[] = {"apply_colors.py", "common.py",
-                                   "material_data.py","gen_multiblock.py","gen_machine.py"};
+                                   "material_data.py", "gen_multiblock.py",
+                                   "gen_machine.py"};
   Nob_File_Paths gen_tools = {0};
   if (!nob_read_entire_dir("tools", &gen_tools))
     return false;
@@ -866,29 +899,35 @@ static bool gen_textures(bool force) {
   return true;
 }
 
-static bool build_link_game(Nob_File_Paths *objs) {
+static bool build_link_game(Nob_File_Paths *objs, bool target_windows) {
   Nob_Cmd cmd = {0};
-  nob_cc(&cmd);
-  nob_cmd_append(&cmd, "-o", BIN_OUTPUT);
-  for (size_t i = 0; i < objs->count; ++i) {
-    nob_cmd_append(&cmd, objs->items[i]);
+  if (!HOST_WINDOWS && target_windows) nob_cmd_append(&cmd, "x86_64-w64-mingw32-gcc");
+  else nob_cc(&cmd);
+  nob_cmd_append(&cmd, "-o", BinPath(target_windows));
+  for (size_t i = 0; i < objs->count; ++i) nob_cmd_append(&cmd, objs->items[i]);
+  if (target_windows) {
+    nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+    nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
+    nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt", "-static");
+  } else {
+    nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
+    nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN");
+    nob_cmd_append(&cmd, "-pthread");
   }
-#ifdef _WIN32
-  nob_cmd_append(&cmd,
-                 "-LC:\\Users\\HP\\scoop\\apps\\raylib-mingw\\current\\lib");
-  nob_cmd_append(&cmd, "-lraylib");
-  nob_cmd_append(&cmd, "-Wl,--defsym=stat64i32=_stat64i32");
-  nob_cmd_append(&cmd, "-lopengl32", "-lgdi32", "-lwinmm", "-lmsvcrt",
-                 "-static");
-#else
-  nob_cmd_append(&cmd, "-Lexternal", "-lraylib");
-  nob_cmd_append(&cmd, "-Wl,-rpath,$ORIGIN/../external");
-  nob_cmd_append(&cmd, "-pthread");
-#endif
-  nob_cmd_append(&cmd, "-lm");
-  nob_cmd_append(&cmd, "-O3", "-Wno-missing-field-initializers");
-  if (!nob_cmd_run(&cmd)) {
-    return false;
+  nob_cmd_append(&cmd, "-lm", "-O3", "-Wno-missing-field-initializers");
+  if (!nob_cmd_run(&cmd)) return false;
+  if (!target_windows) {
+    Nob_File_Paths ex = {0};
+    if (nob_read_entire_dir("external", &ex)) {
+      for (size_t i = 0; i < ex.count; i++) {
+        const char *p = ex.items[i];
+        if (strcmp(p, ".") == 0 || strcmp(p, "..") == 0) continue;
+        if (strstr(p, "libraylib") == NULL) continue;
+        const char *src = nob_temp_sprintf("external/%s", p);
+        if (nob_get_file_type(src) == NOB_FILE_DIRECTORY) continue;
+        nob_copy_file(src, nob_temp_sprintf("build/%s", p));
+      }
+    }
   }
   return true;
 }
@@ -897,22 +936,11 @@ static uint64_t hashAccAtlas;
 static uint64_t hashAccCook;
 static bool hashAtlasActive;
 
-static uint64_t hash_file(uint64_t h, const char *path, const struct stat *st) {
-  uint64_t fh = 1469598103934665603ULL;
-  for (const char *p = path; *p; p++) {
-    fh ^= (unsigned char)*p;
-    fh *= 1099511628211ULL;
-  }
-  if (st != NULL) {
-    fh ^= (uint64_t)st->st_size + 0x9e3779b97f4a7c15ULL + (fh << 6) + (fh >> 2);
-    fh ^= (uint64_t)st->st_mtime * 1099511628211ULL;
-#if !defined(_WIN32)
-    fh ^= (uint64_t)st->st_mtim.tv_nsec * 0x9e3779b97f4a7c15ULL;
-#endif
-  } else {
-    fh ^= 0xdeadbeefULL;
-  }
-  return h + fh;
+static int64_t nob_file_mtime(const char *path) {
+  struct stat st;
+  if (stat(path, &st) != 0)
+    return -1;
+  return (int64_t)st.st_mtime;
 }
 
 static uint64_t hash_file_contents(uint64_t h, const char *path) {
@@ -936,18 +964,15 @@ static uint64_t hash_file_contents(uint64_t h, const char *path) {
 }
 
 static uint64_t atlas_hash_add(uint64_t h, const char *path) {
-  struct stat st;
-  return hash_file(h, path, stat(path, &st) == 0 ? &st : NULL);
+  return hash_file_contents(h, path);
 }
 
 static bool hash_collect_file(Nob_Walk_Entry entry) {
   if (entry.type != NOB_FILE_REGULAR)
     return true;
-  struct stat st;
-  const struct stat *stp = stat(entry.path, &st) == 0 ? &st : NULL;
   if (hashAtlasActive)
     hashAccAtlas = hash_file_contents(hashAccAtlas, entry.path);
-  hashAccCook = hash_file(hashAccCook, entry.path, stp);
+  hashAccCook = hash_file_contents(hashAccCook, entry.path);
   return true;
 }
 
@@ -959,7 +984,7 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
     hashAccAtlas = atlas_hash_add(hashAccAtlas, atlasFiles[i]);
   const char *cookFiles[] = {"include/registry_cook.h", "nob.c"};
   for (size_t i = 0; i < sizeof(cookFiles) / sizeof(cookFiles[0]); i++)
-    hashAccCook = atlas_hash_add(hashAccCook, cookFiles[i]);
+    hashAccCook = hash_file_contents(hashAccCook, cookFiles[i]);
   hashAtlasActive = true;
   nob_walk_dir("assets", hash_collect_file);
   nob_walk_dir("core", hash_collect_file);
@@ -973,10 +998,18 @@ static void input_hashes(uint64_t *atlasOut, uint64_t *cookOut) {
 static void print_usage(const char *prog) {
   printf("Usage: %s [options] \n", prog);
   printf("  -r, --run           Build and run \n");
-  printf("  -d, --dump [path]   Build and dump all registered game data to JSON\n");
-  printf("      Dump filters: --kind item|fluid|both --tier <tier> --only no-recipe|no-producer|no-consumer|has-recipe|has-producer|has-consumer\n");
-  printf("                    --name <substr> --tag <tag> --machine <id> --produced-by <id> --consumed-by <id>\n");
-  printf("                    --uses-recipes N --producer-recipes N --consumer-recipes N --min-uses N --max-uses N --limit N --format json|txt --include-exempt --summary\n");
+  printf("  -R, --release       Build release (O3) and stage release/<platform>/ \n");
+  printf("  -w, --windows       Target windows release folder (with -R) \n");
+  printf("  -d, --dump [path]   Build and dump all registered game data to "
+         "JSON\n");
+  printf("      Dump filters: --kind item|fluid|both --tier <tier> --only "
+         "no-recipe|no-producer|no-consumer|has-recipe|has-producer|has-"
+         "consumer\n");
+  printf("                    --name <substr> --tag <tag> --machine <id> "
+         "--produced-by <id> --consumed-by <id>\n");
+  printf("                    --uses-recipes N --producer-recipes N "
+         "--consumer-recipes N --min-uses N --max-uses N --limit N --format "
+         "json|txt --include-exempt --summary\n");
   printf("  --dump-multiblock <name>  Print a multiblock's pattern layers\n");
   printf("  --query <kind> <name>  Query item/fluid/machine/block/recipe \n");
   printf(
@@ -1162,6 +1195,12 @@ int main(int argc, char **argv) {
   NOB_GO_REBUILD_URSELF(argc, argv);
   bool do_run = false;
   bool do_release = false;
+  bool target_windows =
+#ifdef _WIN32
+      true;
+#else
+      false;
+#endif
   bool do_dump = false;
   bool do_check = false;
   bool check_update_baseline = false;
@@ -1195,6 +1234,8 @@ int main(int argc, char **argv) {
       do_run = true;
     else if (strcmp("-R", arg) == 0 || strcmp("--release", arg) == 0)
       do_release = true;
+    else if (strcmp("-w", arg) == 0 || strcmp("--windows", arg) == 0)
+      { do_release = true; target_windows = true; }
     else if (strcmp("-d", arg) == 0 || strcmp("--dump", arg) == 0) {
       do_dump = true;
       if (i + 1 < argc && argv[i + 1][0] != '-') {
@@ -1203,18 +1244,25 @@ int main(int argc, char **argv) {
     } else if (strcmp("--dump-mode", arg) == 0 || strcmp("--kind", arg) == 0 ||
                strcmp("--tier", arg) == 0 || strcmp("--only", arg) == 0 ||
                strcmp("--name", arg) == 0 || strcmp("--tag", arg) == 0 ||
-               strcmp("--machine", arg) == 0 || strcmp("--produced-by", arg) == 0 ||
-               strcmp("--consumed-by", arg) == 0 || strcmp("--format", arg) == 0 ||
-               strcmp("--sort", arg) == 0 || strcmp("--uses-recipes", arg) == 0 ||
-               strcmp("--producer-recipes", arg) == 0 || strcmp("--consumer-recipes", arg) == 0 ||
-               strcmp("--min-uses", arg) == 0 || strcmp("--max-uses", arg) == 0 ||
-               strcmp("--limit", arg) == 0) {
-      if (i + 1 >= argc) { nob_log(NOB_ERROR, "%s requires a value", arg); return 1; }
+               strcmp("--machine", arg) == 0 ||
+               strcmp("--produced-by", arg) == 0 ||
+               strcmp("--consumed-by", arg) == 0 ||
+               strcmp("--format", arg) == 0 || strcmp("--sort", arg) == 0 ||
+               strcmp("--uses-recipes", arg) == 0 ||
+               strcmp("--producer-recipes", arg) == 0 ||
+               strcmp("--consumer-recipes", arg) == 0 ||
+               strcmp("--min-uses", arg) == 0 ||
+               strcmp("--max-uses", arg) == 0 || strcmp("--limit", arg) == 0) {
+      if (i + 1 >= argc) {
+        nob_log(NOB_ERROR, "%s requires a value", arg);
+        return 1;
+      }
       do_dump = true;
       nob_da_append(&dump_args, strdup(arg));
       nob_da_append(&dump_args, strdup(argv[++i]));
     } else if (strcmp("--desc", arg) == 0 || strcmp("--summary", arg) == 0 ||
-               strcmp("--include-exempt", arg) == 0 || strcmp("--recipe-ids", arg) == 0) {
+               strcmp("--include-exempt", arg) == 0 ||
+               strcmp("--recipe-ids", arg) == 0) {
       do_dump = true;
       nob_da_append(&dump_args, strdup(arg));
     } else if (strcmp("--find", arg) == 0 || strcmp("--find-use", arg) == 0) {
@@ -1293,7 +1341,7 @@ int main(int argc, char **argv) {
     else if (strcmp("-h", arg) == 0 || strcmp("--help", arg) == 0) {
       print_usage(argv[0]);
       return 0;
-    } else if (strncmp(arg, "-W", 2) == 0 || strncmp(arg, "-w", 2) == 0 ||
+    } else if (strncmp(arg, "-W", 2) == 0 ||
                (arg[0] == '-' && arg[1] != '-' &&
                 strchr(arg + 1, '-') != NULL) ||
                strcmp(arg, "-error") == 0 || strcmp(arg, "-errors") == 0 ||
@@ -1318,6 +1366,7 @@ int main(int argc, char **argv) {
     }
   }
 
+  const char *bin_host = BinPath(HOST_WINDOWS);
   if (!nob_mkdir_if_not_exists(BUILD_FOLDER))
     return 1;
   if (!nob_mkdir_if_not_exists(OBJ_FOLDER))
@@ -1397,6 +1446,14 @@ int main(int argc, char **argv) {
       }
       nob_sb_free(cooked);
     }
+    if (cookStampOk) {
+      int64_t binMtime = nob_file_mtime("build/registry_cook.bin");
+      int64_t srcMtime = nob_file_mtime("build/embedded_data.c");
+      int64_t objMtime = nob_file_mtime(OBJ_FOLDER "/embedded_data.c.o");
+      if (binMtime < 0 || srcMtime < 0 || objMtime < 0 || srcMtime < binMtime ||
+          objMtime < srcMtime)
+        cookStampOk = false;
+    }
   }
   if (!atlasStampOk || !cookStampOk) {
     if (!gen_embedded_run() &&
@@ -1405,13 +1462,18 @@ int main(int argc, char **argv) {
       return 1;
   }
 
+  bool cross_win = (!HOST_WINDOWS && target_windows && do_release);
+  const char *obj_dir = cross_win ? OBJ_FOLDER_WIN : OBJ_FOLDER;
+  if (cross_win && !nob_mkdir_if_not_exists(obj_dir)) return 1;
+  (void)obj_dir;
+
   bool any_compiled = false;
   Nob_Procs procs = {0};
   size_t max_procs = nob_nprocs() ? nob_nprocs() : 4;
 
   for (size_t i = 0; i < sources.count; ++i) {
     const char *src = sources.items[i];
-    const char *obj = get_obj_path(src);
+    const char *obj = get_obj_path_for(src, cross_win);
 
     Nob_File_Paths inputs = {0};
     nob_da_append(&inputs, src);
@@ -1421,13 +1483,14 @@ int main(int argc, char **argv) {
 
     if (nob_needs_rebuild(obj, inputs.items, inputs.count)) {
       Nob_Cmd cmd = {0};
-      nob_cc(&cmd);
-      nob_cmd_append(&cmd,CC_COMMON_FLAGS);
+      if (cross_win) nob_cmd_append(&cmd, "x86_64-w64-mingw32-gcc");
+      else nob_cc(&cmd);
+      nob_cmd_append(&cmd, CC_COMMON_FLAGS);
       nob_cmd_append(&cmd, "-Iinclude");
-      if (do_release) nob_cmd_append(&cmd,"-O3");
-#ifndef _WIN32
-      nob_cmd_append(&cmd, "-pthread");
-#endif
+      if (do_release)
+        nob_cmd_append(&cmd, "-O3");
+      if (!cross_win)
+        nob_cmd_append(&cmd, "-pthread");
       nob_cmd_append(&cmd, "-c", src);
       nob_cmd_append(&cmd, "-o", obj);
 
@@ -1444,78 +1507,65 @@ int main(int argc, char **argv) {
 
   Nob_File_Paths objs = {0};
   for (size_t i = 0; i < sources.count; ++i) {
-    nob_da_append(&objs, strdup(get_obj_path(sources.items[i])));
+    nob_da_append(&objs, strdup(get_obj_path_for(sources.items[i], cross_win)));
   }
 
+  const char *bin_out = BinPath(cross_win);
   bool needs_link =
-      any_compiled || !nob_file_exists(BIN_OUTPUT) ||
-      nob_needs_rebuild(BIN_OUTPUT, (const char **)objs.items, objs.count) != 0;
+      any_compiled || !nob_file_exists(bin_out) ||
+      nob_needs_rebuild(bin_out, (const char **)objs.items, objs.count) != 0;
 
   if (needs_link) {
-    if (!build_link_game(&objs))
+    if (!build_link_game(&objs, cross_win))
       return 1;
   }
 
   {
     if (!atlasStampOk) {
+      if (cross_win) {
+        nob_log(NOB_ERROR, "Atlas stamp missing/stale; build a host binary first (run ./nob)");
+        return 1;
+      }
       Nob_Cmd bake = {0};
-      nob_cmd_append(&bake, BIN_OUTPUT, "--bake-atlas");
-      if (!nob_cmd_run(&bake))
-        return 1;
-      if (!gen_embedded_run())
-        return 1;
+      nob_cmd_append(&bake, bin_host, "--bake-atlas");
+      if (!nob_cmd_run(&bake)) return 1;
+      if (!gen_embedded_run()) return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
-      nob_cmd_append(&cc,CC_COMMON_FLAGS);
-      if (do_release) nob_cmd_append(&cc,"-O3");
-      nob_cmd_append(&cc, "-Iinclude");
-#ifndef _WIN32
-      nob_cmd_append(&cc, "-pthread");
-#endif
-      nob_cmd_append(&cc, "-c", "build/embedded_data.c");
-      nob_cmd_append(&cc, "-o", strdup(get_obj_path("build/embedded_data.c")));
-      if (!nob_cmd_run(&cc))
-        return 1;
-      if (!build_link_game(&objs))
-        return 1;
+      nob_cmd_append(&cc, CC_COMMON_FLAGS);
+      if (do_release) nob_cmd_append(&cc, "-O3");
+      nob_cmd_append(&cc, "-Iinclude", "-pthread", "-c", "build/embedded_data.c", "-o",
+                     strdup(get_obj_path_for("build/embedded_data.c", false)));
+      if (!nob_cmd_run(&cc)) return 1;
+      if (!build_link_game(&objs, false)) return 1;
       char stampBuf[32];
-      snprintf(stampBuf, sizeof(stampBuf), "%llu\n",
-               (unsigned long long)atlasHash);
-      if (!nob_write_entire_file("build/atlas_stamp.txt", stampBuf,
-                                 strlen(stampBuf)))
-        return 1;
+      snprintf(stampBuf, sizeof(stampBuf), "%llu\n", (unsigned long long)atlasHash);
+      if (!nob_write_entire_file("build/atlas_stamp.txt", stampBuf, strlen(stampBuf))) return 1;
     }
   }
   {
     if (!cookStampOk) {
+      if (cross_win) {
+        nob_log(NOB_ERROR, "Registry cook missing/stale; build a host binary first (run ./nob)");
+        return 1;
+      }
       Nob_Cmd cook = {0};
-      nob_cmd_append(&cook, BIN_OUTPUT, "--cook-registries",
+      nob_cmd_append(&cook, bin_host, "--cook-registries",
                      "build/registry_cook.bin", "build/registry_cook.hash",
                      nob_temp_sprintf("%llx", (unsigned long long)cookHash));
-      if (!nob_cmd_run(&cook))
-        return 1;
-      if (!gen_embedded_run())
-        return 1;
+      if (!nob_cmd_run(&cook)) return 1;
+      if (!gen_embedded_run()) return 1;
       Nob_Cmd cc = {0};
       nob_cc(&cc);
-      nob_cmd_append(&cc,CC_COMMON_FLAGS);
-      if (do_release) nob_cmd_append(&cc,"-O3");
-      nob_cmd_append(&cc, "-Iinclude");
-#ifndef _WIN32
-      nob_cmd_append(&cc, "-pthread");
-#endif
-      nob_cmd_append(&cc, "-c", "build/embedded_data.c");
-      nob_cmd_append(&cc, "-o", strdup(get_obj_path("build/embedded_data.c")));
-      if (!nob_cmd_run(&cc))
-        return 1;
-      if (!build_link_game(&objs))
-        return 1;
+      nob_cmd_append(&cc, CC_COMMON_FLAGS);
+      if (do_release) nob_cmd_append(&cc, "-O3");
+      nob_cmd_append(&cc, "-Iinclude", "-pthread", "-c", "build/embedded_data.c", "-o",
+                     strdup(get_obj_path_for("build/embedded_data.c", false)));
+      if (!nob_cmd_run(&cc)) return 1;
+      if (!build_link_game(&objs, false)) return 1;
       char stampBuf[64];
-      snprintf(stampBuf, sizeof(stampBuf), "%llx\n",
-               (unsigned long long)cookHash);
-      if (!nob_write_entire_file("build/registry_cook.stamp", stampBuf,
-                                 strlen(stampBuf)))
-        return 1;
+      snprintf(stampBuf, sizeof(stampBuf), "%llx\n", (unsigned long long)cookHash);
+      if (!nob_write_entire_file("build/registry_cook.stamp", stampBuf, strlen(stampBuf))) return 1;
     }
   }
 
@@ -1646,8 +1696,9 @@ int main(int argc, char **argv) {
       }
       Nob_Cmd cmd = {0};
       nob_cc(&cmd);
-      nob_cmd_append(&cmd,CC_COMMON_FLAGS);
-      if (do_release) nob_cmd_append(&cmd,"-O3");
+      nob_cmd_append(&cmd, CC_COMMON_FLAGS);
+      if (do_release)
+        nob_cmd_append(&cmd, "-O3");
 #ifndef _WIN32
       nob_cmd_append(&cmd, "-pthread");
 #endif
@@ -1701,9 +1752,55 @@ int main(int argc, char **argv) {
       return 1;
   }
 
+  if (do_release) {
+    const char *platform = target_windows ? "windows" : "linux";
+    const char *outDir = nob_temp_sprintf("release/%s", platform);
+    const char *exeName = target_windows ? "providence.exe" : "providence";
+    if (!nob_mkdir_if_not_exists("release")) return 1;
+    if (!nob_mkdir_if_not_exists(outDir)) return 1;
+    if (!nob_mkdir_if_not_exists(nob_temp_sprintf("%s/core", outDir))) return 1;
+
+    if (!nob_copy_file(BinPath(cross_win), nob_temp_sprintf("%s/%s", outDir, exeName))) return 1;
+    {
+      Nob_File_Paths core = {0};
+      if (nob_read_entire_dir("core", &core)) {
+        for (size_t i = 0; i < core.count; i++) {
+          const char *p = core.items[i];
+          if (strcmp(p, ".") == 0 || strcmp(p, "..") == 0) continue;
+          const char *src = nob_temp_sprintf("core/%s", p);
+          if (nob_get_file_type(src) != NOB_FILE_REGULAR) continue;
+          if (!nob_copy_file(src, nob_temp_sprintf("%s/core/%s", outDir, p))) return 1;
+        }
+      }
+    }
+    if (!copy_dir_recursive("assets", nob_temp_sprintf("%s/assets", outDir)))
+      return 1;
+    if (nob_file_exists("build/assets.pack")) {
+      if (!nob_copy_file("build/assets.pack", nob_temp_sprintf("%s/assets.pack", outDir))) return 1;
+    }
+    if (!target_windows) {
+      Nob_File_Paths ex = {0};
+      if (nob_read_entire_dir("external", &ex)) {
+        for (size_t i = 0; i < ex.count; i++) {
+          const char *p = ex.items[i];
+          if (strcmp(p, ".") == 0 || strcmp(p, "..") == 0) continue;
+          if (strstr(p, "libraylib") == NULL) continue;
+          const char *src = nob_temp_sprintf("external/%s", p);
+          if (nob_get_file_type(src) == NOB_FILE_DIRECTORY) continue;
+          if (!nob_copy_file(src, nob_temp_sprintf("%s/%s", outDir, p))) return 1;
+        }
+      }
+    } else {
+      if (nob_file_exists("external/raylib.dll")) {
+        if (!nob_copy_file("external/raylib.dll", nob_temp_sprintf("%s/raylib.dll", outDir))) return 1;
+      }
+    }
+
+  }
+
   if (do_dump) {
     Nob_Cmd dump_cmd = {0};
-    nob_cmd_append(&dump_cmd, BIN_OUTPUT, "--dump", dump_path);
+    nob_cmd_append(&dump_cmd, bin_host, "--dump", dump_path);
     for (size_t i = 0; i < dump_args.count; i++)
       nob_cmd_append(&dump_cmd, dump_args.items[i]);
     if (!nob_cmd_run(&dump_cmd)) {
@@ -1712,23 +1809,26 @@ int main(int argc, char **argv) {
   }
 
   if (multiblock_dump_name != NULL) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --dump-multiblock for a Windows target on this host"); return 1; }
     Nob_Cmd mb_cmd = {0};
-    nob_cmd_append(&mb_cmd, BIN_OUTPUT, "--dump-multiblock",
+    nob_cmd_append(&mb_cmd, bin_host, "--dump-multiblock",
                    multiblock_dump_name);
     if (!nob_cmd_run(&mb_cmd))
       return 1;
   }
 
   if (query_kind != NULL && query_name != NULL) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --query for a Windows target on this host"); return 1; }
     Nob_Cmd query_cmd = {0};
-    nob_cmd_append(&query_cmd, BIN_OUTPUT, "--query", query_kind, query_name);
+    nob_cmd_append(&query_cmd, bin_host, "--query", query_kind, query_name);
     if (!nob_cmd_run(&query_cmd))
       return 1;
   }
 
   if (do_chain) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --item-chain for a Windows target on this host"); return 1; }
     Nob_Cmd chain_cmd = {0};
-    nob_cmd_append(&chain_cmd, BIN_OUTPUT, "--item-chain", chain_name);
+    nob_cmd_append(&chain_cmd, bin_host, "--item-chain", chain_name);
     if (chain_direction != NULL)
       nob_cmd_append(&chain_cmd, "--chain-direction", chain_direction);
     if (chain_depth != NULL)
@@ -1741,8 +1841,9 @@ int main(int argc, char **argv) {
   }
 
   if (do_chain_scan) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --chain-scan for a Windows target on this host"); return 1; }
     Nob_Cmd scan_cmd = {0};
-    nob_cmd_append(&scan_cmd, BIN_OUTPUT, "--chain-scan", chain_scan_depth);
+    nob_cmd_append(&scan_cmd, bin_host, "--chain-scan", chain_scan_depth);
     if (chain_out != NULL)
       nob_cmd_append(&scan_cmd, "--chain-out", chain_out);
     if (!nob_cmd_run(&scan_cmd))
@@ -1750,8 +1851,9 @@ int main(int argc, char **argv) {
   }
 
   if (chain_check) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --check-chain for a Windows target on this host"); return 1; }
     Nob_Cmd check_cmd = {0};
-    nob_cmd_append(&check_cmd, BIN_OUTPUT);
+    nob_cmd_append(&check_cmd, bin_host);
     for (size_t i = 0; i < chain_args.count; i++)
       nob_cmd_append(&check_cmd, chain_args.items[i]);
     if (!nob_cmd_run(&check_cmd)) {
@@ -1759,8 +1861,9 @@ int main(int argc, char **argv) {
       return 1;
     }
   } else if (do_check) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --check for a Windows target on this host"); return 1; }
     Nob_Cmd check_cmd = {0};
-    nob_cmd_append(&check_cmd, BIN_OUTPUT, "--check");
+    nob_cmd_append(&check_cmd, bin_host, "--check");
     for (size_t i = 0; i < check_filters.count; i++)
       nob_cmd_append(&check_cmd, check_filters.items[i]);
     bool baseline =
@@ -1818,8 +1921,9 @@ int main(int argc, char **argv) {
   }
 
   if (do_find) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run --find for a Windows target on this host"); return 1; }
     Nob_Cmd find_cmd = {0};
-    nob_cmd_append(&find_cmd, BIN_OUTPUT);
+    nob_cmd_append(&find_cmd, bin_host);
     for (size_t i = 0; i < find_args.count; i++)
       nob_cmd_append(&find_cmd, find_args.items[i]);
     if (!nob_cmd_run(&find_cmd))
@@ -1827,8 +1931,9 @@ int main(int argc, char **argv) {
   }
 
   if (do_run) {
+    if (cross_win) { nob_log(NOB_ERROR, "Cannot run for a Windows target on this host"); return 1; }
     Nob_Cmd run_cmd = {0};
-    nob_cmd_append(&run_cmd, BIN_OUTPUT);
+    nob_cmd_append(&run_cmd, bin_host);
     if (!nob_cmd_run(&run_cmd)) {
       return 1;
     }

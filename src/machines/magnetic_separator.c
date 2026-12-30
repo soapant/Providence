@@ -21,9 +21,9 @@ static void MagneticSeparatorInit(void) {
       .minTier = VOLT_LV,
       .slots = slots,
       .defaultTime = 200,
-        .multiblockCasing = "Magnetic Casing",
+      .multiblockCasing = "Magnetic Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

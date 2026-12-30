@@ -7,6 +7,7 @@
 #include <string.h>
 #include <math.h>
 #include <ctype.h>
+#include "items.h"
 
 typedef struct {
   const char *inputs;
@@ -84,6 +85,7 @@ static const char *const genericRelations[] = {
     "Diode",
     "8 Copper 1x Wire + 1 Steel Rod -> 1 Inductor",
     "4 Graphite Dust + 1 Resin -> 1 Graphite Anode",
+    "4 Lead Dust + 1 Resin -> 1 Lead Anode",
     "2 Steel Plate + 1 Steel Rod -> 1 Steel Flotation Rotor",
     "1 Steel Pipe + 2 Steel Plate + 1 Rubber -> 1 Steel Froth Launder",
     "1 Rubber -> 1 Gasket",
@@ -168,7 +170,44 @@ static void RelationVoltageTierRecipes(VoltageTier firstTier, bool withEu,
   SB_Free(&sub);
 }
 
+static void FrameBlockCraftingRecipe(const MaterialData *mat, void *user) {
+  (void)user;
+  if (mat == NULL)
+    return;
+  char display[128];
+  char plate[128];
+  char rod[128];
+  char frame[160];
+  Material_ColorDisplay(mat->name, display, sizeof(display));
+  snprintf(plate, sizeof(plate), "%s", Material_FormName("plate", mat->name));
+  snprintf(rod, sizeof(rod), "%s", Material_FormName("rod", mat->name));
+  snprintf(frame, sizeof(frame), "%s Frame Block", display);
+
+  char crafting[256];
+  snprintf(crafting, sizeof(crafting), "2 %s + 4 %s + 1 Cotter Pin -> 1 %s",
+           plate, rod, frame);
+  recipe_tier(VOLT_ULV, crafting);
+}
+
+static void FrameBlockAssemblerRecipe(const MaterialData *mat, void *user) {
+  (void)user;
+  if (mat == NULL)
+    return;
+  char display[128];
+  char rod[128];
+  char frame[160];
+  Material_ColorDisplay(mat->name, display, sizeof(display));
+  snprintf(rod, sizeof(rod), "%s", Material_FormName("rod", mat->name));
+  snprintf(frame, sizeof(frame), "%s Frame Block", display);
+
+  char assembling[256];
+  snprintf(assembling, sizeof(assembling), "6 %s -> 1 %s | mode:4 | 5s", rod,
+           frame);
+  recipe_tier(VOLT_ULV, assembling);
+}
+
 RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
+  Recipes_ForEachMaterialDo(MAT_FILTER_ALL, FrameBlockAssemblerRecipe, NULL);
   RelationVoltageTierRecipes(VOLT_ULV, true, false);
   for (size_t i = 0; i < sizeof(genericRelations) / sizeof(genericRelations[0]);
        i++)
@@ -212,6 +251,7 @@ RECIPE_MODULE(AssemblerRelationRecipes, "assembler", VOLT_ULV) {
 }
 
 RECIPE_MODULE(CraftingRelationRecipes, "crafting_table", VOLT_ULV) {
+  Recipes_ForEachMaterialDo(MAT_FILTER_ALL, FrameBlockCraftingRecipe, NULL);
   RelationVoltageTierRecipes(VOLT_ULV, false, true);
   VOLTAGES_FOR_EACH(td) {
     recipe_tier(td->tier,

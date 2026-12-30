@@ -98,8 +98,8 @@ typedef struct BlockKV {
 
 typedef struct BlockFluidTank {
   FluidId id;
-  uint32_t amount;
-  uint32_t capacity;
+  U128 amount;
+  U128 capacity;
 } BlockFluidTank;
 
 typedef struct BlockEnergyStorage {
@@ -180,6 +180,9 @@ typedef struct SaveAuxRef {
 } SaveAuxRef;
 
 #define MULTIBLOCK_CACHE_SIZE 256
+#define MULTIBLOCK_CACHE_MAX_BUS_HITS 32
+
+typedef struct MbBusHit MbBusHit;
 
 typedef struct MultiblockCacheEntry {
   int x, y, z;
@@ -189,6 +192,7 @@ typedef struct MultiblockCacheEntry {
   int8_t rot;
   bool valid;
   bool formed;
+  int busCount;
 } MultiblockCacheEntry;
 
 typedef void (*WorldPostTickFn)(struct World *world, uint64_t tickTime,
@@ -297,6 +301,7 @@ typedef struct World {
   int saveAuxCount;
   uint64_t seed;
   MultiblockCacheEntry mbCache[MULTIBLOCK_CACHE_SIZE];
+  MbBusHit *mbCacheHits;
 } World;
 
 void World_Init(World *world, uint64_t seed);
@@ -391,18 +396,18 @@ bool World_BlockStateEdit(World *world, int x, int y, int z,
                           void (*fn)(BlockState *st, void *ud), void *ud);
 bool World_BlockStateEnsureFluids(World *world, int x, int y, int z, int count);
 bool World_BlockStateGetFluid(World *world, int x, int y, int z, int tank,
-                              FluidStack *out, uint32_t *capacity);
+                              FluidStack *out, U128 *capacity);
 bool World_BlockStateSetFluid(World *world, int x, int y, int z, int tank,
-                              FluidId id, uint32_t amount, uint32_t capacity);
-uint32_t World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
-                                  FluidId id, uint32_t amount);
-uint32_t World_BlockStateRemoveFluid(World *world, int x, int y, int z,
-                                     int tank, FluidId id, uint32_t amount);
+                              FluidId id, U128 amount, U128 capacity);
+U128 World_BlockStateAddFluid(World *world, int x, int y, int z, int tank,
+                              FluidId id, U128 amount);
+U128 World_BlockStateRemoveFluid(World *world, int x, int y, int z, int tank,
+                                 FluidId id, U128 amount);
 uint64_t FluidCell_MoveStack(BlockFluidTank *tank, ItemStack *cells,
                              ItemStack *out);
-uint32_t World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
-                                       int sTank, int dx, int dy, int dz,
-                                       int dTank, uint32_t amount);
+U128 World_BlockStateTransferFluid(World *world, int sx, int sy, int sz,
+                                   int sTank, int dx, int dy, int dz, int dTank,
+                                   U128 amount);
 bool World_BlockStateEnsureEnergy(World *world, int x, int y, int z, int count);
 bool World_BlockStateGetEnergy(World *world, int x, int y, int z, int storage,
                                U128 *amount, U128 *capacity);

@@ -21,9 +21,9 @@ static void CrusherInit(void) {
       .minTier = VOLT_ULV,
       .slots = slots,
       .defaultTime = 300,
-        .multiblockCasing = "Crushing Casing",
+      .multiblockCasing = "Crushing Casing",
       .perfectOverclock = true,
-};
+  };
   Machine_RegisterSimple(&def);
 }
 

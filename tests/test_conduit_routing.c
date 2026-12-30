@@ -51,7 +51,7 @@ int main(void) {
     for (int i = 0; i < 4000; i++)
       World_Tick(&w);
     FluidStack fs = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, 3, -19, 0, 0, &fs, &cap));
     assert(fs.id == water && fs.amount > 0);
     FluidStack decoy = {0};
@@ -72,7 +72,7 @@ int main(void) {
     for (int i = 0; i < 1000; i++)
       World_Tick(&w);
     FluidStack src = {0};
-    uint32_t cap = 0;
+    U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, 10, -20, 0, 0, &src, &cap));
     assert(src.id == water && src.amount == 4000);
     FluidStack buf = {0};

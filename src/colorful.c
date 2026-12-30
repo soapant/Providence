@@ -69,8 +69,7 @@ static void ColorfulLoadColors(void) {
     const char *pigment = Json_Str(Json_Get(j, "pigment"));
     if (pigment == NULL)
       pigment = Json_Str(Json_Get(j, "dust"));
-    ColorfulStr(colors[colorCount].pigment,
-                sizeof(colors[colorCount].pigment),
+    ColorfulStr(colors[colorCount].pigment, sizeof(colors[colorCount].pigment),
                 pigment != NULL ? pigment : "");
     colorCount++;
   }

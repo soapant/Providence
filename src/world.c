@@ -177,10 +177,12 @@ static bool IsCave(uint64_t seed, int x, int y, int z, int surface) {
   float fx = (float)x * 0.08f + 500.0f;
   float fy = (float)y * 0.12f + 500.0f;
   float fz = (float)z * 0.08f + 500.0f;
-  float a = ValueNoise3(seed, fx, fy, fz);
-  float b = ValueNoise3(seed, fx + 137.0f, fy + 91.0f, fz + 53.0f);
   float t = (y >= surface - 2) ? 0.60f : 0.66f;
-  return a > t && b > t;
+  float a = ValueNoise3(seed, fx, fy, fz);
+  if (a <= t)
+    return false;
+  float b = ValueNoise3(seed, fx + 137.0f, fy + 91.0f, fz + 53.0f);
+  return b > t;
 }
 
 static void QueueJob(WorldStream *stream, int type, int cx, int cz) {
@@ -576,7 +578,7 @@ static BlockId MeshBusSkin(World *world, const Chunk *nb[3][3], int x, int iy,
                                  {0, -1, 0}, {0, 0, 1},  {0, 0, -1}};
   *outFacing = busFacing;
   BlockType *selfBt = Block_GetType(busId);
-  if (selfBt != NULL && selfBt->busKind == BUS_PROVIDENCE)
+  if (Block_ActsAsBusKind(selfBt, BUS_PROVIDENCE))
     return BLOCK_AIR;
   int ccx = 0, ccy = 0, ccz = 0;
   bool hasCtrl = false;
@@ -595,7 +597,7 @@ static BlockId MeshBusSkin(World *world, const Chunk *nb[3][3], int x, int iy,
         if (nid == BLOCK_AIR)
           continue;
         BlockType *nbt = Block_GetType(nid);
-        if (nbt == NULL || nbt->busKind != BUS_NONE)
+        if (nbt == NULL || Block_IsAnyBus(nbt))
           continue;
         int ncx = 0, ncy = 0, ncz = 0;
         bool nHasCtrl = false, nHasState = false;
@@ -875,7 +877,7 @@ static CompletedNode *BuildMeshData(World *meshWorld, Chunk *chunk,
             hasOverlay ? Block_GetOverlayUV(blockId) : (FaceUV){0};
         {
           BlockType *bt = Block_GetType(blockId);
-          if (bt != NULL && bt->busKind != BUS_NONE) {
+          if (Block_IsAnyBus(bt)) {
             int skinFacing = facing;
             BlockId skinId = MeshBusSkin(meshWorld, nb, x, iy, z, gx, y, gz,
                                          facing, blockId, &skinFacing);
@@ -1256,6 +1258,9 @@ void World_RegisterLeafTick(void) {
 
 static void GenerateTerrainInto(World *world, Chunk *chunk) {
   memset(chunk->blocks, 0, sizeof(chunk->blocks));
+  BlockId grassId = Block_FromName("Grass");
+  BlockId dirtId = Block_FromName("Dirt");
+  BlockId stoneId = Block_FromName("Stone");
   for (int x = 0; x < CHUNK_SIZE; x++) {
     for (int z = 0; z < CHUNK_SIZE; z++) {
       int gx = chunk->chunkX * CHUNK_SIZE + x;
@@ -1269,11 +1274,11 @@ static void GenerateTerrainInto(World *world, Chunk *chunk) {
 
         BlockId id;
         if (y == surface)
-          id = Block_FromName("Grass");
+          id = grassId;
         else if (y > surface - dirt)
-          id = Block_FromName("Dirt");
+          id = dirtId;
         else
-          id = Block_FromName("Stone");
+          id = stoneId;
 
         chunk->blocks[x][y - WORLD_HEIGHT_BASE][z] = id;
       }
@@ -1519,17 +1524,20 @@ static void DrainCompleted(World *world, int budget) {
   }
 }
 
+int World_GetBlockNoLock(World *world, int x, int y, int z) {
+  if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return 0;
+  Chunk *chunk = ChunkMap_Find(world, ChunkCoord(x), ChunkCoord(z));
+  if (chunk == NULL || chunk->state == CHUNK_QUEUED)
+    return 0;
+  return chunk->blocks[LocalCoord(x)][y - WORLD_HEIGHT_BASE][LocalCoord(z)];
+}
+
 int World_GetBlock(World *world, int x, int y, int z) {
   if (y < WORLD_HEIGHT_BASE || y >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
     return 0;
-  int cx = ChunkCoord(x);
-  int cz = ChunkCoord(z);
   WORLD_LOCK(world);
-  Chunk *chunk = ChunkMap_Find(world, cx, cz);
-  int out = 0;
-  if (chunk != NULL && chunk->state != CHUNK_QUEUED) {
-    out = chunk->blocks[LocalCoord(x)][y - WORLD_HEIGHT_BASE][LocalCoord(z)];
-  }
+  int out = World_GetBlockNoLock(world, x, y, z);
   WORLD_UNLOCK(world);
   return out;
 }
@@ -2097,6 +2105,8 @@ void World_Unload(World *world) {
   world->questProgress = NULL;
   world->questProgressCount = 0;
   world->questProgressCap = 0;
+  free(world->mbCacheHits);
+  world->mbCacheHits = NULL;
   WorldStream *stream = world->stream;
   if (stream == NULL)
     return;
