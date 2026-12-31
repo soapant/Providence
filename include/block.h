@@ -271,6 +271,8 @@ typedef struct {
 
 #define BLOCK_TEX_ALL(p) {(p), (p), (p), (p), (p), (p)}
 #define BLOCK_TEX_TB(top, side) {(top), (top), (side), (side), (side), (side)}
+#define BLOCK_TEX_TBS(top, bottom, side)                                       \
+  {(top), (bottom), (side), (side), (side), (side)}
 #define BLOCK_TEX_TBF(top, side, front)                                        \
   {(top), (top), (side), (front), (side), (side)}
 
