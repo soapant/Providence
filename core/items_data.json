@@ -94,17 +94,6 @@
       "displayName": "Rod Casting Mold"
     },
     {
-      "name": "Wooden Pickaxe",
-      "fuelValue": 100,
-      "icon": "assets/item/wood_pickaxe.png",
-      "maxStack": 1,
-      "durability": 220,
-      "type": "tool",
-      "hardnessMulti": 2.0,
-      "tags": "fuel",
-      "displayName": "Wooden Pickaxe"
-    },
-    {
       "name": "Pickaxe",
       "icon": "assets/item/pickaxe.png",
       "maxStack": 1,
