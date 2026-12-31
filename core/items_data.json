@@ -46,15 +46,6 @@
     "displayName": "Cobblestone"
   },
   {
-    "name": "Crushed Stone",
-    "displayName": "Crushed Stone",
-    "icon": "assets/item/ores/stone_crushed.png",
-    "maxStack": 64,
-    "type": "material",
-    "tags": "crushed",
-    "tier": "ULV"
-  },
-  {
     "name": "Glass",
     "icon": "assets/block/glass.png",
     "maxStack": 64,
@@ -737,13 +728,6 @@
     "maxStack": 64,
     "type": "material",
     "displayName": "SMD Transistor"
-  },
-  {
-    "name": "Advanced Circuit Board",
-    "icon": "assets/item/advanced_circuit_board.png",
-    "maxStack": 64,
-    "type": "material",
-    "displayName": "Advanced Circuit Board"
   },
   {
     "name": "Silicon Boule",

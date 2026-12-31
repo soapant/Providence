@@ -526,5 +526,13 @@
     "type": "material",
     "displayName": "Wet Salt",
     "floor": 60
+  },
+  {
+    "name": "Advanced Circuit Board",
+    "texture": "assets/item/circuit_board.png",
+    "hex": "#b07a4a",
+    "tier": "MV",
+    "type": "material",
+    "displayName": "Advanced Circuit Board"
   }
 ]
