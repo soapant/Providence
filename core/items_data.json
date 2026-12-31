@@ -579,20 +579,6 @@
     "displayName": "Silicon Wafer"
   },
   {
-    "name": "Solid Core",
-    "icon": "assets/item/solid_core.png",
-    "maxStack": 64,
-    "type": "material",
-    "displayName": "Solid Core"
-  },
-  {
-    "name": "SMC Core",
-    "icon": "assets/item/smc_core.png",
-    "maxStack": 64,
-    "type": "material",
-    "displayName": "SMC Core"
-  },
-  {
     "name": "Circuit Board",
     "icon": "assets/item/circuit_board.png",
     "maxStack": 64,

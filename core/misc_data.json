@@ -534,5 +534,21 @@
     "tier": "MV",
     "type": "material",
     "displayName": "Advanced Circuit Board"
+  },
+  {
+    "name": "Solid Core",
+    "texture": "assets/item/providence/core_base.png",
+    "hex": "#8a8f96",
+    "tier": "LV",
+    "type": "material",
+    "displayName": "Solid Core"
+  },
+  {
+    "name": "SMC Core",
+    "texture": "assets/item/providence/core_base.png",
+    "hex": "#d28a52",
+    "tier": "LV",
+    "type": "material",
+    "displayName": "SMC Core"
   }
 ]
