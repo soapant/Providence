@@ -769,11 +769,9 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
     Game_SpawnDrop(game, bx, by, bz, dropItem);
     ItemId dust = Game_OreDustFor(bt);
     if (dust != ITEM_NONE) {
-      if (GetRandomValue(1, 100) <= 80)
+      if (GetRandomValue(1, 100) <= 10)
         Game_SpawnDrop(game, bx, by, bz, dropItem);
-      if (GetRandomValue(1, 100) <= 60)
-        Game_SpawnDrop(game, bx, by, bz, dropItem);
-      if (GetRandomValue(1, 100) <= 40)
+      if (GetRandomValue(1, 100) <= 5)
         Game_SpawnDrop(game, bx, by, bz, dropItem);
       if (GetRandomValue(1, 100) <= 20)
         Game_SpawnDrop(game, bx, by, bz, dust);
