@@ -9,17 +9,6 @@
       "tags": "miner_gatherable"
     },
     {
-      "name": "Crafting Table",
-      "solid": true,
-      "opaque": true,
-      "render": "cube",
-      "interact": "crafting_table",
-      "texTop": "assets/block/crafting_table_top.png",
-      "texBottom": "assets/block/crafting_table_bottom.png",
-      "texSide": "assets/block/crafting_table_side.png",
-      "texFront": "assets/block/crafting_table_front.png"
-    },
-    {
       "name": "Glass",
       "tex": "assets/block/glass.png",
       "solid": true,

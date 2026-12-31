@@ -26,7 +26,7 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " E inventory. Q drop. 1-9 hotbar; the scroll wheel cycles it too."
         " Rebind everything in Pause -> Controls.");
 
-  quest("items | Item List | icon:Crafting Table | pos:3,2 | dep:intr |"
+  quest("items | Item List | icon:Oak Planks | pos:3,2 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
         " desc: The list on the right shows items at your tech tier."
         " The bottom two rows are your history; the left side holds bookmarks."
@@ -41,7 +41,7 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " Middle-click sorts. Hold Alt+RMB on a machine to bulk-insert, and"
         " release Alt when done.");
 
-  quest("recipes | Recipe View | icon:Crafting Table | pos:2,3 | dep:intr |"
+  quest("recipes | Recipe View | icon:Oak Planks | pos:2,3 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
         " desc: R shows recipes. U shows uses. Click an item to walk the chain."
         " Shift+R and Shift+U walk history."

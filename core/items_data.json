@@ -93,12 +93,6 @@
     "displayName": "Pickaxe"
   },
   {
-    "name": "Crafting Table",
-    "maxStack": 64,
-    "block": "Crafting Table",
-    "displayName": "Crafting Table"
-  },
-  {
     "name": "Fluid Cell",
     "icon": "assets/item/fluid_cell.png",
     "maxStack": 64,
