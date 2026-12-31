@@ -33,8 +33,6 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
          "T=~1 tool:hammer");
   shaped("1 Contact Tip", "...", ".T.", "O.O", "O=Copper Rod",
          "T=~1 tool:hammer");
-  shaped("1 Steel Ball", "...", "OTO", "...", "O=Steel Ingot",
-         "T=~1 tool:hammer");
   shaped("1 Coal Dust", "O..", ".T.", "...", "O=Raw Coal Ore",
          "T=~1 tool:hammer");
   shaped("1 Iron Dust", "O..", ".T.", "...", "O=Raw Iron Ore",

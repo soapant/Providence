@@ -76,7 +76,7 @@ static const VoltageRelation voltageRelations[] = {
 };
 
 static const char *const genericRelations[] = {
-    "3 Steel Ball + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
+    "3 Steel Ring + 1 Steel Retainer + 1 Grease -> 1 Ball Bearing",
     "1 Rubber + 1 Tin Case + 1 Tin Spring -> 1 Lip Seal",
     "2 Carbon Dust + 2 Copper 1x Wire -> 1 Resistor",
     "2 Tin Foil + 1 Resin -> 1 Capacitor",

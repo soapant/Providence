@@ -1719,10 +1719,10 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "gem_cut",
+    "process": "lens_cut",
     "purify_fluid": "water",
-    "smeltRoute": "gem",
-    "productForm": "gem",
+    "smeltRoute": "lens",
+    "productForm": "lens",
     "timeValue": 2.5
   },
   {
@@ -1743,10 +1743,10 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "gem_cut",
+    "process": "lens_cut",
     "purify_fluid": "water",
-    "smeltRoute": "gem",
-    "productForm": "gem",
+    "smeltRoute": "lens",
+    "productForm": "lens",
     "timeValue": 1.2
   },
   {
@@ -1767,10 +1767,10 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "gem_cut",
+    "process": "lens_cut",
     "purify_fluid": "water",
-    "smeltRoute": "gem",
-    "productForm": "gem",
+    "smeltRoute": "lens",
+    "productForm": "lens",
     "timeValue": 1.8
   },
   {
@@ -1802,10 +1802,10 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "gem_cut",
+    "process": "lens_cut",
     "purify_fluid": "water",
-    "smeltRoute": "gem",
-    "productForm": "gem",
+    "smeltRoute": "lens",
+    "productForm": "lens",
     "timeValue": 1.5
   },
   {
@@ -1826,10 +1826,10 @@
     "concentration": "gravity",
     "wash_fluid": "water",
     "wash_output_fluid": "tailings",
-    "process": "gem_cut",
+    "process": "lens_cut",
     "purify_fluid": "hydrochloric_acid",
-    "smeltRoute": "gem",
-    "productForm": "gem",
+    "smeltRoute": "lens",
+    "productForm": "lens",
     "timeValue": 1.5
   },
   {

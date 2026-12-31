@@ -36,11 +36,6 @@ FORM_NAMES = {
     "turbine_blade": "{c} Turbine Blade",
     "wire_fine": "Fine {c} Wire",
     "lens": "{c} Lens",
-    "gem": "{c} Gem",
-    "gem_chipped": "Chipped {c} Gem",
-    "gem_flawed": "Flawed {c} Gem",
-    "gem_flawless": "Flawless {c} Gem",
-    "gem_exquisite": "Exquisite {c} Gem",
     "dust_small": "Small {c} Dust",
     "dust_tiny": "Tiny {c} Dust",
 }

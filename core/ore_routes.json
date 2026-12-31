@@ -1121,7 +1121,7 @@
     ],
     "purifier": false
   },
-  "gem_cut": {
+  "lens_cut": {
     "steps": [
       {
         "id": "cut",
@@ -1148,7 +1148,7 @@
         ]
       },
       {
-        "id": "gem",
+        "id": "lens",
         "machine": "wiremill",
         "inputs": [
           {
@@ -1158,7 +1158,7 @@
         ],
         "outputs": [
           {
-            "item": "{gem}",
+            "item": "{lens}",
             "count": 1
           }
         ]

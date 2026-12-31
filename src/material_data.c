@@ -70,11 +70,6 @@ static const struct {
     {"wire_1x", "{c} 1x Wire"},
     {"coil", "{c} Coil"},
     {"lens", "{c} Lens"},
-    {"gem", "{c} Gem"},
-    {"gem_chipped", "Chipped {c} Gem"},
-    {"gem_flawed", "Flawed {c} Gem"},
-    {"gem_flawless", "Flawless {c} Gem"},
-    {"gem_exquisite", "Exquisite {c} Gem"},
     {"dust_small", "Small {c} Dust"},
     {"dust_tiny", "Tiny {c} Dust"},
 };

@@ -194,10 +194,10 @@ static const RouteStep route_pgm_separation_steps[] = {
      "{ymult} {pure} + {gas} mB Spent Lye"},
     {NULL, NULL, NULL, NULL},
 };
-static const RouteStep route_gem_cut_steps[] = {
+static const RouteStep route_lens_cut_steps[] = {
     {"ore_washer", "", "1 {concentrated} + {gas} mB Water",
      "{ymult} {pure} + {gas} mB Tailings"},
-    {"wiremill", "", "1 {pure}", "1 {gem}"},
+    {"wiremill", "", "1 {pure}", "1 {lens}"},
     {NULL, NULL, NULL, NULL},
 };
 static const RouteStep route_graphite_purify_steps[] = {
@@ -239,7 +239,7 @@ static const RouteDef routes[] = {
     {"gold_cyanide", false, "", "", "", "", route_gold_cyanide_steps},
     {"silver_cyanide", false, "", "", "", "", route_silver_cyanide_steps},
     {"pgm_separation", false, "", "", "", "", route_pgm_separation_steps},
-    {"gem_cut", false, "", "", "", "", route_gem_cut_steps},
+    {"lens_cut", false, "", "", "", "", route_lens_cut_steps},
     {"graphite_purify", false, "", "", "", "", route_graphite_purify_steps},
     {"redstone_roast", false, "", "", "", "", route_redstone_roast_steps},
     {"precipitate", true, "", "crystallize_or_precipitate", "", "",
@@ -589,7 +589,7 @@ static void MetalMaterial(const MaterialData *mat) {
   snprintf(molten, sizeof(molten), "molten_%s", mat->name);
   const char *route =
       mat->smeltRoute[0] != '\0' ? mat->smeltRoute : "smelt_cast";
-  if (strcmp(route, "gem") == 0 || strcmp(mat->process, "gem_cut") == 0)
+  if (strcmp(route, "lens") == 0 || strcmp(mat->process, "lens_cut") == 0)
     return;
   StrBuf sb;
   SB_Init(&sb);
@@ -641,8 +641,8 @@ static void FillRouteVars(const MaterialData *mat, Vars *vars, int ymult,
   SetVar(vars, "molten", name);
   snprintf(name, sizeof(name), "%s_tetrachloride", mat->name);
   SetVar(vars, "tetrachloride", name);
-  snprintf(name, sizeof(name), "%s Gem", display);
-  SetVar(vars, "gem", name);
+  snprintf(name, sizeof(name), "%s Lens", display);
+  SetVar(vars, "lens", name);
   SetVar(vars, "color", mat->name);
   SetVar(vars, "display", display);
   SetVar(vars, "precipitant",
@@ -803,9 +803,9 @@ static void BuildChain(const MaterialData *mat) {
   SB_Free(&sb);
   const char *mroute =
       mat->smeltRoute[0] != '\0' ? mat->smeltRoute : "smelt_cast";
-  bool gem = strcmp(mroute, "gem") == 0 ||
-             (mat->process[0] != '\0' && strcmp(mat->process, "gem_cut") == 0);
-  if (!gem) {
+  bool lens = strcmp(mroute, "lens") == 0 ||
+              (mat->process[0] != '\0' && strcmp(mat->process, "lens_cut") == 0);
+  if (!lens) {
     char molten[128];
     snprintf(molten, sizeof(molten), "molten_%s", mat->name);
     if (strcmp(mroute, "direct_cast_fluid") == 0) {

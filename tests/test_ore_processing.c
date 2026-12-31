@@ -194,8 +194,8 @@ static void Subst(char *out, size_t outSz, const char *tmpl,
   out[0] = 0;
   if (!tmpl)
     return;
-  char gem[96];
-  snprintf(gem, sizeof(gem), "%s Gem", m->display);
+  char lens[96];
+  snprintf(lens, sizeof(lens), "%s Lens", m->display);
   char tet[96];
   snprintf(tet, sizeof(tet), "%s_tetrachloride", m->name);
 
@@ -210,7 +210,7 @@ static void Subst(char *out, size_t outSz, const char *tmpl,
       {"{pure}", pure},
       {"{crystal}", crystal},
       {"{molten}", molten},
-      {"{gem}", gem},
+      {"{lens}", lens},
       {"{tetrachloride}", tet},
   };
 
@@ -549,7 +549,7 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
   if (!afterWash)
     Fail("%s: nothing processes the output of the washer", mat->display);
 
-  bool gem = strcmp(mat->smeltRoute, "gem") == 0;
+  bool lens = strcmp(mat->smeltRoute, "lens") == 0;
   bool nonmetal = strcmp(mat->smeltRoute, "nonmetal") == 0;
 
   if (strcmp(mat->smeltRoute, "direct_cast_fluid") == 0) {
@@ -657,12 +657,12 @@ static void CheckMaterial(const OreMaterial *mat, const Json *routes) {
   } else if (!pureProduced) {
   }
 
-  if (gem) {
-    char gemName[96];
-    snprintf(gemName, sizeof(gemName), "%s Gem", mat->display);
-    r = FindRecipeByOutput("wiremill", gemName);
+  if (lens) {
+    char lensName[96];
+    snprintf(lensName, sizeof(lensName), "%s Lens", mat->display);
+    r = FindRecipeByOutput("wiremill", lensName);
     if (r == NULL)
-      Fail("%s: no gem cutting of %s", mat->display, pure);
+      Fail("%s: no lens grinding of %s", mat->display, pure);
     return;
   }
 
