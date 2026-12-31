@@ -655,7 +655,8 @@ static bool gen_embedded_run(void) {
 
   bool packSame = false;
   Nob_String_Builder existing = {0};
-  if (nob_read_entire_file("build/assets.pack", &existing) &&
+  if (nob_file_exists("build/assets.pack") &&
+      nob_read_entire_file("build/assets.pack", &existing) &&
       existing.count == pack.count &&
       memcmp(existing.items, pack.items, pack.count) == 0)
     packSame = true;
@@ -689,10 +690,12 @@ static bool gen_embedded_run(void) {
   {
     Nob_String_Builder cook = {0};
     unsigned long long cookHash = 0;
-    if (nob_read_entire_file("build/registry_cook.bin", &cook) &&
+    if (nob_file_exists("build/registry_cook.bin") &&
+        nob_read_entire_file("build/registry_cook.bin", &cook) &&
         cook.count > 0) {
       Nob_String_Builder hashSb = {0};
-      if (nob_read_entire_file("build/registry_cook.hash", &hashSb) &&
+      if (nob_file_exists("build/registry_cook.hash") &&
+          nob_read_entire_file("build/registry_cook.hash", &hashSb) &&
           hashSb.count > 0) {
         char tmp[64] = {0};
         size_t n =
@@ -1413,7 +1416,8 @@ int main(int argc, char **argv) {
   bool atlasStampOk = false;
   {
     Nob_String_Builder stamp = {0};
-    if (nob_read_entire_file("build/atlas_stamp.txt", &stamp) &&
+    if (nob_file_exists("build/atlas_stamp.txt") &&
+        nob_read_entire_file("build/atlas_stamp.txt", &stamp) &&
         stamp.count > 0) {
       char stampBuf[32];
       size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
@@ -1427,7 +1431,8 @@ int main(int argc, char **argv) {
   bool cookStampOk = false;
   {
     Nob_String_Builder stamp = {0};
-    if (nob_read_entire_file("build/registry_cook.stamp", &stamp) &&
+    if (nob_file_exists("build/registry_cook.stamp") &&
+        nob_read_entire_file("build/registry_cook.stamp", &stamp) &&
         stamp.count > 0) {
       char stampBuf[64];
       size_t n = stamp.count < sizeof(stampBuf) - 1 ? stamp.count
@@ -1440,7 +1445,8 @@ int main(int argc, char **argv) {
     nob_sb_free(stamp);
     if (cookStampOk) {
       Nob_String_Builder cooked = {0};
-      if (nob_read_entire_file("build/registry_cook.hash", &cooked) &&
+      if (nob_file_exists("build/registry_cook.hash") &&
+          nob_read_entire_file("build/registry_cook.hash", &cooked) &&
           cooked.count > 0) {
         char hashBuf[64];
         size_t n = cooked.count < sizeof(hashBuf) - 1 ? cooked.count
