@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void DistillationColumnInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Distillation Column",
-      .overlayTex = "assets/block/machines/distillery_overlay.png",
+      .overlayTex = "assets/block/machines/distillation_column_overlay.png",
       .recipeId = COLUMN_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

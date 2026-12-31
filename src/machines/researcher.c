@@ -16,7 +16,7 @@ static MachineSlot researcherSlots[] = {
 static void ResearcherInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Researcher",
-      .overlayTex = "assets/block/machines/assembler_overlay.png",
+      .overlayTex = "assets/block/machines/researcher_overlay.png",
       .recipeId = RESEARCHER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = researcherSlots,

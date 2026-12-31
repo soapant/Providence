@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void FilterPressInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Filter Press",
-      .overlayTex = "assets/block/machines/sifter_overlay.png",
+      .overlayTex = "assets/block/machines/filter_press_overlay.png",
       .recipeId = FILTER_PRESS_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

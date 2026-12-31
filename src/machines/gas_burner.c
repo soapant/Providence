@@ -42,7 +42,7 @@ static bool GasBurnerInfo(GameState *game, ItemId item, FluidId fluid, int mode,
 static void GasBurnerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Gas Burner",
-      .overlayTex = "assets/block/machines/gas_collector_overlay.png",
+      .overlayTex = "assets/block/machines/gas_burner_overlay.png",
       .minTier = VOLT_LV,
       .fluidTanks = {{.input = true}},
       .tickFn = GasBurnerTick,

@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void TarProcessingUnitInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Tar Processing Unit",
-      .overlayTex = "assets/block/machines/chemical_bath_overlay.png",
+      .overlayTex = "assets/block/machines/tar_processing_unit_overlay.png",
       .recipeId = TAR_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

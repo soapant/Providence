@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void PrecipitationTankInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Precipitation Tank",
-      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .overlayTex = "assets/block/machines/precipitation_tank_overlay.png",
       .recipeId = PRECIP_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,

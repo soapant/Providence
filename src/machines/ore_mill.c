@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void OreMillInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Ore Mill",
-      .overlayTex = "assets/block/machines/macerator_overlay.png",
+      .overlayTex = "assets/block/machines/ore_mill_overlay.png",
       .recipeId = ORE_MILL_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

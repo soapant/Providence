@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void MagneticSeparatorInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Magnetic Separator",
-      .overlayTex = "assets/block/machines/centrifuge_overlay.png",
+      .overlayTex = "assets/block/machines/magnetic_separator_overlay.png",
       .recipeId = MAGNETIC_SEPARATOR_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = slots,

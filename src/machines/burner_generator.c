@@ -63,7 +63,7 @@ static void BurnerGeneratorInit(void) {
 
   BlockDef b = {
       .name = "Burner Generator",
-      .overlayTex = "assets/block/machines/arc_furnace_overlay.png",
+      .overlayTex = "assets/block/machines/burner_generator_overlay.png",
       .casingBlock = "ULV Machine Casing",
       .solid = true,
       .drop = "Burner Generator",

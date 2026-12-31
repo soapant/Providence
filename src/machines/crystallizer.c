@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void CrystallizerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Crystallizer",
-      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .overlayTex = "assets/block/machines/crystallizer_overlay.png",
       .recipeId = CRYSTAL_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,

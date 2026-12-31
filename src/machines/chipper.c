@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void ChipperInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Chipper",
-      .overlayTex = "assets/block/machines/macerator_overlay.png",
+      .overlayTex = "assets/block/machines/chipper_overlay.png",
       .recipeId = CHIPPER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

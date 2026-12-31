@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void CastingMachineInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Casting Machine",
-      .overlayTex = "assets/block/machines/fluid_solidifier_overlay.png",
+      .overlayTex = "assets/block/machines/casting_machine_overlay.png",
       .recipeId = CAST_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,

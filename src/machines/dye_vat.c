@@ -13,7 +13,7 @@ static MachineSlot dyeVatSlots[] = {
 static void DyeVatInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Dye Vat",
-      .overlayTex = "assets/block/machines/chemical_bath_overlay.png",
+      .overlayTex = "assets/block/machines/dye_vat_overlay.png",
       .casingBlock = "ULV Machine Casing",
       .recipeId = DYE_VAT_RECIPE_ID,
       .minTier = VOLT_ULV,

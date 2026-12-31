@@ -165,7 +165,7 @@ static void GasCollectorInit(void) {
   Machine_RegisterSimple(&def);
   static SimpleMachineDef airDef = {
       .baseName = "Air Collector",
-      .overlayTex = "assets/block/machines/gas_collector_overlay.png",
+      .overlayTex = "assets/block/machines/air_collector_overlay.png",
       .recipeId = AIR_COLLECTOR_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

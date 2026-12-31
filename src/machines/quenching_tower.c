@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void QuenchingTowerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Quenching Tower",
-      .overlayTex = "assets/block/machines/mixer_overlay.png",
+      .overlayTex = "assets/block/machines/quenching_tower_overlay.png",
       .recipeId = QUENCH_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,

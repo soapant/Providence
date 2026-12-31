@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void RoasterInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Roaster",
-      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .overlayTex = "assets/block/machines/roaster_overlay.png",
       .recipeId = ROAST_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

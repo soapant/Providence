@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void SolidifierInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Fluid Solidifier",
-      .overlayTex = "assets/block/machines/fluid_solidifier_overlay.png",
+      .overlayTex = "assets/block/machines/solidifier_overlay.png",
       .recipeId = SOLIDIFIER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

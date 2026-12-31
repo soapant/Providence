@@ -144,7 +144,7 @@ static void BurnerMinerInit(void) {
   };
   static BlockDef block = {
       .name = "Burner Miner",
-      .overlayTex = "assets/block/machines/miner_overlay.png",
+      .overlayTex = "assets/block/machines/burner_miner_overlay.png",
       .casingBlock = "ULV Machine Casing",
       .solid = true,
       .drop = "Burner Miner",

@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void DryerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Dryer",
-      .overlayTex = "assets/block/machines/fermenter_overlay.png",
+      .overlayTex = "assets/block/machines/dryer_overlay.png",
       .recipeId = DRYER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

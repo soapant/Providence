@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void EvaporatorInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Evaporator",
-      .overlayTex = "assets/block/machines/fluid_heater_overlay.png",
+      .overlayTex = "assets/block/machines/evaporator_overlay.png",
       .recipeId = EVAP_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

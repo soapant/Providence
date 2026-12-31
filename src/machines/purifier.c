@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void PurifierInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Purifier",
-      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .overlayTex = "assets/block/machines/purifier_overlay.png",
       .recipeId = PURIFY_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,

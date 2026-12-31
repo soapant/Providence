@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void NeutralizerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Neutralizer",
-      .overlayTex = "assets/block/machines/mixer_overlay.png",
+      .overlayTex = "assets/block/machines/neutralizer_overlay.png",
       .recipeId = NEUTRAL_RECIPE_ID,
       .minTier = VOLT_EV,
       .slots = slots,

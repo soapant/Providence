@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void ReductionFurnaceInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Reduction Furnace",
-      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .overlayTex = "assets/block/machines/reduction_furnace_overlay.png",
       .recipeId = REDUCTION_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = slots,

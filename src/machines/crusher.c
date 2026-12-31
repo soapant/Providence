@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void CrusherInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Crusher",
-      .overlayTex = "assets/block/machines/macerator_overlay.png",
+      .overlayTex = "assets/block/machines/crusher_overlay.png",
       .recipeId = CRUSHER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

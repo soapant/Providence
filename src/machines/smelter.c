@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void SmelterInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Smelter",
-      .overlayTex = "assets/block/machines/alloy_smelter_overlay.png",
+      .overlayTex = "assets/block/machines/smelter_overlay.png",
       .recipeId = SMELT_RECIPE_ID,
       .minTier = VOLT_MV,
       .slots = slots,

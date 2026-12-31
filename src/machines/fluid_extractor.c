@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void FluidExtractorInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Fluid Extractor",
-      .overlayTex = "assets/block/machines/fluid_heater_overlay.png",
+      .overlayTex = "assets/block/machines/fluid_extractor_overlay.png",
       .recipeId = FLUID_EXTRACTOR_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

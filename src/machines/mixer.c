@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void MixerInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Mixer",
-      .overlayTex = "assets/block/machines/kinetic_mixer_overlay.png",
+      .overlayTex = "assets/block/machines/mixer_overlay.png",
       .recipeId = MIXER_RECIPE_ID,
       .minTier = VOLT_ULV,
       .slots = slots,

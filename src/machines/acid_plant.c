@@ -16,7 +16,7 @@ static MachineSlot slots[] = {
 static void AcidPlantInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Acid Plant",
-      .overlayTex = "assets/block/machines/chemical_reactor_overlay.png",
+      .overlayTex = "assets/block/machines/acid_plant_overlay.png",
       .recipeId = ACID_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = slots,

@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void FlotationCellInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Flotation Cell",
-      .overlayTex = "assets/block/machines/ore_washer_overlay.png",
+      .overlayTex = "assets/block/machines/flotation_cell_overlay.png",
       .recipeId = FLOTATION_CELL_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = slots,

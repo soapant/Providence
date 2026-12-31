@@ -63,7 +63,7 @@ static void FluidCellBufferInit(void) {
   BlockDef b = {
       .name = "Fluid Cell Buffer",
       .casingBlock = "Drum",
-      .overlayTex = "assets/block/machines/fluid_solidifier_overlay.png",
+      .overlayTex = "assets/block/machines/fluid_cell_buffer_overlay.png",
       .solid = true,
       .drop = "Fluid Cell Buffer",
       .onInteract = MachineInteractDefault,

@@ -15,7 +15,7 @@ static MachineSlot slots[] = {
 static void CokeOvenInit(void) {
   static SimpleMachineDef def = {
       .baseName = "Coke Oven",
-      .overlayTex = "assets/block/machines/furnace_overlay.png",
+      .overlayTex = "assets/block/machines/coke_oven_overlay.png",
       .recipeId = COKE_RECIPE_ID,
       .minTier = VOLT_LV,
       .slots = slots,
