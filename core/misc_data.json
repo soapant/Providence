@@ -59,7 +59,7 @@
   },
   {
     "name": "PVC Pellets",
-    "texture": "assets/item/misc/nugget_base.png",
+    "texture": "assets/item/dusts/dust_base.png",
     "hex": "#e4e2da",
     "tier": "LV",
     "type": "material",
@@ -215,7 +215,7 @@
   },
   {
     "name": "Tantalum Pellet",
-    "texture": "assets/item/misc/nugget_base.png",
+    "texture": "assets/item/dusts/dust_base.png",
     "hex": "#8f9db8",
     "tier": "MV",
     "type": "material",
@@ -375,7 +375,7 @@
   },
   {
     "name": "Chromia Reference Pellet",
-    "texture": "assets/item/misc/nugget_base.png",
+    "texture": "assets/item/dusts/dust_base.png",
     "hex": "#7a8c63",
     "tier": "MV",
     "type": "material",

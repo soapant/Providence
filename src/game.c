@@ -1568,7 +1568,7 @@ static void DrawMachineFaceSplit(World *world, Vector3 block, Vector3 normal) {
 }
 
 void Game_Draw3D(GameState *game) {
-  ClearBackground((Color){0, 150, 200, 255});
+  ClearBackground((Color){145, 160, 175, 255});
 
   float fogEnd = (float)(game->world.render_distance * CHUNK_SIZE);
   float fogStart = fogEnd - (float)CHUNK_SIZE;

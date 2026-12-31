@@ -95,7 +95,6 @@ static const char *const genericRelations[] = {
 
 static const ShapedRelation shapedRelations[] = {
     {"ingot", "block"},
-    {"nugget", "ingot"},
 };
 
 static long RelationTicks(double timeMult, const MaterialData *mat) {
@@ -345,7 +344,3 @@ RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
                             NULL);
 }
 
-RECIPE_MODULE(NuggetRecipes, "crafting_table", VOLT_ULV) {
-  Recipes_ForEachMaterial(MAT_FILTER_ALL, VOLT_ULV,
-                          "1 %{ingot} -> 9 %{nugget}");
-}

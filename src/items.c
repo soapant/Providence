@@ -935,7 +935,6 @@ static const struct {
     {"foil", "Foil"},
     {"gear", "Gear"},
     {"lens", "Lens"},
-    {"nugget", "Nugget"},
     {"plate", "Plate"},
     {"plate_dense", "Dense Plate"},
     {"plate_double", "Double Plate"},

@@ -11,7 +11,7 @@ from apply_colors import png_matches, read_png_rgba, write_png_rgba
 
 FORMS = [
     "ingot", "bolt", "dust_small", "dust_tiny", "foil", "gear", "lens",
-    "nugget", "plate", "plate_dense", "plate_double", "ring", "rod",
+    "plate", "plate_dense", "plate_double", "ring", "rod",
     "rod_long", "rotor", "round", "screw", "small_parts", "spring",
     "spring_small", "wire_fine",
 ]

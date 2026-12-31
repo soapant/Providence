@@ -60,7 +60,6 @@ static const struct {
     {"spring", "{c} Spring"},
     {"spring_small", "Small {c} Spring"},
     {"foil", "{c} Foil"},
-    {"nugget", "{c} Nugget"},
     {"ingot", "{c} Ingot"},
     {"ingot_double", "Double {c} Ingot"},
     {"ingot_hot", "Hot {c} Ingot"},
