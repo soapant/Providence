@@ -53,7 +53,7 @@ Image Atlas_LoadEmbedded(const AtlasEmbedded *emb, uint64_t sig, int npaths,
   if (emb->raw != NULL) {
     size_t need = (size_t)pixelSize * (size_t)pixelSize * 4;
     if ((size_t)emb->rawLen >= need) {
-      img.data = malloc(need);
+      img.data = MemAlloc((unsigned int)need);
       memcpy(img.data, emb->raw, need);
       img.width = pixelSize;
       img.height = pixelSize;
