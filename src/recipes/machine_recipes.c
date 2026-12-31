@@ -32,7 +32,7 @@ static CompBucket MachineCompBucket(const char *token) {
       "voltage_motor", "voltage_pump", "voltage_piston", "voltage_robot_arm",
       "voltage_conveyor"};
   static const char *const precision[] = {
-      "voltage_sensor",  "voltage_emitter",   "voltage_field_generator",
+      "voltage_sensor",  "voltage_emitter",
       "voltage_breaker", "voltage_contactor", "voltage_fuse"};
   static const char *const structural[] = {"material_plate",   "material_frame",
                                            "material_channel", "material_gear",
@@ -479,7 +479,7 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeRange(
       "Electrolyzer",
       "1 Steel Gas Tank + 1 Graphite Anode + 1 Copper Cathode Blank + 1 "
-      "material_busbar + 1 Gasket + 1 Level Sensor + 1 voltage_field_generator",
+      "material_busbar + 1 Gasket + 1 Level Sensor + 1 voltage_robot_arm",
       assembler);
 
   MachineRecipeRange(
@@ -516,10 +516,10 @@ static void BuildMachineRecipes(bool assembler) {
       assembler);
   MachineRecipeRange("Centrifuge",
                      "1 voltage_motor + 2 Ball Bearing + 1 material_rotor + 1 "
-                     "Lip Seal + 1 material_rod + 1 voltage_field_generator",
+                     "Lip Seal + 1 material_rod + 1 voltage_robot_arm",
                      assembler);
   MachineRecipeRange("Magnetic Separator",
-                     "2 material_coil + 1 voltage_field_generator + 1 "
+                     "2 material_coil + 1 voltage_robot_arm + 1 "
                      "voltage_motor + 1 material_rotor + 2 Ball Bearing + 1 "
                      "Gasket",
                      assembler);
@@ -650,7 +650,7 @@ static void BuildMachineRecipes(bool assembler) {
   MachineRecipeRange("Crystal Puller",
                      "1 Steel Gas Tank + 2 Ceramic Fibre Insulation +"
                      "2 voltage_motor + 1 Steel Leadscrew + 1 voltage_pump +"
-                     "1 Plc + 1 voltage_field_generator",
+                     "1 Plc + 1 voltage_robot_arm",
                      assembler);
   MachineRecipeRange(
       "Wafer Saw",

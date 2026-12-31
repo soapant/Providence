@@ -357,7 +357,6 @@ static void MysteryBoxInit(void) {
       {"Agitator", 1, 1}, {"ULV Breaker", 1, 1}, {"ULV Contactor", 1, 1},
       {"ULV Fuse", 1, 1}, {"ULV Sensor", 1, 1}, {"ULV Emitter", 1, 1},
       {"ULV Robot Arm", 1, 1}, {"ULV Voltage Coil", 1, 1},
-      {"ULV Field Generator", 1, 1},
       {"Burner Miner", 1, 1}, {"Burner Generator", 1, 1},
       {"ULV Wiremill", 1, 1}, {"ULV Assembler", 1, 1}, {"ULV Bender", 1, 1},
       {"ULV Alloy Smelter", 1, 1}, {"ULV Chemical Reactor", 1, 1},
