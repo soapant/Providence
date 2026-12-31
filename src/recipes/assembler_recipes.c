@@ -24,7 +24,7 @@ RECIPE_MODULE(AssemblerRecipes, "assembler", VOLT_ULV) {
   recipe_tier_scoped(VOLT_ULV, VOLT_LV,
                      "2 Circuit Board + 1 Copper Clad Laminate + 2 Resin "
                      "-> 1 Advanced Circuit Board | 30s");
-  recipe("8 Oak Planks -> 1 Chest | mode:8");
+  recipe("8 Oak Planks -> 1 Crate | mode:8");
   recipe("8 Cobblestone -> 1 Furnace | mode:8");
   VOLTAGES_FOR_EACH(td) {
     recipe_tier(td->tier,

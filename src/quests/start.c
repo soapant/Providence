@@ -20,7 +20,7 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " Each science pack needs the previous one, so automation is "
         "encouraged.");
 
-  quest("controls | Controls | icon:Chest | pos:3,1 | dep:intr |"
+  quest("controls | Controls | icon:Crate | pos:3,1 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
         " desc: WASD move. Space jump. Shift sprint. Ctrl sneak."
         " E inventory. Q drop. 1-9 hotbar; the scroll wheel cycles it too."
@@ -48,7 +48,7 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " C pulls the recipe's items from nearby storage; Shift+C pulls"
         " everything. + fills the machine from your inventory.");
 
-  quest("nearby | Nearby Storage | icon:Chest | pos:1,3 | dep:intr |"
+  quest("nearby | Nearby Storage | icon:Crate | pos:1,3 | dep:intr |"
         " tasks: check | rewards: 1 ULV Mystery Box |"
         " desc: C on the targeted block pulls its item to your hotbar."
         " C on a hovered item pulls that item."

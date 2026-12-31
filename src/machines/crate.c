@@ -5,7 +5,7 @@
 #include "game.h"
 #include <stdlib.h>
 
-static void ChestBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
+static void CrateBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
                                struct GameState *game, const MachineDef *m,
                                ItemStack *previewSlots, bool bound) {
   (void)game;
@@ -16,7 +16,7 @@ static void ChestBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
   Gui_AddMachineSlotsScrolled(scr, m, previewSlots, bound, viewport);
 }
 
-static void ChestRegister(const char *id, const char *name, const char *top,
+static void CrateRegister(const char *id, const char *name, const char *top,
                           const char *side, const char *front, int slotCount) {
   MachineSlot *slots = calloc((size_t)slotCount, sizeof(MachineSlot));
   if (slots == NULL)
@@ -28,7 +28,7 @@ static void ChestRegister(const char *id, const char *name, const char *top,
       .name = "",
       .slots = slots,
       .slotCount = slotCount,
-      .buildGuiSlots = ChestBuildGuiSlots,
+      .buildGuiSlots = CrateBuildGuiSlots,
       .noRecipeOverlay = true,
   };
   snprintf(m.id, sizeof(m.id), "%s", id);
@@ -44,21 +44,21 @@ static void ChestRegister(const char *id, const char *name, const char *top,
   free(slots);
 }
 
-static void ChestInit(void) {
-  ChestRegister("chest", "Chest", "assets/block/chest_top.png",
-                "assets/block/chest_side.png", "assets/block/chest_front.png",
+static void CrateInit(void) {
+  CrateRegister("crate", "Crate", "assets/block/crate_top.png",
+                "assets/block/crate_side.png", "assets/block/crate_front.png",
                 27);
-  ChestRegister("iron_chest", "Iron Chest", "assets/block/chest_iron_top.png",
-                "assets/block/chest_iron_side.png",
-                "assets/block/chest_iron_front.png", 27 * 3);
-  ChestRegister("steel_chest", "Steel Chest",
-                "assets/block/chest_steel_top.png",
-                "assets/block/chest_steel_side.png",
-                "assets/block/chest_steel_front.png", 27 * 5);
-  ChestRegister("bismuth_chest", "Bismuth Chest",
-                "assets/block/chest_bismuth_top.png",
-                "assets/block/chest_bismuth_side.png",
-                "assets/block/chest_bismuth_front.png", 27 * 8);
+  CrateRegister("iron_crate", "Iron Crate", "assets/block/crate_iron_top.png",
+                "assets/block/crate_iron_side.png",
+                "assets/block/crate_iron_front.png", 27 * 3);
+  CrateRegister("steel_crate", "Steel Crate",
+                "assets/block/crate_steel_top.png",
+                "assets/block/crate_steel_side.png",
+                "assets/block/crate_steel_front.png", 27 * 5);
+  CrateRegister("bismuth_crate", "Bismuth Crate",
+                "assets/block/crate_bismuth_top.png",
+                "assets/block/crate_bismuth_side.png",
+                "assets/block/crate_bismuth_front.png", 27 * 8);
 }
 
-REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, ChestInit);
+REGISTER_MODULE(MODULE_PRIO_MACHINE_CONTENT, CrateInit);

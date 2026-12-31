@@ -186,8 +186,8 @@ int main(void) {
   memset(game.mainInv, 0, sizeof(game.mainInv));
   Vector3 pp = game.player.camera.position;
   int cx = (int)pp.x + 2, cy = (int)pp.y, cz = (int)pp.z;
-  BlockId chestId = Block_FromName("Chest");
-  World_SetBlock(&game.world, cx, cy, cz, chestId);
+  BlockId crateId = Block_FromName("Crate");
+  World_SetBlock(&game.world, cx, cy, cz, crateId);
   for (int spin = 0; spin < 5000; spin++) {
     if (World_EnsureBlockState(&game.world, cx, cy, cz) != NULL)
       break;
@@ -227,14 +227,14 @@ int main(void) {
     assert(World_BlockStateSetSlot(&game.world, cx, cy, cz, 1, (ItemStack){0}));
     uint64_t pushed = PushItemToNearby(&game, c, 7);
     assert(pushed == 7);
-    uint64_t inChest = 0;
+    uint64_t inCrate = 0;
     for (int sl = 0; sl < 27; sl++) {
       ItemStack got = {0};
       if (World_BlockStateGetSlot(&game.world, cx, cy, cz, sl, &got) &&
           got.id == c)
-        inChest += got.count;
+        inCrate += got.count;
     }
-    assert(inChest == 7);
+    assert(inCrate == 7);
   }
 
   {

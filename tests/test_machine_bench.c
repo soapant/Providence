@@ -149,7 +149,7 @@ static void BenchIntegratedStorage(void) {
   BlockId terminal = Block_FromName("Integrated Storage Terminal");
   BlockId itemBus = Block_FromName("Integrated Storage Item Bus");
   BlockId fluidBus = Block_FromName("Integrated Storage Fluid Bus");
-  BlockId chest = Block_FromName("Chest");
+  BlockId crate = Block_FromName("Crate");
   BlockId drum = Block_FromName("Drum");
   ItemId sand = Item_FromName("Sand");
   ItemId stone = Item_FromName("Stone");
@@ -214,8 +214,8 @@ static void BenchIntegratedStorage(void) {
   uint64_t total = Platform_NowMicros() - t0;
   U128 eAfter = 0;
   World_BlockStateGetEnergyEx(&w, x, y, z, 0, &eAfter, &ecap, &emr, &eme);
-  ItemStack chestStack = {0};
-  World_BlockStateGetSlot(&w, x + 2, y - 1, z, 0, &chestStack);
+  ItemStack crateStack = {0};
+  World_BlockStateGetSlot(&w, x + 2, y - 1, z, 0, &crateStack);
   FluidStack drumFs = {0};
   U128 drumCap = 0;
   World_BlockStateGetFluid(&w, x + 2, y + 1, z, 0, &drumFs, &drumCap);
@@ -225,12 +225,12 @@ static void BenchIntegratedStorage(void) {
   benchIsTicks = ticks;
   printf("%-28s %d ticks, 2000 item types, 1 fluid, 2 buses: %.2f ms total "
          "(%.4g ms/tick), eu_before=%llu eu_after=%llu eu_used=%llu "
-         "chest_rem=%llu drum_rem=%llu\n",
+         "crate_rem=%llu drum_rem=%llu\n",
          "integrated storage net", ticks, totalMs, totalMs / (double)ticks,
          (unsigned long long)U128_ToU64(eBefore),
          (unsigned long long)U128_ToU64(eAfter),
          (unsigned long long)U128_ToU64(euUsed),
-         (unsigned long long)U128_ToU64(chestStack.count),
+         (unsigned long long)U128_ToU64(crateStack.count),
          (unsigned long long)U128_ToU64(drumFs.amount));
   World_Unload(&w);
 }
@@ -355,18 +355,18 @@ static void BenchConduits(void) {
   ItemId sand = Item_FromName("Sand");
   BlockId itemConduit = Block_FromName("Item Conduit");
   BlockId fluidConduit = Block_FromName("Fluid Conduit");
-  BlockId chestId = Block_FromName("Chest");
+  BlockId crateId = Block_FromName("Crate");
   BlockId reservoirId = Block_FromName("Water Reservoir");
   BlockId drumId = Block_FromName("Drum");
   assert(sand != ITEM_NONE && itemConduit != BLOCK_AIR &&
-         fluidConduit != BLOCK_AIR && chestId != BLOCK_AIR &&
+         fluidConduit != BLOCK_AIR && crateId != BLOCK_AIR &&
          reservoirId != BLOCK_AIR && drumId != BLOCK_AIR);
   int xs[MAXBLOCKS], zs[MAXBLOCKS], ids[MAXBLOCKS], placed = 0;
   int sourceXs[LINES * 2];
   const int y = -20;
   for (int line = 0; line < LINES; line++) {
     int z = -30 + line * 3;
-    World_SetBlock(&w, -22, y, z, chestId);
+    World_SetBlock(&w, -22, y, z, crateId);
     sourceXs[line] = -22;
     for (int i = 0; i < LEN; i++) {
       int x = -21 + i;
@@ -375,7 +375,7 @@ static void BenchConduits(void) {
       zs[placed] = z;
       ids[placed++] = itemConduit;
     }
-    World_SetBlock(&w, -1, y, z, chestId);
+    World_SetBlock(&w, -1, y, z, crateId);
   }
   for (int line = 0; line < LINES; line++) {
     int z = 10 + line * 3;
@@ -816,7 +816,7 @@ int main(void) {
   BenchVariant("hv crystal puller (idle)", "HV Crystal Puller", 4, 0, NULL);
   BenchVariant("hv crystal puller (+core)", "HV Crystal Puller", 4, 0,
                "Providence 1 Core");
-  BenchVariant("chest (27 slots)", "Chest", 27, 1, NULL);
+  BenchVariant("crate (27 slots)", "Chest", 27, 1, NULL);
   BenchMultiblock("dummy multiblock small (5c)", dummySmallCells,
                   (int)(sizeof(dummySmallCells) / sizeof(dummySmallCells[0])),
                   5, MB_BENCH_STRUCTURES, MB_BENCH_ITERS, true, false);

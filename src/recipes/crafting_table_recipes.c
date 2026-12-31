@@ -19,7 +19,7 @@ RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   recipe("1 Oak Planks -> 2 Stick");
   recipe("4 Oak Planks + ~1 tool:hammer -> 1 Dowel Pin");
   shaped("1 Furnace", "CCC", "C.C", "CCC", "C=Cobblestone");
-  shaped("1 Chest", "CCC", "C.C", "CCC", "C=Oak Planks");
+  shaped("1 Crate", "CCC", "C.C", "CCC", "C=Oak Planks");
   recipe("6 Iron Dust + 2 Coal Dust -> 1 Steel Dust");
   recipe("4 Iron Dust + 2 Carbon Dust -> 1 Cast Iron Dust");
   recipe("4 Tin Dust + 2 Lead Dust -> 1 Solder Dust");

@@ -30,10 +30,10 @@ int main(void) {
   int mx = (int)pp.x + 2, my = (int)pp.y, mz = (int)pp.z;
   int cx = mx - 1, cy = my, cz = mz;
   BlockId machineBlock = Block_FromName("Electric Furnace");
-  BlockId chestBlock = Block_FromName("Chest");
-  assert(machineBlock != BLOCK_AIR && chestBlock != BLOCK_AIR);
+  BlockId crateBlock = Block_FromName("Crate");
+  assert(machineBlock != BLOCK_AIR && crateBlock != BLOCK_AIR);
   World_SetBlock(&game.world, mx, my, mz, machineBlock);
-  World_SetBlock(&game.world, cx, cy, cz, chestBlock);
+  World_SetBlock(&game.world, cx, cy, cz, crateBlock);
   WaitForState(mx, my, mz);
   WaitForState(cx, cy, cz);
 

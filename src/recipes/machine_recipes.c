@@ -333,8 +333,8 @@ static void BusRecipes(void) {
     const char *container;
     char key;
   } variants[] = {
-      {"Input Bus", "Chest", 'C'},
-      {"Output Bus", "Chest", 'C'},
+      {"Input Bus", "Crate", 'C'},
+      {"Output Bus", "Crate", 'C'},
       {"Input Hatch", "Drum", 'D'},
       {"Output Hatch", "Drum", 'D'},
   };
@@ -365,8 +365,8 @@ static void BusAssemblerRecipes(void) {
     const char *container;
     int mode;
   } variants[] = {
-      {"Input Bus", "Chest", 1},
-      {"Output Bus", "Chest", 2},
+      {"Input Bus", "Crate", 1},
+      {"Output Bus", "Crate", 2},
       {"Input Hatch", "Drum", 1},
       {"Output Hatch", "Drum", 2},
   };
