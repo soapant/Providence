@@ -1143,7 +1143,7 @@
     "saturation": "32.40",
     "brightness": "70.20",
     "displayName": "Oleum",
-    "tooltip": "H2SO4\u00b7xSO3",
+    "tooltip": "H2SO4·xSO3",
     "voltageTier": "HV",
     "timeValue": 1.75
   },
@@ -2516,28 +2516,6 @@
     "brightness": "60",
     "displayName": "Dewaxed Oil",
     "tooltip": "Dewaxed base oil stock",
-    "voltageTier": "ULV",
-    "timeValue": 1.5
-  },
-  {
-    "name": "sulfur_trioxide",
-    "hex": "#d8cf8a",
-    "hue_shift": "0",
-    "saturation": "0",
-    "brightness": "70",
-    "displayName": "Sulfur Trioxide",
-    "tooltip": "Sulfur Trioxide",
-    "voltageTier": "ULV",
-    "timeValue": 1.5
-  },
-  {
-    "name": "hydrogen_sulfide",
-    "hex": "#9a9a58",
-    "hue_shift": "0",
-    "saturation": "0",
-    "brightness": "55",
-    "displayName": "Hydrogen Sulfide",
-    "tooltip": "Hydrogen Sulfide",
     "voltageTier": "ULV",
     "timeValue": 1.5
   },

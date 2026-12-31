@@ -1,811 +1,769 @@
-{
-  "items": [
-    {
-      "name": "Stone",
-      "icon": "assets/block/stone.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Stone",
-      "displayName": "Stone"
-    },
-    {
-      "name": "Sand",
-      "icon": "assets/block/sand.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Sand",
-      "tags": "worldgen",
-      "displayName": "Sand"
-    },
-    {
-      "name": "Oak Log",
-      "fuelValue": 200,
-      "icon": "assets/block/log_oak_top.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Oak Log",
-      "tags": "fuel,worldgen",
-      "displayName": "Oak Log"
-    },
-    {
-      "name": "Oak Planks",
-      "fuelValue": 50,
-      "icon": "assets/block/planks_oak.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Oak Planks",
-      "tags": "fuel",
-      "displayName": "Oak Planks"
-    },
-    {
-      "name": "Cobblestone",
-      "icon": "assets/block/cobblestone.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Cobblestone",
-      "tags": "worldgen",
-      "displayName": "Cobblestone"
-    },
-    {
-      "name": "Crushed Stone",
-      "displayName": "Crushed Stone",
-      "icon": "assets/item/ores/stone_crushed.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "crushed",
-      "tier": "ULV"
-    },
-    {
-      "name": "Glass",
-      "icon": "assets/block/glass.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Glass",
-      "displayName": "Glass"
-    },
-    {
-      "name": "Stick",
-      "fuelValue": 25,
-      "icon": "assets/item/stick.png",
-      "maxStack": 64,
-      "type": "material",
-      "tags": "fuel",
-      "displayName": "Stick"
-    },
-    {
-      "name": "Ingot Casting Mold",
-      "icon": "assets/item/ingot_casting_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Ingot Casting Mold"
-    },
-    {
-      "name": "Plate Casting Mold",
-      "icon": "assets/item/plate_casting_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Plate Casting Mold"
-    },
-    {
-      "name": "Rod Casting Mold",
-      "icon": "assets/item/rod_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Rod Casting Mold"
-    },
-    {
-      "name": "Pickaxe",
-      "icon": "assets/item/pickaxe.png",
-      "maxStack": 1,
-      "durability": 430,
-      "type": "tool",
-      "hardnessMulti": 100.0,
-      "displayName": "Pickaxe"
-    },
-    {
-      "name": "Crafting Table",
-      "maxStack": 64,
-      "block": "Crafting Table",
-      "displayName": "Crafting Table"
-    },
-    {
-      "name": "Fluid Cell",
-      "icon": "assets/item/fluid_cell.png",
-      "maxStack": 64,
-      "displayName": "Fluid Cell",
-      "overlayIcon": "assets/item/fluid_cell_overlay.png",
-      "fluidCapacity": 1000,
-      "tags": "fluid_container"
-    },
-    {
-      "name": "Extruder Mold Bottle",
-      "icon": "assets/item/bottle_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Bottle"
-    },
-    {
-      "name": "Extruder Mold Ingot",
-      "icon": "assets/item/ingot_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Ingot"
-    },
-    {
-      "name": "Extruder Mold Wire",
-      "icon": "assets/item/wire_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Wire"
-    },
-    {
-      "name": "Extruder Mold Normal Pipe",
-      "icon": "assets/item/normal_pipe_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Normal Pipe"
-    },
-    {
-      "name": "Extruder Mold Ring",
-      "icon": "assets/item/ring_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Ring"
-    },
-    {
-      "name": "Extruder Mold Foil",
-      "icon": "assets/item/foil_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Foil"
-    },
-    {
-      "name": "Extruder Mold Tiny Pipe",
-      "icon": "assets/item/tiny_pipe_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Tiny Pipe"
-    },
-    {
-      "name": "Extruder Mold Plate",
-      "icon": "assets/item/plate_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Plate"
-    },
-    {
-      "name": "Extruder Mold Huge Pipe",
-      "icon": "assets/item/huge_pipe_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Huge Pipe"
-    },
-    {
-      "name": "Extruder Mold Gear",
-      "icon": "assets/item/gear_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Gear"
-    },
-    {
-      "name": "Extruder Mold Rotor",
-      "icon": "assets/item/rotor_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Rotor"
-    },
-    {
-      "name": "Extruder Mold Bolt",
-      "icon": "assets/item/bolt_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Bolt"
-    },
-    {
-      "name": "Extruder Mold Rod",
-      "icon": "assets/item/rod_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Rod"
-    },
-    {
-      "name": "Extruder Mold Block",
-      "icon": "assets/item/block_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Block"
-    },
-    {
-      "name": "Extruder Mold Cell",
-      "icon": "assets/item/cell_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Cell"
-    },
-    {
-      "name": "Extruder Mold Small Pipe",
-      "icon": "assets/item/small_pipe_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Small Pipe"
-    },
-    {
-      "name": "Ceramic Fibre Insulation",
-      "icon": "assets/item/ceramic_fibre_insulation.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Ceramic Fibre Insulation"
-    },
-    {
-      "name": "Ceramic Tiles",
-      "icon": "assets/item/ceramic_tiles.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Ceramic Tiles"
-    },
-    {
-      "name": "Cotter Pin",
-      "icon": "assets/item/cotter_pin.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Cotter Pin"
-    },
-    {
-      "name": "Dowel Pin",
-      "icon": "assets/item/dowel_pin.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Dowel Pin"
-    },
-    {
-      "name": "Flow Meter",
-      "icon": "assets/item/flow_meter.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Flow Meter"
-    },
-    {
-      "name": "Gasket",
-      "icon": "assets/item/gasket.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Gasket"
-    },
-    {
-      "name": "Gland Packing",
-      "icon": "assets/item/gland_packing.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Gland Packing"
-    },
-    {
-      "name": "Grease",
-      "icon": "assets/item/grease.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Grease"
-    },
-    {
-      "name": "Level Sensor",
-      "icon": "assets/item/level_sensor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Level Sensor"
-    },
-    {
-      "name": "Lip Seal",
-      "icon": "assets/item/lip_seal.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Lip Seal"
-    },
-    {
-      "name": "Mechanical Seal",
-      "icon": "assets/item/mechanical_seal.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Mechanical Seal"
-    },
-    {
-      "name": "O Ring",
-      "icon": "assets/item/o_ring.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "O Ring"
-    },
-    {
-      "name": "Paint",
-      "icon": "assets/item/paint.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Paint"
-    },
-    {
-      "name": "Pierced Billet",
-      "icon": "assets/item/pierced_billet.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Pierced Billet"
-    },
-    {
-      "name": "Plain Bushing",
-      "icon": "assets/item/plain_bushing.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Plain Bushing"
-    },
-    {
-      "name": "Plc",
-      "icon": "assets/item/plc.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Plc"
-    },
-    {
-      "name": "Pressure Sensor",
-      "icon": "assets/item/pressure_sensor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Pressure Sensor"
-    },
-    {
-      "name": "Rectifier",
-      "icon": "assets/item/rectifier.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Rectifier"
-    },
-    {
-      "name": "Retaining Ring",
-      "icon": "assets/item/retaining_ring.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Retaining Ring"
-    },
-    {
-      "name": "Rubber Liners",
-      "icon": "assets/item/rubber_liners.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Rubber Liners"
-    },
-    {
-      "name": "Screens",
-      "icon": "assets/item/screens.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Screens"
-    },
-    {
-      "name": "Slots",
-      "icon": "assets/item/slots.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Slots"
-    },
-    {
-      "name": "Swing Jaw",
-      "icon": "assets/item/swing_jaw.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Swing Jaw"
-    },
-    {
-      "name": "Tailstock",
-      "icon": "assets/item/tailstock.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Tailstock"
-    },
-    {
-      "name": "Thermocouple",
-      "icon": "assets/item/thermocouple.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Thermocouple"
-    },
-    {
-      "name": "Toggle Plate",
-      "icon": "assets/item/toggle_plate.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Toggle Plate"
-    },
-    {
-      "name": "Vfd",
-      "icon": "assets/item/vfd.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Vfd"
-    },
-    {
-      "name": "Resin",
-      "icon": "assets/item/resin.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Resin"
-    },
-    {
-      "name": "Molding Compound",
-      "icon": "assets/item/molding_compound.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Molding Compound"
-    },
-    {
-      "name": "Molded Housing",
-      "icon": "assets/item/molded_housing.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Molded Housing"
-    },
-    {
-      "name": "Fibreglass",
-      "icon": "assets/item/fibreglass.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Fibreglass"
-    },
-    {
-      "name": "Rubber",
-      "icon": "assets/item/rubber.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Rubber"
-    },
-    {
-      "name": "Steel Shaft",
-      "icon": "assets/item/steel_shaft.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Steel Shaft"
-    },
-    {
-      "name": "Cast Iron Housing",
-      "icon": "assets/item/cast_iron_housing.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Cast Iron Housing"
-    },
-    {
-      "name": "Ball Bearing",
-      "icon": "assets/item/ball_bearing.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Ball Bearing"
-    },
-    {
-      "name": "Neodymium Magnet",
-      "icon": "assets/item/neodymium_magnet.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Neodymium Magnet"
-    },
-    {
-      "name": "Steel Retainer",
-      "icon": "assets/item/steel_retainer.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Steel Retainer"
-    },
-    {
-      "name": "Contact Tip",
-      "icon": "assets/item/contact_tip.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Contact Tip"
-    },
-    {
-      "name": "Contact Pin",
-      "icon": "assets/item/contact_pin.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Contact Pin"
-    },
-    {
-      "name": "Ceramic Tube",
-      "icon": "assets/item/ceramic_tube.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Ceramic Tube"
-    },
-    {
-      "name": "Silicon Die",
-      "icon": "assets/item/silicon_die.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "LV",
-      "displayName": "Silicon Die"
-    },
-    {
-      "name": "Copper Clad Laminate",
-      "icon": "assets/item/copper_clad_laminate.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Copper Clad Laminate"
-    },
-    {
-      "name": "Cryostat",
-      "icon": "assets/item/cryostat.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Cryostat"
-    },
-    {
-      "name": "LED Die",
-      "icon": "assets/item/led_die.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "LV",
-      "displayName": "LED Die"
-    },
-    {
-      "name": "Piezo Disc",
-      "icon": "assets/item/piezo_disc.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Piezo Disc"
-    },
-    {
-      "name": "GaAs Wafer",
-      "icon": "assets/item/gaas_wafer.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "GaAs Wafer"
-    },
-    {
-      "name": "Epi Wafer",
-      "icon": "assets/item/epi_wafer.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Epi Wafer"
-    },
-    {
-      "name": "Gallium Arsenide Boule",
-      "icon": "assets/item/gallium_arsenide_boule.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Gallium Arsenide Boule"
-    },
-    {
-      "name": "Agitator",
-      "icon": "assets/item/agitator.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Agitator"
-    },
-    {
-      "name": "Catalyst",
-      "icon": "assets/item/catalyst.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Catalyst"
-    },
-    {
-      "name": "Silicon Wafer",
-      "icon": "assets/item/silicon_wafer.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Silicon Wafer"
-    },
-    {
-      "name": "Solid Core",
-      "icon": "assets/item/solid_core.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Solid Core"
-    },
-    {
-      "name": "SMC Core",
-      "icon": "assets/item/smc_core.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "SMC Core"
-    },
-    {
-      "name": "Circuit Board",
-      "icon": "assets/item/circuit_board.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Circuit Board"
-    },
-    {
-      "name": "Flask",
-      "icon": "assets/item/sciences/science_flask.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Flask"
-    },
-    {
-      "name": "Wood Chips",
-      "icon": "assets/item/wood_chips.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Wood Chips"
-    },
-    {
-      "name": "Resistor",
-      "icon": "assets/item/resistor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Resistor"
-    },
-    {
-      "name": "Capacitor",
-      "icon": "assets/item/capacitor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Capacitor"
-    },
-    {
-      "name": "Transistor",
-      "icon": "assets/item/transistor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Transistor"
-    },
-    {
-      "name": "Diode",
-      "icon": "assets/item/diode.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Diode"
-    },
-    {
-      "name": "Inductor",
-      "icon": "assets/item/inductor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Inductor"
-    },
-    {
-      "name": "Extruder Mold Long Rod",
-      "icon": "assets/item/long_rod_extruder_mold.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Extruder Mold Long Rod"
-    },
-    {
-      "name": "Aluminium Hydroxide Dust",
-      "icon": "assets/item/aluminium_hydroxide_dust.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Aluminium Hydroxide Dust"
-    },
-    {
-      "name": "Wet Salt",
-      "icon": "assets/item/wet_salt.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Wet Salt"
-    },
-    {
-      "name": "Unfired Ceramic Tile",
-      "icon": "assets/item/unfired_ceramic_tile.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Unfired Ceramic Tile"
-    },
-    {
-      "name": "Unfired Ceramic Tube",
-      "icon": "assets/item/unfired_ceramic_tube.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Unfired Ceramic Tube"
-    },
-    {
-      "name": "Limestone",
-      "icon": "assets/block/limestone.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Limestone",
-      "tags": "worldgen",
-      "displayName": "Limestone"
-    },
-    {
-      "name": "Salt",
-      "icon": "assets/block/salt_block.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Salt",
-      "tags": "worldgen",
-      "displayName": "Salt"
-    },
-    {
-      "name": "Lime Mud",
-      "icon": "assets/item/lime_mud.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Lime Mud"
-    },
-    {
-      "name": "SMD Capacitor",
-      "icon": "assets/item/smd_capacitor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "SMD Capacitor"
-    },
-    {
-      "name": "SMD Diode",
-      "icon": "assets/item/smd_diode.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "SMD Diode"
-    },
-    {
-      "name": "SMD Inductor",
-      "icon": "assets/item/smd_inductor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "SMD Inductor"
-    },
-    {
-      "name": "SMD Resistor",
-      "icon": "assets/item/smd_resistor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "SMD Resistor"
-    },
-    {
-      "name": "SMD Transistor",
-      "icon": "assets/item/smd_transistor.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "SMD Transistor"
-    },
-    {
-      "name": "Advanced Circuit Board",
-      "icon": "assets/item/advanced_circuit_board.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Advanced Circuit Board"
-    },
-    {
-      "name": "Tantalum Capacitor",
-      "icon": "assets/item/tantalum_capacitor.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "MV",
-      "displayName": "Tantalum Capacitor"
-    },
-    {
-      "name": "Tantalum Diode",
-      "icon": "assets/item/tantalum_diode.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "MV",
-      "displayName": "Tantalum Diode"
-    },
-    {
-      "name": "Tantalum Inductor",
-      "icon": "assets/item/tantalum_inductor.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "MV",
-      "displayName": "Tantalum Inductor"
-    },
-    {
-      "name": "Tantalum Resistor",
-      "icon": "assets/item/tantalum_resistor.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "MV",
-      "displayName": "Tantalum Resistor"
-    },
-    {
-      "name": "Tantalum Transistor",
-      "icon": "assets/item/tantalum_transistor.png",
-      "maxStack": 64,
-      "type": "material",
-      "tier": "MV",
-      "displayName": "Tantalum Transistor"
-    },
-    {
-      "name": "Silicon Boule",
-      "icon": "assets/item/silicon_boule.png",
-      "maxStack": 64,
-      "type": "material",
-      "displayName": "Silicon Boule"
-    }
-  ]
-}
+[
+  {
+    "name": "Stone",
+    "icon": "assets/block/stone.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Stone",
+    "displayName": "Stone"
+  },
+  {
+    "name": "Sand",
+    "icon": "assets/block/sand.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Sand",
+    "tags": "worldgen",
+    "displayName": "Sand"
+  },
+  {
+    "name": "Oak Log",
+    "fuelValue": 200,
+    "icon": "assets/block/log_oak_top.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Oak Log",
+    "tags": "fuel,worldgen",
+    "displayName": "Oak Log"
+  },
+  {
+    "name": "Oak Planks",
+    "fuelValue": 50,
+    "icon": "assets/block/planks_oak.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Oak Planks",
+    "tags": "fuel",
+    "displayName": "Oak Planks"
+  },
+  {
+    "name": "Cobblestone",
+    "icon": "assets/block/cobblestone.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Cobblestone",
+    "tags": "worldgen",
+    "displayName": "Cobblestone"
+  },
+  {
+    "name": "Crushed Stone",
+    "displayName": "Crushed Stone",
+    "icon": "assets/item/ores/stone_crushed.png",
+    "maxStack": 64,
+    "type": "material",
+    "tags": "crushed",
+    "tier": "ULV"
+  },
+  {
+    "name": "Glass",
+    "icon": "assets/block/glass.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Glass",
+    "displayName": "Glass"
+  },
+  {
+    "name": "Stick",
+    "fuelValue": 25,
+    "icon": "assets/item/stick.png",
+    "maxStack": 64,
+    "type": "material",
+    "tags": "fuel",
+    "displayName": "Stick"
+  },
+  {
+    "name": "Ingot Casting Mold",
+    "icon": "assets/item/ingot_casting_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Ingot Casting Mold"
+  },
+  {
+    "name": "Plate Casting Mold",
+    "icon": "assets/item/plate_casting_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Plate Casting Mold"
+  },
+  {
+    "name": "Rod Casting Mold",
+    "icon": "assets/item/rod_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Rod Casting Mold"
+  },
+  {
+    "name": "Pickaxe",
+    "icon": "assets/item/pickaxe.png",
+    "maxStack": 1,
+    "durability": 430,
+    "type": "tool",
+    "hardnessMulti": 100.0,
+    "displayName": "Pickaxe"
+  },
+  {
+    "name": "Crafting Table",
+    "maxStack": 64,
+    "block": "Crafting Table",
+    "displayName": "Crafting Table"
+  },
+  {
+    "name": "Fluid Cell",
+    "icon": "assets/item/fluid_cell.png",
+    "maxStack": 64,
+    "displayName": "Fluid Cell",
+    "overlayIcon": "assets/item/fluid_cell_overlay.png",
+    "fluidCapacity": 1000,
+    "tags": "fluid_container"
+  },
+  {
+    "name": "Extruder Mold Bottle",
+    "icon": "assets/item/bottle_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Bottle"
+  },
+  {
+    "name": "Extruder Mold Ingot",
+    "icon": "assets/item/ingot_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Ingot"
+  },
+  {
+    "name": "Extruder Mold Wire",
+    "icon": "assets/item/wire_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Wire"
+  },
+  {
+    "name": "Extruder Mold Normal Pipe",
+    "icon": "assets/item/normal_pipe_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Normal Pipe"
+  },
+  {
+    "name": "Extruder Mold Ring",
+    "icon": "assets/item/ring_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Ring"
+  },
+  {
+    "name": "Extruder Mold Foil",
+    "icon": "assets/item/foil_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Foil"
+  },
+  {
+    "name": "Extruder Mold Tiny Pipe",
+    "icon": "assets/item/tiny_pipe_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Tiny Pipe"
+  },
+  {
+    "name": "Extruder Mold Plate",
+    "icon": "assets/item/plate_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Plate"
+  },
+  {
+    "name": "Extruder Mold Huge Pipe",
+    "icon": "assets/item/huge_pipe_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Huge Pipe"
+  },
+  {
+    "name": "Extruder Mold Gear",
+    "icon": "assets/item/gear_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Gear"
+  },
+  {
+    "name": "Extruder Mold Rotor",
+    "icon": "assets/item/rotor_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Rotor"
+  },
+  {
+    "name": "Extruder Mold Bolt",
+    "icon": "assets/item/bolt_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Bolt"
+  },
+  {
+    "name": "Extruder Mold Rod",
+    "icon": "assets/item/rod_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Rod"
+  },
+  {
+    "name": "Extruder Mold Block",
+    "icon": "assets/item/block_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Block"
+  },
+  {
+    "name": "Extruder Mold Cell",
+    "icon": "assets/item/cell_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Cell"
+  },
+  {
+    "name": "Extruder Mold Small Pipe",
+    "icon": "assets/item/small_pipe_extruder_mold.png",
+    "maxStack": 16,
+    "type": "material",
+    "displayName": "Extruder Mold Small Pipe"
+  },
+  {
+    "name": "Ceramic Fibre Insulation",
+    "icon": "assets/item/ceramic_fibre_insulation.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Ceramic Fibre Insulation"
+  },
+  {
+    "name": "Ceramic Tiles",
+    "icon": "assets/item/ceramic_tiles.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Ceramic Tiles"
+  },
+  {
+    "name": "Cotter Pin",
+    "icon": "assets/item/cotter_pin.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Cotter Pin"
+  },
+  {
+    "name": "Dowel Pin",
+    "icon": "assets/item/dowel_pin.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Dowel Pin"
+  },
+  {
+    "name": "Flow Meter",
+    "icon": "assets/item/flow_meter.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Flow Meter"
+  },
+  {
+    "name": "Gasket",
+    "icon": "assets/item/gasket.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Gasket"
+  },
+  {
+    "name": "Gland Packing",
+    "icon": "assets/item/gland_packing.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Gland Packing"
+  },
+  {
+    "name": "Grease",
+    "icon": "assets/item/grease.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Grease"
+  },
+  {
+    "name": "Level Sensor",
+    "icon": "assets/item/level_sensor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Level Sensor"
+  },
+  {
+    "name": "Lip Seal",
+    "icon": "assets/item/lip_seal.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Lip Seal"
+  },
+  {
+    "name": "Mechanical Seal",
+    "icon": "assets/item/mechanical_seal.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Mechanical Seal"
+  },
+  {
+    "name": "O Ring",
+    "icon": "assets/item/o_ring.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "O Ring"
+  },
+  {
+    "name": "Paint",
+    "icon": "assets/item/paint.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Paint"
+  },
+  {
+    "name": "Pierced Billet",
+    "icon": "assets/item/pierced_billet.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Pierced Billet"
+  },
+  {
+    "name": "Plain Bushing",
+    "icon": "assets/item/plain_bushing.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Plain Bushing"
+  },
+  {
+    "name": "Plc",
+    "icon": "assets/item/plc.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Plc"
+  },
+  {
+    "name": "Pressure Sensor",
+    "icon": "assets/item/pressure_sensor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Pressure Sensor"
+  },
+  {
+    "name": "Rectifier",
+    "icon": "assets/item/rectifier.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Rectifier"
+  },
+  {
+    "name": "Retaining Ring",
+    "icon": "assets/item/retaining_ring.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Retaining Ring"
+  },
+  {
+    "name": "Rubber Liners",
+    "icon": "assets/item/rubber_liners.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Rubber Liners"
+  },
+  {
+    "name": "Screens",
+    "icon": "assets/item/screens.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Screens"
+  },
+  {
+    "name": "Slots",
+    "icon": "assets/item/slots.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Slots"
+  },
+  {
+    "name": "Swing Jaw",
+    "icon": "assets/item/swing_jaw.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Swing Jaw"
+  },
+  {
+    "name": "Tailstock",
+    "icon": "assets/item/tailstock.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Tailstock"
+  },
+  {
+    "name": "Thermocouple",
+    "icon": "assets/item/thermocouple.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Thermocouple"
+  },
+  {
+    "name": "Toggle Plate",
+    "icon": "assets/item/toggle_plate.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Toggle Plate"
+  },
+  {
+    "name": "Vfd",
+    "icon": "assets/item/vfd.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Vfd"
+  },
+  {
+    "name": "Resin",
+    "icon": "assets/item/resin.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Resin"
+  },
+  {
+    "name": "Molding Compound",
+    "icon": "assets/item/molding_compound.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Molding Compound"
+  },
+  {
+    "name": "Molded Housing",
+    "icon": "assets/item/molded_housing.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Molded Housing"
+  },
+  {
+    "name": "Fibreglass",
+    "icon": "assets/item/fibreglass.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Fibreglass"
+  },
+  {
+    "name": "Rubber",
+    "icon": "assets/item/rubber.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Rubber"
+  },
+  {
+    "name": "Steel Shaft",
+    "icon": "assets/item/steel_shaft.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Steel Shaft"
+  },
+  {
+    "name": "Cast Iron Housing",
+    "icon": "assets/item/cast_iron_housing.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Cast Iron Housing"
+  },
+  {
+    "name": "Ball Bearing",
+    "icon": "assets/item/ball_bearing.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Ball Bearing"
+  },
+  {
+    "name": "Neodymium Magnet",
+    "icon": "assets/item/neodymium_magnet.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Neodymium Magnet"
+  },
+  {
+    "name": "Steel Retainer",
+    "icon": "assets/item/steel_retainer.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Steel Retainer"
+  },
+  {
+    "name": "Contact Tip",
+    "icon": "assets/item/contact_tip.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Contact Tip"
+  },
+  {
+    "name": "Contact Pin",
+    "icon": "assets/item/contact_pin.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Contact Pin"
+  },
+  {
+    "name": "Ceramic Tube",
+    "icon": "assets/item/ceramic_tube.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Ceramic Tube"
+  },
+  {
+    "name": "Silicon Die",
+    "icon": "assets/item/silicon_die.png",
+    "maxStack": 64,
+    "type": "material",
+    "tier": "LV",
+    "displayName": "Silicon Die"
+  },
+  {
+    "name": "Copper Clad Laminate",
+    "icon": "assets/item/copper_clad_laminate.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Copper Clad Laminate"
+  },
+  {
+    "name": "Cryostat",
+    "icon": "assets/item/cryostat.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Cryostat"
+  },
+  {
+    "name": "LED Die",
+    "icon": "assets/item/led_die.png",
+    "maxStack": 64,
+    "type": "material",
+    "tier": "LV",
+    "displayName": "LED Die"
+  },
+  {
+    "name": "Piezo Disc",
+    "icon": "assets/item/piezo_disc.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Piezo Disc"
+  },
+  {
+    "name": "GaAs Wafer",
+    "icon": "assets/item/gaas_wafer.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "GaAs Wafer"
+  },
+  {
+    "name": "Epi Wafer",
+    "icon": "assets/item/epi_wafer.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Epi Wafer"
+  },
+  {
+    "name": "Gallium Arsenide Boule",
+    "icon": "assets/item/gallium_arsenide_boule.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Gallium Arsenide Boule"
+  },
+  {
+    "name": "Agitator",
+    "icon": "assets/item/agitator.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Agitator"
+  },
+  {
+    "name": "Catalyst",
+    "icon": "assets/item/catalyst.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Catalyst"
+  },
+  {
+    "name": "Silicon Wafer",
+    "icon": "assets/item/silicon_wafer.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Silicon Wafer"
+  },
+  {
+    "name": "Solid Core",
+    "icon": "assets/item/solid_core.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Solid Core"
+  },
+  {
+    "name": "SMC Core",
+    "icon": "assets/item/smc_core.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "SMC Core"
+  },
+  {
+    "name": "Circuit Board",
+    "icon": "assets/item/circuit_board.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Circuit Board"
+  },
+  {
+    "name": "Flask",
+    "icon": "assets/item/sciences/science_flask.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Flask"
+  },
+  {
+    "name": "Wood Chips",
+    "icon": "assets/item/wood_chips.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Wood Chips"
+  },
+  {
+    "name": "Resistor",
+    "icon": "assets/item/resistor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Resistor"
+  },
+  {
+    "name": "Capacitor",
+    "icon": "assets/item/capacitor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Capacitor"
+  },
+  {
+    "name": "Transistor",
+    "icon": "assets/item/transistor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Transistor"
+  },
+  {
+    "name": "Diode",
+    "icon": "assets/item/diode.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Diode"
+  },
+  {
+    "name": "Inductor",
+    "icon": "assets/item/inductor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Inductor"
+  },
+  {
+    "name": "Extruder Mold Long Rod",
+    "icon": "assets/item/long_rod_extruder_mold.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Extruder Mold Long Rod"
+  },
+  {
+    "name": "Aluminium Hydroxide Dust",
+    "icon": "assets/item/aluminium_hydroxide_dust.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Aluminium Hydroxide Dust"
+  },
+  {
+    "name": "Wet Salt",
+    "icon": "assets/item/wet_salt.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Wet Salt"
+  },
+  {
+    "name": "Unfired Ceramic Tile",
+    "icon": "assets/item/unfired_ceramic_tile.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Unfired Ceramic Tile"
+  },
+  {
+    "name": "Unfired Ceramic Tube",
+    "icon": "assets/item/unfired_ceramic_tube.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Unfired Ceramic Tube"
+  },
+  {
+    "name": "Limestone",
+    "icon": "assets/block/limestone.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Limestone",
+    "tags": "worldgen",
+    "displayName": "Limestone"
+  },
+  {
+    "name": "Salt",
+    "icon": "assets/block/salt_block.png",
+    "maxStack": 64,
+    "type": "block",
+    "block": "Salt",
+    "tags": "worldgen",
+    "displayName": "Salt"
+  },
+  {
+    "name": "Lime Mud",
+    "icon": "assets/item/lime_mud.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Lime Mud"
+  },
+  {
+    "name": "SMD Capacitor",
+    "icon": "assets/item/smd_capacitor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "SMD Capacitor"
+  },
+  {
+    "name": "SMD Diode",
+    "icon": "assets/item/smd_diode.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "SMD Diode"
+  },
+  {
+    "name": "SMD Inductor",
+    "icon": "assets/item/smd_inductor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "SMD Inductor"
+  },
+  {
+    "name": "SMD Resistor",
+    "icon": "assets/item/smd_resistor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "SMD Resistor"
+  },
+  {
+    "name": "SMD Transistor",
+    "icon": "assets/item/smd_transistor.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "SMD Transistor"
+  },
+  {
+    "name": "Advanced Circuit Board",
+    "icon": "assets/item/advanced_circuit_board.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Advanced Circuit Board"
+  },
+  {
+    "name": "Silicon Boule",
+    "icon": "assets/item/silicon_boule.png",
+    "maxStack": 64,
+    "type": "material",
+    "displayName": "Silicon Boule"
+  }
+]

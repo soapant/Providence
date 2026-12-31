@@ -10,7 +10,7 @@ from apply_colors import (file_sig, hex_to_rgb, read_png_rgba, render_output,
 
 DATA_PATH = 'core/misc_data.json'
 OUT_DIR = 'assets/item/tinted'
-CACHE_PATH = 'build/item_tint_cache.json'
+CACHE_PATH = 'core/.gen_item_tints_cache.json'
 
 
 def normalize_name(name):

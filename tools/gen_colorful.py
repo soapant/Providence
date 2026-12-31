@@ -14,7 +14,7 @@ FAMILIES_PATH = 'core/colorful_blocks.json'
 BLOCK_OUT_DIR = 'assets/block/colorful'
 DYE_OUT_DIR = 'assets/item/dyes'
 DYE_BASE = 'assets/item/dyes/dye_base.png'
-CACHE_PATH = 'build/colorful_cache.json'
+CACHE_PATH = 'core/.gen_colorful_cache.json'
 
 FACE_KEYS = (('top', 'texTop'), ('side', 'texSide'), ('bottom', 'texBottom'))
 

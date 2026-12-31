@@ -11,7 +11,7 @@ from apply_colors import (file_sig, hex_to_rgb, read_png_rgba, render_output,
 DATA_PATH = 'core/casing_data.json'
 BASE_DIR = 'assets/block'
 OUT_DIR = 'assets/block/casings'
-CACHE_PATH = 'build/casing_cache.json'
+CACHE_PATH = 'core/.gen_casings_cache.json'
 
 
 def normalize_base(base):

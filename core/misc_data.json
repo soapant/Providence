@@ -468,5 +468,45 @@
     "tier": "MV",
     "type": "material",
     "tags": "component"
+  },
+  {
+    "name": "Tantalum Capacitor",
+    "texture": "assets/item/smd_capacitor.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "displayName": "Tantalum Capacitor"
+  },
+  {
+    "name": "Tantalum Diode",
+    "texture": "assets/item/smd_diode.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "displayName": "Tantalum Diode"
+  },
+  {
+    "name": "Tantalum Inductor",
+    "texture": "assets/item/smd_inductor.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "displayName": "Tantalum Inductor"
+  },
+  {
+    "name": "Tantalum Resistor",
+    "texture": "assets/item/smd_resistor.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "displayName": "Tantalum Resistor"
+  },
+  {
+    "name": "Tantalum Transistor",
+    "texture": "assets/item/smd_transistor.png",
+    "hex": "#8f9db8",
+    "tier": "MV",
+    "type": "material",
+    "displayName": "Tantalum Transistor"
   }
 ]

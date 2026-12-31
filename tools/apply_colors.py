@@ -419,6 +419,7 @@ def main():
         form_key = stem[:-5] if stem.endswith('_base') else stem
         if args.strip_prefix and form_key.startswith(args.strip_prefix):
             form_key = form_key[len(args.strip_prefix):]
+        seen_out = set()
         for name, hexcol, rgb in colors:
             if (part_materials is not None and form_key in part_materials
                     and name not in part_materials[form_key]):
@@ -431,6 +432,9 @@ def main():
             name_part = args.name_template.format(color=cname, form=form_key)
             out_name = f'{name_part}{ext}'
             out_path = os.path.join(out_dir, out_name)
+            if out_path in seen_out:
+                continue
+            seen_out.add(out_path)
             cache_key = os.path.relpath(os.path.abspath(out_path), root_dir).replace('\\', '/')
             entry = cache.get(cache_key)
             up_to_date = (
@@ -441,17 +445,6 @@ def main():
                 and os.path.exists(out_path)
             )
             if up_to_date and not args.force:
-                if args.override:
-                    continue
-                print(f'skip {out_path}')
-                continue
-            if os.path.exists(out_path) and not args.override and not args.force:
-                if not up_to_date and rgba is None:
-                    w, h, rgba = read_png_rgba(png)
-                    rendered = render_output(rgba, rgb, args.keep_gray, under[2] if under else None)
-                    if png_matches(out_path, w, h, rendered):
-                        cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
-                        cache_dirty = True
                 continue
             if rgba is None:
                 w, h, rgba = read_png_rgba(png)
@@ -459,6 +452,8 @@ def main():
             if os.path.exists(out_path) and png_matches(out_path, w, h, rendered):
                 cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
                 cache_dirty = True
+                continue
+            if os.path.exists(out_path) and not args.override and not args.force:
                 continue
             write_png_rgba(out_path, w, h, rendered)
             cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
