@@ -71,26 +71,28 @@ def render_output(base_rgba, rgb):
 def generate(cache, base_path, out_path, rgb, hexcol, force):
     if not os.path.exists(base_path):
         print(f'missing base texture {base_path}')
-        return False
+        return
     sig = file_sig(base_path)
     entry = cache.get(out_path)
     up_to_date = (entry is not None and entry.get('sig') == sig
                   and entry.get('hex') == hexcol
                   and os.path.exists(out_path))
     if up_to_date and not force:
-        return False
+        return
     w, h, rgba = read_png_rgba(base_path)
     rendered = render_output(rgba, rgb)
     if os.path.exists(out_path) and not force:
-        ow, oh, opx = read_png_rgba(out_path)
-        if ow == w and oh == h and bytes(opx) == bytes(rendered):
-            cache[out_path] = {'sig': sig, 'hex': hexcol}
-            return True
+        try:
+            ow, oh, opx = read_png_rgba(out_path)
+            if ow == w and oh == h and bytes(opx) == bytes(rendered):
+                cache[out_path] = {'sig': sig, 'hex': hexcol}
+                return
+        except Exception:
+            pass
     os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
     write_png_rgba(out_path, w, h, rendered)
     cache[out_path] = {'sig': sig, 'hex': hexcol}
     print(out_path)
-    return True
 
 
 def main():
@@ -112,7 +114,6 @@ def main():
             cache = {}
 
     seen = set()
-    dirty = False
     for fam in families:
         family = fam['name'].strip().lower()
         faces = family_faces(fam)
@@ -122,7 +123,7 @@ def main():
         for suffix, base_path in faces:
             for cid, rgb, hexcol in colors:
                 out_path = f'{BLOCK_OUT_DIR}/{cid}_{family}{suffix}.png'
-                dirty = generate(cache, base_path, out_path, rgb, hexcol, args.force) or dirty
+                generate(cache, base_path, out_path, rgb, hexcol, args.force)
 
     for family, base_path in discovered_families():
         if family in seen:
@@ -130,18 +131,17 @@ def main():
         seen.add(family)
         for cid, rgb, hexcol in colors:
             out_path = f'{BLOCK_OUT_DIR}/{cid}_{family}.png'
-            dirty = generate(cache, base_path, out_path, rgb, hexcol, args.force) or dirty
+            generate(cache, base_path, out_path, rgb, hexcol, args.force)
 
     for cid, rgb, hexcol in colors:
-        dirty = generate(cache, DYE_BASE, f'{DYE_OUT_DIR}/{cid}_dye.png', rgb, hexcol,
-                         args.force) or dirty
+        generate(cache, DYE_BASE, f'{DYE_OUT_DIR}/{cid}_dye.png', rgb, hexcol,
+                 args.force)
 
-    if dirty or not os.path.exists(CACHE_PATH):
-        os.makedirs(os.path.dirname(CACHE_PATH) or '.', exist_ok=True)
-        tmp = CACHE_PATH + '.tmp'
-        with open(tmp, 'w', encoding='utf-8') as f:
-            json.dump(cache, f, indent=2, sort_keys=True)
-        os.replace(tmp, CACHE_PATH)
+    os.makedirs(os.path.dirname(CACHE_PATH) or '.', exist_ok=True)
+    tmp = CACHE_PATH + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(cache, f, indent=2, sort_keys=True)
+    os.replace(tmp, CACHE_PATH)
 
 
 if __name__ == '__main__':
