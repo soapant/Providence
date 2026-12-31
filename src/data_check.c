@@ -1011,7 +1011,7 @@ static void CheckRecipeBucketKey(const Recipe *r, char *out, size_t cap) {
     snprintf(v, sizeof(v), "%s", ids[i]);
     int j = i - 1;
     while (j >= 0 && strcmp(ids[j], v) > 0) {
-      snprintf(ids[j + 1], sizeof(ids[j + 1]), "%s", ids[j]);
+      memcpy(ids[j + 1], ids[j], sizeof(ids[j + 1]));
       j--;
     }
     snprintf(ids[j + 1], sizeof(ids[j + 1]), "%s", v);
