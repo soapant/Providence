@@ -92,32 +92,6 @@ static int RunCheckRecipes(void) {
   return errors > 0 ? 1 : 0;
 }
 
-static int RunDump(const char *path) {
-  GameDumpOptions opts = {0};
-  opts.path = path;
-  opts.mode = "full";
-  opts.kind = "both";
-  opts.format = "json";
-  opts.sort = "name";
-  opts.usesRecipes = -1;
-  opts.producerRecipes = -1;
-  opts.consumerRecipes = -1;
-  opts.minUses = -1;
-  opts.maxUses = -1;
-  opts.limit = -1;
-  SetConfigFlags(FLAG_WINDOW_HIDDEN);
-  InitWindow(1, 1, "VoxelGame Data Dump");
-  Game_InitData();
-  bool ok = Game_DumpDataFiltered(&opts);
-  CloseWindow();
-  if (!ok) {
-    fprintf(stderr, "failed to write dump: %s\n", path);
-    return 1;
-  }
-  printf("%s\n", path);
-  return 0;
-}
-
 static int RunDumpFiltered(const GameDumpOptions *opts) {
   SetConfigFlags(FLAG_WINDOW_HIDDEN);
   InitWindow(1, 1, "VoxelGame Data Dump");
