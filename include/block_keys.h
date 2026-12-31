@@ -28,7 +28,6 @@
 #define MACHINE_PROD_LAST_KEY "__prodLast"
 #define MACHINE_PROD_INT_KEY "__prodInt"
 #define MACHINE_FUEL_BURN_KEY "__fuelBurn"
-#define LEAF_DECAY_KEY "__leafDecay"
 #define MACHINE_RNG_KEY "__rng"
 #define MACHINE_SIDE_IO_KEY "__sideIo"
 #define MACHINE_PROV_GEN_CARRY_KEY "__provGenCarry"

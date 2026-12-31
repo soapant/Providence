@@ -1,22 +1,6 @@
 {
   "items": [
     {
-      "name": "Grass",
-      "icon": "assets/block/grass_top.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Grass",
-      "displayName": "Grass"
-    },
-    {
-      "name": "Dirt",
-      "icon": "assets/block/dirt.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Dirt",
-      "displayName": "Dirt"
-    },
-    {
       "name": "Stone",
       "icon": "assets/block/stone.png",
       "maxStack": 64,
@@ -42,14 +26,6 @@
       "block": "Oak Log",
       "tags": "fuel,worldgen",
       "displayName": "Oak Log"
-    },
-    {
-      "name": "Oak Leaves",
-      "icon": "assets/block/leaves_oak.png",
-      "maxStack": 64,
-      "type": "block",
-      "block": "Oak Leaves",
-      "displayName": "Oak Leaves"
     },
     {
       "name": "Oak Planks",
@@ -129,13 +105,13 @@
       "displayName": "Wooden Pickaxe"
     },
     {
-      "name": "Stone Pickaxe",
-      "icon": "assets/item/stone_pickaxe.png",
+      "name": "Pickaxe",
+      "icon": "assets/item/pickaxe.png",
       "maxStack": 1,
       "durability": 430,
       "type": "tool",
       "hardnessMulti": 100.0,
-      "displayName": "Stone Pickaxe"
+      "displayName": "Pickaxe"
     },
     {
       "name": "Crafting Table",

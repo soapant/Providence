@@ -14,8 +14,6 @@ static void CraftingTableMaterialRecipes(const MaterialData *mat, void *user) {
 
 RECIPE_MODULE(CraftingTableRecipes, "crafting_table", VOLT_ULV) {
   Recipes_ForEachMaterialDo(MAT_FILTER_ALL, CraftingTableMaterialRecipes, NULL);
-  recipe("3 Oak Planks + 2 Stick -> 1 Wooden Pickaxe");
-  recipe("3 Cobblestone + 2 Stick -> 1 Stone Pickaxe");
   recipe("1 Oak Planks -> 2 Stick");
   recipe("4 Oak Planks + ~1 tool:hammer -> 1 Dowel Pin");
   shaped("1 Furnace", "CCC", "C.C", "CCC", "C=Cobblestone");

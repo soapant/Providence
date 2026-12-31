@@ -539,7 +539,6 @@ void Block_InitRegistry(void) {
       registry[b].drop = (did != BLOCK_AIR || strcmp(dn, "Air") == 0) ? did : b;
     }
   }
-  World_RegisterLeafTick();
 }
 
 float Block_TypeBoxSize(const BlockType *bt) {

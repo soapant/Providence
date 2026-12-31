@@ -1,30 +1,33 @@
 #include "quests.h"
 
 QUEST_CHAPTER(ULVQuests, "ulv", "ULV: The Beginning", "ULV Circuit", VOLT_ULV) {
-  quest("oak_log | Log | icon:Oak Log | pos:0,2 | tasks: have 2 Oak Log |"
-        " rewards: 16 Oak Log |"
-        " desc: Punch a tree and grab some logs. You'll need wood for tools "
-        "and the first few crafts.");
+  quest("starter_kit | Starter Supplies | icon:Pickaxe | pos:0,2 |"
+        " tasks: check | rewards: 16 Oak Log |"
+        " desc: The world is a flat stone plane with exposed ore deposits."
+        " You start with a Pickaxe and 4 Oak Logs. Use the pickaxe to"
+        " mine stone and the logs for the first wood crafts.");
 
   quest("planks | Planks and Sticks | icon:Oak Planks | pos:1,2 |"
-        " dep:oak_log | tasks: have 8 Oak Planks; have 4 Stick |"
+        " dep:starter_kit | tasks: have 8 Oak Planks; have 4 Stick |"
         " rewards: 16 Oak Planks |"
-        " desc: Turn logs into planks, then sticks. The 3x3 crafting grid is "
-        "right in your inventory (E), no crafting table block needed.");
+        " desc: Turn your starter logs into planks, then use 2 planks for"
+        " sticks. Keep 8 planks for the quest. The 3x3 crafting grid is right"
+        " in your inventory (E), no crafting table block needed.");
 
   quest("stone_age | Stone and Fire | icon:Furnace | pos:2,2 | scale:1.2 |"
-        " dep:planks | tasks: have 1 Stone Pickaxe; have 1 Furnace |"
+        " dep:planks | tasks: have 1 Furnace |"
         " rewards: 16 Cobblestone |"
-        " desc: Mine some cobblestone, make a stone pickaxe, then a furnace. "
-        "The furnace smelts 3 raw ore into 1 ingot.");
+        " desc: Use the starter Pickaxe to mine 8 Cobblestone from the"
+        " stone plane, then craft a furnace. The furnace smelts 3 raw ore into"
+        " 1 ingot.");
 
   quest("ore_veins | Ore Veins | icon:Copper Ingot | pos:3,2 | scale:1.1 |"
         " dep:stone_age | tasks: have 1 Copper Ingot; have 1 Tin Ingot;"
         " have 1 Lead Ingot | rewards: 8 Copper Ingot; 4 Tin Ingot; 4 Lead Ingot |"
-        " desc: Ores spawn as surface veins. Break a vein block to get ore, "
-        "and the vein doesn't run out. Smelt up some copper, tin, and lead. "
-        "If you don't want to explore, the Optional chapter has repeatable "
-        "quests for ore blocks.");
+        " desc: Ores form exposed veins and mounds on the stone plane. Break"
+        " a vein block to get ore, and the vein doesn't run out. Smelt up some"
+        " copper, tin, and lead. If you don't want to explore, the Optional"
+        " chapter has repeatable quests for ore blocks.");
 
   quest("hammer | Hammer | icon:Copper Hammer | pos:4,0 |"
         " dep:ore_veins | tasks: have 1 tag:tool:hammer |"
@@ -51,7 +54,7 @@ QUEST_CHAPTER(ULVQuests, "ulv", "ULV: The Beginning", "ULV Circuit", VOLT_ULV) {
         "to make solder dust, then smelt it in the furnace for a solder ingot.");
 
   quest("wood_dust | Wood Dust | icon:Wood Dust | pos:5,4 |"
-        " dep:mortar,oak_log | tasks: have 1 Wood Dust |"
+        " dep:mortar,starter_kit | tasks: have 1 Wood Dust |"
         " rewards: 8 Wood Dust |"
         " desc: Put a log in the crafting grid with your mortar to grind it "
         "into wood dust. Keep the mortar around, you'll grind the dust again "

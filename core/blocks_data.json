@@ -20,38 +20,12 @@
       "texFront": "assets/block/crafting_table_front.png"
     },
     {
-      "name": "Dirt",
-      "tex": "assets/block/dirt.png",
-      "solid": true,
-      "hardness": 0.5,
-      "drop": "Dirt"
-    },
-    {
       "name": "Glass",
       "tex": "assets/block/glass.png",
       "solid": true,
       "transparent": true,
       "hardness": 0.3,
       "drop": "Glass"
-    },
-    {
-      "name": "Grass",
-      "texTop": "assets/block/grass_top.png",
-      "texSide": "assets/block/grass_side.png",
-      "solid": true,
-      "transparent": false,
-      "hardness": 0.6,
-      "drop": "Dirt"
-    },
-    {
-      "name": "Oak Leaves",
-      "tex": "assets/block/leaves_oak.png",
-      "solid": true,
-      "transparent": true,
-      "hardness": 0.2,
-      "drop": "Oak Leaves",
-      "bonusDrop": "Stick",
-      "bonusChance": 12
     },
     {
       "name": "Oak Log",

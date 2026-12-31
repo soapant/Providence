@@ -340,11 +340,11 @@ int main(void) {
     BlockState *kst = StateAt(x0 + 1, y, z0);
     assert(BlockState_SetInt(kst, BLOCK_FACE_MODE_KEY, 1 << BLOCK_DIR_POS_X));
     ItemId sand = Item_FromName("Sand");
-    ItemId dirt = Item_FromName("Dirt");
-    assert(sand != ITEM_NONE && dirt != ITEM_NONE);
+    ItemId cobble = Item_FromName("Cobblestone");
+    assert(sand != ITEM_NONE && cobble != ITEM_NONE);
     assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
                                    (ItemStack){sand, 8, {0, 0}}));
-    assert(BlockState_SetItem(kst, "filter0", dirt));
+    assert(BlockState_SetItem(kst, "filter0", cobble));
     for (int t = 0; t < 60; t++)
       World_Tick(&w);
     assert(ItemAt(x0 + 2, y, z0, 0) == 0);
@@ -355,8 +355,8 @@ int main(void) {
     assert(ItemAt(x0 + 2, y, z0, 0) == 8);
     assert(ItemAt(x0, y, z0, 0) == 0);
     assert(World_BlockStateSetSlot(&w, x0, y, z0, 0,
-                                   (ItemStack){dirt, 8, {0, 0}}));
-    assert(BlockState_SetItem(kst, "filter0", dirt));
+                                   (ItemStack){cobble, 8, {0, 0}}));
+    assert(BlockState_SetItem(kst, "filter0", cobble));
     assert(BlockState_SetInt(kst, "filterMode", 1));
     for (int t = 0; t < 60; t++)
       World_Tick(&w);

@@ -50,15 +50,15 @@ static const char *INDEX_JSON =
     "{\"machine\":\"test_machine\","
     "\"inputs\":[{\"item\":\"Sand\",\"count\":1},{\"item\":\"Stick\",\"count\":"
     "1}],"
-    "\"outputs\":[{\"item\":\"Dirt\",\"count\":1}]},"
+    "\"outputs\":[{\"item\":\"Cobblestone\",\"count\":1}]},"
     "{\"machine\":\"test_machine\","
     "\"inputs\":[{\"tag\":[\"fuel\"],\"count\":1}],"
     "\"outputs\":[{\"item\":\"Stone\",\"count\":1}]},"
     "{\"machine\":\"test_machine\",\"mode\":0,"
-    "\"inputs\":[{\"item\":\"Dirt\",\"count\":1}],"
+    "\"inputs\":[{\"item\":\"Cobblestone\",\"count\":1}],"
     "\"outputs\":[{\"item\":\"Sand\",\"count\":1}]},"
     "{\"machine\":\"test_machine\",\"mode\":1,"
-    "\"inputs\":[{\"item\":\"Dirt\",\"count\":1}],"
+    "\"inputs\":[{\"item\":\"Cobblestone\",\"count\":1}],"
     "\"outputs\":[{\"item\":\"Stone\",\"count\":1}]},"
     "{\"machine\":\"test_machine\",\"mode\":1,"
     "\"inputs\":[{\"item\":\"Glass\",\"count\":1}],"
@@ -161,8 +161,8 @@ int main(void) {
 
   ItemId sand = Item_FromName("Sand");
   ItemId glass = Item_FromName("Glass");
-  ItemId dirt = Item_FromName("Dirt");
-  assert(sand != ITEM_NONE && glass != ITEM_NONE && dirt != ITEM_NONE);
+  ItemId cobble = Item_FromName("Cobblestone");
+  assert(sand != ITEM_NONE && glass != ITEM_NONE && cobble != ITEM_NONE);
   ItemStack both[2] = {{sand, 1, 0, 0}, {stick, 1, 0, 0}};
   const Recipe *m1 = Recipes_MatchExtended("test_machine", both, 2, NULL, 0);
   assert(m1 != NULL);
@@ -175,12 +175,12 @@ int main(void) {
   ItemStack wrongOnly[1] = {{stone, 1, 0, 0}};
   assert(Recipes_MatchExtended("test_machine", wrongOnly, 1, NULL, 0) == NULL);
 
-  ItemStack dirtIn[1] = {{dirt, 1, 0, 0}};
+  ItemStack cobbleIn[1] = {{cobble, 1, 0, 0}};
   const Recipe *mode0 =
-      Recipes_MatchExtendedMode("test_machine", dirtIn, 1, NULL, 0, 0);
+      Recipes_MatchExtendedMode("test_machine", cobbleIn, 1, NULL, 0, 0);
   assert(mode0 != NULL && Recipe_Output(mode0)->item == sand);
   const Recipe *mode1 =
-      Recipes_MatchExtendedMode("test_machine", dirtIn, 1, NULL, 0, 1);
+      Recipes_MatchExtendedMode("test_machine", cobbleIn, 1, NULL, 0, 1);
   assert(mode1 != NULL && Recipe_Output(mode1)->item == stone);
   ItemStack glassIn[1] = {{glass, 1, 0, 0}};
   assert(Recipes_MatchExtendedMode("test_machine", glassIn, 1, NULL, 0, 0) ==

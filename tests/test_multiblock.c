@@ -193,10 +193,10 @@ int main(void) {
 
   BlockId furnace = Block_FromName("Furnace");
   BlockId stone = Block_FromName("Stone");
-  BlockId dirt = Block_FromName("Dirt");
+  BlockId cobble = Block_FromName("Cobblestone");
   BlockId sand = Block_FromName("Sand");
   assert(furnace != BLOCK_AIR && stone != BLOCK_AIR);
-  assert(dirt != BLOCK_AIR && sand != BLOCK_AIR);
+  assert(cobble != BLOCK_AIR && sand != BLOCK_AIR);
 
   const MachineDef *ivBus = Machine_Find("iv_input_bus");
   const MachineDef *maxBus = Machine_Find("max_input_bus");
@@ -217,11 +217,11 @@ int main(void) {
   World_SetBlock(&w, 9, -20, 10, stone);
   World_SetBlock(&w, 11, -20, 10, stone);
   World_SetBlock(&w, 10, -19, 10, stone);
-  World_SetBlock(&w, 10, -20, 9, dirt);
+  World_SetBlock(&w, 10, -20, 9, cobble);
   World_SetBlock(&w, 11, -19, 10, sand);
-  World_SetBlock(&w, 10, -20, 11, dirt);
+  World_SetBlock(&w, 10, -20, 11, cobble);
 
-  BlockId casingAlts[2] = {stone, dirt};
+  BlockId casingAlts[2] = {stone, cobble};
   MultiblockCell cellsA[7] = {
       MB_CELL(0, 0, 0, furnace),
       MB_CELL(-1, 0, 0, stone),
@@ -237,7 +237,7 @@ int main(void) {
   assert(!Multiblock_Form(&w, 10, -20, 10, &patternA));
   assert(!Multiblock_IsFormed(&w, 10, -20, 10));
 
-  World_SetBlock(&w, 11, -19, 10, dirt);
+  World_SetBlock(&w, 11, -19, 10, cobble);
   assert(Multiblock_Check(&w, 10, -20, 10, &patternA) == MB_OK);
   assert(Multiblock_Form(&w, 10, -20, 10, &patternA));
   assert(Multiblock_IsFormed(&w, 10, -20, 10));
@@ -334,7 +334,7 @@ int main(void) {
 
   World_SetBlock(&w, 30, -20, -5, furnace);
   World_SetBlockFacing(&w, 30, -20, -5, BLOCK_FACING_NEG_Z);
-  BlockId cycle[3] = {stone, dirt, sand};
+  BlockId cycle[3] = {stone, cobble, sand};
   MultiblockCell *cellsHuge = malloc(41 * sizeof(MultiblockCell));
   assert(cellsHuge != NULL);
   cellsHuge[0] = (MultiblockCell)MB_CELL(0, 0, 0, furnace);

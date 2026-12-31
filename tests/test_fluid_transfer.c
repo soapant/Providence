@@ -24,8 +24,8 @@ int main(void) {
   FluidId water = Fluid_Register((FluidDef){"water"});
   World w;
   World_Init(&w, 0);
-  World_SetBlock(&w, 0, -20, 0, Block_FromName("Dirt"));
-  World_SetBlock(&w, 1, -20, 0, Block_FromName("Dirt"));
+  World_SetBlock(&w, 0, -20, 0, Block_FromName("Stone"));
+  World_SetBlock(&w, 1, -20, 0, Block_FromName("Stone"));
   World_BlockStateEnsureFluids(&w, 0, -20, 0, 1);
   World_BlockStateSetFluid(&w, 0, -20, 0, 0, water, 500, 1000);
   World_BlockStateEnsureFluids(&w, 1, -20, 0, 1);
@@ -42,7 +42,7 @@ int main(void) {
   ItemId cell = Item_FromName("Fluid Cell");
   assert(cell != ITEM_NONE);
   assert(ItemStack_Max(cell) == 64);
-  World_SetBlock(&w, 2, -20, 0, Block_FromName("Dirt"));
+  World_SetBlock(&w, 2, -20, 0, Block_FromName("Stone"));
   World_BlockStateEnsureFluids(&w, 2, -20, 0, 1);
   World_BlockStateSetFluid(&w, 2, -20, 0, 0, FLUID_NONE, 0, 2000);
   BlockState *cellState = World_GetBlockState(&w, 2, -20, 0);

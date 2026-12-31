@@ -3,7 +3,7 @@
     {
       "block": "Sand",
       "weight": 1200,
-      "host": "Grass",
+      "host": "Stone",
       "shape": "patch",
       "radiusMin": 4,
       "radiusMax": 9,
@@ -12,7 +12,7 @@
     {
       "block": "Clay",
       "weight": 600,
-      "host": "Grass",
+      "host": "Stone",
       "shape": "patch",
       "radiusMin": 3,
       "radiusMax": 6,
@@ -21,7 +21,7 @@
     {
       "block": "Kaolin Clay",
       "weight": 300,
-      "host": "Grass",
+      "host": "Stone",
       "shape": "patch",
       "radiusMin": 2,
       "radiusMax": 5,
@@ -30,7 +30,7 @@
     {
       "block": "Salt",
       "weight": 600,
-      "host": "Grass",
+      "host": "Stone",
       "shape": "patch",
       "radiusMin": 3,
       "radiusMax": 7,
@@ -48,7 +48,7 @@
     },
     {
       "block": "Chromite Ore",
-      "host": "Grass",
+      "host": "Stone",
       "weight": 650,
       "radiusMin": 2,
       "radiusMax": 5,
@@ -58,7 +58,7 @@
     },
     {
       "block": "Tantalite Ore",
-      "host": "Grass",
+      "host": "Stone",
       "weight": 650,
       "radiusMin": 2,
       "radiusMax": 5,

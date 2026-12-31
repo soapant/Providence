@@ -454,10 +454,10 @@ int main(void) {
 
   {
     ItemId glass = Item_FromName("Glass");
-    ItemId dirt = Item_FromName("Dirt");
-    assert(glass != ITEM_NONE && dirt != ITEM_NONE);
+    ItemId cobble = Item_FromName("Cobblestone");
+    assert(glass != ITEM_NONE && cobble != ITEM_NONE);
     AddTestRecipe("test_eu_machine", (Ingredient[]){Ing(glass, 1)}, 1,
-                  (Ingredient[]){Ing(dirt, 1)}, 1, RECIPE_ENERGY_NONE, 0, 2);
+                  (Ingredient[]){Ing(cobble, 1)}, 1, RECIPE_ENERGY_NONE, 0, 2);
     Machine mc = Place(2, y, 6, "Test Multi Recipe Machine");
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     *BlockState_Slot(mc.st, 0) = (ItemStack){glass, 1, {0, 0}};
@@ -465,7 +465,7 @@ int main(void) {
     for (int i = 0; i < 50 && BlockState_Slot(mc.st, 1)->count == 0; i++)
       Machine_ProcessRecipe(&ctx, -1, NULL, 4);
     assert(BlockState_Slot(mc.st, 0)->count == 0);
-    assert(BlockState_Slot(mc.st, 1)->id == dirt &&
+    assert(BlockState_Slot(mc.st, 1)->id == cobble &&
            BlockState_Slot(mc.st, 1)->count == 1);
   }
 

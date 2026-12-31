@@ -314,6 +314,17 @@ void Game_Init(GameState *game) {
                             game->mainInv, INV_SLOTS, game->craftInv, 9,
                             &game->cursorStack, &game->hotbarSlot);
 
+  if (!hasSave) {
+    ItemId pickaxe = Item_FromName("Pickaxe");
+    ItemId oakLog = Item_FromName("Oak Log");
+    if (pickaxe != ITEM_NONE)
+      game->mainInv[MAIN_INV_SLOTS] =
+          (ItemStack){pickaxe, (U128)1, {0, 0}, 0, 0};
+    if (oakLog != ITEM_NONE)
+      game->mainInv[MAIN_INV_SLOTS + 1] =
+          (ItemStack){oakLog, (U128)4, {0, 0}, 0, 0};
+  }
+
   Player_Init(&game->player, &game->world);
   if (hasSave) {
     Player_SetPose(&game->player, savedPos, yaw, pitch);

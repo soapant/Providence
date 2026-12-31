@@ -62,7 +62,7 @@ static int CollectOres(World *w, OreFound **out) {
   int cap = 0;
   OreFound *arr = NULL;
   for (int x = -64; x < 64; x++) {
-    for (int y = -32; y < 3; y++) {
+    for (int y = -32; y < 64; y++) {
       for (int z = -64; z < 64; z++) {
         BlockId id = (BlockId)World_GetBlock(w, x, y, z);
         if (id == BLOCK_AIR)
@@ -93,7 +93,7 @@ static void CollectNamed(World *w, const char *name, OreFound **out,
   int cap = 0;
   OreFound *arr = NULL;
   for (int x = -64; x < 64; x++) {
-    for (int y = -32; y < 3; y++) {
+    for (int y = -32; y < 64; y++) {
       for (int z = -64; z < 64; z++) {
         BlockId id = (BlockId)World_GetBlock(w, x, y, z);
         if (id == BLOCK_AIR)
@@ -112,6 +112,41 @@ static void CollectNamed(World *w, const char *name, OreFound **out,
   }
   *out = arr;
   *outCount = count;
+}
+
+static void AssertFlatPlane(World *w) {
+  BlockId stone = Block_FromName("Stone");
+  int bottomY = WORLD_FLAT_Y - WORLD_FLAT_THICKNESS + 1;
+  assert(stone != BLOCK_AIR);
+
+  for (int x = -32; x < 32; x++) {
+    for (int z = -32; z < 32; z++) {
+      for (int y = WORLD_HEIGHT_BASE; y < bottomY; y++) {
+        BlockId id = (BlockId)World_GetBlock(w, x, y, z);
+        assert(id == BLOCK_AIR);
+      }
+
+      for (int y = bottomY; y < WORLD_FLAT_Y; y++) {
+        BlockId id = (BlockId)World_GetBlock(w, x, y, z);
+        assert(id == stone);
+      }
+
+      BlockId plane = (BlockId)World_GetBlock(w, x, WORLD_FLAT_Y, z);
+      assert(plane != BLOCK_AIR);
+      if (plane != stone) {
+        OreGenDepositInfo info;
+        assert(OreGen_FindDepositForBlock(plane, &info));
+      }
+
+      for (int y = WORLD_FLAT_Y + 1; y <= WORLD_FLAT_Y + 32; y++) {
+        BlockId id = (BlockId)World_GetBlock(w, x, y, z);
+        if (id != BLOCK_AIR) {
+          OreGenDepositInfo info;
+          assert(OreGen_FindDepositForBlock(id, &info));
+        }
+      }
+    }
+  }
 }
 
 static int FloorChunkCoord(int v) {
@@ -189,6 +224,7 @@ int main(void) {
   World w1;
   World_Init(&w1, 31337);
   PumpWorld(&w1);
+  AssertFlatPlane(&w1);
   OreFound *a = NULL;
   int countA = CollectOres(&w1, &a);
   assert(countA > 50);

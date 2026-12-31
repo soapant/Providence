@@ -206,7 +206,6 @@ static void DepositLoadData(const char *path) {
     Json_Free(root);
   }
 
-  BlockId grassId = Block_FromName("Grass");
   for (int i = 0; i < oreEntryCount && depositCount < DEPOSIT_MAX; i++) {
     if (DepositHasBlock(oreEntries[i].oreBlock))
       continue;
@@ -220,25 +219,22 @@ static void DepositLoadData(const char *path) {
       w = 400;
     if (w < 8)
       w = 8;
-    BlockId hosts[2] = {grassId, oreStoneId};
-    for (int h = 0; h < 2 && depositCount < DEPOSIT_MAX; h++) {
-      if (hosts[h] == BLOCK_AIR)
-        continue;
-      DepositEntry *e = &deposits[depositCount];
-      memset(e, 0, sizeof(*e));
-      e->block = oreEntries[i].oreBlock;
-      e->host = hosts[h];
-      e->weight = w / 2 < 2 ? 2 : w / 2;
-      e->radiusMin = 2;
-      e->radiusMax = 4;
-      e->depth = 2;
-      e->patch = true;
-      e->surfaceHost = true;
-      e->infinite = true;
-      e->key = DepositStableKey(e);
-      depositTotalWeight += e->weight;
-      depositCount++;
-    }
+    if (oreStoneId == BLOCK_AIR)
+      continue;
+    DepositEntry *e = &deposits[depositCount];
+    memset(e, 0, sizeof(*e));
+    e->block = oreEntries[i].oreBlock;
+    e->host = oreStoneId;
+    e->weight = w;
+    e->radiusMin = 2;
+    e->radiusMax = 4;
+    e->depth = 2;
+    e->patch = true;
+    e->surfaceHost = true;
+    e->infinite = true;
+    e->key = DepositStableKey(e);
+    depositTotalWeight += e->weight;
+    depositCount++;
   }
 }
 
@@ -317,6 +313,9 @@ static bool DepositRollChunkStable(World *world, int chunkX, int chunkZ,
 
 static void DepositPlacePatch(Chunk *chunk, const DepositEntry *e, int cx,
                               int cz, int radius) {
+  int planeLy = WORLD_FLAT_Y - WORLD_HEIGHT_BASE;
+  if (planeLy < 0 || planeLy >= WORLD_HEIGHT)
+    return;
   for (int lx = 0; lx < CHUNK_SIZE; lx++) {
     for (int lz = 0; lz < CHUNK_SIZE; lz++) {
       int gx = chunk->chunkX * CHUNK_SIZE + lx;
@@ -324,23 +323,14 @@ static void DepositPlacePatch(Chunk *chunk, const DepositEntry *e, int cx,
       int dx = gx - cx, dz = gz - cz;
       if (dx * dx + dz * dz > radius * radius)
         continue;
-      for (int ly = WORLD_HEIGHT - 1; ly >= 0; ly--) {
-        int wy = ly + WORLD_HEIGHT_BASE;
-        if (wy < e->yMin || wy > e->yMax)
-          continue;
-        BlockId top = chunk->blocks[lx][ly][lz];
-        if (top == BLOCK_AIR)
-          continue;
-        if (top != e->host) {
-          if (e->surfaceHost)
-            break;
-          continue;
-        }
-        for (int k = 0; k < e->depth && ly - k >= 0; k++) {
-          if (chunk->blocks[lx][ly - k][lz] == e->host)
-            chunk->blocks[lx][ly - k][lz] = e->block;
-        }
-        break;
+      if (chunk->blocks[lx][planeLy][lz] != e->host)
+        continue;
+      for (int k = 0; k < e->depth; k++) {
+        int wy = WORLD_FLAT_Y + k;
+        int ly = wy - WORLD_HEIGHT_BASE;
+        if (ly < 0 || ly >= WORLD_HEIGHT)
+          break;
+        chunk->blocks[lx][ly][lz] = e->block;
       }
     }
   }
@@ -348,24 +338,34 @@ static void DepositPlacePatch(Chunk *chunk, const DepositEntry *e, int cx,
 
 static void DepositPlaceBlob(Chunk *chunk, const DepositEntry *e, int cx,
                              int cy, int cz, int radius) {
-  for (int ox = -radius; ox <= radius; ox++)
-    for (int oy = -radius; oy <= radius; oy++)
-      for (int oz = -radius; oz <= radius; oz++) {
-        if (ox * ox + oy * oy + oz * oz > radius * radius)
-          continue;
-        int wx = cx + ox, wy = cy + oy, wz = cz + oz;
-        if (wy < e->yMin || wy > e->yMax)
-          continue;
-        int lx = wx - chunk->chunkX * CHUNK_SIZE;
-        int lz = wz - chunk->chunkZ * CHUNK_SIZE;
-        if (lx < 0 || lx >= CHUNK_SIZE || lz < 0 || lz >= CHUNK_SIZE)
-          continue;
+  (void)cy;
+  int planeLy = WORLD_FLAT_Y - WORLD_HEIGHT_BASE;
+  if (planeLy < 0 || planeLy >= WORLD_HEIGHT)
+    return;
+  for (int ox = -radius; ox <= radius; ox++) {
+    for (int oz = -radius; oz <= radius; oz++) {
+      int horizontal2 = radius * radius - ox * ox - oz * oz;
+      if (horizontal2 < 0)
+        continue;
+      int height = 0;
+      while ((height + 1) * (height + 1) <= horizontal2)
+        height++;
+      int wx = cx + ox, wz = cz + oz;
+      int lx = wx - chunk->chunkX * CHUNK_SIZE;
+      int lz = wz - chunk->chunkZ * CHUNK_SIZE;
+      if (lx < 0 || lx >= CHUNK_SIZE || lz < 0 || lz >= CHUNK_SIZE)
+        continue;
+      if (chunk->blocks[lx][planeLy][lz] != e->host)
+        continue;
+      for (int d = 0; d <= height; d++) {
+        int wy = WORLD_FLAT_Y + d;
         int ly = wy - WORLD_HEIGHT_BASE;
         if (ly < 0 || ly >= WORLD_HEIGHT)
-          continue;
-        if (chunk->blocks[lx][ly][lz] == e->host)
-          chunk->blocks[lx][ly][lz] = e->block;
+          break;
+        chunk->blocks[lx][ly][lz] = e->block;
       }
+    }
+  }
 }
 
 static void DepositPlaceInChunk(World *world, Chunk *chunk) {

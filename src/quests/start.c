@@ -7,7 +7,7 @@ QUEST_CHAPTER(StartQuests, "start", "Introduction", "Oak Log", VOLT_ULV) {
         " You build and feed machines."
         " Past the basics, everything unlocks through Science: craft a science"
         " pack, then use it to raise your tech tier."
-        " Explore for ore veins and gas nodes at the start, automate "
+        " Mine exposed ore veins and collect gas nodes at the start, automate "
         "everything, and climb"
         " from ULV to MAX and through Providence's custom machinery.");
 
