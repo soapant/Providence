@@ -161,7 +161,7 @@ static void BenchIntegratedStorage(void) {
   World_SetBlock(&w, x + 1, y, z, cable);
   World_SetBlock(&w, x + 2, y, z, terminal);
   World_SetBlock(&w, x + 1, y - 1, z, itemBus);
-  World_SetBlock(&w, x + 2, y - 1, z, chest);
+  World_SetBlock(&w, x + 2, y - 1, z, crate);
   World_SetBlock(&w, x + 1, y + 1, z, fluidBus);
   World_SetBlock(&w, x + 2, y + 1, z, drum);
   for (int i = 0; i < 20; i++)
@@ -169,7 +169,7 @@ static void BenchIntegratedStorage(void) {
   World_EnsureBlockRuntimeState(&w, x, y, z, ctrl);
   World_EnsureBlockRuntimeState(&w, x + 1, y - 1, z, itemBus);
   World_EnsureBlockRuntimeState(&w, x + 1, y + 1, z, fluidBus);
-  World_EnsureBlockRuntimeState(&w, x + 2, y - 1, z, chest);
+  World_EnsureBlockRuntimeState(&w, x + 2, y - 1, z, crate);
   World_EnsureBlockRuntimeState(&w, x + 2, y + 1, z, drum);
   World_BlockStateSetInt(&w, x + 1, y - 1, z, "is_bus_mode", 0);
   World_BlockStateSetInt(&w, x + 1, y + 1, z, "is_bus_mode", 0);
@@ -816,7 +816,7 @@ int main(void) {
   BenchVariant("hv crystal puller (idle)", "HV Crystal Puller", 4, 0, NULL);
   BenchVariant("hv crystal puller (+core)", "HV Crystal Puller", 4, 0,
                "Providence 1 Core");
-  BenchVariant("crate (27 slots)", "Chest", 27, 1, NULL);
+  BenchVariant("crate (27 slots)", "Crate", 27, 1, NULL);
   BenchMultiblock("dummy multiblock small (5c)", dummySmallCells,
                   (int)(sizeof(dummySmallCells) / sizeof(dummySmallCells[0])),
                   5, MB_BENCH_STRUCTURES, MB_BENCH_ITERS, true, false);
