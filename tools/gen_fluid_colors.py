@@ -43,8 +43,6 @@ def main():
             continue
         src = os.path.join(FLUID_DIR, name)
         out = os.path.join(FLUID_DIR, name[:-4] + "_fluid.png")
-        if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
-            continue
         try:
             w, h, px = read_png_rgba(src)
         except ValueError as e:
@@ -52,6 +50,13 @@ def main():
             continue
         r, g, b = dominant_color(w, h, px)
         rgba = bytearray(bytes((r, g, b, 255)) * (SWATCH_SIZE * SWATCH_SIZE))
+        if os.path.exists(out):
+            try:
+                ow, oh, opx = read_png_rgba(out)
+                if ow == SWATCH_SIZE and oh == SWATCH_SIZE and bytes(opx) == bytes(rgba):
+                    continue
+            except ValueError:
+                pass
         write_png_rgba(out, SWATCH_SIZE, SWATCH_SIZE, rgba)
         generated += 1
     print(f"fluid swatches: {generated} generated")

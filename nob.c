@@ -831,7 +831,7 @@ static bool gen_textures(bool force) {
        .name_template = "{color}_ore",
        .require_flag = true,
        .keep_gray = true,
-       .exclude_name = "block_base.png"},
+       .exclude_name = "block_base.png,frame_base.png"},
       {.dir = "assets/block/ores",
        .name = "block_base.png",
        .data = "core/material_data.json",

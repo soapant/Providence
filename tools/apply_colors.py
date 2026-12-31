@@ -446,7 +446,12 @@ def main():
                 print(f'skip {out_path}')
                 continue
             if os.path.exists(out_path) and not args.override and not args.force:
-                print(f'skip {out_path}')
+                if not up_to_date and rgba is None:
+                    w, h, rgba = read_png_rgba(png)
+                    rendered = render_output(rgba, rgb, args.keep_gray, under[2] if under else None)
+                    if png_matches(out_path, w, h, rendered):
+                        cache[cache_key] = {'hex': hexcol, 'base_sig': base_sig, 'mode': cache_mode}
+                        cache_dirty = True
                 continue
             if rgba is None:
                 w, h, rgba = read_png_rgba(png)
