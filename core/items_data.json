@@ -78,7 +78,7 @@
   },
   {
     "name": "Rod Casting Mold",
-    "icon": "assets/item/rod_extruder_mold.png",
+    "icon": "assets/item/rod_casting_mold.png",
     "maxStack": 16,
     "type": "material",
     "displayName": "Rod Casting Mold"
