@@ -672,13 +672,6 @@
     "displayName": "Aluminium Hydroxide Dust"
   },
   {
-    "name": "Wet Salt",
-    "icon": "assets/item/wet_salt.png",
-    "maxStack": 64,
-    "type": "material",
-    "displayName": "Wet Salt"
-  },
-  {
     "name": "Unfired Ceramic Tile",
     "icon": "assets/item/unfired_ceramic_tile.png",
     "maxStack": 64,
@@ -709,13 +702,6 @@
     "block": "Salt",
     "tags": "worldgen",
     "displayName": "Salt"
-  },
-  {
-    "name": "Lime Mud",
-    "icon": "assets/item/lime_mud.png",
-    "maxStack": 64,
-    "type": "material",
-    "displayName": "Lime Mud"
   },
   {
     "name": "SMD Capacitor",
