@@ -51,7 +51,7 @@ RECIPE_MODULE(TailingsReprocessRecipes, "crusher", VOLT_ULV) {
 }
 
 static const char *const recyclableForms[] = {
-    "coil",     "foil",  "gear",  "gear_small", "lens",   "pipe",      "ring",
+    "coil",     "foil",  "gear",  "lens",   "pipe",      "ring",
     "rod_long", "rotor", "screw", "spring",     "washer", "wire_fine",
 };
 

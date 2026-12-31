@@ -22,7 +22,6 @@ static const ComponentCraftRelation componentCraftRelations[] = {
     {"bolt", "ingot", 1, 2, "tool:file", "I..", ".T.", "..."},
     {"rotor", "ingot", 4, 1, "tool:hammer", ".I.", "ITI", ".I."},
     {"gear", "ingot", 4, 1, "tool:file", ".I.", "ITI", ".I."},
-    {"gear_small", "ingot", 2, 1, "tool:file", "I..", "I..", "T.."},
     {"pipe", "plate", 4, 1, "tool:hammer", "II.", "IIT", "..."},
     {"foil", "plate", 1, 1, "tool:hammer", "I..", ".T.", "..."},
     {"spring", "rod", 3, 1, "tool:file", "II.", ".I.", "T.."},
@@ -120,8 +119,6 @@ RECIPE_MODULE(ComponentCraftingRecipes, "crafting_table", VOLT_ULV) {
   shaped("1 Molded Housing", "CC.", "CCT", "...", "C=Molding Compound",
          "T=~1 tool:hammer");
   shaped("1 Extruder Mold Gear", "PIP", ".T.", "PI.", "P=Steel Plate",
-         "I=Steel Ingot", "T=~1 tool:hammer");
-  shaped("1 Extruder Mold Small Gear", "PPP", "ITI", "...", "P=Steel Plate",
          "I=Steel Ingot", "T=~1 tool:hammer");
   shaped("1 Extruder Mold Rotor", ".P.", "ITI", "PP.", "P=Steel Plate",
          "I=Steel Ingot", "T=~1 tool:hammer");

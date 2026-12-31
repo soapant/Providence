@@ -934,7 +934,6 @@ static const struct {
     {"dust_tiny", "Tiny Dust"},
     {"foil", "Foil"},
     {"gear", "Gear"},
-    {"gear_small", "Small Gear"},
     {"lens", "Lens"},
     {"nugget", "Nugget"},
     {"plate", "Plate"},

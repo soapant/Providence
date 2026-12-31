@@ -61,9 +61,9 @@ static const CasingRecipe casingRecipes[] = {
      "Steel Spring + 72mB molten_tin -> 2 Filter Press Casing | 10s",
      VOLT_LV, VOLT_LV},
     {"1 Steel Frame Block + 4 Iron Plate + 2 Long Steel Rod + 2 Ball Bearing + "
-     "1 Small Steel Gear + 2 Gasket -> 2 Lathe Casing | 20s",
+     "1 Steel Gear + 2 Gasket -> 2 Lathe Casing | 20s",
      "1 Steel Frame Block + 3 Iron Plate + 1 Long Steel Rod + 1 Ball Bearing + "
-     "1 Small Steel Gear + 100mB lubricant -> 2 Lathe Casing | 10s",
+     "1 Steel Gear + 100mB lubricant -> 2 Lathe Casing | 10s",
      VOLT_LV, VOLT_LV},
     {"1 Tin Frame Block + 4 Tin Plate + 2 Glass + 2 Drum + 2 Rubber + 2 Gasket "
      "-> 2 Purifying Casing | 20s",
@@ -120,9 +120,9 @@ static const CasingRecipe casingRecipes[] = {
      "1 Steel Frame Block + 4 Iron Plate + 2 Copper Pipe + 1 Steel Ring + 1 "
      "Mechanical Seal + 144mB lubricant -> 2 Hydraulic Casing | 10s",
      VOLT_LV, VOLT_LV},
-    {"1 Iron Frame Block + 4 Iron Plate + 2 Steel Baffles + 1 Small Steel Gear "
+    {"1 Iron Frame Block + 4 Iron Plate + 2 Steel Baffles + 1 Steel Gear "
      "+ 2 Steel Rod + 2 Gasket -> 2 Milling Casing | 20s",
-     "1 Iron Frame Block + 3 Iron Plate + 2 Steel Baffles + 1 Small Steel Gear "
+     "1 Iron Frame Block + 3 Iron Plate + 2 Steel Baffles + 1 Steel Gear "
      "+ 72mB molten_tin -> 2 Milling Casing | 10s",
      VOLT_LV, VOLT_LV},
     {"1 Lead Frame Block + 4 Lead Plate + 4 Rubber + 2 PVC Sheet + 2 "

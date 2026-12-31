@@ -48,7 +48,6 @@ static const struct {
     {"shard", "{c} Shard"},
     {"sludge", "{c} Sludge"},
     {"gear", "{c} Gear"},
-    {"gear_small", "Small {c} Gear"},
     {"plate", "{c} Plate"},
     {"plate_double", "Double {c} Plate"},
     {"plate_dense", "Dense {c} Plate"},

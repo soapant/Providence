@@ -223,13 +223,6 @@
       "displayName": "Extruder Mold Gear"
     },
     {
-      "name": "Extruder Mold Small Gear",
-      "icon": "assets/item/small_gear_extruder_mold.png",
-      "maxStack": 16,
-      "type": "material",
-      "displayName": "Extruder Mold Small Gear"
-    },
-    {
       "name": "Extruder Mold Rotor",
       "icon": "assets/item/rotor_extruder_mold.png",
       "maxStack": 16,
