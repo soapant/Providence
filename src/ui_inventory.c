@@ -435,6 +435,9 @@ void UiInventory_Update(GameState *game) {
   }
   if (isRmbFluidHandled)
     sl = NULL;
+  static bool shiftSweepHeld = false;
+  bool shiftHeldNow = Input_ModDown(INPUT_MOD_SHIFT) && IsMouseButtonDown(MOUSE_BUTTON_LEFT);
+  if (!shiftHeldNow) shiftSweepHeld = false;
   if (sl != NULL) {
     bool isCraftOut = (!game->guiOpen) && (sl->flags & GUI_SLOT_FLAG_GHOST) &&
                       (sl->flags & GUI_SLOT_FLAG_OUTPUT);
@@ -479,23 +482,32 @@ void UiInventory_Update(GameState *game) {
         }
       }
     } else if (shift && leftHeld && !(sl->flags & GUI_SLOT_FLAG_ITEM_LIST)) {
+      static void *lastShiftPtr = NULL;
+      static uint32_t lastShiftId = 0;
+      static uint64_t lastShiftCount = 0;
+      if (!shiftSweepHeld) {
+        lastShiftPtr = NULL;
+        lastShiftId = 0;
+        lastShiftCount = 0;
+      }
+      shiftSweepHeld = true;
       ItemStack slStack = Gui_GetSlotStack(sl);
       ItemStack *seenPtr = sl->worldBound ? &sl->worldCache : sl->stack;
-      if (slStack.count > 0 && seenPtr != NULL) {
-        bool seen = false;
-        for (int di = 0; di < game->dragCount; di++)
-          if (game->dragStacks[di] == seenPtr) {
-            seen = true;
-            break;
-          }
-        if (!seen && game->dragCount < 128) {
-          game->dragStacks[game->dragCount++] = seenPtr;
-          game->dragBtn = 3;
-          if (game->guiOpen && game->gui.screenKind == 110) {
-            (void)IS_QuickDeposit(game, sl);
-          } else
-            QuickMove(game, sl, screen);
-        }
+      bool sameAsLast = (seenPtr == lastShiftPtr && slStack.id == (ItemId)lastShiftId &&
+                         (uint64_t)slStack.count == lastShiftCount);
+      if (slStack.count > 0 && seenPtr != NULL && !sameAsLast) {
+        lastShiftPtr = seenPtr;
+        lastShiftId = (uint32_t)slStack.id;
+        lastShiftCount = (uint64_t)slStack.count;
+        game->dragBtn = 3;
+        if (game->guiOpen && game->gui.screenKind == 110) {
+          (void)IS_QuickDeposit(game, sl);
+        } else
+          QuickMove(game, sl, screen);
+      } else if (slStack.count == 0 || seenPtr == NULL) {
+        lastShiftPtr = NULL;
+        lastShiftId = 0;
+        lastShiftCount = 0;
       }
     } else if (shift && leftPressed && game->guiOpen &&
                game->gui.screenKind == 110 &&
