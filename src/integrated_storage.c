@@ -4402,6 +4402,45 @@ static ItemId IS_WirelessTerminalItemId(void) {
   return id;
 }
 
+static bool IS_OpenWirelessPayload(GameState *game, ISWirelessPayload *p) {
+  if (game == NULL || p == NULL || !p->bound)
+    return false;
+  ISContext ctx;
+  if (!IS_Open(&ctx, &game->world, p->x, p->y, p->z) &&
+      !IS_OpenAnchor(&ctx, &game->world, p->x, p->y, p->z))
+    return false;
+  if (ctx.hasAnchor) {
+    p->x = ctx.anchor.x;
+    p->y = ctx.anchor.y;
+    p->z = ctx.anchor.z;
+    p->bound = 1;
+  }
+  bool ok = IS_TerminalOpenContext(&ctx, game, "Wireless Integrated Storage",
+                                   p->x, p->y, p->z, true);
+  if (!ok)
+    IS_Close(&ctx);
+  return ok;
+}
+
+static bool IS_WirelessTerminalKeybind(GameState *game, void *user) {
+  (void)user;
+  if (game == NULL || game->guiOpen || game->invOpen)
+    return false;
+  ItemId id = IS_WirelessTerminalItemId();
+  if (id == ITEM_NONE)
+    return false;
+  ItemStack *st = Game_HeldStack(game);
+  if (st == NULL || st->id != id)
+    st = Game_FindInventoryStack(game, id);
+  if (st == NULL || st->id != id)
+    return false;
+  ISWirelessPayload *p =
+      (ISWirelessPayload *)ItemInstance_Get(IS_WIRELESS_INSTANCE_KIND, st);
+  if (p == NULL || !p->bound)
+    return false;
+  return IS_OpenWirelessPayload(game, p);
+}
+
 static bool IS_WirelessTerminalUse(Item *item, ItemStack *stack,
                                    GameState *game, int button, bool holding) {
   (void)item;
@@ -4443,21 +4482,8 @@ static bool IS_WirelessTerminalUse(Item *item, ItemStack *stack,
   if (!p->bound)
     return true;
 
-  ISContext ctx;
-  if (!IS_Open(&ctx, &game->world, p->x, p->y, p->z) &&
-      !IS_OpenAnchor(&ctx, &game->world, p->x, p->y, p->z))
-    return true;
-  if (ctx.hasAnchor) {
-    p->x = ctx.anchor.x;
-    p->y = ctx.anchor.y;
-    p->z = ctx.anchor.z;
-    p->bound = 1;
-  }
-  bool ok = IS_TerminalOpenContext(&ctx, game, "Wireless Integrated Storage",
-                                   p->x, p->y, p->z, true);
-  if (!ok)
-    IS_Close(&ctx);
-  return ok;
+  (void)IS_OpenWirelessPayload(game, p);
+  return true;
 }
 
 static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
@@ -5577,6 +5603,14 @@ static void IS_Init(void) {
     if (wit != NULL)
       wit->scienceTier = (uint8_t)VOLT_HV;
     Item_RegisterUseRuleNamed(wdef.name, IS_WirelessTerminalUse);
+    {
+      InputAction action = Input_RegisterAction(
+          "world.wireless_terminal", "Wireless Terminal", "World",
+          INPUT_CTX_WORLD, Input_KeyFromName("X"), 0);
+      if (action != INPUT_ACTION_INVALID)
+        Input_RegisterKeybind(action, KEYBIND_CTX_WORLD,
+                              IS_WirelessTerminalKeybind, NULL);
+    }
   }
   IS_RegisterProvider();
   IS_RegisterInterface();
