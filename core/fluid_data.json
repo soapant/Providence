@@ -2984,5 +2984,16 @@
     "tooltip": "MIBK-extracted Nb fluoride",
     "voltageTier": "MV",
     "timeValue": 1.5
+  },
+  {
+    "name": "process_water",
+    "hex": "#829aa6",
+    "hue_shift": "200.00",
+    "saturation": "21.62",
+    "brightness": "65.10",
+    "displayName": "Process Water",
+    "tooltip": "Recycled wash/leach water",
+    "voltageTier": "ULV",
+    "timeValue": 1.0
   }
 ]

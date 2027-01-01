@@ -137,13 +137,32 @@ bool World_FilterSet(World *world, int x, int y, int z, int face, bool fluid, in
                : BlockState_SetItem(st, key, (ItemId)id);
 }
 
+static bool BlockState_HasFaceFilter(BlockState *state) {
+  if (state == NULL)
+    return false;
+  for (int face = 0; face < BLOCK_DIR_COUNT; face++) {
+    for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
+      const char *k = Block_FilterSlotKey(face, i);
+      if (BlockState_GetItem(state, k, ITEM_NONE) != ITEM_NONE ||
+          BlockState_GetFluid(state, k, FLUID_NONE) != FLUID_NONE)
+        return true;
+    }
+    if (BlockState_GetInt(state, Block_FilterModeKey(face), 0) != 0)
+      return true;
+  }
+  return false;
+}
+
 bool BlockState_FilterAllows(BlockState *state, int face, bool fluid, uint32_t id) {
   if (state == NULL || id == 0)
     return true;
+  int useFace = face;
+  if (face >= 0 && !BlockState_HasFaceFilter(state))
+    useFace = -1;
   bool any = false;
   bool listed = false;
   for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
-    const char *key = Block_FilterSlotKey(face, i);
+    const char *key = Block_FilterSlotKey(useFace, i);
     uint32_t v = fluid ? (uint32_t)BlockState_GetFluid(state, key, FLUID_NONE)
                        : (uint32_t)BlockState_GetItem(state, key, ITEM_NONE);
     if (v == 0)
@@ -154,12 +173,9 @@ bool BlockState_FilterAllows(BlockState *state, int face, bool fluid, uint32_t i
       break;
     }
   }
-  if (!any) {
-    if (face >= 0)
-      return BlockState_FilterAllows(state, -1, fluid, id);
+  if (!any)
     return true;
-  }
-  bool blacklist = BlockState_GetInt(state, FilterModeKey(face), 0) != 0;
+  bool blacklist = BlockState_GetInt(state, FilterModeKey(useFace), 0) != 0;
   return blacklist ? !listed : listed;
 }
 
