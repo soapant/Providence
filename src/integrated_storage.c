@@ -206,6 +206,42 @@ static const ItemInstanceKind isPatternKind = {
     .deserialize = IS_PatternDeserialize,
 };
 
+#define IS_WIRELESS_INSTANCE_KIND "is_wireless_terminal"
+
+typedef struct {
+  int32_t x, y, z;
+  uint8_t bound;
+} ISWirelessPayload;
+
+static void IS_WirelessSerialize(const void *payload, SaveBuf *buf) {
+  const ISWirelessPayload *p = (const ISWirelessPayload *)payload;
+  if (buf == NULL || p == NULL)
+    return;
+  SaveBuf_I32(buf, p->x);
+  SaveBuf_I32(buf, p->y);
+  SaveBuf_I32(buf, p->z);
+  SaveBuf_U8(buf, p->bound);
+}
+
+static void IS_WirelessDeserialize(void *payload, SaveCursor *cur) {
+  ISWirelessPayload *p = (ISWirelessPayload *)payload;
+  uint8_t bound = 0;
+  if (cur == NULL || p == NULL)
+    return;
+  if (!SaveCursor_I32(cur, &p->x) || !SaveCursor_I32(cur, &p->y) ||
+      !SaveCursor_I32(cur, &p->z) || !SaveCursor_U8(cur, &bound))
+    return;
+  p->bound = bound ? 1 : 0;
+}
+
+static const ItemInstanceKind isWirelessKind = {
+    .name = IS_WIRELESS_INSTANCE_KIND,
+    .payloadSize = sizeof(ISWirelessPayload),
+    .stackCount = 0,
+    .serialize = IS_WirelessSerialize,
+    .deserialize = IS_WirelessDeserialize,
+};
+
 static ItemId IS_PatternItemId(void) {
   static ItemId id = ITEM_NONE;
   if (id == ITEM_NONE)
@@ -354,6 +390,8 @@ typedef struct {
   World *world;
   ISNode *nodes;
   ISNetSlot *net;
+  ISKey anchor;
+  bool hasAnchor;
   bool online;
 } ISContext;
 
@@ -410,6 +448,10 @@ static Rectangle isEncodeBtn;
 static void IS_BuildTerminalSlots(GuiScreen *s);
 static bool IS_TerminalInteract(World *world, int x, int y, int z,
                                 struct GameState *game);
+static bool IS_TerminalOpenContext(ISContext *ctx, struct GameState *game,
+                                   const char *title, int bx, int by, int bz,
+                                   bool detached);
+static bool IS_OpenAnchor(ISContext *ctx, World *w, int ax, int ay, int az);
 static void IS_OpenConfirm(GameState *game, int targetKind, ItemId item,
                            FluidId fluid);
 static void IS_OpenJobs(GameState *game);
@@ -575,6 +617,31 @@ static void IS_MergeSlotInto(ISNetSlot *dst, ISNetSlot *src) {
   }
 }
 
+static ISNetSlot *IS_FindNet(int ax, int ay, int az) {
+  ptrdiff_t idx = hmgeti(isNetworks, IS_MakeKey(ax, ay, az));
+  return idx >= 0 ? &isNetworks[idx] : NULL;
+}
+
+static void IS_SetContextAnchor(ISContext *ctx, ISKey anchor) {
+  if (ctx == NULL)
+    return;
+  ctx->anchor = anchor;
+  ctx->hasAnchor = true;
+}
+
+static bool IS_OpenAnchor(ISContext *ctx, World *w, int ax, int ay, int az) {
+  memset(ctx, 0, sizeof(*ctx));
+  if (w == NULL)
+    return false;
+  ctx->world = w;
+  ctx->net = IS_FindNet(ax, ay, az);
+  if (ctx->net == NULL)
+    return false;
+  IS_SetContextAnchor(ctx, IS_MakeKey(ax, ay, az));
+  ctx->online = true;
+  return true;
+}
+
 bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   memset(ctx, 0, sizeof(*ctx));
   if (w == NULL)
@@ -582,7 +649,7 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   ctx->world = w;
   ctx->nodes = IS_CollectNodes(w, x, y, z);
   if (arrlen(ctx->nodes) == 0)
-    return false;
+    return IS_OpenAnchor(ctx, w, x, y, z);
   bool hasController = false;
   ISKey controllerAnchor = IS_MakeKey(x, y, z);
   bool haveControllerAnchor = false;
@@ -598,7 +665,7 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
     }
   }
   if (!hasController)
-    return false;
+    return IS_OpenAnchor(ctx, w, x, y, z);
   ISKey anchor = controllerAnchor;
   ISKey *others = NULL;
   for (int i = 0; i < hmlen(isNetworks); i++) {
@@ -618,32 +685,15 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
       IS_MergeSlotInto(ctx->net, &isNetworks[sidx]);
       hmfree(isNetworks[sidx].items);
       hmfree(isNetworks[sidx].fluids);
-      isNetworks[sidx].items = NULL;
-      isNetworks[sidx].fluids = NULL;
       (void)hmdel(isNetworks, ok);
-      ctx->net = IS_GetOrCreateNet(anchor.x, anchor.y, anchor.z);
-    }
-    ptrdiff_t sjidx = hmgeti(isJobNetworks, ok);
-    if (sjidx >= 0) {
-      ptrdiff_t didx = hmgeti(isJobNetworks, anchor);
-      if (didx < 0) {
-        ISJobNetSlot empty = {0};
-        empty.key = anchor;
-        hmputs(isJobNetworks, empty);
-        didx = hmgeti(isJobNetworks, anchor);
-      }
-      if (didx >= 0) {
-        for (int ji = 0; ji < arrlen(isJobNetworks[sjidx].jobs); ji++)
-          arrput(isJobNetworks[didx].jobs, isJobNetworks[sjidx].jobs[ji]);
-      }
-      arrfree(isJobNetworks[sjidx].jobs);
-      (void)hmdel(isJobNetworks, ok);
     }
   }
   arrfree(others);
+  IS_SetContextAnchor(ctx, anchor);
   ctx->online = ctx->net != NULL;
   return ctx->online;
 }
+
 
 void IS_Close(ISContext *ctx) {
   arrfree(ctx->nodes);
@@ -4263,27 +4313,21 @@ static void IS_TerminalOnDraw(GuiScreen *s, void *user) {
   }
 }
 
-static bool IS_TerminalInteract(World *world, int x, int y, int z,
-                                struct GameState *game) {
-  if (game == NULL)
+static bool IS_TerminalOpenContext(ISContext *ctx, struct GameState *game,
+                                   const char *title, int bx, int by, int bz,
+                                   bool detached) {
+  if (ctx == NULL || game == NULL || !ctx->online)
     return false;
-  ISContext ctx;
-  if (!IS_Open(&ctx, world, x, y, z)) {
-    IS_Close(&ctx);
+  GuiScreen *s = Gui_Open(game, title ? title : "Integrated Storage");
+  if (s == NULL)
     return false;
-  }
-  GuiScreen *s = Gui_Open(game, "Integrated Storage");
-  if (s == NULL) {
-    IS_Close(&ctx);
-    return false;
-  }
   memset(&termCtx, 0, sizeof(termCtx));
   termCtx.encShaped = true;
   termCtx.game = game;
-  termCtx.world = world;
-  termCtx.x = x;
-  termCtx.y = y;
-  termCtx.z = z;
+  termCtx.world = ctx->world;
+  termCtx.x = bx;
+  termCtx.y = by;
+  termCtx.z = bz;
 
   int step = IS_SLOT + IS_PAD;
   int gridW = IS_COLS * step + IS_PAD;
@@ -4313,8 +4357,8 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
   if (termCtx.gridViewport.height < (float)(step * 3))
     termCtx.gridViewport.height = (float)(step * 3);
 
-  IS_RebuildTerminalView(&ctx);
-  IS_Close(&ctx);
+  IS_RebuildTerminalView(ctx);
+  IS_Close(ctx);
 
   termCtx.savedSort = -1;
   IS_BuildTerminalSlots(s);
@@ -4327,11 +4371,93 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
   s->screenKind = IS_TERMINAL_SCREEN_KIND;
   game->guiOpen = true;
   game->invOpen = true;
-  game->guiBlockX = x;
-  game->guiBlockY = y;
-  game->guiBlockZ = z;
+  game->guiBlockX = termCtx.x;
+  game->guiBlockY = termCtx.y;
+  game->guiBlockZ = termCtx.z;
+  GuiScreen *gs = &game->gui;
+  gs->detached = detached;
   Game_EnterGuiMode(game);
   return true;
+}
+
+static bool IS_TerminalInteract(World *world, int x, int y, int z,
+                                struct GameState *game) {
+  if (game == NULL)
+    return false;
+  ISContext ctx;
+  if (!IS_Open(&ctx, world, x, y, z)) {
+    IS_Close(&ctx);
+    return false;
+  }
+  bool ok = IS_TerminalOpenContext(&ctx, game, "Integrated Storage", x, y, z, false);
+  if (!ok)
+    IS_Close(&ctx);
+  return ok;
+}
+
+static ItemId IS_WirelessTerminalItemId(void) {
+  static ItemId id = ITEM_NONE;
+  if (id == ITEM_NONE)
+    id = Item_FromName("Wireless Integrated Storage Terminal");
+  return id;
+}
+
+static bool IS_WirelessTerminalUse(Item *item, ItemStack *stack,
+                                   GameState *game, int button, bool holding) {
+  (void)item;
+  (void)holding;
+  if (button != ITEM_USE_RIGHT || game == NULL || stack == NULL)
+    return false;
+  if (stack->id != IS_WirelessTerminalItemId())
+    return false;
+  ISWirelessPayload *p =
+      (ISWirelessPayload *)ItemInstance_Get(IS_WIRELESS_INSTANCE_KIND, stack);
+  if (p == NULL)
+    return false;
+
+  if (game->hasTarget) {
+    int bx = (int)game->targetBlock.x;
+    int by = (int)game->targetBlock.y;
+    int bz = (int)game->targetBlock.z;
+    BlockId bid = (BlockId)World_GetBlock(&game->world, bx, by, bz);
+    if (IS_IsRole(bid, isTerminal) || IS_IsRole(bid, isController) ||
+        (Block_GetType(bid) && Block_HasTag(Block_GetType(bid), IS_TAG))) {
+      ISContext ctx;
+      if (IS_Open(&ctx, &game->world, bx, by, bz)) {
+        p->x = ctx.anchor.x;
+        p->y = ctx.anchor.y;
+        p->z = ctx.anchor.z;
+        p->bound = 1;
+        bool ok = IS_TerminalOpenContext(&ctx, game,
+                                         "Wireless Integrated Storage",
+                                         ctx.anchor.x, ctx.anchor.y, ctx.anchor.z,
+                                         true);
+        if (!ok)
+          IS_Close(&ctx);
+        return ok;
+      }
+      IS_Close(&ctx);
+    }
+  }
+
+  if (!p->bound)
+    return true;
+
+  ISContext ctx;
+  if (!IS_Open(&ctx, &game->world, p->x, p->y, p->z) &&
+      !IS_OpenAnchor(&ctx, &game->world, p->x, p->y, p->z))
+    return true;
+  if (ctx.hasAnchor) {
+    p->x = ctx.anchor.x;
+    p->y = ctx.anchor.y;
+    p->z = ctx.anchor.z;
+    p->bound = 1;
+  }
+  bool ok = IS_TerminalOpenContext(&ctx, game, "Wireless Integrated Storage",
+                                   p->x, p->y, p->z, true);
+  if (!ok)
+    IS_Close(&ctx);
+  return ok;
 }
 
 static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
@@ -5420,6 +5546,7 @@ static void IS_Init(void) {
                    &isTerminal, NULL, IS_TerminalInteract, false, false,
                    "Access items and fluids in the network");
   ItemInstance_RegisterKind(&isPatternKind);
+  ItemInstance_RegisterKind(&isWirelessKind);
   {
     ItemDef pdef = {0};
     pdef.name = "Encoded Pattern";
@@ -5434,6 +5561,22 @@ static void IS_Init(void) {
     Item *pit = Item_Get(Item_FromName("Encoded Pattern"));
     if (pit != NULL)
       pit->scienceTier = (uint8_t)VOLT_HV;
+  }
+  {
+    ItemDef wdef = {0};
+    wdef.name = "Wireless Integrated Storage Terminal";
+    wdef.displayName = "Wireless Integrated Storage Terminal";
+    wdef.icon = "assets/item/is_wireless_terminal.png";
+    wdef.maxStack = 1;
+    wdef.type = ITEM_TYPE_MATERIAL;
+    wdef.tags = IS_TAG;
+    wdef.instanceKind = IS_WIRELESS_INSTANCE_KIND;
+    wdef.tooltip = "Right-click a terminal or controller to bind. Right-click to access storage remotely";
+    Item_Register(wdef);
+    Item *wit = Item_Get(Item_FromName("Wireless Integrated Storage Terminal"));
+    if (wit != NULL)
+      wit->scienceTier = (uint8_t)VOLT_HV;
+    Item_RegisterUseRuleNamed(wdef.name, IS_WirelessTerminalUse);
   }
   IS_RegisterProvider();
   IS_RegisterInterface();
