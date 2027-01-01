@@ -98,7 +98,7 @@
     "maxStack": 1,
     "durability": 430,
     "type": "tool",
-    "tag": "ore_remover",
+    "tags": "ore_remover",
     "hardnessMulti": 100.0,
     "displayName": "Ore Remover"
   },
