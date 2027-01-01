@@ -89,7 +89,7 @@
     "maxStack": 1,
     "durability": 430,
     "type": "tool",
-    "hardnessMulti": 100.0,
+    "hardnessMulti": 3.0,
     "displayName": "Pickaxe"
   },
   {
