@@ -44,6 +44,7 @@ typedef struct {
   int dist;
   int mx, my, mz;
   int mside;
+  bool priority;  /* FIX: whitelist-matched this id; preferred over unfiltered sinks */
 } ConduitSink;
 
 static const ConduitDef *ConduitDefOf(BlockId id) {
@@ -51,6 +52,53 @@ static const ConduitDef *ConduitDefOf(BlockId id) {
     if (conduitEntries[i].block == id)
       return &conduitEntries[i].def;
   return NULL;
+}
+
+/* FIX: true iff the effective filter face for `face` is whitelist mode and
+ * explicitly lists `id`. Empty filter => false (not a priority sink).
+ * Blacklist mode => false (a listed id there is a rejection, not a preference). */
+static bool ConduitSinkIsPriorityFiltered(BlockState *st, int face, bool fluid,
+                                          uint32_t id) {
+  if (st == NULL || id == 0)
+    return false;
+  if (face < 0 || face >= BLOCK_DIR_COUNT)
+    return false;
+  /* If this face has no filter slots but the block has a face-less global
+   * filter, BlockState_FilterAllows remaps useFace to -1. Mirror that here so
+   * we look in the same slot table. If -1 keys are invalid, the loop below
+   * returns false harmlessly. */
+  int useFace = face;
+  bool anyFaceFilter = false;
+  for (int f = 0; f < BLOCK_DIR_COUNT && !anyFaceFilter; f++) {
+    for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
+      const char *k = Block_FilterSlotKey(f, i);
+      if (BlockState_GetItem(st, k, ITEM_NONE) != ITEM_NONE ||
+          BlockState_GetFluid(st, k, FLUID_NONE) != FLUID_NONE) {
+        anyFaceFilter = true;
+        break;
+      }
+    }
+    if (!anyFaceFilter &&
+        BlockState_GetInt(st, Block_FilterModeKey(f), 0) != 0)
+      anyFaceFilter = true;
+  }
+  if (!anyFaceFilter)
+    useFace = -1;
+  /* Blacklist faces are never priority sinks. */
+  if (BlockState_GetInt(st, Block_FilterModeKey(useFace), 0) != 0)
+    return false;
+  for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
+    const char *key = Block_FilterSlotKey(useFace, i);
+    if (key == NULL)
+      continue;
+    uint32_t v = fluid ? (uint32_t)BlockState_GetFluid(st, key, FLUID_NONE)
+                       : (uint32_t)BlockState_GetItem(st, key, ITEM_NONE);
+    if (v == 0)
+      continue;
+    if (v == id)
+      return true;
+  }
+  return false;
 }
 
 static bool ConduitIsFluidFilter(World *world, int x, int y, int z) {
@@ -238,6 +286,15 @@ static int ConduitCollectSinks(World *world, int x, int y, int z,
         sk->my = ny;
         sk->mz = nz;
         sk->mside = (int)BlockDir_Opposite((BlockDir)f);
+        /* FIX: mark priority sinks (whitelist face explicitly listing this id) */
+        if (kind == CAP_FLUID && fluid != FLUID_NONE)
+          sk->priority = ConduitSinkIsPriorityFiltered(nst, f, true,
+                                                       (uint32_t)fluid);
+        else if (kind == CAP_ITEM && item != ITEM_NONE)
+          sk->priority = ConduitSinkIsPriorityFiltered(nst, f, false,
+                                                       (uint32_t)item);
+        else
+          sk->priority = false;
       }
     }
   }
@@ -316,44 +373,73 @@ static U128 RouteConduit(World *world, int x, int y, int z,
   }
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int rr = st ? BlockState_GetInt(st, CONDUIT_RR_KEY, 0) : 0;
-  int pos = rr % sinkCount;
-  for (int k = 0; k < sinkCount; k++) {
-    ConduitSink *sk = &sinks[(pos + k) % sinkCount];
-    U128 moved = 0;
-    if (fluid) {
-      FluidCapability mcap = {0};
-      if (!World_GetFluidCapabilityOnSide(world, sk->mx, sk->my, sk->mz,
-                                          (BlockDir)sk->mside, &mcap))
-        continue;
-      int tanks = FluidCap_TankCount(&mcap);
-      for (int t = 0; t < tanks && moved == 0; t++) {
-        moved = FluidCap_TransferOnSide(fluidCap, 0, &mcap, t, def->rate,
-                                        (BlockDir)sk->hop, (BlockDir)sk->mside);
-        FluidStack ds = {0};
-        U128 dcap = 0;
-        if (moved == 0 && FluidCap_Get(&mcap, t, &ds, &dcap) && ds.amount > 0 &&
-            ds.id == ownFluid.id && ds.amount >= dcap)
+
+  /* FIX: two-tier routing. Tier 0 = priority (whitelist-matched) sinks, tried
+   * first with full rate; tier 1 = everything else. Strict fill-then-overflow:
+   * the priority tier pumps until those sinks refuse (moved == 0), then the
+   * fallback tier catches the rest. Round-robin still balances within a tier. */
+  for (int tier = 0; tier < 2; tier++) {
+    bool wantPriority = (tier == 0);
+    int tierCount = 0;
+    for (int i = 0; i < sinkCount; i++)
+      if (sinks[i].priority == wantPriority)
+        tierCount++;
+    if (tierCount == 0)
+      continue;
+
+    int pos = rr % tierCount;
+    for (int pass = 0; pass < tierCount; pass++) {
+      int targetOrdinal = (pos + pass) % tierCount;
+      int idx = -1;
+      int seen = 0;
+      for (int i = 0; i < sinkCount; i++) {
+        if (sinks[i].priority != wantPriority)
+          continue;
+        if (seen == targetOrdinal) {
+          idx = i;
           break;
+        }
+        seen++;
       }
-    } else {
-      if (Machine_SideConfigured(world, sk->mx, sk->my, sk->mz,
-                                 (BlockDir)sk->mside))
+      if (idx < 0)
         continue;
-      ItemCapability mcap = {0};
-      int mslot = -1;
-      if (!Machine_AcceptsItem(world, sk->mx, sk->my, sk->mz,
-                               (BlockDir)sk->mside, ownItem, &mcap, &mslot))
-        continue;
-      U128 share = (ownItem.count + (U128)sinkCount - 1) / (U128)sinkCount;
-      moved = ItemCap_TransferOnSide(itemCap, 0, &mcap, mslot,
-                                     share < (U128)def->rate ? share
-                                                             : (U128)def->rate,
-                                     (BlockDir)sk->hop, (BlockDir)sk->mside);
-    }
-    if (moved > 0) {
-      if (st != NULL)
-        BlockState_SetInt(st, CONDUIT_RR_KEY, rr + 1);
-      return moved;
+      ConduitSink *sk = &sinks[idx];
+      U128 moved = 0;
+      if (fluid) {
+        FluidCapability mcap = {0};
+        if (!World_GetFluidCapabilityOnSide(world, sk->mx, sk->my, sk->mz,
+                                            (BlockDir)sk->mside, &mcap))
+          continue;
+        int tanks = FluidCap_TankCount(&mcap);
+        for (int t = 0; t < tanks && moved == 0; t++) {
+          moved = FluidCap_TransferOnSide(fluidCap, 0, &mcap, t, def->rate,
+                                          (BlockDir)sk->hop, (BlockDir)sk->mside);
+          FluidStack ds = {0};
+          U128 dcap = 0;
+          if (moved == 0 && FluidCap_Get(&mcap, t, &ds, &dcap) &&
+              ds.amount > 0 && ds.id == ownFluid.id && ds.amount >= dcap)
+            break;
+        }
+      } else {
+        if (Machine_SideConfigured(world, sk->mx, sk->my, sk->mz,
+                                   (BlockDir)sk->mside))
+          continue;
+        ItemCapability mcap = {0};
+        int mslot = -1;
+        if (!Machine_AcceptsItem(world, sk->mx, sk->my, sk->mz,
+                                 (BlockDir)sk->mside, ownItem, &mcap, &mslot))
+          continue;
+        /* FIX: no share divisor — let the tier gate decide. Priority sinks
+         * drain greedily up to rate; overflow falls through to tier 1. */
+        moved = ItemCap_TransferOnSide(itemCap, 0, &mcap, mslot,
+                                       (U128)def->rate, (BlockDir)sk->hop,
+                                       (BlockDir)sk->mside);
+      }
+      if (moved > 0) {
+        if (st != NULL)
+          BlockState_SetInt(st, CONDUIT_RR_KEY, rr + 1);
+        return moved;
+      }
     }
   }
   return 0;
