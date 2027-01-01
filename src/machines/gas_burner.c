@@ -13,7 +13,8 @@ static void GasBurnerTick(MachineContext *ctx) {
   uint64_t eu = VoltageTier_EuPerTick(Machine_EffectiveTier(ctx));
   if (eu == 0)
     return;
-  Machine_BurnFluidEu(ctx, 0, (U128)eu);
+  U128 scaledEu = Machine_ParallelScaleEu(ctx, (U128)eu);
+  Machine_BurnFluidEu(ctx, 0, scaledEu);
 }
 
 static bool GasBurnerInfo(GameState *game, ItemId item, FluidId fluid, int mode,

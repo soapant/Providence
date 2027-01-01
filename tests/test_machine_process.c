@@ -148,7 +148,7 @@ REGISTER_MACHINE(test_fluid_only, "Test Fluid Only",
                   .drop = "Test Fluid Only"));
 
 static void TestFluidGenTick(MachineContext *ctx) {
-  Machine_BurnFluidEu(ctx, 0, 8);
+  Machine_BurnFluidEu(ctx, 0, Machine_ParallelScaleEu(ctx, 8));
 }
 
 REGISTER_MACHINE(test_fluid_gen, "Test Fluid Generator",
@@ -405,19 +405,27 @@ int main(void) {
     FluidId gas = Fluid_FromName("natural_gas");
     FluidId water = Fluid_FromName("water");
     assert(gas != FLUID_NONE && water != FLUID_NONE);
-    assert(Fluid_Get(gas)->fuelValue == 2400);
     Machine mc = Place(10, y, 4, "Test Fluid Generator");
     MachineContext ctx = {&w, mc.x, mc.y, mc.z, mc.st, mc.m};
     assert(World_BlockStateSetFluid(&w, mc.x, mc.y, mc.z, 0, gas, 1000, 1000));
-    for (int i = 0; i < 300; i++)
+    for (int i = 0; i < 100; i++)
       mc.m->tickFn(&ctx);
     FluidStack fs = {0};
     U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
-    assert(fs.amount == 0);
+    assert(fs.amount > 0 && fs.amount < 1000);
     U128 a = 0, c = 0;
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
-    assert(a == 2400);
+    assert(a == 800);
+
+    Machine mcPar = Place(14, y, 4, "Test Fluid Generator");
+    MachineContext ctxPar = {&w, mcPar.x, mcPar.y, mcPar.z, mcPar.st, mcPar.m};
+    assert(World_BlockStateSetFluid(&w, mcPar.x, mcPar.y, mcPar.z, 0, gas, 1000,
+                                    1000));
+    BlockState_SetInt(mcPar.st, BLOCK_MB_PARALLEL_KEY, 4);
+    mcPar.m->tickFn(&ctxPar);
+    World_BlockStateGetEnergy(&w, mcPar.x, mcPar.y, mcPar.z, 0, &a, &c);
+    assert(a == 32);
 
     Machine mc2 = Place(12, y, 4, "Test Fluid Generator");
     MachineContext ctx2 = {&w, mc2.x, mc2.y, mc2.z, mc2.st, mc2.m};

@@ -280,6 +280,13 @@ static void Machine_BurnStore(MachineContext *ctx, uint64_t burn) {
                     (int32_t)(uint32_t)(burn >> 32));
 }
 
+U128 Machine_ParallelScaleEu(const MachineContext *ctx, U128 euPerTick) {
+  int parallel = Machine_Parallel(ctx);
+  if (parallel < 1)
+    parallel = 1;
+  return U128_Mul(euPerTick, U128_FromU64((uint64_t)parallel));
+}
+
 U128 Machine_BurnFluidEu(MachineContext *ctx, int tank, U128 euPerTick) {
   if (ctx == NULL || ctx->state == NULL || euPerTick == 0)
     return 0;
