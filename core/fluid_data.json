@@ -229,7 +229,7 @@
     "tooltip": "C6H6",
     "voltageTier": "ULV",
     "timeValue": 1.5,
-    "fuelValue": 7200
+    "fuelValue": 216000
   },
   {
     "name": "benzyl_alcohol",
@@ -373,7 +373,7 @@
     "tooltip": "CO",
     "voltageTier": "ULV",
     "timeValue": 1.25,
-    "fuelValue": 1200
+    "fuelValue": 48000
   },
   {
     "name": "carbon_tetrachloride",
@@ -814,7 +814,7 @@
     "tooltip": "H2 (g)",
     "voltageTier": "ULV",
     "timeValue": 1.0,
-    "fuelValue": 800
+    "fuelValue": 22000
   },
   {
     "name": "hydrogen_bromide",
@@ -991,7 +991,7 @@
     "tooltip": "CH4",
     "voltageTier": "ULV",
     "timeValue": 1.25,
-    "fuelValue": 3600
+    "fuelValue": 144000
   },
   {
     "name": "mercury",
@@ -1879,7 +1879,7 @@
     "displayName": "Gasoline",
     "voltageTier": "ULV",
     "timeValue": 1.5,
-    "fuelValue": 9600
+    "fuelValue": 876000
   },
   {
     "name": "water_saline",
@@ -2275,7 +2275,7 @@
     "tooltip": "CH4 + He + N2 + CO2",
     "voltageTier": "ULV",
     "timeValue": 1.5,
-    "fuelValue": 2400
+    "fuelValue": 20300
   },
   {
     "name": "sour_gas",
@@ -2628,7 +2628,7 @@
     "tooltip": "Catalytic reformate (BTX)",
     "voltageTier": "ULV",
     "timeValue": 1.5,
-    "fuelValue": 9600
+    "fuelValue": 80000
   },
   {
     "name": "phthalic_anhydride",
