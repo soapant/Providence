@@ -134,10 +134,9 @@ static bool Button(Rectangle r, const char *label, bool enabled) {
 static bool ToggleButton(Rectangle r, const char *label, bool active) {
   Vector2 mouse = GetMousePosition();
   bool hover = CheckCollisionPointRec(mouse, r);
-  Color bg = active ? (hover ? (Color){90, 130, 180, 255}
-                             : (Color){65, 95, 140, 255})
-                    : (hover ? (Color){75, 75, 100, 255}
-                             : (Color){45, 45, 60, 255});
+  Color bg =
+      active ? (hover ? (Color){90, 130, 180, 255} : (Color){65, 95, 140, 255})
+             : (hover ? (Color){75, 75, 100, 255} : (Color){45, 45, 60, 255});
   DrawRectangleRec(r, bg);
   DrawRectangleLinesEx(r, 1, active ? YELLOW : (Color){130, 130, 150, 255});
   float fs = Ui_Scale(18);
@@ -253,8 +252,8 @@ static void DrawTaskRow(GameState *game, int questIndex, int taskIndex,
     snprintf(text, sizeof(text), "Any %s %llu / %s", name,
              (unsigned long long)have, needBuf);
   else
-    snprintf(text, sizeof(text), "%s %llu / %s", name,
-             (unsigned long long)have, needBuf);
+    snprintf(text, sizeof(text), "%s %llu / %s", name, (unsigned long long)have,
+             needBuf);
   Color col = have >= need ? (Color){110, 220, 110, 255} : WHITE;
   DrawTextEx(Ui_Font(), text, (Vector2){x + Ui_Scale(42), y + Ui_Scale(6)},
              Ui_Scale(24), 0, col);
@@ -324,7 +323,8 @@ static void QuestScreenDraw(GuiScreen *scr, void *user) {
   float fs20 = Ui_Scale(20);
 
   bool chapterClick = false;
-  Rectangle showAllRect = {(float)detailX - 170.0f, (float)y0 + 10.0f, 150.0f, 28.0f};
+  Rectangle showAllRect = {(float)detailX - 170.0f, (float)y0 + 10.0f, 150.0f,
+                           28.0f};
   if (showChapters && clicked) {
     int ty = y0 + 8;
     for (int i = 0; i < visibleCount; i++) {

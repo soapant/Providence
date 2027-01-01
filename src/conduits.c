@@ -44,7 +44,7 @@ typedef struct {
   int dist;
   int mx, my, mz;
   int mside;
-  bool priority;  /* FIX: whitelist-matched this id; preferred over unfiltered sinks */
+  bool priority;
 } ConduitSink;
 
 static const ConduitDef *ConduitDefOf(BlockId id) {
@@ -54,19 +54,13 @@ static const ConduitDef *ConduitDefOf(BlockId id) {
   return NULL;
 }
 
-/* FIX: true iff the effective filter face for `face` is whitelist mode and
- * explicitly lists `id`. Empty filter => false (not a priority sink).
- * Blacklist mode => false (a listed id there is a rejection, not a preference). */
 static bool ConduitSinkIsPriorityFiltered(BlockState *st, int face, bool fluid,
                                           uint32_t id) {
   if (st == NULL || id == 0)
     return false;
   if (face < 0 || face >= BLOCK_DIR_COUNT)
     return false;
-  /* If this face has no filter slots but the block has a face-less global
-   * filter, BlockState_FilterAllows remaps useFace to -1. Mirror that here so
-   * we look in the same slot table. If -1 keys are invalid, the loop below
-   * returns false harmlessly. */
+
   int useFace = face;
   bool anyFaceFilter = false;
   for (int f = 0; f < BLOCK_DIR_COUNT && !anyFaceFilter; f++) {
@@ -78,13 +72,12 @@ static bool ConduitSinkIsPriorityFiltered(BlockState *st, int face, bool fluid,
         break;
       }
     }
-    if (!anyFaceFilter &&
-        BlockState_GetInt(st, Block_FilterModeKey(f), 0) != 0)
+    if (!anyFaceFilter && BlockState_GetInt(st, Block_FilterModeKey(f), 0) != 0)
       anyFaceFilter = true;
   }
   if (!anyFaceFilter)
     useFace = -1;
-  /* Blacklist faces are never priority sinks. */
+
   if (BlockState_GetInt(st, Block_FilterModeKey(useFace), 0) != 0)
     return false;
   for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
@@ -111,17 +104,25 @@ static bool ConduitIsFluidFilter(World *world, int x, int y, int z) {
 
 static const char *ConduitFaceName(int face) {
   switch ((BlockDir)face) {
-  case BLOCK_DIR_NEG_Y: return "Down";
-  case BLOCK_DIR_POS_Y: return "Up";
-  case BLOCK_DIR_NEG_X: return "West";
-  case BLOCK_DIR_POS_X: return "East";
-  case BLOCK_DIR_NEG_Z: return "North";
-  case BLOCK_DIR_POS_Z: return "South";
-  default: return "All";
+  case BLOCK_DIR_NEG_Y:
+    return "Down";
+  case BLOCK_DIR_POS_Y:
+    return "Up";
+  case BLOCK_DIR_NEG_X:
+    return "West";
+  case BLOCK_DIR_POS_X:
+    return "East";
+  case BLOCK_DIR_NEG_Z:
+    return "North";
+  case BLOCK_DIR_POS_Z:
+    return "South";
+  default:
+    return "All";
   }
 }
 
-static bool ConduitFaceHasConnection(World *world, int x, int y, int z, int face) {
+static bool ConduitFaceHasConnection(World *world, int x, int y, int z,
+                                     int face) {
   if (face < 0 || face >= BLOCK_DIR_COUNT)
     return false;
   int dx, dy, dz;
@@ -141,20 +142,23 @@ static bool ConduitFaceHasConnection(World *world, int x, int y, int z, int face
   return true;
 }
 
-static int ConduitPickFace(World *world, int x, int y, int z, struct GameState *game) {
+static int ConduitPickFace(World *world, int x, int y, int z,
+                           struct GameState *game) {
   int face = -1;
-  if (game->hasTarget &&
-      (int)game->targetBlock.x == x && (int)game->targetBlock.y == y &&
-      (int)game->targetBlock.z == z) {
+  if (game->hasTarget && (int)game->targetBlock.x == x &&
+      (int)game->targetBlock.y == y && (int)game->targetBlock.z == z) {
     Vector3 origin = game->player.camera.position;
     Vector3 dir = {game->player.camera.target.x - origin.x,
                    game->player.camera.target.y - origin.y,
                    game->player.camera.target.z - origin.z};
     float len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
-    if (len > 0.0001f) { dir.x /= len; dir.y /= len; dir.z /= len; }
-    BlockDir picked =
-        Block_PickArmDir((BlockId)World_GetBlock(world, x, y, z), x, y, z,
-                         origin, dir);
+    if (len > 0.0001f) {
+      dir.x /= len;
+      dir.y /= len;
+      dir.z /= len;
+    }
+    BlockDir picked = Block_PickArmDir((BlockId)World_GetBlock(world, x, y, z),
+                                       x, y, z, origin, dir);
     if ((int)picked >= 0)
       return (int)picked;
     int hit = (int)BlockDir_FromNormal(game->targetNormal);
@@ -286,13 +290,13 @@ static int ConduitCollectSinks(World *world, int x, int y, int z,
         sk->my = ny;
         sk->mz = nz;
         sk->mside = (int)BlockDir_Opposite((BlockDir)f);
-        /* FIX: mark priority sinks (whitelist face explicitly listing this id) */
+
         if (kind == CAP_FLUID && fluid != FLUID_NONE)
-          sk->priority = ConduitSinkIsPriorityFiltered(nst, f, true,
-                                                       (uint32_t)fluid);
+          sk->priority =
+              ConduitSinkIsPriorityFiltered(nst, f, true, (uint32_t)fluid);
         else if (kind == CAP_ITEM && item != ITEM_NONE)
-          sk->priority = ConduitSinkIsPriorityFiltered(nst, f, false,
-                                                       (uint32_t)item);
+          sk->priority =
+              ConduitSinkIsPriorityFiltered(nst, f, false, (uint32_t)item);
         else
           sk->priority = false;
       }
@@ -339,7 +343,8 @@ static U128 RouteConduit(World *world, int x, int y, int z,
       int nx = x + dx, ny = y + dy, nz = z + dz;
       if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
         continue;
-      BlockType *nbt = Block_GetType((BlockId)World_GetBlock(world, nx, ny, nz));
+      BlockType *nbt =
+          Block_GetType((BlockId)World_GetBlock(world, nx, ny, nz));
       if (Block_HasTag(nbt, "conduit"))
         continue;
       BlockDir nbSide = BlockDir_Opposite(face);
@@ -362,9 +367,8 @@ static U128 RouteConduit(World *world, int x, int y, int z,
         if (!Machine_AcceptsItem(world, nx, ny, nz, (BlockDir)nbSide, ownItem,
                                  &mcap, &mslot))
           continue;
-        U128 moved = ItemCap_TransferOnSide(itemCap, 0, &mcap, mslot,
-                                            (U128)def->rate, face,
-                                            (BlockDir)nbSide);
+        U128 moved = ItemCap_TransferOnSide(
+            itemCap, 0, &mcap, mslot, (U128)def->rate, face, (BlockDir)nbSide);
         if (moved > 0)
           return moved;
       }
@@ -374,10 +378,6 @@ static U128 RouteConduit(World *world, int x, int y, int z,
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   int rr = st ? BlockState_GetInt(st, CONDUIT_RR_KEY, 0) : 0;
 
-  /* FIX: two-tier routing. Tier 0 = priority (whitelist-matched) sinks, tried
-   * first with full rate; tier 1 = everything else. Strict fill-then-overflow:
-   * the priority tier pumps until those sinks refuse (moved == 0), then the
-   * fallback tier catches the rest. Round-robin still balances within a tier. */
   for (int tier = 0; tier < 2; tier++) {
     bool wantPriority = (tier == 0);
     int tierCount = 0;
@@ -412,8 +412,9 @@ static U128 RouteConduit(World *world, int x, int y, int z,
           continue;
         int tanks = FluidCap_TankCount(&mcap);
         for (int t = 0; t < tanks && moved == 0; t++) {
-          moved = FluidCap_TransferOnSide(fluidCap, 0, &mcap, t, def->rate,
-                                          (BlockDir)sk->hop, (BlockDir)sk->mside);
+          moved =
+              FluidCap_TransferOnSide(fluidCap, 0, &mcap, t, def->rate,
+                                      (BlockDir)sk->hop, (BlockDir)sk->mside);
           FluidStack ds = {0};
           U128 dcap = 0;
           if (moved == 0 && FluidCap_Get(&mcap, t, &ds, &dcap) &&
@@ -429,11 +430,10 @@ static U128 RouteConduit(World *world, int x, int y, int z,
         if (!Machine_AcceptsItem(world, sk->mx, sk->my, sk->mz,
                                  (BlockDir)sk->mside, ownItem, &mcap, &mslot))
           continue;
-        /* FIX: no share divisor — let the tier gate decide. Priority sinks
-         * drain greedily up to rate; overflow falls through to tier 1. */
-        moved = ItemCap_TransferOnSide(itemCap, 0, &mcap, mslot,
-                                       (U128)def->rate, (BlockDir)sk->hop,
-                                       (BlockDir)sk->mside);
+
+        moved =
+            ItemCap_TransferOnSide(itemCap, 0, &mcap, mslot, (U128)def->rate,
+                                   (BlockDir)sk->hop, (BlockDir)sk->mside);
       }
       if (moved > 0) {
         if (st != NULL)
@@ -474,7 +474,12 @@ static void ConduitPull(World *world, int x, int y, int z,
       return;
   }
 
-  typedef struct { BlockDir face; BlockDir nbSide; int tank; } FluidCand;
+  typedef struct {
+    BlockDir face;
+    BlockDir nbSide;
+    int tank;
+  } FluidCand;
+
   FluidCand fcands[64];
   int fcandN = 0;
   FluidCand fallback[64];
@@ -494,15 +499,17 @@ static void ConduitPull(World *world, int x, int y, int z,
         continue;
       if (cur.amount > 0 && cur.id != FLUID_NONE) {
         ConduitSink sinks[1];
-        if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, cur.id, ITEM_NONE, sinks, 1) == 0) {
-          /* no filtered route; try to return stuck fluid to source */
+        if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, cur.id, ITEM_NONE,
+                                sinks, 1) == 0) {
+
           FluidCapability nb = {0};
           if (World_GetFluidCapabilityOnSide(world, nx, ny, nz, nbSide, &nb)) {
             int tanks = FluidCap_TankCount(&nb);
             for (int t = 0; t < tanks; t++) {
-              U128 moved = FluidCap_TransferOnSide(&selfFluid, 0, &nb, t, def->rate,
-                                                   face, nbSide);
-              if (moved > 0) break;
+              U128 moved = FluidCap_TransferOnSide(&selfFluid, 0, &nb, t,
+                                                   def->rate, face, nbSide);
+              if (moved > 0)
+                break;
             }
           }
           if (FluidCap_Get(&selfFluid, 0, &cur, &cap) && cur.amount > 0)
@@ -523,7 +530,8 @@ static void ConduitPull(World *world, int x, int y, int z,
         if (!BlockState_FilterAllows(st, (int)face, true, (uint32_t)src.id))
           continue;
         ConduitSink sinks[1];
-        bool hasSink = ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, ITEM_NONE, sinks, 1) > 0;
+        bool hasSink = ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id,
+                                           ITEM_NONE, sinks, 1) > 0;
         if (cur.amount == 0 || cur.id == FLUID_NONE) {
           if (hasSink) {
             if (fcandN < 64)
@@ -552,7 +560,8 @@ static void ConduitPull(World *world, int x, int y, int z,
           continue;
         {
           ConduitSink sinks[1];
-          if (ConduitCollectSinks(world, x, y, z, CAP_ITEM, FLUID_NONE, src.id, sinks, 1) == 0)
+          if (ConduitCollectSinks(world, x, y, z, CAP_ITEM, FLUID_NONE, src.id,
+                                  sinks, 1) == 0)
             continue;
         }
         ItemCap_TransferOnSide(&nb, s, &selfItem, 0, def->rate, nbSide, face);
@@ -562,19 +571,24 @@ static void ConduitPull(World *world, int x, int y, int z,
   if (fluid && (fcandN > 0 || fallbackN > 0)) {
     FluidCand lists[2][64];
     int counts[2] = {fcandN, fallbackN};
-    for (int i = 0; i < fcandN; i++) lists[0][i] = fcands[i];
-    for (int i = 0; i < fallbackN; i++) lists[1][i] = fallback[i];
+    for (int i = 0; i < fcandN; i++)
+      lists[0][i] = fcands[i];
+    for (int i = 0; i < fallbackN; i++)
+      lists[1][i] = fallback[i];
     bool movedAny = false;
     for (int pass = 0; pass < 2 && !movedAny; pass++) {
       int count = counts[pass];
-      if (count <= 0) continue;
+      if (count <= 0)
+        continue;
       int start = pullRR % count;
       for (int i = 0; i < count; i++) {
         FluidCand *c = &lists[pass][(start + i) % count];
         int nx = x, ny = y, nz = z;
         int dx, dy, dz;
         BlockDir_Delta(c->face, &dx, &dy, &dz);
-        nx += dx; ny += dy; nz += dz;
+        nx += dx;
+        ny += dy;
+        nz += dz;
         FluidCapability nb = {0};
         if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz, c->nbSide, &nb))
           continue;
@@ -586,11 +600,12 @@ static void ConduitPull(World *world, int x, int y, int z,
           continue;
         if (pass == 0) {
           ConduitSink sinks[1];
-          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, ITEM_NONE, sinks, 1) == 0)
+          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, ITEM_NONE,
+                                  sinks, 1) == 0)
             continue;
         }
-        U128 moved = FluidCap_TransferOnSide(&nb, c->tank, &selfFluid, 0, def->rate,
-                                             c->nbSide, c->face);
+        U128 moved = FluidCap_TransferOnSide(&nb, c->tank, &selfFluid, 0,
+                                             def->rate, c->nbSide, c->face);
         if (moved > 0) {
           if (st != NULL)
             BlockState_SetInt(st, "__prr", pullRR + 1);

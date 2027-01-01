@@ -762,8 +762,9 @@ static bool Game_BreakBlockAt(GameState *game, int bx, int by, int bz,
   }
   World_SetBlock(&game->world, bx, by, bz, BLOCK_AIR);
   OreGenDepositInfo dep = {0};
-  if (OreGen_FindDepositForBlock(target, &dep) && dep.infinite && !Item_HasTag(held->id, "ore_remover")) {
-      World_ScheduleOreRegrow(&game->world, bx, by, bz, target);
+  if (OreGen_FindDepositForBlock(target, &dep) && dep.infinite &&
+      !Item_HasTag(held->id, "ore_remover")) {
+    World_ScheduleOreRegrow(&game->world, bx, by, bz, target);
   }
   ItemStack_Wear(held);
   if (dropItem != ITEM_NONE) {
@@ -2440,29 +2441,29 @@ static void Game_DrawQuestToast(GameState *game) {
   snprintf(rewardLine, sizeof(rewardLine), "%s%s", prefix, t->rewards);
   Vector2 rSize = MeasureTextEx(Ui_Font(), rewardLine, rewardFs, 0);
   float w = tSize.x;
-  if (nSize.x > w) w = nSize.x;
-  if (rSize.x > w) w = rSize.x;
+  if (nSize.x > w)
+    w = nSize.x;
+  if (rSize.x > w)
+    w = rSize.x;
   float pad = Ui_Scale(18);
-  float h = tSize.y + Ui_Scale(8) + nameFs + Ui_Scale(6) + rewardFs + pad * 2.0f;
+  float h =
+      tSize.y + Ui_Scale(8) + nameFs + Ui_Scale(6) + rewardFs + pad * 2.0f;
   w += pad * 2.0f;
   float x = ((float)game->w - w) * 0.5f;
   float y = (float)game->h * 0.18f;
   Color bg = {0, 0, 0, (unsigned char)(170.0f * alpha)};
   DrawRectangleRounded((Rectangle){x, y, w, h}, 0.2f, 6, bg);
   DrawRectangleRoundedLinesEx((Rectangle){x, y, w, h}, 0.2f, 6, 2.0f,
-                             (Color){110, 220, 110, a});
+                              (Color){110, 220, 110, a});
   float cy = y + pad;
-  DrawTextEx(Ui_Font(), title,
-             (Vector2){x + (w - tSize.x) * 0.5f, cy}, titleFs, 0,
-             (Color){120, 255, 120, a});
+  DrawTextEx(Ui_Font(), title, (Vector2){x + (w - tSize.x) * 0.5f, cy}, titleFs,
+             0, (Color){120, 255, 120, a});
   cy += tSize.y + Ui_Scale(8);
-  DrawTextEx(Ui_Font(), t->questName,
-             (Vector2){x + (w - nSize.x) * 0.5f, cy}, nameFs, 0,
-             (Color){255, 255, 255, a});
+  DrawTextEx(Ui_Font(), t->questName, (Vector2){x + (w - nSize.x) * 0.5f, cy},
+             nameFs, 0, (Color){255, 255, 255, a});
   cy += nameFs + Ui_Scale(6);
-  DrawTextEx(Ui_Font(), rewardLine,
-             (Vector2){x + (w - rSize.x) * 0.5f, cy}, rewardFs, 0,
-             (Color){220, 220, 220, a});
+  DrawTextEx(Ui_Font(), rewardLine, (Vector2){x + (w - rSize.x) * 0.5f, cy},
+             rewardFs, 0, (Color){220, 220, 220, a});
 }
 
 void Game_Draw2D(GameState *game) {

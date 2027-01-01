@@ -24,10 +24,6 @@
 
 #define MIN_TILES_PER_ROW (ATLAS_SIZE / TEXTURE_SIZE)
 
-/* Guards blockNameHashSlots/BlockHashSync: terrain/mesh workers call
-   Block_FromName concurrently with the main thread. The mutex is only
-   initialised in Block_InitRegistry (before any worker exists); lookups
-   before that run single-threaded during registration and skip locking. */
 static PlatformMutex blockHashMutex;
 static volatile bool blockHashMutexReady = false;
 

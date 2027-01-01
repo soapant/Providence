@@ -101,9 +101,7 @@ bool World_BlockStateSetInt(World *world, int x, int y, int z, const char *key,
   return ok;
 }
 
-static const char *FilterModeKey(int face) {
-  return Block_FilterModeKey(face);
-}
+static const char *FilterModeKey(int face) { return Block_FilterModeKey(face); }
 
 bool World_FilterModeGet(World *world, int x, int y, int z, int face) {
   return World_BlockStateGetInt(world, x, y, z, FilterModeKey(face), 0) != 0;
@@ -115,8 +113,8 @@ bool World_FilterModeSet(World *world, int x, int y, int z, int face,
                                 blacklist ? 1 : 0);
 }
 
-uint32_t World_FilterGet(World *world, int x, int y, int z, int face, bool fluid,
-                         int slot) {
+uint32_t World_FilterGet(World *world, int x, int y, int z, int face,
+                         bool fluid, int slot) {
   const char *key = Block_FilterSlotKey(face, slot);
   BlockState *st = World_GetBlockState(world, x, y, z);
   if (key == NULL || st == NULL)
@@ -125,8 +123,8 @@ uint32_t World_FilterGet(World *world, int x, int y, int z, int face, bool fluid
                : (uint32_t)BlockState_GetItem(st, key, ITEM_NONE);
 }
 
-bool World_FilterSet(World *world, int x, int y, int z, int face, bool fluid, int slot,
-                     uint32_t id) {
+bool World_FilterSet(World *world, int x, int y, int z, int face, bool fluid,
+                     int slot, uint32_t id) {
   const char *key = Block_FilterSlotKey(face, slot);
   BlockState *st = World_EnsureBlockState(world, x, y, z);
   if (key == NULL || st == NULL)
@@ -153,7 +151,8 @@ static bool BlockState_HasFaceFilter(BlockState *state) {
   return false;
 }
 
-bool BlockState_FilterAllows(BlockState *state, int face, bool fluid, uint32_t id) {
+bool BlockState_FilterAllows(BlockState *state, int face, bool fluid,
+                             uint32_t id) {
   if (state == NULL || id == 0)
     return true;
   int useFace = face;
@@ -181,8 +180,8 @@ bool BlockState_FilterAllows(BlockState *state, int face, bool fluid, uint32_t i
 
 bool World_FilterAllows(World *world, int x, int y, int z, int face, bool fluid,
                         uint32_t id) {
-  return BlockState_FilterAllows(World_GetBlockState(world, x, y, z), face, fluid,
-                                 id);
+  return BlockState_FilterAllows(World_GetBlockState(world, x, y, z), face,
+                                 fluid, id);
 }
 
 int World_FaceMode(World *world, int x, int y, int z) {

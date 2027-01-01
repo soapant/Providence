@@ -655,7 +655,8 @@ uint64_t Quests_TaskHaveCount(const ItemStack *inv, int invCount,
   return Quests_HaveCount(inv, invCount, t->item);
 }
 
-static U128 InvTakeTag(ItemStack *inv, int count, const char *tag, U128 amount) {
+static U128 InvTakeTag(ItemStack *inv, int count, const char *tag,
+                       U128 amount) {
   if (inv == NULL || tag == NULL || tag[0] == '\0' || amount == 0)
     return 0;
   U128 remaining = amount;
@@ -694,7 +695,8 @@ void Quests_Evaluate(GameState *game) {
       }
       if (q->tasks[t].type == QUEST_TASK_CONSUME)
         needsSubmit = true;
-      if ((double)Quests_TaskHaveCount(game->mainInv, INV_SLOTS, &q->tasks[t]) + 1e-9 <
+      if ((double)Quests_TaskHaveCount(game->mainInv, INV_SLOTS, &q->tasks[t]) +
+              1e-9 <
           q->tasks[t].count)
         ok = false;
     }
@@ -724,7 +726,8 @@ bool Quests_Submit(GameState *game, int index) {
         return false;
       continue;
     }
-    if ((double)Quests_TaskHaveCount(game->mainInv, INV_SLOTS, &q->tasks[t]) + 1e-9 <
+    if ((double)Quests_TaskHaveCount(game->mainInv, INV_SLOTS, &q->tasks[t]) +
+            1e-9 <
         q->tasks[t].count)
       return false;
   }

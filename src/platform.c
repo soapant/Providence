@@ -80,7 +80,8 @@ bool Platform_MakeDirectory(const char *path) {
 
 bool Platform_FileExists(const char *path) {
   FILE *f = fopen(path, "rb");
-  if (!f) return false;
+  if (!f)
+    return false;
   fclose(f);
   return true;
 }
@@ -97,14 +98,19 @@ static bool PlatformDirHasData(const char *dir, const char *marker) {
 }
 
 void Platform_ResolveWorkingDir(const char *marker) {
-  if (marker == NULL) return;
-  if (Platform_FileExists(marker)) return;
+  if (marker == NULL)
+    return;
+  if (Platform_FileExists(marker))
+    return;
   {
     char buf[MAX_PATH];
     DWORD n = GetModuleFileNameA(NULL, buf, sizeof(buf));
     if (n > 0 && n < sizeof(buf)) {
       for (int i = (int)n - 1; i >= 0; i--) {
-        if (buf[i] == '\\' || buf[i] == '/') { buf[i] = '\0'; break; }
+        if (buf[i] == '\\' || buf[i] == '/') {
+          buf[i] = '\0';
+          break;
+        }
       }
       if (PlatformDirHasData(buf, marker)) {
         SetCurrentDirectoryA(buf);
@@ -207,7 +213,8 @@ bool Platform_MakeDirectory(const char *path) {
 
 bool Platform_FileExists(const char *path) {
   FILE *f = fopen(path, "rb");
-  if (!f) return false;
+  if (!f)
+    return false;
   fclose(f);
   return true;
 }
@@ -224,15 +231,20 @@ static bool PlatformDirHasData(const char *dir, const char *marker) {
 }
 
 void Platform_ResolveWorkingDir(const char *marker) {
-  if (marker == NULL) return;
-  if (Platform_FileExists(marker)) return;
+  if (marker == NULL)
+    return;
+  if (Platform_FileExists(marker))
+    return;
   {
     char buf[PATH_MAX];
     ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
     if (n > 0) {
       buf[n] = '\0';
       for (ssize_t i = n - 1; i >= 0; i--) {
-        if (buf[i] == '/') { buf[i] = '\0'; break; }
+        if (buf[i] == '/') {
+          buf[i] = '\0';
+          break;
+        }
       }
       if (PlatformDirHasData(buf, marker)) {
         chdir(buf);

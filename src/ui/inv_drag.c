@@ -161,7 +161,7 @@ void LmbDragFinish(GameState *game, GuiScreen **screens, int nScreens) {
         continue;
     }
     slots[m++] = slot;
-    /* keep refs aligned: compact refs in place */
+
     if (m - 1 != i)
       refs[m - 1] = refs[i];
   }

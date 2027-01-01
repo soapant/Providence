@@ -803,8 +803,9 @@ static void BuildChain(const MaterialData *mat) {
   SB_Free(&sb);
   const char *mroute =
       mat->smeltRoute[0] != '\0' ? mat->smeltRoute : "smelt_cast";
-  bool lens = strcmp(mroute, "lens") == 0 ||
-              (mat->process[0] != '\0' && strcmp(mat->process, "lens_cut") == 0);
+  bool lens =
+      strcmp(mroute, "lens") == 0 ||
+      (mat->process[0] != '\0' && strcmp(mat->process, "lens_cut") == 0);
   if (!lens) {
     char molten[128];
     snprintf(molten, sizeof(molten), "molten_%s", mat->name);

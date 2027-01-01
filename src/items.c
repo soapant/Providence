@@ -81,9 +81,6 @@ static void ItemConcat(char *out, size_t cap, const char *first, ...) {
   out[o] = '\0';
 }
 
-/* Guards itemNameHashSlots/ItemHashSync and the itemByBlock lazy table:
-   Initialised in Item_InitRegistry (before workers exist); lookups before
-   that run single-threaded during registration and skip locking. */
 static PlatformMutex itemHashMutex;
 static volatile bool itemHashMutexReady = false;
 

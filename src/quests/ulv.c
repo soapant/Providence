@@ -23,7 +23,8 @@ QUEST_CHAPTER(ULVQuests, "ulv", "ULV: The Beginning", "ULV Circuit", VOLT_ULV) {
 
   quest("ore_veins | Ore Veins | icon:Copper Ingot | pos:3,2 | scale:1.1 |"
         " dep:stone_age | tasks: have 1 Copper Ingot; have 1 Tin Ingot;"
-        " have 1 Lead Ingot | rewards: 8 Copper Ingot; 4 Tin Ingot; 4 Lead Ingot |"
+        " have 1 Lead Ingot | rewards: 8 Copper Ingot; 4 Tin Ingot; 4 Lead "
+        "Ingot |"
         " desc: Ores form exposed veins and mounds on the stone plane. Break"
         " a vein block to get ore, and the vein doesn't run out. Smelt up some"
         " copper, tin, and lead. If you don't want to explore, the Optional"
@@ -47,11 +48,12 @@ QUEST_CHAPTER(ULVQuests, "ulv", "ULV: The Beginning", "ULV Circuit", VOLT_ULV) {
         " desc: Make a mortar. It grinds soft materials into dust, which is "
         "how you get things like wood dust and resin.");
 
-  quest("solder_ingot | Solder Ingot | icon:Solder Ingot | pos:5,0 |"
-        " dep:hammer,ore_veins | tasks: have 1 Solder Ingot |"
-        " rewards: 4 Solder Ingot |"
-        " desc: Hammer tin and lead into dust, mix 4 tin dust with 2 lead dust "
-        "to make solder dust, then smelt it in the furnace for a solder ingot.");
+  quest(
+      "solder_ingot | Solder Ingot | icon:Solder Ingot | pos:5,0 |"
+      " dep:hammer,ore_veins | tasks: have 1 Solder Ingot |"
+      " rewards: 4 Solder Ingot |"
+      " desc: Hammer tin and lead into dust, mix 4 tin dust with 2 lead dust "
+      "to make solder dust, then smelt it in the furnace for a solder ingot.");
 
   quest("wood_dust | Wood Dust | icon:Wood Dust | pos:5,4 |"
         " dep:mortar,starter_kit | tasks: have 1 Wood Dust |"
@@ -91,7 +93,8 @@ QUEST_CHAPTER(ULVQuests, "ulv", "ULV: The Beginning", "ULV Circuit", VOLT_ULV) {
         "ingot into a plate, then hammer the plate into foil.");
 
   quest("ulv_circuit | ULV Circuit | icon:ULV Circuit | pos:8,2 | scale:1.4 |"
-        " dep:resistors,capacitors,solder_wire,circuit_board | tasks: have 1 ULV Circuit |"
+        " dep:resistors,capacitors,solder_wire,circuit_board | tasks: have 1 "
+        "ULV Circuit |"
         " rewards: 1 ULV Mystery Box |"
         " desc: Put it all together: circuit board, 2 resistors, 2 capacitors, "
         "and 6 solder wires. First real circuit done.");

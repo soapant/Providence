@@ -31,9 +31,9 @@ static CompBucket MachineCompBucket(const char *token) {
   static const char *const mechanical[] = {
       "voltage_motor", "voltage_pump", "voltage_piston", "voltage_robot_arm",
       "voltage_conveyor"};
-  static const char *const precision[] = {
-      "voltage_sensor",  "voltage_emitter",
-      "voltage_breaker", "voltage_contactor", "voltage_fuse"};
+  static const char *const precision[] = {"voltage_sensor", "voltage_emitter",
+                                          "voltage_breaker",
+                                          "voltage_contactor", "voltage_fuse"};
   static const char *const structural[] = {"material_plate",   "material_frame",
                                            "material_channel", "material_gear",
                                            "material_rod",     "material_pipe"};

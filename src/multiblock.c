@@ -1024,7 +1024,6 @@ bool Multiblock_TickValidateSet(struct World *world, int x, int y, int z,
   return Multiblock_TickValidateSetEx(world, x, y, z, set, state, NULL, NULL);
 }
 
-
 int Multiblock_BusHits(struct World *world, int x, int y, int z,
                        const Multiblock *pattern, int rot, MbBusHit *out,
                        int cap) {

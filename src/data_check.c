@@ -707,7 +707,7 @@ static void CheckOrphans(CheckCtx *c) {
     bool isMachine = item != NULL && item->type == ITEM_TYPE_BLOCK &&
                      Block_GetMachineDef((BlockId)item->blockId) != NULL;
     if (!prod && cons) {
-      // Temporary until recipes exist for all components/tier parts.
+
       const char *name = ItemName((ItemId)i);
       if (!ItemHasVoltageTierName(name)) {
         Err(c, "item-no-producer", "item '%s' is used but never produced",

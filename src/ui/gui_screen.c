@@ -261,8 +261,8 @@ static void FilterSlotClick(GuiSlot *slot, ItemStack *cursor, int button,
     slot->ghost = (ItemStack){0};
   }
   int face = (int)(intptr_t)scr->ctx;
-  World_FilterSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ, face, fluid,
-                  slot->index, id);
+  World_FilterSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ, face,
+                  fluid, slot->index, id);
 }
 
 static void FilterGridDraw(GuiScreen *scr, void *user) {
@@ -287,8 +287,8 @@ static void FilterGridDraw(GuiScreen *scr, void *user) {
                                     (Rectangle){pos.x, pos.y, ts.x, ts.y});
   if (hot && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
     blacklist = !blacklist;
-    World_FilterModeSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ, face,
-                        blacklist);
+    World_FilterModeSet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ,
+                        face, blacklist);
     label = blacklist ? "Blacklist" : "Whitelist";
     ts = MeasureTextEx(Ui_Font(), label, fs, 0);
     pos.x = (float)(scr->panelX + scr->panelW) - ts.x - 10.0f;
@@ -316,8 +316,9 @@ int Gui_AddFilterGrid(GuiScreen *scr, int x, int y, int cols, int rows,
     s->onClick = FilterSlotClick;
     s->user = (void *)(intptr_t)(fluid ? 1 : 0);
     s->stack = &s->ghost;
-    uint32_t id = World_FilterGet(scr->boundWorld, scr->boundX, scr->boundY,
-                                  scr->boundZ, (int)(intptr_t)scr->ctx, fluid, i);
+    uint32_t id =
+        World_FilterGet(scr->boundWorld, scr->boundX, scr->boundY, scr->boundZ,
+                        (int)(intptr_t)scr->ctx, fluid, i);
     if (id != 0) {
       if (fluid)
         s->ghostFluid = (FluidStack){(FluidId)id, 1000};

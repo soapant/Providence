@@ -327,7 +327,6 @@ static void BenchMultiblock(const char *label, MultiblockCell *cells,
   World_Unload(&w);
 }
 
-/* Hollow 10x6x10 shell: 600 - 256 interior = 344 cells. */
 static MultiblockCell *MakeHugeCells(int *outCount) {
   static MultiblockCell cells[400];
   int n = 0;
@@ -434,9 +433,6 @@ static BlockId BenchCableId(void) {
   return BLOCK_AIR;
 }
 
-/* grid=0: straight energized runs source -> cables -> furnace sink.
-   grid=1: 20x20 cable sheet fed from two corners (worst case: every
-   interior cable has 4 cable neighbours doing pull/push/equalise). */
 static void BenchCables(const char *label, int grid) {
   enum { LINES = 10, LEN = 20, GSIZE = 20, TICKS = 200, MAXBLOCKS = 1024 };
 
@@ -508,7 +504,6 @@ static void BenchCables(const char *label, int grid) {
   World_Unload(&w);
 }
 
-/* ---- Fake multiblock machine with real buses (full tick path) ---- */
 static MultiblockCell mbBenchSmallCells[64];
 static MultiblockCell mbBenchHugeCells[400];
 static Multiblock mbBenchPattern = {0};

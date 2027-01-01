@@ -73,11 +73,11 @@ RECIPE_MODULE(ChemicalReactorRecipes, "chemical_reactor", VOLT_ULV) {
   recipe("500 mB Carbon Monoxide + 500 mB Steam -> "
          "500 mB Carbon Dioxide + 500 mB Hydrogen | 10s");
   recipe("1000 mB Ore Slurry -> "
-           "700 mB Process Water + 1 Tailings Dust + "
-           "1 Stone Dust @60% + 1 Stone Dust @25% | 12s");
+         "700 mB Process Water + 1 Tailings Dust + "
+         "1 Stone Dust @60% + 1 Stone Dust @25% | 12s");
   recipe("1000 mB Process Water + 1 Slaked Lime Dust -> "
-           "900 mB Water + 1 Gypsum Dust @50% + "
-           "1 Tailings Dust @20% | 10s");
+         "900 mB Water + 1 Gypsum Dust @50% + "
+         "1 Tailings Dust @20% | 10s");
 }
 
 RECIPE_MODULE(ChemicalReactorRecipesIV, "chemical_reactor", VOLT_IV) {

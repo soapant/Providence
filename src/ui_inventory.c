@@ -273,10 +273,13 @@ void UiInventory_Update(GameState *game) {
     ItemId bid = ITEM_NONE;
     FluidId bfid = FLUID_NONE;
     bool got = RecipeView_SlotTargetAt(slScreen, m, &bid, &bfid);
-    if (!got && slScreen != screen) got = RecipeView_SlotTargetAt(screen, m, &bid, &bfid);
+    if (!got && slScreen != screen)
+      got = RecipeView_SlotTargetAt(screen, m, &bid, &bfid);
     if (!got && hasRight) {
-      if (!got) got = RecipeView_SlotTargetAt(&right, m, &bid, &bfid);
-      if (!got) got = RecipeView_SlotTargetAt(&left, m, &bid, &bfid);
+      if (!got)
+        got = RecipeView_SlotTargetAt(&right, m, &bid, &bfid);
+      if (!got)
+        got = RecipeView_SlotTargetAt(&left, m, &bid, &bfid);
     }
     if (!got)
       RecipeView_SlotTarget(sl, slScreen, &bid, &bfid);
@@ -291,10 +294,13 @@ void UiInventory_Update(GameState *game) {
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
     bool got = RecipeView_SlotTargetAt(slScreen, m, &rid, &rfid);
-    if (!got && slScreen != screen) got = RecipeView_SlotTargetAt(screen, m, &rid, &rfid);
+    if (!got && slScreen != screen)
+      got = RecipeView_SlotTargetAt(screen, m, &rid, &rfid);
     if (!got && hasRight) {
-      if (!got) got = RecipeView_SlotTargetAt(&right, m, &rid, &rfid);
-      if (!got) got = RecipeView_SlotTargetAt(&left, m, &rid, &rfid);
+      if (!got)
+        got = RecipeView_SlotTargetAt(&right, m, &rid, &rfid);
+      if (!got)
+        got = RecipeView_SlotTargetAt(&left, m, &rid, &rfid);
     }
     if (!got)
       RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
@@ -451,8 +457,10 @@ void UiInventory_Update(GameState *game) {
   if (isRmbFluidHandled)
     sl = NULL;
   static bool shiftSweepHeld = false;
-  bool shiftHeldNow = Input_ModDown(INPUT_MOD_SHIFT) && IsMouseButtonDown(MOUSE_BUTTON_LEFT);
-  if (!shiftHeldNow) shiftSweepHeld = false;
+  bool shiftHeldNow =
+      Input_ModDown(INPUT_MOD_SHIFT) && IsMouseButtonDown(MOUSE_BUTTON_LEFT);
+  if (!shiftHeldNow)
+    shiftSweepHeld = false;
   if (sl != NULL) {
     bool isCraftOut = (!game->guiOpen) && (sl->flags & GUI_SLOT_FLAG_GHOST) &&
                       (sl->flags & GUI_SLOT_FLAG_OUTPUT);
@@ -508,8 +516,9 @@ void UiInventory_Update(GameState *game) {
       shiftSweepHeld = true;
       ItemStack slStack = Gui_GetSlotStack(sl);
       ItemStack *seenPtr = sl->worldBound ? &sl->worldCache : sl->stack;
-      bool sameAsLast = (seenPtr == lastShiftPtr && slStack.id == (ItemId)lastShiftId &&
-                         (uint64_t)slStack.count == lastShiftCount);
+      bool sameAsLast =
+          (seenPtr == lastShiftPtr && slStack.id == (ItemId)lastShiftId &&
+           (uint64_t)slStack.count == lastShiftCount);
       if (slStack.count > 0 && seenPtr != NULL && !sameAsLast) {
         lastShiftPtr = seenPtr;
         lastShiftId = (uint32_t)slStack.id;
@@ -740,10 +749,11 @@ void UiInventory_Update(GameState *game) {
   }
 
   if (game->guiSearchActive) {
-    bool slotSearch = game->guiSearchTargetSlots && game->guiOpen &&
-                      game->gui.showSearch;
+    bool slotSearch =
+        game->guiSearchTargetSlots && game->guiOpen && game->gui.showSearch;
     char *buf = slotSearch ? game->gui.search : game->guiSearch;
-    size_t cap = slotSearch ? sizeof(game->gui.search) : sizeof(game->guiSearch);
+    size_t cap =
+        slotSearch ? sizeof(game->gui.search) : sizeof(game->guiSearch);
     if (slotSearch) {
       game->gui.searchActive = true;
       game->gui.searchSelectAll = game->guiSearchSelectAll;
@@ -783,9 +793,8 @@ void UiInventory_Update(GameState *game) {
           buf[len - 1] = 0;
       }
     }
-    if (!slotSearch &&
-        (Input_ActionPressed(INPUT_TEXT_SUBMIT) ||
-         Input_ActionPressed(INPUT_TEXT_SUBMIT_KP))) {
+    if (!slotSearch && (Input_ActionPressed(INPUT_TEXT_SUBMIT) ||
+                        Input_ActionPressed(INPUT_TEXT_SUBMIT_KP))) {
       ItemId target = ResolveItemPullTarget(game->guiSearch);
       if (target != ITEM_NONE)
         PullItemFromNearby(game, target);

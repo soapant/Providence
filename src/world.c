@@ -1034,8 +1034,7 @@ static void TerrainJob(World *world, int cx, int cz) {
   Chunk *target = ChunkMap_Find(world, cx, cz);
   if (target != NULL && target->state == CHUNK_QUEUED) {
     memcpy(target->blocks, tmp->blocks, sizeof(target->blocks));
-    /* Contents just changed wholesale: bump so version-keyed caches
-       (multiblock match cache, mesh staleness checks) can't go stale. */
+
     target->blockVersion++;
     target->state = CHUNK_TERRAIN_READY;
     World_ReattachChunkStatesLocked(world, target);

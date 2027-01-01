@@ -51,8 +51,8 @@ RECIPE_MODULE(TailingsReprocessRecipes, "crusher", VOLT_ULV) {
 }
 
 static const char *const recyclableForms[] = {
-    "coil",     "foil",  "gear",  "lens",   "pipe",      "ring",
-    "rod_long", "rotor", "screw", "spring",     "washer", "wire_fine",
+    "coil",     "foil",  "gear",  "lens",   "pipe",   "ring",
+    "rod_long", "rotor", "screw", "spring", "washer", "wire_fine",
 };
 
 static uint64_t RecycleGcd(uint64_t a, uint64_t b) {

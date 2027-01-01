@@ -268,8 +268,6 @@ static bool IS_MakeEncodedPattern(const ISPattern *pat, ItemStack *out) {
   return true;
 }
 
-
-
 bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
                            FluidId *outFluid) {
   if (outItem)
@@ -696,7 +694,6 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   ctx->online = ctx->net != NULL;
   return ctx->online;
 }
-
 
 void IS_Close(ISContext *ctx) {
   arrfree(ctx->nodes);
@@ -1278,7 +1275,8 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
     IS_StepAddInput(&step, &conc);
   }
   pl->visitCount--;
-  for (uint32_t o = 0; o < pat->pat.outCount && step.outCount < IS_PATTERN_MAX_OUT; o++) {
+  for (uint32_t o = 0;
+       o < pat->pat.outCount && step.outCount < IS_PATTERN_MAX_OUT; o++) {
     const ISPatternIO *io = &pat->pat.out[o];
     if (!IS_PatternIOConcrete(io))
       continue;
@@ -1370,7 +1368,8 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
     IS_StepAddInput(&step, &conc);
   }
   pl->visitCount--;
-  for (uint32_t o = 0; o < pat->pat.outCount && step.outCount < IS_PATTERN_MAX_OUT; o++) {
+  for (uint32_t o = 0;
+       o < pat->pat.outCount && step.outCount < IS_PATTERN_MAX_OUT; o++) {
     const ISPatternIO *io = &pat->pat.out[o];
     if (!IS_PatternIOConcrete(io))
       continue;
@@ -2171,7 +2170,8 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
             step->providerZ != z)
           continue;
         if (step->virtualCraft) {
-          while (step->runsRemaining > 0 && IS_StepBufferHas(job, step, &ctx, false)) {
+          while (step->runsRemaining > 0 &&
+                 IS_StepBufferHas(job, step, &ctx, false)) {
             U128 physRemoved[IS_PATTERN_MAX_IN];
             memset(physRemoved, 0, sizeof(physRemoved));
             IS_ConsumeStepInputs(&ctx, job, step, false, physRemoved);
@@ -2179,9 +2179,12 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
             for (int oi = 0; oi < step->outCount; oi++) {
               const ISPatternIO *io = &step->out[oi];
               if (io->kind == IS_PAT_KIND_ITEM && io->amount > 0) {
-                IS_AddItemKey(&ctx, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
-                ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
-                ISJob_AddPhysItem(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
+                IS_AddItemKey(&ctx, IS_ItemKeySimple((ItemId)io->id, 0),
+                              io->amount);
+                ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0),
+                                 io->amount);
+                ISJob_AddPhysItem(job, IS_ItemKeySimple((ItemId)io->id, 0),
+                                  io->amount);
                 produced = true;
               } else if (io->kind == IS_PAT_KIND_FLUID && io->amount > 0) {
                 IS_AddFluid(&ctx, (FluidId)io->id, io->amount);
@@ -4496,7 +4499,8 @@ static bool IS_TerminalInteract(World *world, int x, int y, int z,
     IS_Close(&ctx);
     return false;
   }
-  bool ok = IS_TerminalOpenContext(&ctx, game, "Integrated Storage", x, y, z, false);
+  bool ok =
+      IS_TerminalOpenContext(&ctx, game, "Integrated Storage", x, y, z, false);
   if (!ok)
     IS_Close(&ctx);
   return ok;
@@ -4574,10 +4578,9 @@ static bool IS_WirelessTerminalUse(Item *item, ItemStack *stack,
         p->y = ctx.anchor.y;
         p->z = ctx.anchor.z;
         p->bound = 1;
-        bool ok = IS_TerminalOpenContext(&ctx, game,
-                                         "Wireless Integrated Storage",
-                                         ctx.anchor.x, ctx.anchor.y, ctx.anchor.z,
-                                         true);
+        bool ok = IS_TerminalOpenContext(
+            &ctx, game, "Wireless Integrated Storage", ctx.anchor.x,
+            ctx.anchor.y, ctx.anchor.z, true);
         if (!ok)
           IS_Close(&ctx);
         return ok;
@@ -5718,7 +5721,8 @@ static void IS_Init(void) {
     wdef.type = ITEM_TYPE_MATERIAL;
     wdef.tags = IS_TAG;
     wdef.instanceKind = IS_WIRELESS_INSTANCE_KIND;
-    wdef.tooltip = "Right-click a terminal or controller to bind. Right-click to access storage remotely";
+    wdef.tooltip = "Right-click a terminal or controller to bind. Right-click "
+                   "to access storage remotely";
     Item_Register(wdef);
     Item *wit = Item_Get(Item_FromName("Wireless Integrated Storage Terminal"));
     if (wit != NULL)

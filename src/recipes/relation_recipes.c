@@ -343,4 +343,3 @@ RECIPE_MODULE(ShapedRelationRecipes, "crafting_table", VOLT_ULV) {
   Recipes_ForEachMaterialDo(MAT_FILTER_ALL, ShapedRelationRecipesForMaterial,
                             NULL);
 }
-
