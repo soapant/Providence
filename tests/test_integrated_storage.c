@@ -20,6 +20,13 @@ U128 IS_AddItem(void *ctx, ItemId id, uint32_t instanceId, U128 amount);
 U128 IS_RemoveItem(void *ctx, ItemId id, uint32_t instanceId, U128 max);
 U128 IS_AddFluid(void *ctx, FluidId id, U128 amount);
 U128 IS_RemoveFluid(void *ctx, FluidId id, U128 max);
+bool IS_MakeEncodedShapedItemPattern(const ItemId inIds[9], const uint32_t inAmts[9],
+                                     ItemId outId, uint32_t outAmt,
+                                     ItemStack *out);
+bool IS_RequestCraft(World *w, int x, int y, int z, int targetKind, ItemId item,
+                     FluidId fluid, U128 amount);
+int IS_ActiveJobCount(World *w, int x, int y, int z);
+U128 IS_StoreItem(void *ctx, ItemId id);
 
 static World w;
 
@@ -107,6 +114,61 @@ int main(void) {
 
   World_SetBlock(&w, 1, -20, 0, BLOCK_AIR);
   assert(!IS_Open(&ctx, &w, 2, -20, 0));
+
+  /* virtual crafting job from shaped encoded pattern (separate network) */
+  Place(10, -20, 10, "Integrated Storage Controller");
+  Place(11, -20, 10, "Integrated Storage Cable");
+  Place(12, -20, 10, "Integrated Storage Terminal");
+  Place(11, -20, 11, "Integrated Storage Pattern Provider");
+  {
+    EnergyCapability ecap2 = {0};
+    assert(World_GetEnergyCapability(&w, 10, -20, 10, &ecap2));
+    assert(EnergyCap_Add(&ecap2, 0, 1000) > 0);
+
+    ItemId inA = Item_FromName("Oak Planks");
+    ItemId inB = Item_FromName("Stick");
+    ItemId out = Item_FromName("Iron Ingot");
+    assert(inA != ITEM_NONE && inB != ITEM_NONE && out != ITEM_NONE);
+
+    ItemId inIds[9] = {0};
+    uint32_t inAmts[9] = {0};
+    inIds[0]=inA; inAmts[0]=1;
+    inIds[1]=inA; inAmts[1]=1;
+    inIds[2]=inA; inAmts[2]=1;
+    inIds[4]=inB; inAmts[4]=1;
+    inIds[7]=inB; inAmts[7]=1;
+
+    ItemStack enc = {0};
+    assert(IS_MakeEncodedShapedItemPattern(inIds, inAmts, out, 1, &enc));
+    assert(enc.id != ITEM_NONE);
+    assert(enc.instanceId != 0);
+    assert(World_BlockStateSetSlot(&w, 11, -20, 11, 0, enc));
+
+    memset(&ctx, 0, sizeof(ctx));
+    assert(IS_Open(&ctx, &w, 12, -20, 10));
+    assert(IS_AddItem(&ctx, inA, 0, 3) == 3);
+    assert(IS_AddItem(&ctx, inB, 0, 2) == 2);
+    IS_Close(&ctx);
+
+    assert(IS_RequestCraft(&w, 12, -20, 10, 1, out, FLUID_NONE, 1));
+    BlockType *provBt = Block_GetType(Block_FromName("Integrated Storage Pattern Provider"));
+    BlockId provId = Block_FromName("Integrated Storage Pattern Provider");
+    assert(provBt && provBt->tick);
+    for (int i = 0; i < 40; i++) {
+      provBt->tick(&w, 11, -20, 11, provId, (uint64_t)i);
+    }
+
+    memset(&ctx, 0, sizeof(ctx));
+    assert(IS_Open(&ctx, &w, 12, -20, 10));
+    assert(IS_StoreItem(&ctx, out) == 1);
+    assert(IS_StoreItem(&ctx, inA) == 0);
+    assert(IS_StoreItem(&ctx, inB) == 0);
+    IS_Close(&ctx);
+    assert(IS_ActiveJobCount(&w, 12, -20, 10) == 0);
+  }
+
+  World_SetBlock(&w, 1, -20, 0, Block_FromName("Integrated Storage Cable"));
+  World_EnsureBlockRuntimeState(&w, 1, -20, 0, (BlockId)World_GetBlock(&w, 1, -20, 0));
 
   const char *path = "/tmp/opencode/is_save_test";
   Vector3 ppos = {0};

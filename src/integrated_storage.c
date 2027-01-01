@@ -111,6 +111,7 @@ typedef struct {
   int tx, ty, tz;
   int face;
   bool hasTarget;
+  bool virtualCraft;
   bool done;
 } ISJobStep;
 
@@ -266,6 +267,8 @@ static bool IS_MakeEncodedPattern(const ISPattern *pat, ItemStack *out) {
   *payload = *pat;
   return true;
 }
+
+
 
 bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
                            FluidId *outFluid) {
@@ -958,6 +961,44 @@ static int IS_PatInstCompare(const void *a, const void *b) {
   return pa->slot - pb->slot;
 }
 
+static bool IS_PatternIOConcrete(const ISPatternIO *io) {
+  if (io == NULL || io->amount == 0)
+    return false;
+  if (io->kind == IS_PAT_KIND_ITEM)
+    return io->id != ITEM_NONE;
+  if (io->kind == IS_PAT_KIND_FLUID)
+    return io->id != FLUID_NONE;
+  if (io->kind == IS_PAT_KIND_TAG)
+    return io->tag[0] != '\0';
+  return false;
+}
+
+static bool IS_PatternVirtualCraftable(const ISPattern *pat) {
+  if (pat == NULL || !pat->shaped)
+    return false;
+  bool hasOut = false;
+  for (uint32_t i = 0; i < pat->outCount && i < IS_PATTERN_MAX_OUT; i++) {
+    const ISPatternIO *io = &pat->out[i];
+    if (io->kind == IS_PAT_KIND_EMPTY || io->amount == 0)
+      continue;
+    if (io->kind != IS_PAT_KIND_ITEM || io->id == ITEM_NONE)
+      return false;
+    hasOut = true;
+  }
+  if (!hasOut)
+    return false;
+  for (uint32_t i = 0; i < pat->inCount && i < IS_PATTERN_MAX_IN; i++) {
+    const ISPatternIO *io = &pat->in[i];
+    if (io->kind == IS_PAT_KIND_EMPTY || io->amount == 0)
+      continue;
+    if (io->kind == IS_PAT_KIND_FLUID)
+      return false;
+    if (!IS_PatternIOConcrete(io))
+      return false;
+  }
+  return true;
+}
+
 static ISPatInst *IS_CollectPatterns(ISContext *ctx, int *outCount) {
   ISPatInst *list = NULL;
   if (outCount)
@@ -977,7 +1018,9 @@ static ISPatInst *IS_CollectPatterns(ISContext *ctx, int *outCount) {
                                    &st))
         continue;
       ISPattern *pat = IS_PatternOfStack(&st);
-      if (!pat || pat->shaped)
+      if (!pat)
+        continue;
+      if (pat->shaped && !IS_PatternVirtualCraftable(pat))
         continue;
       ISPatInst inst = {0};
       inst.px = node.x;
@@ -1124,6 +1167,38 @@ static void IS_CreditOutputs(ISPlanner *pl, const ISPatInst *pat, U128 runs) {
   }
 }
 
+static void IS_StepAddInput(ISJobStep *step, const ISPatternIO *io) {
+  if (step == NULL || io == NULL || !IS_PatternIOConcrete(io))
+    return;
+  if (io->kind == IS_PAT_KIND_ITEM) {
+    for (int i = 0; i < step->inCount; i++) {
+      ISPatternIO *ex = &step->in[i];
+      if (ex->kind == IS_PAT_KIND_ITEM && ex->id == io->id) {
+        ex->amount += io->amount;
+        return;
+      }
+    }
+  } else if (io->kind == IS_PAT_KIND_FLUID) {
+    for (int i = 0; i < step->inCount; i++) {
+      ISPatternIO *ex = &step->in[i];
+      if (ex->kind == IS_PAT_KIND_FLUID && ex->id == io->id) {
+        ex->amount += io->amount;
+        return;
+      }
+    }
+  } else if (io->kind == IS_PAT_KIND_TAG) {
+    for (int i = 0; i < step->inCount; i++) {
+      ISPatternIO *ex = &step->in[i];
+      if (ex->kind == IS_PAT_KIND_TAG && strcmp(ex->tag, io->tag) == 0) {
+        ex->amount += io->amount;
+        return;
+      }
+    }
+  }
+  if (step->inCount < IS_PATTERN_MAX_IN)
+    step->in[step->inCount++] = *io;
+}
+
 static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
   if (!pl || id == ITEM_NONE || need == 0)
     return 0;
@@ -1170,6 +1245,7 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
   step.providerZ = pat->pz;
   step.providerSlot = pat->slot;
   step.runsRemaining = runs;
+  step.virtualCraft = pat->pat.shaped != 0;
   for (uint32_t ii = 0; ii < pat->pat.inCount; ii++) {
     const ISPatternIO *pio = &pat->pat.in[ii];
     if (pio->kind == IS_PAT_KIND_EMPTY || pio->amount == 0)
@@ -1199,15 +1275,15 @@ static U128 IS_PlanDemandItem(ISPlanner *pl, ItemId id, U128 need) {
     } else {
       continue;
     }
-    if (step.inCount < IS_PATTERN_MAX_IN)
-      step.in[step.inCount++] = conc;
+    IS_StepAddInput(&step, &conc);
   }
   pl->visitCount--;
-  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT
-                                                       : pat->pat.outCount;
-  step.outCount = (int)oc;
-  for (uint32_t o = 0; o < oc; o++)
-    step.out[o] = pat->pat.out[o];
+  for (uint32_t o = 0; o < pat->pat.outCount && step.outCount < IS_PATTERN_MAX_OUT; o++) {
+    const ISPatternIO *io = &pat->pat.out[o];
+    if (!IS_PatternIOConcrete(io))
+      continue;
+    step.out[step.outCount++] = *io;
+  }
   arrput(pl->job->steps, step);
   IS_CreditOutputs(pl, pat, runs);
   take = IS_PoolTake(&pl->prodItems, (uint32_t)id, need);
@@ -1261,6 +1337,7 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
   step.providerZ = pat->pz;
   step.providerSlot = pat->slot;
   step.runsRemaining = runs;
+  step.virtualCraft = pat->pat.shaped != 0;
   for (uint32_t ii = 0; ii < pat->pat.inCount; ii++) {
     const ISPatternIO *pio = &pat->pat.in[ii];
     if (pio->kind == IS_PAT_KIND_EMPTY || pio->amount == 0)
@@ -1290,15 +1367,15 @@ static U128 IS_PlanDemandFluid(ISPlanner *pl, FluidId id, U128 need) {
     } else {
       continue;
     }
-    if (step.inCount < IS_PATTERN_MAX_IN)
-      step.in[step.inCount++] = conc;
+    IS_StepAddInput(&step, &conc);
   }
   pl->visitCount--;
-  uint32_t oc = pat->pat.outCount > IS_PATTERN_MAX_OUT ? IS_PATTERN_MAX_OUT
-                                                       : pat->pat.outCount;
-  step.outCount = (int)oc;
-  for (uint32_t o = 0; o < oc; o++)
-    step.out[o] = pat->pat.out[o];
+  for (uint32_t o = 0; o < pat->pat.outCount && step.outCount < IS_PATTERN_MAX_OUT; o++) {
+    const ISPatternIO *io = &pat->pat.out[o];
+    if (!IS_PatternIOConcrete(io))
+      continue;
+    step.out[step.outCount++] = *io;
+  }
   arrput(pl->job->steps, step);
   IS_CreditOutputs(pl, pat, runs);
   take = IS_PoolTake(&pl->prodFluids, (uint32_t)id, need);
@@ -2093,6 +2170,36 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
         if (step->providerX != x || step->providerY != y ||
             step->providerZ != z)
           continue;
+        if (step->virtualCraft) {
+          while (step->runsRemaining > 0 && IS_StepBufferHas(job, step, &ctx, false)) {
+            U128 physRemoved[IS_PATTERN_MAX_IN];
+            memset(physRemoved, 0, sizeof(physRemoved));
+            IS_ConsumeStepInputs(&ctx, job, step, false, physRemoved);
+            bool produced = false;
+            for (int oi = 0; oi < step->outCount; oi++) {
+              const ISPatternIO *io = &step->out[oi];
+              if (io->kind == IS_PAT_KIND_ITEM && io->amount > 0) {
+                IS_AddItemKey(&ctx, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
+                ISJob_AddItemKey(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
+                ISJob_AddPhysItem(job, IS_ItemKeySimple((ItemId)io->id, 0), io->amount);
+                produced = true;
+              } else if (io->kind == IS_PAT_KIND_FLUID && io->amount > 0) {
+                IS_AddFluid(&ctx, (FluidId)io->id, io->amount);
+                ISJob_AddFluid(job, (FluidId)io->id, io->amount);
+                ISJob_AddPhysFluid(job, (FluidId)io->id, io->amount);
+                produced = true;
+              }
+            }
+            if (!produced) {
+              IS_RefundStepInputs(job, step, physRemoved);
+              break;
+            }
+            step->runsRemaining--;
+          }
+          if (IS_StepDone(step))
+            step->done = true;
+          continue;
+        }
         bool primaryPending = step->outCount > 0 && step->expOut[0] > 0;
         bool wantDispatch = step->runsRemaining > 0 || primaryPending;
         if (!wantDispatch)
@@ -4563,7 +4670,7 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
   SaveBuf_Init(&b);
   uint32_t sort = (uint32_t)(isTerminalSort != 0 ? 1 : 0);
   SaveBuf_U32(&b, IS_SAVE_MAGIC);
-  SaveBuf_U32(&b, 5);
+  SaveBuf_U32(&b, 6);
   SaveBuf_U32(&b, (uint32_t)hmlen(isNetworks));
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISNetSlot *net = &isNetworks[i];
@@ -4657,6 +4764,7 @@ static bool IS_WriteSave(World *w, uint32_t *len, unsigned char **data,
         SaveBuf_I32(&b, st->tz);
         SaveBuf_I32(&b, st->face);
         SaveBuf_U32(&b, st->hasTarget ? 1 : 0);
+        SaveBuf_U32(&b, st->virtualCraft ? 1 : 0);
         SaveBuf_U32(&b, st->done ? 1 : 0);
       }
     }
@@ -4907,14 +5015,27 @@ static bool IS_ReadSavePayload(const unsigned char *data, uint32_t len,
             }
             if (!c.ok)
               break;
+            uint32_t vCraft = 0;
             if (!SaveCursor_U128(&c, &st.runsRemaining) ||
                 !SaveCursor_I32(&c, &st.tx) || !SaveCursor_I32(&c, &st.ty) ||
                 !SaveCursor_I32(&c, &st.tz) || !SaveCursor_I32(&c, &st.face) ||
-                !SaveCursor_U32(&c, &hasT) || !SaveCursor_U32(&c, &doneF)) {
+                !SaveCursor_U32(&c, &hasT)) {
               c.ok = false;
               break;
             }
+            if (version >= 6) {
+              if (!SaveCursor_U32(&c, &vCraft) || !SaveCursor_U32(&c, &doneF)) {
+                c.ok = false;
+                break;
+              }
+            } else {
+              if (!SaveCursor_U32(&c, &doneF)) {
+                c.ok = false;
+                break;
+              }
+            }
             st.hasTarget = hasT != 0;
+            st.virtualCraft = vCraft != 0;
             st.done = doneF != 0;
             arrput(job.steps, st);
           }
