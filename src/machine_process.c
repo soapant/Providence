@@ -1710,6 +1710,7 @@ bool Machine_CycleSideIo(struct World *w, int x, int y, int z, BlockDir side) {
   packed = (packed & ~(3 << shift)) | (mode << shift);
   if (!BlockState_SetInt(st, MACHINE_SIDE_IO_KEY, packed))
     return false;
+  World_ScheduleTick(w, x, y, z, 1);
   World_MarkDirty(w, x, y, z);
   return true;
 }

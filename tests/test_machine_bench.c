@@ -173,8 +173,6 @@ static void BenchIntegratedStorage(void) {
   World_EnsureBlockRuntimeState(&w, x + 2, y + 1, z, drum);
   World_BlockStateSetInt(&w, x + 1, y - 1, z, "is_bus_mode", 0);
   World_BlockStateSetInt(&w, x + 1, y + 1, z, "is_bus_mode", 0);
-  World_FilterSet(&w, x + 1, y - 1, z, true, 0, (uint32_t)sand);
-  World_FilterSet(&w, x + 1, y + 1, z, true, 0, (uint32_t)water);
   U128 ecap = 0;
   U128 eam = 0, emr = 0, eme = 0;
   assert(World_BlockStateGetEnergyEx(&w, x, y, z, 0, &eam, &ecap, &emr, &eme));
