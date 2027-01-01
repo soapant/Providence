@@ -412,6 +412,8 @@ static void CheckMachinesHaveRecipes(CheckCtx *c) {
     const MachineDef *rm = Machine_Find(r->machine);
     if (rm == NULL)
       continue;
+    if (r->machine[0] != '\0')
+      shput(recipeIds, r->machine, 1);
     for (int k = 0; k < Machine_RecipeIdCount(rm); k++) {
       const char *id = Machine_RecipeIdAt(rm, k);
       if (id != NULL && id[0] != '\0')
@@ -421,7 +423,7 @@ static void CheckMachinesHaveRecipes(CheckCtx *c) {
   int mcount = Machine_Count();
   for (int mi = 0; mi < mcount; mi++) {
     const MachineDef *m = Machine_Get(mi);
-    if (m->tickFn != NULL && m->slotCount == 0)
+    if (m->tickFn != NULL)
       continue;
     bool hasId = false;
     for (int k = 0; k < Machine_RecipeIdCount(m) && !hasId; k++) {
