@@ -171,6 +171,27 @@ int main(void) {
   }
 
   {
+    const int loads = 22;
+    int x0 = 2, z0 = 40;
+    Place(x0, y, z0, "Test Power Source");
+    assert(World_BlockStateSetEnergyEx(&w, x0, y, z0, 0, 1000000000ull,
+                                       1000000000ull, 0, 1000000));
+    for (int i = 1; i <= loads; i++) {
+      Place(x0 + i, y, z0, "Tin 64x Wire");
+      Place(x0 + i, y, z0 + 1, "Test Power Sink");
+      assert(World_BlockStateSetEnergyEx(&w, x0 + i, y, z0 + 1, 0, 0,
+                                         1000000000ull, 1000000, 0));
+    }
+    for (int t = 0; t < 1200; t++)
+      World_Tick(&w);
+    int zeroLoads = 0;
+    for (int i = 1; i <= loads; i++)
+      if (EnergyAt(x0 + i, y, z0 + 1) == 0)
+        zeroLoads++;
+    assert(zeroLoads == 0);
+  }
+
+  {
     int x0 = 2, z0 = 14;
     Place(x0, y, z0, "Test Item Source");
     Place(x0 + 1, y, z0, "Item Conduit");

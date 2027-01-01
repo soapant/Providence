@@ -12,6 +12,7 @@
 #include "recipes.h"
 #include "fluids.h"
 #include "capability.h"
+#include "stats.h"
 
 static void InitGame(void) {
   SetTraceLogLevel(LOG_NONE);
@@ -414,6 +415,10 @@ int main(void) {
     U128 cap = 0;
     assert(World_BlockStateGetFluid(&w, mc.x, mc.y, mc.z, 0, &fs, &cap));
     assert(fs.amount > 0 && fs.amount < 1000);
+    int gasSeries = Stats_FindSeries(STATS_KIND_FLUID, (uint16_t)gas);
+    assert(gasSeries >= 0);
+    assert(Stats_SeriesTotal(STATS_KIND_FLUID, gasSeries, true) ==
+           1000 - fs.amount);
     U128 a = 0, c = 0;
     World_BlockStateGetEnergy(&w, mc.x, mc.y, mc.z, 0, &a, &c);
     assert(a == 800);

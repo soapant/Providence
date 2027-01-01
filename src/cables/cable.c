@@ -145,6 +145,138 @@ static uint64_t CableStorageVoltage(World *world, int x, int y, int z,
   return VoltageTier_EuPerTick(CableNeighborTier(world, x, y, z, id));
 }
 
+#define CABLE_ROUTE_MAX_NODES 256
+#define CABLE_ROUTE_MAX_SINKS 128
+
+typedef struct {
+  int x, y, z;
+  uint32_t loss;
+} CableRouteNode;
+
+typedef struct {
+  int x, y, z;
+  int storage;
+  BlockDir side;
+  uint32_t loss;
+} CableRouteSink;
+
+static bool CableRouteNodeSeen(const CableRouteNode *nodes, int count, int x,
+                               int y, int z) {
+  for (int i = 0; i < count; i++)
+    if (nodes[i].x == x && nodes[i].y == y && nodes[i].z == z)
+      return true;
+  return false;
+}
+
+static U128 CablePathLoss(BlockId cableId, U128 moved, uint32_t lossPerBlock) {
+  if (lossPerBlock == 0 || moved == 0)
+    return 0;
+  U128 voltage = CableMaxVoltageForBlock(cableId);
+  if (voltage == 0)
+    voltage = 1;
+  U128 amps = moved / voltage + (moved % voltage != 0 ? 1 : 0);
+  return U128_Mul(amps, (U128)lossPerBlock);
+}
+
+static int CableCollectRouteSinks(World *world, int x, int y, int z,
+                                  BlockId startId, CableRouteSink *sinks,
+                                  int maxSinks) {
+  CableRouteNode nodes[CABLE_ROUTE_MAX_NODES];
+  int nodeCount = 0;
+  int sinkCount = 0;
+  nodes[nodeCount++] = (CableRouteNode){x, y, z, CableLossForBlock(startId)};
+
+  for (int head = 0; head < nodeCount; head++) {
+    CableRouteNode cur = nodes[head];
+    for (int dir = 0; dir < 6; dir++) {
+      int dx = (dir == BLOCK_DIR_POS_X) - (dir == BLOCK_DIR_NEG_X);
+      int dy = (dir == BLOCK_DIR_POS_Y) - (dir == BLOCK_DIR_NEG_Y);
+      int dz = (dir == BLOCK_DIR_POS_Z) - (dir == BLOCK_DIR_NEG_Z);
+      int nx = cur.x + dx, ny = cur.y + dy, nz = cur.z + dz;
+      if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+        continue;
+      BlockId nid = (BlockId)World_GetBlock(world, nx, ny, nz);
+      if (nid == BLOCK_AIR)
+        continue;
+      bool cable = Block_IsConnectable(nid) &&
+                   (Block_GetConnectKindMask(nid) & CONNECT_KIND_MASK(CAP_ENERGY)) != 0;
+      if (cable) {
+        if (nodeCount >= CABLE_ROUTE_MAX_NODES ||
+            CableRouteNodeSeen(nodes, nodeCount, nx, ny, nz))
+          continue;
+        uint32_t loss = cur.loss + CableLossForBlock(nid);
+        nodes[nodeCount++] = (CableRouteNode){nx, ny, nz, loss};
+        continue;
+      }
+      if (sinkCount >= maxSinks || !World_BlockMaybeHasCapability(world, nx, ny, nz, CAP_ENERGY))
+        continue;
+      EnergyCapability nb = {0};
+      BlockDir fromCable = (BlockDir)dir;
+      if (!World_GetEnergyCapabilityOnSide(world, nx, ny, nz,
+                                           BlockDir_Opposite(fromCable), &nb))
+        continue;
+      int storages = EnergyCap_StorageCount(&nb);
+      for (int s = 0; s < storages && sinkCount < maxSinks; s++) {
+        bool allows = false, canRecv = false, canExt = false;
+        EnergyCap_StorageSideChecks(&nb, s, BlockDir_Opposite(fromCable),
+                                    &allows, &canRecv, &canExt);
+        if (!allows || !canRecv)
+          continue;
+        sinks[sinkCount++] = (CableRouteSink){nx, ny, nz, s, fromCable, cur.loss};
+      }
+    }
+  }
+  return sinkCount;
+}
+
+static U128 CableRouteToNetworkSinks(World *world, int x, int y, int z,
+                                     BlockId cableId, EnergyCapability *self,
+                                     U128 *amount, U128 transferCap) {
+  if (self == NULL || amount == NULL || *amount == 0 || transferCap == 0)
+    return 0;
+  CableRouteSink sinks[CABLE_ROUTE_MAX_SINKS];
+  int sinkCount = CableCollectRouteSinks(world, x, y, z, cableId, sinks,
+                                         CABLE_ROUTE_MAX_SINKS);
+  if (sinkCount <= 0)
+    return 0;
+
+  U128 remaining = *amount < transferCap ? *amount : transferCap;
+  U128 sent = 0;
+  U128 share = remaining / (U128)sinkCount;
+  if (share == 0)
+    share = 1;
+
+  for (int i = 0; i < sinkCount && remaining > 0; i++) {
+    U128 ask = share < remaining ? share : remaining;
+    EnergyCapability dst = {world, sinks[i].x, sinks[i].y, sinks[i].z, 1};
+    U128 moved = EnergyCap_TransferOnSide(
+        self, 0, &dst, sinks[i].storage, ask, sinks[i].side,
+        BlockDir_Opposite(sinks[i].side));
+    if (moved == 0)
+      continue;
+    U128 loss = CablePathLoss(cableId, moved, sinks[i].loss);
+    if (loss > 0)
+      CableDeductEnergy(world, sinks[i].x, sinks[i].y, sinks[i].z,
+                        sinks[i].storage, loss, NULL);
+    *amount -= moved;
+    remaining -= moved;
+    sent += moved;
+  }
+
+  for (int i = 0; i < sinkCount && remaining > 0; i++) {
+    EnergyCapability dst = {world, sinks[i].x, sinks[i].y, sinks[i].z, 1};
+    U128 moved = EnergyCap_TransferOnSide(
+        self, 0, &dst, sinks[i].storage, 1, sinks[i].side,
+        BlockDir_Opposite(sinks[i].side));
+    if (moved == 0)
+      continue;
+    *amount -= moved;
+    remaining -= moved;
+    sent += moved;
+  }
+  return sent;
+}
+
 static void CableTick(World *world, int x, int y, int z, BlockId id,
                       uint64_t tickTime) {
   (void)tickTime;
@@ -155,6 +287,7 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
   if (!World_BlockStateGetEnergyEx(world, x, y, z, 0, &a, &c, &mr, &me))
     return;
   U128 limit = mr < me ? mr : me;
+  U128 routeCap = limit;
   static const int dx[6] = {-1, 1, 0, 0, 0, 0};
   static const int dy[6] = {0, 0, -1, 1, 0, 0};
   static const int dz[6] = {0, 0, 0, 0, -1, 1};
@@ -203,6 +336,10 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
             CableBurn(world, x, y, z);
             return;
           }
+          U128 routed = CableRouteToNetworkSinks(
+              world, x, y, z, id, &self, &a, routeCap);
+          if (routed > 0)
+            return;
           if (nbIsEnergyConnectable) {
             U128 loss = CableTransferLoss(id, moved);
             if (loss > 0) {
@@ -233,8 +370,8 @@ static void CableTick(World *world, int x, int y, int z, BlockId id,
             limit -= pushed;
           else
             limit = 0;
-          if (cableMaxV > CableStorageVoltage(world, nx, ny, nz, nid, nd)) {
-            CableDestroyBlock(world, nx, ny, nz);
+          if (CableStorageVoltage(world, nx, ny, nz, nid, nd) > cableMaxV) {
+            CableBurn(world, x, y, z);
             return;
           }
           if (nbIsEnergyConnectable) {
