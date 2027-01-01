@@ -1767,10 +1767,19 @@ static void MachineAutoItemPush(World *w, int x, int y, int z,
     return;
   if (!ItemCap_Ensure(&self, m->slotCount))
     return;
+  bool hasOutput = false;
+  for (int ms = 0; ms < m->slotCount && !hasOutput; ms++)
+    if (m->slots[ms].role == MACHINE_SLOT_OUTPUT)
+      hasOutput = true;
   U128 budget = MACHINE_AUTO_ITEM_RATE;
   int nbSlots = ItemCap_SlotCount(&nb);
   for (int ms = 0; ms < m->slotCount && budget > 0; ms++) {
-    if (m->slots[ms].role != MACHINE_SLOT_OUTPUT)
+    MachineSlotRole role = m->slots[ms].role;
+    if (role == MACHINE_SLOT_NONE)
+      continue;
+    if (hasOutput ? role != MACHINE_SLOT_OUTPUT
+                  : (role != MACHINE_SLOT_INPUT && role != MACHINE_SLOT_AUX &&
+                     role != MACHINE_SLOT_NONCONSUMABLE))
       continue;
     for (int s = 0; s < nbSlots && budget > 0; s++) {
       U128 moved =
