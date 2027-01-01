@@ -93,6 +93,15 @@
     "displayName": "Pickaxe"
   },
   {
+    "name": "Dev Pickaxe",
+    "icon": "assets/item/pickaxe.png",
+    "maxStack": 1,
+    "durability": 430,
+    "type": "tool",
+    "hardnessMulti": 100.0,
+    "displayName": "Dev Pickaxe"
+  },
+  {
     "name": "Ore Remover",
     "icon": "assets/item/pickaxe.png",
     "maxStack": 1,
