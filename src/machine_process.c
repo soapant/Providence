@@ -332,7 +332,10 @@ U128 Machine_BurnFluidEu(MachineContext *ctx, int tank, U128 euPerTick) {
     uint64_t mB = (deficit + (uint64_t)fuel - 1ull) / (uint64_t)fuel;
     if (mB > t->amount)
       return 0;
+    FluidId burnedFluid = t->id;
     t->amount -= (uint32_t)mB;
+    Stats_RecordFluidConsumed((uint16_t)burnedFluid, mB);
+    StatsNoteMachine(ctx, STATS_KIND_FLUID, (uint16_t)burnedFluid, true);
     if (t->amount == 0)
       t->id = FLUID_NONE;
     burn += mB * (uint64_t)fuel;
