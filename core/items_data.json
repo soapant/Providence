@@ -93,6 +93,16 @@
     "displayName": "Pickaxe"
   },
   {
+    "name": "Ore Remover",
+    "icon": "assets/item/pickaxe.png",
+    "maxStack": 1,
+    "durability": 430,
+    "type": "tool",
+    "tag": "ore_remover",
+    "hardnessMulti": 100.0,
+    "displayName": "Ore Remover"
+  },
+  {
     "name": "Fluid Cell",
     "icon": "assets/item/fluid_cell.png",
     "maxStack": 64,
