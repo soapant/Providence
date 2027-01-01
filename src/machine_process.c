@@ -1947,24 +1947,28 @@ bool Machine_AcceptsItem(World *world, int x, int y, int z, BlockDir side,
   bool wantsInput = m != NULL && Recipes_MachineHasInput(m->id, item.id);
   int passCount = hasSpecificHome && !wantsInput ? 1 : 2;
   for (int pass = 0; pass < passCount; pass++) {
-    for (int s = 0; s < slots; s++) {
-      const MachineSlot *ms = Machine_Slot(m, s);
-      if ((pass == 0) != (ms != NULL && ms->acceptTag != NULL))
-        continue;
-      ItemStack cur = {0};
-      ItemCap_Get(&cap, s, &cur);
-      if (cur.count != 0 &&
-          !(cur.id == item.id && cur.fluid.id == item.fluid.id &&
-            cur.fluid.amount == item.fluid.amount &&
-            cur.instanceId == item.instanceId && cur.count < maxs))
-        continue;
-      if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
-        continue;
-      if (outCap != NULL)
-        *outCap = cap;
-      if (outSlot != NULL)
-        *outSlot = s;
-      return true;
+    for (int wantMerge = 1; wantMerge >= 0; wantMerge--) {
+      for (int s = 0; s < slots; s++) {
+        const MachineSlot *ms = Machine_Slot(m, s);
+        if ((pass == 0) != (ms != NULL && ms->acceptTag != NULL))
+          continue;
+        ItemStack cur = {0};
+        ItemCap_Get(&cap, s, &cur);
+        bool mergeable = cur.count != 0 && cur.id == item.id &&
+                         cur.fluid.id == item.fluid.id &&
+                         cur.fluid.amount == item.fluid.amount &&
+                         cur.instanceId == item.instanceId && cur.count < maxs;
+        bool empty = cur.count == 0;
+        if (wantMerge ? !mergeable : !empty)
+          continue;
+        if (m != NULL && !Machine_SlotAccept(m, s, item.id, item.count))
+          continue;
+        if (outCap != NULL)
+          *outCap = cap;
+        if (outSlot != NULL)
+          *outSlot = s;
+        return true;
+      }
     }
   }
   return false;
