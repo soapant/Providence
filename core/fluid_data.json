@@ -2029,7 +2029,7 @@
     "hex": "#d8d8d0",
     "displayName": "Spent Lye",
     "tooltip": "NaOH (spent)",
-    "voltageTier": "MV",
+    "voltageTier": "EV",
     "timeValue": 1.5
   },
   {
