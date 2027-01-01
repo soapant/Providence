@@ -224,6 +224,9 @@ int Gui_AddSlotGrid(GuiScreen *screen, int x, int y, int cols, int rows,
                     int startIndex);
 int Gui_AppendInventory(GuiScreen *screen, ItemStack *mainInv, int count, int x,
                         int y, int slotSize, int pad);
+Rectangle GuiSlotViewRect(const GuiScreen *screen, const GuiSlot *slot);
+bool GuiSlotHoverable(const GuiScreen *screen, const GuiSlot *slot,
+                      Vector2 mouse);
 GuiSlot *Gui_HitTest(GuiScreen *screen, Vector2 mouse, int *outIndex);
 ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,

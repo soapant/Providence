@@ -661,11 +661,28 @@ static void BlockHashSync(void) {
   blockHashIndexed = blockCount;
 }
 
-const char *Block_FilterSlotKey(int slot) {
-  static const char *const keys[BLOCK_FILTER_SLOTS] = {
-      "filter0", "filter1", "filter2", "filter3", "filter4",
-      "filter5", "filter6", "filter7", "filter8"};
-  return slot >= 0 && slot < BLOCK_FILTER_SLOTS ? keys[slot] : NULL;
+const char *Block_FilterSlotKey(int face, int slot) {
+  static char bufs[4][32];
+  static int idx = 0;
+  if (slot < 0 || slot >= BLOCK_FILTER_SLOTS)
+    return NULL;
+  char *buf = bufs[idx++ & 3];
+  if (face >= 0 && face < BLOCK_DIR_COUNT)
+    snprintf(buf, 32, "f%d_filter%d", face, slot);
+  else
+    snprintf(buf, 32, "filter%d", slot);
+  return buf;
+}
+
+const char *Block_FilterModeKey(int face) {
+  static char bufs[4][24];
+  static int idx = 0;
+  char *buf = bufs[idx++ & 3];
+  if (face >= 0 && face < BLOCK_DIR_COUNT)
+    snprintf(buf, 24, "f%d_filter_mode", face);
+  else
+    snprintf(buf, 24, "filter_mode");
+  return buf;
 }
 
 BlockId Block_FromName(const char *name) {

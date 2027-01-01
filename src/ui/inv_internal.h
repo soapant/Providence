@@ -56,6 +56,8 @@ bool BookmarkSweepConsume(ItemId item, FluidId fluid);
 void UiSortForSlot(GameState *game, GuiSlot *slot);
 bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen, ItemId *item,
                            FluidId *fluid);
+bool RecipeView_SlotTargetAt(GuiScreen *slScreen, Vector2 mouse, ItemId *item,
+                             FluidId *fluid);
 bool TagMatchPredIngredient(ItemId id, const void *ud);
 TagMatchCacheEntry TagMatchGet(const char *key, uint8_t techTier,
                                TagMatchPred pred, const void *ud);

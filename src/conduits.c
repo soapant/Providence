@@ -7,6 +7,7 @@
 #include "machines.h"
 #include "world.h"
 #include <stdint.h>
+#include <math.h>
 
 #define CONDUIT_TICK_INTERVAL 4
 #define CONDUIT_RR_KEY "__rr"
@@ -60,16 +61,82 @@ static bool ConduitIsFluidFilter(World *world, int x, int y, int z) {
          (bt->connectKindMask & CONNECT_KIND_MASK(CAP_ITEM)) == 0;
 }
 
+static const char *ConduitFaceName(int face) {
+  switch ((BlockDir)face) {
+  case BLOCK_DIR_NEG_Y: return "Down";
+  case BLOCK_DIR_POS_Y: return "Up";
+  case BLOCK_DIR_NEG_X: return "West";
+  case BLOCK_DIR_POS_X: return "East";
+  case BLOCK_DIR_NEG_Z: return "North";
+  case BLOCK_DIR_POS_Z: return "South";
+  default: return "All";
+  }
+}
+
+static bool ConduitFaceHasConnection(World *world, int x, int y, int z, int face) {
+  if (face < 0 || face >= BLOCK_DIR_COUNT)
+    return false;
+  int dx, dy, dz;
+  BlockDir_Delta((BlockDir)face, &dx, &dy, &dz);
+  int nx = x + dx, ny = y + dy, nz = z + dz;
+  if (ny < WORLD_HEIGHT_BASE || ny >= WORLD_HEIGHT_BASE + WORLD_HEIGHT)
+    return false;
+  BlockId nid = (BlockId)World_GetBlock(world, nx, ny, nz);
+  if (nid == BLOCK_AIR)
+    return false;
+  BlockType *bt = Block_GetType((BlockId)World_GetBlock(world, x, y, z));
+  BlockType *nbt = Block_GetType(nid);
+  if (bt == NULL || nbt == NULL)
+    return false;
+  if ((bt->connectKindMask & nbt->connectKindMask) == 0)
+    return false;
+  return true;
+}
+
+static int ConduitPickFace(World *world, int x, int y, int z, struct GameState *game) {
+  int face = -1;
+  if (game->hasTarget &&
+      (int)game->targetBlock.x == x && (int)game->targetBlock.y == y &&
+      (int)game->targetBlock.z == z) {
+    Vector3 origin = game->player.camera.position;
+    Vector3 dir = {game->player.camera.target.x - origin.x,
+                   game->player.camera.target.y - origin.y,
+                   game->player.camera.target.z - origin.z};
+    float len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    if (len > 0.0001f) { dir.x /= len; dir.y /= len; dir.z /= len; }
+    BlockDir picked =
+        Block_PickArmDir((BlockId)World_GetBlock(world, x, y, z), x, y, z,
+                         origin, dir);
+    if ((int)picked >= 0)
+      return (int)picked;
+    int hit = (int)BlockDir_FromNormal(game->targetNormal);
+    if (ConduitFaceHasConnection(world, x, y, z, hit))
+      return hit;
+    int opp = (int)BlockDir_Opposite((BlockDir)hit);
+    if (ConduitFaceHasConnection(world, x, y, z, opp))
+      return opp;
+    face = hit;
+  }
+  for (int f = 0; f < BLOCK_DIR_COUNT; f++)
+    if (ConduitFaceHasConnection(world, x, y, z, f))
+      return f;
+  return face;
+}
+
 static bool ConduitInteract(World *world, int x, int y, int z,
                             struct GameState *game) {
   if (game == NULL)
     return false;
-  GuiScreen *scr = Gui_Open(game, "Conduit Filter");
+  int face = ConduitPickFace(world, x, y, z, game);
+  char title[64];
+  snprintf(title, sizeof(title), "Conduit Filter (%s)", ConduitFaceName(face));
+  GuiScreen *scr = Gui_Open(game, title);
   if (scr == NULL)
     return false;
   GuiLayout l = Gui_MakeLayout(game->w, game->h);
   GuiScreen_BindWorld(scr, world, x, y, z);
   scr->showItemList = true;
+  scr->ctx = (void *)(intptr_t)face;
   int step = l.slotSize + l.pad;
   int gx = l.panelX + (l.panelW - 3 * step + l.pad) / 2;
   int gy = l.contentY + 8;
@@ -115,7 +182,7 @@ static bool ConduitFaceTarget(World *world, int x, int y, int z, int mode,
 }
 
 static int ConduitCollectSinks(World *world, int x, int y, int z,
-                               CapabilityKind kind, FluidId fluid,
+                               CapabilityKind kind, FluidId fluid, ItemId item,
                                ConduitSink *sinks, int max) {
   ConduitNode q[CONDUIT_BFS_MAX];
   int qh = 0, qt = 0;
@@ -155,8 +222,11 @@ static int ConduitCollectSinks(World *world, int x, int y, int z,
       } else if ((npacked >> f) & 1) {
         if (sinkCount >= max)
           continue;
-        if (fluid != FLUID_NONE &&
-            !BlockState_FilterAllows(nst, true, (uint32_t)fluid))
+        if (kind == CAP_FLUID && fluid != FLUID_NONE &&
+            !BlockState_FilterAllows(nst, f, true, (uint32_t)fluid))
+          continue;
+        if (kind == CAP_ITEM && item != ITEM_NONE &&
+            !BlockState_FilterAllows(nst, f, false, (uint32_t)item))
           continue;
         if (Machine_SideConfigured(world, nx, ny, nz,
                                    BlockDir_Opposite((BlockDir)f)))
@@ -193,7 +263,7 @@ static U128 RouteConduit(World *world, int x, int y, int z,
   }
   ConduitSink sinks[CONDUIT_BFS_MAX];
   int sinkCount = ConduitCollectSinks(world, x, y, z, def->kind, filterId,
-                                      sinks, CONDUIT_BFS_MAX);
+                                      ownItem.id, sinks, CONDUIT_BFS_MAX);
   if (sinkCount == 0)
     return 0;
   BlockState *st = World_EnsureBlockState(world, x, y, z);
@@ -277,6 +347,15 @@ static void ConduitPull(World *world, int x, int y, int z,
       continue;
     BlockDir nbSide = BlockDir_Opposite(face);
     if (fluid) {
+      FluidStack cur = {0};
+      U128 cap = 0;
+      if (!FluidCap_Get(&selfFluid, 0, &cur, &cap))
+        continue;
+      if (cur.amount > 0 && cur.id != FLUID_NONE) {
+        ConduitSink sinks[1];
+        if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, cur.id, ITEM_NONE, sinks, 1) == 0)
+          continue;
+      }
       FluidCapability nb = {0};
       if (!World_GetFluidCapabilityOnSide(world, nx, ny, nz, nbSide, &nb))
         continue;
@@ -286,15 +365,19 @@ static void ConduitPull(World *world, int x, int y, int z,
         U128 srcCap = 0;
         if (!FluidCap_Get(&nb, t, &src, &srcCap) || src.amount == 0)
           continue;
-        if (!BlockState_FilterAllows(st, true, (uint32_t)src.id))
+        if (cur.amount > 0 && cur.id != FLUID_NONE && src.id != cur.id)
+          continue;
+        if (!BlockState_FilterAllows(st, (int)face, true, (uint32_t)src.id))
           continue;
         {
           ConduitSink sinks[1];
-          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, sinks, 1) ==
+          if (ConduitCollectSinks(world, x, y, z, CAP_FLUID, src.id, ITEM_NONE, sinks, 1) ==
               0)
             continue;
         }
         FluidCap_TransferOnSide(&nb, t, &selfFluid, 0, def->rate, nbSide, face);
+        if (FluidCap_Get(&selfFluid, 0, &cur, &cap) && cur.amount > 0)
+          break;
       }
     } else {
       ItemCapability nb = {0};
@@ -305,8 +388,9 @@ static void ConduitPull(World *world, int x, int y, int z,
         if (!ItemSlotExtractable(world, nx, ny, nz, s))
           continue;
         ItemStack src = {0};
-        if (ItemCap_Get(&nb, s, &src) &&
-            !BlockState_FilterAllows(st, false, (uint32_t)src.id))
+        if (!ItemCap_Get(&nb, s, &src) || src.count == 0 || src.id == ITEM_NONE)
+          continue;
+        if (!BlockState_FilterAllows(st, (int)face, false, (uint32_t)src.id))
           continue;
         ItemCap_TransferOnSide(&nb, s, &selfItem, 0, def->rate, nbSide, face);
       }
@@ -389,7 +473,22 @@ static void ConduitTick(World *world, int x, int y, int z, BlockId id,
 static bool ConduitTankAccept(World *world, int x, int y, int z, int tank,
                               FluidId id) {
   (void)tank;
-  return World_FilterAllows(world, x, y, z, true, (uint32_t)id);
+  bool anyConfigured = false;
+  for (int face = -1; face < BLOCK_DIR_COUNT; face++) {
+    bool configured = false;
+    for (int i = 0; i < BLOCK_FILTER_SLOTS; i++) {
+      if (World_FilterGet(world, x, y, z, face, true, i) != 0) {
+        configured = true;
+        break;
+      }
+    }
+    if (!configured)
+      continue;
+    anyConfigured = true;
+    if (World_FilterAllows(world, x, y, z, face, true, (uint32_t)id))
+      return true;
+  }
+  return !anyConfigured;
 }
 
 static BlockId Conduit_Register(const ConduitDef *def) {

@@ -795,14 +795,8 @@ void RecipeView_Draw(GameState *game, int w, int h) {
   }
   if (hoverRecipeAction) {
     Vector2 mouse = GetMousePosition();
-    for (int i = 0; i < preview.slotCount; i++) {
-      GuiSlot *gs = &preview.slots[i];
-      if (!CheckCollisionPointRec(mouse, gs->rect))
-        continue;
-      if (RecipeView_SlotTarget(gs, &preview, &hoverRecipeItem,
-                                &hoverRecipeFluid))
-        break;
-    }
+    (void)RecipeView_SlotTargetAt(&preview, mouse, &hoverRecipeItem,
+                                  &hoverRecipeFluid);
     if (hoverRecipeItem == ITEM_NONE && hoverRecipeFluid == FLUID_NONE) {
       int hit = RecipeMachineStrip_Hit(&vstrip, procMachineCount, mouse);
       if (hit >= 0 && hit < procMachineCount) {

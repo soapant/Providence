@@ -272,7 +272,15 @@ void UiInventory_Update(GameState *game) {
       Input_ActionDown(INPUT_BOOKMARK)) {
     ItemId bid = ITEM_NONE;
     FluidId bfid = FLUID_NONE;
-    if (RecipeView_SlotTarget(sl, slScreen, &bid, &bfid) &&
+    bool got = RecipeView_SlotTargetAt(slScreen, m, &bid, &bfid);
+    if (!got && slScreen != screen) got = RecipeView_SlotTargetAt(screen, m, &bid, &bfid);
+    if (!got && hasRight) {
+      if (!got) got = RecipeView_SlotTargetAt(&right, m, &bid, &bfid);
+      if (!got) got = RecipeView_SlotTargetAt(&left, m, &bid, &bfid);
+    }
+    if (!got)
+      RecipeView_SlotTarget(sl, slScreen, &bid, &bfid);
+    if ((bid != ITEM_NONE || bfid != FLUID_NONE) &&
         BookmarkSweepConsume(bid, bfid))
       RecipeView_BookmarkTarget(game, bid, bfid);
   }
@@ -282,7 +290,14 @@ void UiInventory_Update(GameState *game) {
     int mode = Input_ActionPressed(INPUT_USES) ? 1 : 0;
     ItemId rid = ITEM_NONE;
     FluidId rfid = FLUID_NONE;
-    RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
+    bool got = RecipeView_SlotTargetAt(slScreen, m, &rid, &rfid);
+    if (!got && slScreen != screen) got = RecipeView_SlotTargetAt(screen, m, &rid, &rfid);
+    if (!got && hasRight) {
+      if (!got) got = RecipeView_SlotTargetAt(&right, m, &rid, &rfid);
+      if (!got) got = RecipeView_SlotTargetAt(&left, m, &rid, &rfid);
+    }
+    if (!got)
+      RecipeView_SlotTarget(sl, slScreen, &rid, &rfid);
     RecipeView_OpenTarget(game, rid, rfid, mode);
   }
 
@@ -725,19 +740,28 @@ void UiInventory_Update(GameState *game) {
   }
 
   if (game->guiSearchActive) {
-    char *buf =
-        game->guiSearchTargetSlots ? game->guiSlotSearch : game->guiSearch;
-    size_t cap = game->guiSearchTargetSlots ? sizeof(game->guiSlotSearch)
-                                            : sizeof(game->guiSearch);
+    bool slotSearch = game->guiSearchTargetSlots && game->guiOpen &&
+                      game->gui.showSearch;
+    char *buf = slotSearch ? game->gui.search : game->guiSearch;
+    size_t cap = slotSearch ? sizeof(game->gui.search) : sizeof(game->guiSearch);
+    if (slotSearch) {
+      game->gui.searchActive = true;
+      game->gui.searchSelectAll = game->guiSearchSelectAll;
+    }
     if (Input_ModDown(INPUT_MOD_CTRL) &&
-        Input_ActionPressed(INPUT_SELECT_ALL_TEXT))
+        Input_ActionPressed(INPUT_SELECT_ALL_TEXT)) {
       game->guiSearchSelectAll = true;
+      if (slotSearch)
+        game->gui.searchSelectAll = true;
+    }
     int ch;
     while ((ch = GetCharPressed()) != 0) {
       if (ch >= 32 && ch < 127) {
         if (game->guiSearchSelectAll) {
           buf[0] = 0;
           game->guiSearchSelectAll = false;
+          if (slotSearch)
+            game->gui.searchSelectAll = false;
         }
         int len = (int)strlen(buf);
         if (len < (int)cap - 1) {
@@ -751,13 +775,15 @@ void UiInventory_Update(GameState *game) {
       if (game->guiSearchSelectAll) {
         buf[0] = 0;
         game->guiSearchSelectAll = false;
+        if (slotSearch)
+          game->gui.searchSelectAll = false;
       } else {
         int len = (int)strlen(buf);
         if (len > 0)
           buf[len - 1] = 0;
       }
     }
-    if (!game->guiSearchTargetSlots &&
+    if (!slotSearch &&
         (Input_ActionPressed(INPUT_TEXT_SUBMIT) ||
          Input_ActionPressed(INPUT_TEXT_SUBMIT_KP))) {
       ItemId target = ResolveItemPullTarget(game->guiSearch);
@@ -766,6 +792,10 @@ void UiInventory_Update(GameState *game) {
     }
   } else {
     game->guiSearchSelectAll = false;
+    if (game->guiOpen && game->gui.showSearch) {
+      game->gui.searchActive = false;
+      game->gui.searchSelectAll = false;
+    }
   }
   if (Input_ActionPressed(INPUT_CYCLE_SEARCH)) {
     bool hasSlotBox = game->guiOpen && game->gui.showSearch;
@@ -791,14 +821,6 @@ void UiInventory_Update(GameState *game) {
       game->guiSearchSelectAll = false;
       Game_LeaveGuiMode(game);
     }
-  }
-  if (game->guiOpen && game->gui.showSearch) {
-    snprintf(game->gui.search, sizeof(game->gui.search), "%s",
-             game->guiSlotSearch);
-    game->gui.searchActive =
-        game->guiSearchActive && game->guiSearchTargetSlots;
-    game->gui.searchSelectAll =
-        game->gui.searchActive && game->guiSearchSelectAll;
   }
 }
 

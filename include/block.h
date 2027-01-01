@@ -290,7 +290,8 @@ BlockType *Block_MinerGatherableBelow(struct World *world, int x, int y, int z,
                                       uint16_t *out);
 BlockType *Block_MinerGatherable(BlockId below, uint16_t *out);
 BlockId Block_FromName(const char *name);
-const char *Block_FilterSlotKey(int slot);
+const char *Block_FilterSlotKey(int face, int slot);
+const char *Block_FilterModeKey(int face);
 FaceUV Block_GetFaceUV(BlockId id, int face);
 FaceUV Block_GetSlotUV(BlockId id);
 bool Block_HasSlotTex(BlockId id);

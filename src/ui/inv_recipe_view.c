@@ -272,27 +272,62 @@ bool RecipeView_SlotTarget(GuiSlot *sl, GuiScreen *slScreen, ItemId *item,
   }
   ItemId id = ITEM_NONE;
   if (sl->flags & GUI_SLOT_FLAG_HISTORY) {
-    ItemStack st = Gui_GetSlotStack(sl);
-    if (st.count > 0)
-      id = st.id;
+    ItemStack hs = Gui_GetSlotStack(sl);
+    if (hs.count > 0)
+      id = hs.id;
   } else if (sl->flags & GUI_SLOT_FLAG_ITEM_LIST) {
     if (slScreen != NULL && slScreen->itemList != NULL && sl->index >= 0 &&
         sl->index < slScreen->itemListCount)
       id = slScreen->itemList[sl->index].id;
     if (id == ITEM_NONE) {
-      ItemStack st = Gui_GetSlotStack(sl);
-      if (st.count > 0)
-        id = st.id;
+      ItemStack is = Gui_GetSlotStack(sl);
+      if (is.count > 0)
+        id = is.id;
     }
   } else {
-    ItemStack st = Gui_GetSlotStack(sl);
-    if (st.count > 0)
-      id = st.id;
+    ItemStack is = Gui_GetSlotStack(sl);
+    if (is.count > 0)
+      id = is.id;
   }
   if (id == ITEM_NONE)
     return false;
   *item = id;
   return true;
+}
+
+bool RecipeView_SlotTargetAt(GuiScreen *slScreen, Vector2 mouse, ItemId *item,
+                             FluidId *fluid) {
+  if (slScreen == NULL)
+    return false;
+  ItemId ghostItem = ITEM_NONE;
+  FluidId ghostFluid = FLUID_NONE;
+  bool hasGhost = false;
+  for (int i = slScreen->slotCount - 1; i >= 0; i--) {
+    GuiSlot *sl = &slScreen->slots[i];
+    if (!GuiSlotHoverable(slScreen, sl, mouse))
+      continue;
+    ItemId it = ITEM_NONE;
+    FluidId fl = FLUID_NONE;
+    if (!RecipeView_SlotTarget(sl, slScreen, &it, &fl))
+      continue;
+    bool ghost = (sl->flags & GUI_SLOT_FLAG_GHOST) != 0 && !sl->worldBound;
+    if (!ghost) {
+      *item = it;
+      *fluid = fl;
+      return true;
+    }
+    if (!hasGhost) {
+      ghostItem = it;
+      ghostFluid = fl;
+      hasGhost = true;
+    }
+  }
+  if (hasGhost) {
+    *item = ghostItem;
+    *fluid = ghostFluid;
+    return true;
+  }
+  return false;
 }
 
 #define TAG_MATCH_CACHE_MAX 256
