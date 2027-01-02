@@ -798,20 +798,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         else
           DrawRectangleRec(dst, (Color){60, 120, 200, 220});
         char amt[64];
-        U128 whole = fs.amount / 1000;
-        U128 frac = fs.amount % 1000;
-        char num[48];
-        U128_Format(num, sizeof(num), whole);
-        if (frac == 0) {
-          snprintf(amt, sizeof(amt), "%sB", num);
-        } else {
-          char fracBuf[8];
-          snprintf(fracBuf, sizeof(fracBuf), "%03llu", (unsigned long long)(uint64_t)frac);
-          int flen = 3;
-          while (flen > 1 && fracBuf[flen - 1] == '0') flen--;
-          fracBuf[flen] = '\0';
-          snprintf(amt, sizeof(amt), "%s.%sB", num, fracBuf);
-        }
+        FormatFluidAmount(amt, (int)sizeof(amt), fs.amount);
         float fsiz = Ui_Scale(20);
         Vector2 ts = MeasureTextEx(Ui_Font(), amt, fsiz, 0);
         DrawTextEx(Ui_Font(), amt,
