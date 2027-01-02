@@ -16,7 +16,9 @@ bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
   BlockType *selfBt = Block_GetType(selfId);
   bool selfIs = selfBt != NULL && Block_HasTag(selfBt, "integrated_storage");
   bool nbIs = Block_HasTag(bt, "integrated_storage");
-  if (selfIs || nbIs)
+  bool selfIsCable = selfIs && selfBt->shape == BLOCK_SHAPE_CONNECTABLE;
+  bool nbIsCable = nbIs && bt->shape == BLOCK_SHAPE_CONNECTABLE;
+  if (selfIsCable || nbIsCable)
     return selfIs && nbIs && ((selfMask & Block_GetConnectKindMask(nid)) != 0);
   if ((selfMask & Block_GetConnectKindMask(nid)) != 0)
     return true;
