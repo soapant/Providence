@@ -636,49 +636,6 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
                   (float)l->panelY + (float)l->pad, w, h};
 }
 
-static void FormatScaled(char *buf, int cap, U128 v, const char *suffix) {
-  static const char *const tiers[] = {"", "k", "M", "G", "T", "P", "E"};
-  if (cap <= 0)
-    return;
-  int ti = 0;
-  int tierCount = (int)(sizeof(tiers) / sizeof(tiers[0]));
-  U128 div = 1;
-  while (ti < tierCount - 1 && v >= div * 1000) {
-    div *= 1000;
-    ti++;
-  }
-  if (v >= div * 1000) {
-    int digits = 0;
-    U128 t = v;
-    while (t >= 10) {
-      t /= 10;
-      digits++;
-    }
-    U128 scale = 1;
-    for (int i = 0; i < digits - 1; i++)
-      scale *= 10;
-    U128 sig = v / scale;
-    snprintf(buf, (size_t)cap, "%llu.%llue%d%s%s",
-             (unsigned long long)(sig / 10), (unsigned long long)(sig % 10),
-             digits, tiers[ti], suffix);
-    return;
-  }
-  U128 whole = v / div;
-  U128 rem = v % div;
-  if (whole >= 100 || rem == 0) {
-    snprintf(buf, (size_t)cap, "%llu%s%s", (unsigned long long)whole,
-             tiers[ti], suffix);
-  } else if (whole >= 10) {
-    U128 d1 = (rem * 10) / div;
-    snprintf(buf, (size_t)cap, "%llu.%llu%s%s", (unsigned long long)whole,
-             (unsigned long long)d1, tiers[ti], suffix);
-  } else {
-    U128 d2 = (rem * 100) / div;
-    snprintf(buf, (size_t)cap, "%llu.%02llu%s%s", (unsigned long long)whole,
-             (unsigned long long)d2, tiers[ti], suffix);
-  }
-}
-
 void FormatCount(char *buf, int cap, U128 v) {
   static const char *const suffixes[] = {"K",  "M",  "B",  "T",  "Qa", "Qi",
                                          "Sx", "Sp", "Oc", "No", "Dc"};
