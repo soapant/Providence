@@ -1686,6 +1686,8 @@ int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
     return 0;
   BlockType *bt = Block_GetType(cell);
   float size = Block_TypeBoxSize(bt);
+  if (bt != NULL && bt->shape == BLOCK_SHAPE_CONNECTABLE)
+    size = 1.0f;
   float lo = (1.0f - size) * 0.5f;
   float bmin[3] = {(float)x + lo, (float)y + lo, (float)z + lo};
   float bmax[3] = {bmin[0] + size, bmin[1] + size, bmin[2] + size};
