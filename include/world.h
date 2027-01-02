@@ -343,6 +343,8 @@ typedef struct {
 } BlockBox;
 
 int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out, int max);
+int World_BlockCollisionBoxes(World *world, int x, int y, int z, BlockBox *out,
+                              int max);
 void World_TrackBlock(World *world, int x, int y, int z);
 void World_UntrackBlock(World *world);
 int World_Raycast(World *world, Vector3 origin, Vector3 dir, Vector3 *outBlock,

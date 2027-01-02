@@ -44,7 +44,7 @@ static CollisionBox Player_CollideBox(World *world, float minX, float minY,
               (Vector3){(float)x + 1.0f, (float)y + 1.0f, (float)z + 1.0f};
           boxCount = 1;
         } else {
-          boxCount = World_BlockBoxes(world, x, y, z, boxes, 7);
+          boxCount = World_BlockCollisionBoxes(world, x, y, z, boxes, 7);
         }
         for (int bi = 0; bi < boxCount; bi++) {
           float bminX = boxes[bi].min.x, bminY = boxes[bi].min.y,
@@ -279,6 +279,7 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
     }
   }
 
+  float oldFeetY = feet.y;
   feet.x += vel.x * dt;
   {
     CollisionBox cb = Player_CollideBox(
@@ -286,12 +287,32 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
         feet.x + PLAYER_HALF_WIDTH, feet.y + height,
         feet.z + PLAYER_HALF_WIDTH);
     if (cb.hit) {
-      if (vel.x >= 0.0f) {
-        feet.x = cb.minX - PLAYER_HALF_WIDTH - COLLISION_EPS;
-      } else {
-        feet.x = cb.maxX + PLAYER_HALF_WIDTH + COLLISION_EPS;
+      bool stepped = false;
+      if (!player->flying && onGround && vel.x != 0.0f) {
+        float stepY = cb.maxY + COLLISION_EPS;
+        float stepH = stepY - oldFeetY;
+        float boxH = cb.maxY - cb.minY;
+        bool canStep = stepH > 0.0f && stepH <= 0.6f;
+        if (!canStep && stepH > 0.0f && boxH < 0.999f && stepH <= boxH + 0.01f)
+          canStep = true;
+        if (canStep && !Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, stepY,
+                                        feet.z - PLAYER_HALF_WIDTH,
+                                        feet.x + PLAYER_HALF_WIDTH,
+                                        stepY + height,
+                                        feet.z + PLAYER_HALF_WIDTH)) {
+          feet.y = stepY;
+          onGround = true;
+          stepped = true;
+        }
       }
-      vel.x = 0.0f;
+      if (!stepped) {
+        if (vel.x >= 0.0f) {
+          feet.x = cb.minX - PLAYER_HALF_WIDTH - COLLISION_EPS;
+        } else {
+          feet.x = cb.maxX + PLAYER_HALF_WIDTH + COLLISION_EPS;
+        }
+        vel.x = 0.0f;
+      }
     }
   }
 
@@ -302,16 +323,36 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
         feet.x + PLAYER_HALF_WIDTH, feet.y + height,
         feet.z + PLAYER_HALF_WIDTH);
     if (cb.hit) {
-      if (vel.z >= 0.0f) {
-        feet.z = cb.minZ - PLAYER_HALF_WIDTH - COLLISION_EPS;
-      } else {
-        feet.z = cb.maxZ + PLAYER_HALF_WIDTH + COLLISION_EPS;
+      bool stepped = false;
+      if (!player->flying && onGround && vel.z != 0.0f) {
+        float stepY = cb.maxY + COLLISION_EPS;
+        float stepH = stepY - feet.y;
+        float boxH = cb.maxY - cb.minY;
+        bool canStep = stepH > 0.0f && stepH <= 0.6f;
+        if (!canStep && stepH > 0.0f && boxH < 0.999f && stepH <= boxH + 0.01f)
+          canStep = true;
+        if (canStep && !Player_Collides(world, feet.x - PLAYER_HALF_WIDTH, stepY,
+                                        feet.z - PLAYER_HALF_WIDTH,
+                                        feet.x + PLAYER_HALF_WIDTH,
+                                        stepY + height,
+                                        feet.z + PLAYER_HALF_WIDTH)) {
+          feet.y = stepY;
+          onGround = true;
+          stepped = true;
+        }
       }
-      vel.z = 0.0f;
+      if (!stepped) {
+        if (vel.z >= 0.0f) {
+          feet.z = cb.minZ - PLAYER_HALF_WIDTH - COLLISION_EPS;
+        } else {
+          feet.z = cb.maxZ + PLAYER_HALF_WIDTH + COLLISION_EPS;
+        }
+        vel.z = 0.0f;
+      }
     }
   }
 
-  player->onGround = onGround;
+  player->onGround = player->flying ? false : onGround;
   player->velocity = vel;
   player->camera.position = (Vector3){feet.x, feet.y + eyeH, feet.z};
 }
@@ -376,7 +417,7 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
   else if (Input_ActionDown(INPUT_SPRINT))
     speed = 8.0f;
   if (player->flying)
-    speed = Input_ActionDown(INPUT_SPRINT) ? 28.0f : 20.0f;
+    speed = Input_ActionDown(INPUT_SPRINT) ? 23.0f : 15.0f;
   bool jumpPressed = Input_ActionPressed(INPUT_JUMP);
   bool wantJump = Input_ActionDown(INPUT_JUMP);
   bool wantDescend = Input_ActionDown(INPUT_SNEAK);

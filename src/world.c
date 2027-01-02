@@ -1677,8 +1677,8 @@ void World_Draw(World *world, Camera3D camera, Shader shader) {
   }
 }
 
-int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
-                     int max) {
+static int World_BlockBoxesInternal(World *world, int x, int y, int z,
+                                     BlockBox *out, int max, bool collision) {
   if (out == NULL || max <= 0)
     return 0;
   BlockId cell = (BlockId)World_GetBlock(world, x, y, z);
@@ -1686,15 +1686,23 @@ int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
     return 0;
   BlockType *bt = Block_GetType(cell);
   float size = Block_TypeBoxSize(bt);
-  if (bt != NULL && bt->shape == BLOCK_SHAPE_CONNECTABLE)
-    size = 1.0f;
   float lo = (1.0f - size) * 0.5f;
   float bmin[3] = {(float)x + lo, (float)y + lo, (float)z + lo};
   float bmax[3] = {bmin[0] + size, bmin[1] + size, bmin[2] + size};
+  if (collision && bt != NULL && bt->shape == BLOCK_SHAPE_CONNECTABLE) {
+    bmin[0] = (float)x;
+    bmin[2] = (float)z;
+    bmax[0] = (float)x + 1.0f;
+    bmax[2] = (float)z + 1.0f;
+    bmin[1] = (float)y;
+    bmax[1] = (float)y + size;
+  }
   out[0].min = (Vector3){bmin[0], bmin[1], bmin[2]};
   out[0].max = (Vector3){bmax[0], bmax[1], bmax[2]};
   int n = 1;
   if (bt == NULL || bt->shape != BLOCK_SHAPE_CONNECTABLE)
+    return n;
+  if (collision)
     return n;
   BlockState *st = World_GetBlockState(world, x, y, z);
   int off = st != NULL ? BlockState_GetInt(st, BLOCK_FACE_OFF_KEY, 0) : 0;
@@ -1723,6 +1731,16 @@ int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
     n++;
   }
   return n;
+}
+
+int World_BlockBoxes(World *world, int x, int y, int z, BlockBox *out,
+                     int max) {
+  return World_BlockBoxesInternal(world, x, y, z, out, max, false);
+}
+
+int World_BlockCollisionBoxes(World *world, int x, int y, int z, BlockBox *out,
+                              int max) {
+  return World_BlockBoxesInternal(world, x, y, z, out, max, true);
 }
 
 static bool RayBoxHit(const float o[3], const float d[3], const float bmin[3],
