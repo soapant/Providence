@@ -1055,6 +1055,18 @@ static bool Machine_BurnFuelTick(MachineContext *ctx, int fuelSlot,
   return true;
 }
 
+static bool Machine_CanAcceptEnergy(const MachineContext *ctx) {
+  if (ctx == NULL || ctx->def == NULL)
+    return false;
+  const MachineDef *m = ctx->def;
+  if (m->multiblock != NULL)
+    return true;
+  for (int i = 0; i < m->energyStorageCount; i++)
+    if (m->energyStorages[i].input)
+      return true;
+  return false;
+}
+
 static U128 MachineInputEnergy(const MachineContext *ctx) {
   if (ctx == NULL || ctx->def == NULL)
     return 0;
@@ -1492,8 +1504,19 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
       ctx->state->progress = 0;
     return false;
   }
+  Recipe adjustedRecipe;
+  if (r->energyType == RECIPE_ENERGY_NONE && fuelTag == NULL &&
+      Machine_CanAcceptEnergy(ctx)) {
+    adjustedRecipe = *r;
+    adjustedRecipe.energyType = RECIPE_ENERGY_EU;
+    if (adjustedRecipe.euPerTick == 0)
+      adjustedRecipe.euPerTick = VoltageTier_EuPerTick(VOLT_ULV);
+    adjustedRecipe.voltageFloor = (uint8_t)VOLT_ULV;
+    r = &adjustedRecipe;
+  }
+  VoltageTier recipeTier = (VoltageTier)r->voltageFloor;
   int maxSteps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
-                                            (VoltageTier)r->voltageFloor);
+                                            recipeTier);
   int steps = maxSteps;
   int parallel = 1;
   {
@@ -1618,6 +1641,43 @@ bool Machine_ProcessRecipe(MachineContext *ctx, int fuelSlot,
           ItemStack_Clear(fuel);
       }
       BlockState_SetInt(ctx->state, MACHINE_FUEL_BURN_KEY, burn - 1);
+    } else if (Machine_CanAcceptEnergy(ctx)) {
+      Recipe euRecipe = *r;
+      euRecipe.energyType = RECIPE_ENERGY_EU;
+      euRecipe.euPerTick = VoltageTier_EuPerTick(VOLT_ULV);
+      euRecipe.voltageFloor = (uint8_t)VOLT_ULV;
+      uint32_t baseTime = euRecipe.time > 0 ? euRecipe.time : defaultTime;
+      int euSteps = VoltageTier_OverclockSteps(Machine_EffectiveTier(ctx),
+                                               (VoltageTier)euRecipe.voltageFloor);
+      uint32_t fullTime =
+          Machine_ProvidenceTime(ctx, Machine_OcMinTicks(ctx, baseTime, euSteps));
+      BlockState_SetInt(ctx->state, MACHINE_FULL_TIME_KEY, (int32_t)fullTime);
+      U128 euCost = Machine_RecipeEuPerTick(ctx, &euRecipe, parallel);
+      if (!Machine_PayEu(ctx, euCost)) {
+        MachineSetStatus(ctx, MACHINE_STATUS_NO_POWER);
+        return false;
+      }
+      MachineSetStatus(ctx, MACHINE_STATUS_RUNNING);
+      ctx->state->progress += 1;
+      if ((uint32_t)ctx->state->progress >= fullTime) {
+        bool ok = Machine_FinishRecipe(
+            ctx, r, activeIn, activeInN, nonConsumableSlots, ncN, activeOut,
+            activeOutN, inTanks, inTankN, outTanks, outTankN, NULL, NULL);
+        if (ok && m->multiblock != NULL) {
+          if (useBusItems)
+            for (int i = 0; i < inItemN; i++)
+              World_BlockStateSetSlot(ctx->world, inItemSlots[i].x,
+                                      inItemSlots[i].y, inItemSlots[i].z,
+                                      inItemSlots[i].slot, inItemSlots[i].stack);
+          if (outItemN > 0)
+            for (int i = 0; i < outItemN; i++)
+              World_BlockStateSetSlot(
+                  ctx->world, outItemSlots[i].x, outItemSlots[i].y,
+                  outItemSlots[i].z, outItemSlots[i].slot, outItemSlots[i].stack);
+        }
+        return ok;
+      }
+      return true;
     }
     uint32_t fullTime = r->time > 0 ? r->time : defaultTime;
     if (fullTime == 0)
