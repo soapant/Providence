@@ -268,6 +268,28 @@ static bool IS_MakeEncodedPattern(const ISPattern *pat, ItemStack *out) {
   return true;
 }
 
+bool IS_MakeEncodedShapedItemPattern(const ItemId inIds[9],
+                                     const uint32_t inAmts[9], ItemId outId,
+                                     uint32_t outAmt, ItemStack *out) {
+  if (out == NULL || outId == ITEM_NONE || outAmt == 0)
+    return false;
+  ISPattern pat = {0};
+  pat.shaped = 1;
+  pat.inCount = 9;
+  pat.outCount = 1;
+  for (int i = 0; i < 9; i++) {
+    if (inIds[i] == ITEM_NONE || inAmts[i] == 0)
+      continue;
+    pat.in[i].kind = IS_PAT_KIND_ITEM;
+    pat.in[i].id = (uint32_t)inIds[i];
+    pat.in[i].amount = (U128)inAmts[i];
+  }
+  pat.out[0].kind = IS_PAT_KIND_ITEM;
+  pat.out[0].id = (uint32_t)outId;
+  pat.out[0].amount = (U128)outAmt;
+  return IS_MakeEncodedPattern(&pat, out);
+}
+
 bool IS_PatternFirstOutput(const ItemStack *st, ItemStack *outItem,
                            FluidId *outFluid) {
   if (outItem)
@@ -439,6 +461,10 @@ static BlockId isOutputBus;
 static ISNetSlot *isNetworks;
 static ISJobNetSlot *isJobNetworks;
 static uint64_t isNextJobId = 1;
+static uint32_t isTopoVersion = 1;
+static ISVisited *isSeenBuf;
+static ISNode *isCollectBuf;
+static ISKey *isOtherKeysBuf;
 static ISTerminalEntry *isTerminalView;
 static int isTerminalSort;
 static Rectangle isSortBtn;
@@ -536,14 +562,54 @@ static bool IS_FaceOpen(World *w, int x, int y, int z, int face) {
   return (off & (1 << face)) == 0;
 }
 
+typedef struct {
+  ISKey key;
+  ISKey anchor;
+  uint32_t version;
+} ISAnchorCacheEntry;
+
+static ISAnchorCacheEntry *isAnchorCache = NULL;
+
+static void IS_InvalidateTopo(void) { isTopoVersion++; }
+
+static void IS_NetworkBlockChanged(World *world, int x, int y, int z, BlockId oldId,
+                                   BlockId newId) {
+  (void)world; (void)x; (void)y; (void)z; (void)oldId; (void)newId;
+  IS_InvalidateTopo();
+}
+
+static void IS_NetworkNeighborChanged(World *world, int x, int y, int z, int nx,
+                                      int ny, int nz, BlockId nid,
+                                      uint64_t tickTime) {
+  (void)world; (void)x; (void)y; (void)z; (void)nx; (void)ny; (void)nz;
+  (void)nid; (void)tickTime;
+  IS_InvalidateTopo();
+}
+
+static bool IS_AnchorCacheGet(ISKey pos, ISKey *outAnchor) {
+  if (outAnchor) *outAnchor = (ISKey){0};
+  ptrdiff_t idx = hmgeti(isAnchorCache, pos);
+  if (idx < 0) return false;
+  ISAnchorCacheEntry e = isAnchorCache[idx];
+  if (e.version != isTopoVersion) return false;
+  if (outAnchor) *outAnchor = e.anchor;
+  return true;
+}
+
+static void IS_AnchorCachePut(ISKey pos, ISKey anchor) {
+  ISAnchorCacheEntry e = {pos, anchor, isTopoVersion};
+  hmputs(isAnchorCache, e);
+}
+
 static ISNode *IS_CollectNodes(World *w, int sx, int sy, int sz) {
-  ISNode *q = NULL;
-  ISVisited *seen = NULL;
-  hmput(seen, IS_MakeKey(sx, sy, sz), 1);
+  arrsetlen(isCollectBuf, 0);
+  hmfree(isSeenBuf);
+  isSeenBuf = NULL;
+  hmput(isSeenBuf, IS_MakeKey(sx, sy, sz), 1);
   ISNode start = {sx, sy, sz};
-  arrput(q, start);
-  for (int head = 0; head < arrlen(q); head++) {
-    ISNode n = q[head];
+  arrput(isCollectBuf, start);
+  for (int head = 0; head < arrlen(isCollectBuf); head++) {
+    ISNode n = isCollectBuf[head];
     for (int f = 0; f < BLOCK_DIR_COUNT; f++) {
       if (!IS_FaceOpen(w, n.x, n.y, n.z, f))
         continue;
@@ -558,15 +624,19 @@ static ISNode *IS_CollectNodes(World *w, int sx, int sy, int sz) {
       if (!IS_FaceOpen(w, nx, ny, nz, (int)BlockDir_Opposite((BlockDir)f)))
         continue;
       ISKey k = IS_MakeKey(nx, ny, nz);
-      if (hmgeti(seen, k) >= 0)
+      if (hmgeti(isSeenBuf, k) >= 0)
         continue;
-      hmput(seen, k, 1);
+      hmput(isSeenBuf, k, 1);
       ISNode next = {nx, ny, nz};
-      arrput(q, next);
+      arrput(isCollectBuf, next);
     }
   }
-  hmfree(seen);
-  return q;
+  hmfree(isSeenBuf);
+  isSeenBuf = NULL;
+  ISNode *out = NULL;
+  for (int i = 0; i < arrlen(isCollectBuf); i++) arrput(out, isCollectBuf[i]);
+  arrsetlen(isCollectBuf, 0);
+  return out;
 }
 
 ISNetSlot *IS_GetOrCreateNet(int ax, int ay, int az) {
@@ -643,11 +713,25 @@ static bool IS_OpenAnchor(ISContext *ctx, World *w, int ax, int ay, int az) {
   return true;
 }
 
+static bool IS_OpenAnchorCached(ISContext *ctx, World *w, ISKey anchor) {
+  if (IS_OpenAnchor(ctx, w, anchor.x, anchor.y, anchor.z))
+    return true;
+  /* stale cache or missing slot: rebuild from anchor */
+  return false;
+}
+
 bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   memset(ctx, 0, sizeof(*ctx));
   if (w == NULL)
     return false;
   ctx->world = w;
+  ISKey pos = IS_MakeKey(x, y, z);
+  ISKey cachedAnchor;
+  if (IS_AnchorCacheGet(pos, &cachedAnchor) &&
+      IS_OpenAnchorCached(ctx, w, cachedAnchor))
+    return true;
+  /* miss: full rebuild below */
+
   ctx->nodes = IS_CollectNodes(w, x, y, z);
   if (arrlen(ctx->nodes) == 0)
     return IS_OpenAnchor(ctx, w, x, y, z);
@@ -665,22 +749,25 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
       }
     }
   }
-  if (!hasController)
+  if (!hasController) {
+    for (int i = 0; i < arrlen(ctx->nodes); i++)
+      IS_AnchorCachePut(IS_MakeKey(ctx->nodes[i].x, ctx->nodes[i].y, ctx->nodes[i].z), pos);
     return IS_OpenAnchor(ctx, w, x, y, z);
+  }
   ISKey anchor = controllerAnchor;
-  ISKey *others = NULL;
+  arrsetlen(isOtherKeysBuf, 0);
   for (int i = 0; i < hmlen(isNetworks); i++) {
     ISKey k = isNetworks[i].key;
     if (!IS_KeyInNodes(ctx->nodes, k))
       continue;
     if (!(k.x == anchor.x && k.y == anchor.y && k.z == anchor.z))
-      arrput(others, k);
+      arrput(isOtherKeysBuf, k);
   }
   ctx->net = IS_GetOrCreateNet(anchor.x, anchor.y, anchor.z);
   if (!ctx->net)
     return false;
-  for (int oi = 0; oi < arrlen(others); oi++) {
-    ISKey ok = others[oi];
+  for (int oi = 0; oi < arrlen(isOtherKeysBuf); oi++) {
+    ISKey ok = isOtherKeysBuf[oi];
     ptrdiff_t sidx = hmgeti(isNetworks, ok);
     if (sidx >= 0) {
       IS_MergeSlotInto(ctx->net, &isNetworks[sidx]);
@@ -689,7 +776,9 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
       (void)hmdel(isNetworks, ok);
     }
   }
-  arrfree(others);
+  arrsetlen(isOtherKeysBuf, 0);
+  for (int i = 0; i < arrlen(ctx->nodes); i++)
+    IS_AnchorCachePut(IS_MakeKey(ctx->nodes[i].x, ctx->nodes[i].y, ctx->nodes[i].z), anchor);
   IS_SetContextAnchor(ctx, anchor);
   ctx->online = ctx->net != NULL;
   return ctx->online;
@@ -1693,16 +1782,17 @@ static U128 IS_InsertIntoCap(World *w, const ItemCapability *cap, ItemId id,
 static void IS_ControllerTick(World *w, int x, int y, int z, BlockId id,
                               uint64_t tickTime) {
   (void)id;
-  (void)tickTime;
   EnergyCapability cap = {w, x, y, z, 0};
   if (!World_GetEnergyCapability(w, x, y, z, &cap))
     return;
   U128 amount = 0, capacity = 0;
   if (!EnergyCap_Get(&cap, 0, &amount, &capacity) || amount == 0)
     return;
+  if ((tickTime % 20ull) != 0ull)
+    return;
   ISContext ctx;
   if (IS_Open(&ctx, w, x, y, z)) {
-    EnergyCap_Remove(&cap, 0, IS_CTRL_UPKEEP);
+    EnergyCap_Remove(&cap, 0, (U128)(IS_CTRL_UPKEEP * 20));
     IS_Close(&ctx);
   }
 }
@@ -2147,7 +2237,6 @@ static void IS_ProviderBuildGuiSlots(GuiScreen *scr, GuiLayout *l,
 static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
                             uint64_t tickTime) {
   (void)id;
-  (void)tickTime;
   ISContext ctx;
   if (!IS_Open(&ctx, w, x, y, z)) {
     IS_Close(&ctx);
@@ -2155,8 +2244,16 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
   }
   IS_ProviderPull(&ctx, x, y, z);
   ISJobNetSlot *jn = IS_GetJobNet(ctx.net->key, false);
+  if (!jn || arrlen(jn->jobs) == 0) {
+    IS_Close(&ctx);
+    return;
+  }
+  int budget = 8;
+  int start = (int)(tickTime % (uint64_t)(arrlen(jn->jobs) > 0 ? arrlen(jn->jobs) : 1));
   if (jn) {
-    for (int ji = arrlen(jn->jobs) - 1; ji >= 0; ji--) {
+    int totalJobs = arrlen(jn->jobs);
+    for (int jnpass = 0; jnpass < totalJobs && budget > 0; jnpass++) {
+      int ji = (start + jnpass) % totalJobs;
       ISJob *job = &jn->jobs[ji];
       for (int si = 0; si < arrlen(job->steps); si++) {
         ISJobStep *step = &job->steps[si];
@@ -2198,6 +2295,7 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
               break;
             }
             step->runsRemaining--;
+            budget--;
           }
           if (IS_StepDone(step))
             step->done = true;
@@ -2270,6 +2368,7 @@ static void IS_ProviderTick(World *w, int x, int y, int z, BlockId id,
         step->tz = tz;
         step->face = face;
         IS_ProviderSetTarget(w, x, y, z, tx, ty, tz, face);
+        budget--;
       }
       bool allDone = arrlen(job->steps) > 0;
       for (int si = 0; si < arrlen(job->steps); si++)
@@ -4611,6 +4710,9 @@ static void IS_RegisterBlock(const char *name, const char *tex, BlockId *out,
   b.tickInterval = 1;
   b.tickOnPlace = tick != NULL;
   b.onInteract = interact;
+  b.onPlaced = IS_NetworkBlockChanged;
+  b.onRemoved = IS_NetworkBlockChanged;
+  b.onNeighborChanged = IS_NetworkNeighborChanged;
   b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
                       CONNECT_KIND_MASK(CAP_FLUID) |
                       CONNECT_KIND_MASK(CAP_ENERGY);
@@ -5353,6 +5455,20 @@ static void IS_InterfaceTick(World *w, int x, int y, int z, BlockId id,
                              uint64_t tickTime) {
   (void)id;
   (void)tickTime;
+  BlockState *st = World_GetBlockState(w, x, y, z);
+  if (st == NULL) return;
+  bool hasConfig = false;
+  for (int i = 0; i < IS_IF_ITEM_SLOTS && !hasConfig; i++) {
+    char idKey[IS_IF_KEY_MAX]; char amtKey[IS_IF_KEY_MAX];
+    IS_InterfaceItemIdKey(i,idKey,sizeof(idKey)); IS_InterfaceItemAmtKey(i,amtKey,sizeof(amtKey));
+    if (BlockState_GetItem(st,idKey,ITEM_NONE) != ITEM_NONE || BlockState_GetInt(st,amtKey,0) > 0) hasConfig = true;
+  }
+  for (int i = 0; i < IS_IF_FLUID_SLOTS && !hasConfig; i++) {
+    char idKey[IS_IF_KEY_MAX]; char amtKey[IS_IF_KEY_MAX];
+    IS_InterfaceFluidIdKey(i,idKey,sizeof(idKey)); IS_InterfaceFluidAmtKey(i,amtKey,sizeof(amtKey));
+    if (BlockState_GetFluid(st,idKey,FLUID_NONE) != FLUID_NONE || BlockState_GetInt(st,amtKey,0) > 0) hasConfig = true;
+  }
+  if (!hasConfig) return;
   ISContext ctx;
   if (!IS_Open(&ctx, w, x, y, z)) {
     IS_Close(&ctx);
@@ -5481,8 +5597,9 @@ static void IS_RegisterInterface(void) {
   b.tooltip =
       "Stocks configured items and fluids from the Integrated Storage network";
   b.tick = IS_InterfaceTick;
-  b.tickInterval = 1;
+  b.tickInterval = 4;
   b.tickOnPlace = true;
+  b.onRemoved = IS_NetworkBlockChanged;
   b.onInteract = MachineInteractDefault;
   b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
                       CONNECT_KIND_MASK(CAP_FLUID) |
@@ -5548,6 +5665,18 @@ static void IS_OutputBusTick(World *w, int x, int y, int z, BlockId id,
                              uint64_t tickTime) {
   (void)id;
   (void)tickTime;
+  bool hasItems = false, hasFluids = false;
+  for (int i = 0; i < IS_OUTPUT_BUS_SLOTS && !hasItems; i++) {
+    ItemStack cur = {0};
+    if (World_BlockStateGetSlot(w, x, y, z, i, &cur) && cur.count > 0 && cur.id != ITEM_NONE)
+      hasItems = true;
+  }
+  for (int i = 0; i < IS_OUTPUT_BUS_FLUID_SLOTS && !hasFluids; i++) {
+    FluidStack fs = {0}; U128 cap = 0;
+    if (World_BlockStateGetFluid(w, x, y, z, i, &fs, &cap) && fs.amount > 0 && fs.id != FLUID_NONE)
+      hasFluids = true;
+  }
+  if (!hasItems && !hasFluids) return;
   ISContext ctx;
   if (!IS_Open(&ctx, w, x, y, z)) {
     IS_Close(&ctx);
@@ -5617,8 +5746,9 @@ static void IS_RegisterOutputBus(void) {
   b.tooltip =
       "Outputs items and fluids directly into the Integrated Storage network";
   b.tick = IS_OutputBusTick;
-  b.tickInterval = 1;
+  b.tickInterval = 4;
   b.tickOnPlace = true;
+  b.onRemoved = IS_NetworkBlockChanged;
   b.onInteract = MachineInteractDefault;
   b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
                       CONNECT_KIND_MASK(CAP_FLUID) |
@@ -5665,8 +5795,9 @@ static void IS_RegisterProvider(void) {
   b.tooltip = "Holds patterns for autocrafting; pushes to and pulls from the "
               "adjacent machine";
   b.tick = IS_ProviderTick;
-  b.tickInterval = 1;
+  b.tickInterval = 4;
   b.tickOnPlace = true;
+  b.onRemoved = IS_NetworkBlockChanged;
   b.onInteract = MachineInteractDefault;
   b.connectKindMask = CONNECT_KIND_MASK(CAP_ITEM) |
                       CONNECT_KIND_MASK(CAP_FLUID) |
