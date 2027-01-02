@@ -209,16 +209,23 @@ static bool MbHelperUse(Item *item, ItemStack *stack, GameState *game,
   (void)stack;
   if (game == NULL)
     return false;
-  if (button == ITEM_USE_RIGHT) {
-    if (holding)
-      return true;
-    if (hasRegion) {
-      ClearRegion();
+    if (button == ITEM_USE_RIGHT) {
+      if (holding)
+        return true;
+      if (Region_SelectActive()) {
+        Region_SelectCancel();
+        ClearRegion();
+        return true;
+      }
+      if (hasRegion) {
+        ClearRegion();
+        return true;
+      }
+      if (!game->hasTarget)
+        return true;
+      Region_SelectStartAtTarget(game, RegionDone, game);
       return true;
     }
-    Region_SelectStartAtTarget(game, RegionDone, game);
-    return true;
-  }
   if (button == ITEM_USE_LEFT) {
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
       CopyMultiblock(game);
