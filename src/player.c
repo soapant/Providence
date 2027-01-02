@@ -3,6 +3,7 @@
 #include "player.h"
 #include "block.h"
 #include "input.h"
+#include "energy_tier.h"
 #include <math.h>
 
 #define EYE_HEIGHT 1.62f
@@ -187,6 +188,8 @@ void Player_Init(Player *player, World *world) {
   player->pitch = 0.0f;
   player->onGround = true;
   player->crouching = false;
+  player->flying = false;
+  player->lastJumpPress = 0.0f;
   player->eyeHeight = EYE_HEIGHT;
 
   Vector3 direction = {
@@ -203,6 +206,8 @@ void Player_SetPose(Player *player, Vector3 position, float yaw, float pitch) {
   player->velocity = (Vector3){0};
   player->onGround = false;
   player->crouching = false;
+  player->flying = false;
+  player->lastJumpPress = 0.0f;
   player->eyeHeight = EYE_HEIGHT;
 
   Vector3 direction = {
@@ -213,7 +218,8 @@ void Player_SetPose(Player *player, Vector3 position, float yaw, float pitch) {
 }
 
 static void Player_StepOnce(Player *player, World *world, Vector3 move,
-                            float speed, bool wantJump, float dt);
+                            float speed, bool wantJump, float wantDescend,
+                            float dt);
 
 void Player_Step(Player *player, World *world, Vector3 move, float speed,
                  bool wantJump, float dt) {
@@ -221,13 +227,14 @@ void Player_Step(Player *player, World *world, Vector3 move, float speed,
     dt = 0.25f;
   while (dt > 0.0f) {
     float step = dt < (1.0f / 60.0f) ? dt : (1.0f / 60.0f);
-    Player_StepOnce(player, world, move, speed, wantJump, step);
+    Player_StepOnce(player, world, move, speed, wantJump, false, step);
     dt -= step;
   }
 }
 
 static void Player_StepOnce(Player *player, World *world, Vector3 move,
-                            float speed, bool wantJump, float dt) {
+                            float speed, bool wantJump, float wantDescend,
+                            float dt) {
   float eyeH = Player_EyeHeight(player);
   float height = Player_Height(player);
   Vector3 eye = player->camera.position;
@@ -237,12 +244,21 @@ static void Player_StepOnce(Player *player, World *world, Vector3 move,
   vel.x = move.x * speed;
   vel.z = move.z * speed;
 
-  vel.y -= GRAVITY * dt;
-  if (vel.y < -MAX_FALL_SPEED)
-    vel.y = -MAX_FALL_SPEED;
+  if (player->flying) {
+    float vertical = 0.0f;
+    if (wantJump)
+      vertical += speed;
+    if (wantDescend)
+      vertical -= speed;
+    vel.y = vertical;
+  } else {
+    vel.y -= GRAVITY * dt;
+    if (vel.y < -MAX_FALL_SPEED)
+      vel.y = -MAX_FALL_SPEED;
 
-  if (wantJump && player->onGround) {
-    vel.y = JUMP_VELOCITY;
+    if (wantJump && player->onGround) {
+      vel.y = JUMP_VELOCITY;
+    }
   }
 
   feet.y += vel.y * dt;
@@ -359,9 +375,33 @@ void Player_UpdateEx(Player *player, World *world, bool ignoreMouseDelta) {
     speed = 2.2f;
   else if (Input_ActionDown(INPUT_SPRINT))
     speed = 8.0f;
+  if (player->flying)
+    speed = Input_ActionDown(INPUT_SPRINT) ? 28.0f : 20.0f;
+  bool jumpPressed = Input_ActionPressed(INPUT_JUMP);
   bool wantJump = Input_ActionDown(INPUT_JUMP);
+  bool wantDescend = Input_ActionDown(INPUT_SNEAK);
+  if (jumpPressed) {
+    double now = GetTime();
+    bool canFly = World_GetTechTier(world) >= VOLT_LV;
+    if (canFly && player->lastJumpPress > 0.0f &&
+        (now - (double)player->lastJumpPress) <= 0.35) {
+      player->flying = !player->flying;
+      player->velocity.y = 0.0f;
+      player->lastJumpPress = 0.0f;
+    } else {
+      player->lastJumpPress = (float)now;
+    }
+  }
+  if (!World_TechUnlocked(world, VOLT_LV))
+    player->flying = false;
 
-  Player_Step(player, world, move, speed, wantJump, dt);
+  if (dt > 0.25f)
+    dt = 0.25f;
+  while (dt > 0.0f) {
+    float step = dt < (1.0f / 60.0f) ? dt : (1.0f / 60.0f);
+    Player_StepOnce(player, world, move, speed, wantJump, wantDescend, step);
+    dt -= step;
+  }
 
   Vector2 mouseDelta = GetMouseDelta();
   if (!ignoreMouseDelta) {

@@ -9,6 +9,8 @@ typedef struct {
   float pitch;
   bool onGround;
   bool crouching;
+  bool flying;
+  float lastJumpPress;
   float eyeHeight;
 } Player;
 
