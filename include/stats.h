@@ -55,3 +55,4 @@ int Stats_MachineActive(StatsKind kind, int index, StatsWindow window,
 int Stats_WindowBuckets(StatsWindow window);
 uint64_t Stats_WindowTicks(StatsWindow window);
 double Stats_WindowMinutes(StatsWindow window);
+double Stats_TickHz(void);

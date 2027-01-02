@@ -83,6 +83,10 @@ double Stats_WindowMinutes(StatsWindow window) {
   return (double)ticks / hz / 60.0;
 }
 
+double Stats_TickHz(void) {
+  return gTickHz > 0.0f ? (double)gTickHz : (double)TICK_HZ;
+}
+
 int Stats_WindowBuckets(StatsWindow window) {
   uint64_t ticks = Stats_WindowTicks(window);
   if (window == STATS_WINDOW_ALL)

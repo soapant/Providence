@@ -10,6 +10,7 @@
 #include "stats.h"
 #include "deps/raylib.h"
 #include <ctype.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -483,13 +484,23 @@ static void DrawEntryList(const PanelLayout *l, Rectangle list, Rectangle rows,
     DrawTextEx(Ui_Font(), amount, ap, 22, 0, WHITE);
 
     char value[32];
-    FormatValue(value, sizeof(value), consumed ? e->consRate : e->prodRate,
-                true);
+    char perTick[32];
+    double ratePerMin = consumed ? e->consRate : e->prodRate;
+    FormatValue(value, sizeof(value), ratePerMin, true);
+    FormatValue(perTick, sizeof(perTick), ratePerMin / (Stats_TickHz() * 60.0), false);
+    char perTickText[40];
+    snprintf(perTickText, sizeof(perTickText), "%s/t", perTick);
     Vector2 ts = MeasureTextEx(Ui_Font(), value, 32, 0);
+    Vector2 pts = MeasureTextEx(Ui_Font(), perTickText, 20, 0);
+    float textX = row.x + row.width - fmaxf(ts.x, pts.x) - 10.0f;
     DrawTextEx(Ui_Font(), value,
-               (Vector2){row.x + row.width - ts.x - 10.0f,
-                         row.y + (row.height - ts.y) * 0.5f},
+               (Vector2){textX + fmaxf(ts.x, pts.x) - ts.x,
+                         row.y + 8.0f},
                32, 0, consumed ? ColConsumed : ColProduced);
+    DrawTextEx(Ui_Font(), perTickText,
+               (Vector2){textX + fmaxf(ts.x, pts.x) - pts.x,
+                         row.y + row.height - pts.y - 8.0f},
+               20, 0, ColDim);
   }
 
   if (count > l->visibleRows && count > 0) {
