@@ -636,6 +636,49 @@ void Gui_AddSearchBox(GuiScreen *screen, const GuiLayout *l) {
                   (float)l->panelY + (float)l->pad, w, h};
 }
 
+static void FormatScaled(char *buf, int cap, U128 v, const char *suffix) {
+  static const char *const tiers[] = {"", "k", "M", "G", "T", "P", "E"};
+  if (cap <= 0)
+    return;
+  int ti = 0;
+  int tierCount = (int)(sizeof(tiers) / sizeof(tiers[0]));
+  U128 div = 1;
+  while (ti < tierCount - 1 && v >= div * 1000) {
+    div *= 1000;
+    ti++;
+  }
+  if (v >= div * 1000) {
+    int digits = 0;
+    U128 t = v;
+    while (t >= 10) {
+      t /= 10;
+      digits++;
+    }
+    U128 scale = 1;
+    for (int i = 0; i < digits - 1; i++)
+      scale *= 10;
+    U128 sig = v / scale;
+    snprintf(buf, (size_t)cap, "%llu.%llue%d%s%s",
+             (unsigned long long)(sig / 10), (unsigned long long)(sig % 10),
+             digits, tiers[ti], suffix);
+    return;
+  }
+  U128 whole = v / div;
+  U128 rem = v % div;
+  if (whole >= 100 || rem == 0) {
+    snprintf(buf, (size_t)cap, "%llu%s%s", (unsigned long long)whole,
+             tiers[ti], suffix);
+  } else if (whole >= 10) {
+    U128 d1 = (rem * 10) / div;
+    snprintf(buf, (size_t)cap, "%llu.%llu%s%s", (unsigned long long)whole,
+             (unsigned long long)d1, tiers[ti], suffix);
+  } else {
+    U128 d2 = (rem * 100) / div;
+    snprintf(buf, (size_t)cap, "%llu.%02llu%s%s", (unsigned long long)whole,
+             (unsigned long long)d2, tiers[ti], suffix);
+  }
+}
+
 void FormatCount(char *buf, int cap, U128 v) {
   static const char *const suffixes[] = {"K",  "M",  "B",  "T",  "Qa", "Qi",
                                          "Sx", "Sp", "Oc", "No", "Dc"};
@@ -673,6 +716,48 @@ void FormatCount(char *buf, int cap, U128 v) {
   if (whole >= 100) {
     snprintf(buf, (size_t)cap, "%llu%s", (unsigned long long)whole,
              suffixes[si]);
+  } else if (whole >= 10) {
+    U128 d1 = (rem * 10) / div;
+    snprintf(buf, (size_t)cap, "%llu.%llu%s", (unsigned long long)whole,
+             (unsigned long long)d1, suffixes[si]);
+  } else {
+    U128 d2 = (rem * 100) / div;
+    snprintf(buf, (size_t)cap, "%llu.%02llu%s", (unsigned long long)whole,
+             (unsigned long long)d2, suffixes[si]);
+  }
+}
+
+void FormatFluidAmount(char *buf, int cap, U128 mb) {
+  static const char *const suffixes[] = {"mB", "B", "kB", "MB", "GB", "TB", "PB", "EB"};
+  if (cap <= 0)
+    return;
+  int tiers = (int)(sizeof(suffixes) / sizeof(suffixes[0]));
+  U128 div = 1;
+  int si = 0;
+  while (si < tiers - 1 && mb >= div * 1000) {
+    div *= 1000;
+    si++;
+  }
+  if (mb >= div * 1000) {
+    int digits = 0;
+    U128 t = mb;
+    while (t >= 10) {
+      t /= 10;
+      digits++;
+    }
+    U128 scale = 1;
+    for (int i = 0; i < digits - 1; i++)
+      scale *= 10;
+    U128 sig = mb / scale;
+    snprintf(buf, (size_t)cap, "%llu.%llue%d%s",
+             (unsigned long long)(sig / 10), (unsigned long long)(sig % 10),
+             digits, suffixes[si]);
+    return;
+  }
+  U128 whole = mb / div;
+  U128 rem = mb % div;
+  if (whole >= 100 || rem == 0) {
+    snprintf(buf, (size_t)cap, "%llu%s", (unsigned long long)whole, suffixes[si]);
   } else if (whole >= 10) {
     U128 d1 = (rem * 10) / div;
     snprintf(buf, (size_t)cap, "%llu.%llu%s", (unsigned long long)whole,
@@ -756,13 +841,19 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
         else
           DrawRectangleRec(dst, (Color){60, 120, 200, 220});
         char amt[64];
-        if (fs.amount % 1000 == 0) {
-          char num[48];
-          U128_Format(num, sizeof(num), fs.amount / 1000);
-          snprintf(amt, sizeof(amt), "%sb", num);
+        U128 whole = fs.amount / 1000;
+        U128 frac = fs.amount % 1000;
+        char num[48];
+        U128_Format(num, sizeof(num), whole);
+        if (frac == 0) {
+          snprintf(amt, sizeof(amt), "%sB", num);
         } else {
-          U128_Format(amt, sizeof(amt), fs.amount);
-          strncat(amt, "mb", sizeof(amt) - strlen(amt) - 1);
+          char fracBuf[8];
+          snprintf(fracBuf, sizeof(fracBuf), "%03llu", (unsigned long long)(uint64_t)frac);
+          int flen = 3;
+          while (flen > 1 && fracBuf[flen - 1] == '0') flen--;
+          fracBuf[flen] = '\0';
+          snprintf(amt, sizeof(amt), "%s.%sB", num, fracBuf);
         }
         float fsiz = Ui_Scale(20);
         Vector2 ts = MeasureTextEx(Ui_Font(), amt, fsiz, 0);
@@ -779,14 +870,7 @@ void GuiScreen_Draw(GuiScreen *screen, ItemStack *cursor) {
                                      (float)(h - 8)});
         if (draw->count > 0 && screen->screenKind == 110) {
           char amt[64];
-          if (draw->count % 1000 == 0) {
-            char num[48];
-            U128_Format(num, sizeof(num), draw->count / 1000);
-            snprintf(amt, sizeof(amt), "%sB", num);
-          } else {
-            U128_Format(amt, sizeof(amt), draw->count);
-            strncat(amt, "mB", sizeof(amt) - strlen(amt) - 1);
-          }
+          FormatFluidAmount(amt, (int)sizeof(amt), draw->count);
           float tw = MeasureTextEx(Ui_Font(), amt, Ui_Scale(18), 0).x;
           DrawTextEx(Ui_Font(), amt,
                      (Vector2){(float)(x + w - 4) - tw, (float)(y + h - 16)},

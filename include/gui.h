@@ -232,6 +232,7 @@ ItemStack Gui_GetSlotStack(GuiSlot *slot);
 void GuiSlot_Click(GuiSlot *slot, ItemStack *cursor, int button,
                    GuiScreen *screen);
 void FormatCount(char *buf, int cap, U128 v);
+void FormatFluidAmount(char *buf, int cap, U128 mb);
 void Gui_MoveStackInto(GuiSlot *srcSlot, GuiSlot *slots, int n, GuiSlot *skip);
 void DrawStackIcon(const ItemStack *st, float x, float y, float size,
                    bool allowFullDurabilityBar);

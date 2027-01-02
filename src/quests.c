@@ -610,6 +610,8 @@ float Quests_RepeatCooldownRemaining(const struct World *world, int index) {
     if (strcmp(world->questProgress[i].id, q->id) != 0)
       continue;
     uint64_t last = world->questProgress[i].lastClaimTick;
+    if (last == 0)
+      return 0.0f;
     uint64_t now = world->tickTime;
     if (now < last + cd)
       return (float)(last + cd - now) / (float)TICK_HZ;
@@ -762,8 +764,6 @@ bool Quests_Claim(GameState *game, int index, int choice) {
     return false;
   if (q->repeatable && !QuestCooldownReady(&game->world, index))
     return false;
-  if (q->repeatable && !QuestCooldownReady(&game->world, index))
-    return false;
   ItemStack granted[QUEST_MAX_REWARDS];
   int grantedCount = 0;
   for (int r = 0; r < q->rewardCount; r++) {
@@ -802,6 +802,8 @@ bool Quests_CanClaim(GameState *game, int index, int choice) {
   const Quest *q = &quests[index];
   if (!Quests_IsCompleted(&game->world, index) ||
       Quests_IsClaimed(&game->world, index))
+    return false;
+  if (q->repeatable && !QuestCooldownReady(&game->world, index))
     return false;
   ItemStack tmp[INV_SLOTS];
   memcpy(tmp, game->mainInv, sizeof(tmp));

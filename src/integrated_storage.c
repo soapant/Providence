@@ -3480,9 +3480,11 @@ static void IS_ConfirmOnDraw(GuiScreen *scr, void *user) {
         snprintf(line, sizeof(line), "Missing: %s (tag %s) x %s", rot, mi->tag,
                  ab);
       } else if (mi->kind == IS_PAT_KIND_FLUID) {
-        snprintf(line, sizeof(line), "Missing: %s x %smB",
+        char fab[48];
+        FormatFluidAmount(fab, (int)sizeof(fab), mi->amount);
+        snprintf(line, sizeof(line), "Missing: %s x %s",
                  IS_TargetName(IS_PAT_KIND_FLUID, ITEM_NONE, (FluidId)mi->id),
-                 ab);
+                 fab);
       } else {
         snprintf(line, sizeof(line), "Missing: %s x %s",
                  IS_TargetName(IS_PAT_KIND_ITEM, (ItemId)mi->id, FLUID_NONE),
@@ -3645,6 +3647,13 @@ static void IS_FormatU128Short(char *buf, size_t cap, U128 v) {
     snprintf(buf, cap, "%llu", (unsigned long long)(uint64_t)v);
   else
     U128_Format(buf, (int)cap, v);
+}
+
+static void IS_FormatJobAmount(char *buf, int cap, int kind, U128 v) {
+  if (kind == IS_PAT_KIND_FLUID)
+    FormatFluidAmount(buf, cap, v);
+  else
+    IS_FormatU128Short(buf, (size_t)cap, v);
 }
 
 static int IS_FindProducerStep(ISJob *job, int kind, uint32_t id, bool *used) {
@@ -3927,25 +3936,25 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
     int lc = 0;
     if (n->stored > 0) {
       char v[24];
-      IS_FormatU128Short(v, sizeof(v), n->stored);
+      IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->stored);
       snprintf(lines[lc], sizeof(lines[lc]), "Stored: %s", v);
       lcolors[lc++] = (Color){210, 210, 210, 255};
     }
     if (n->crafting > 0) {
       char v[24];
-      IS_FormatU128Short(v, sizeof(v), n->crafting);
+      IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->crafting);
       snprintf(lines[lc], sizeof(lines[lc]), "Crafting: %s", v);
       lcolors[lc++] = (Color){120, 255, 120, 255};
     }
     if (n->scheduled > 0) {
       char v[24];
-      IS_FormatU128Short(v, sizeof(v), n->scheduled);
+      IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->scheduled);
       snprintf(lines[lc], sizeof(lines[lc]), "Scheduled: %s", v);
       lcolors[lc++] = (Color){255, 230, 120, 255};
     }
     if (n->missing > 0) {
       char v[24];
-      IS_FormatU128Short(v, sizeof(v), n->missing);
+      IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->missing);
       snprintf(lines[lc], sizeof(lines[lc]), "Missing: %s", v);
       lcolors[lc++] = (Color){255, 120, 120, 255};
     }
@@ -3974,7 +3983,7 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
       tl++;
       if (n->stored > 0) {
         char v[40];
-        U128_Format(v, sizeof(v), n->stored);
+        IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->stored);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Stored: %s", v);
         tlines[tl] = tipLines[tl];
         tcolors[tl] = (Color){210, 210, 210, 255};
@@ -3982,7 +3991,7 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
       }
       if (n->crafting > 0) {
         char v[40];
-        U128_Format(v, sizeof(v), n->crafting);
+        IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->crafting);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Crafting: %s", v);
         tlines[tl] = tipLines[tl];
         tcolors[tl] = (Color){120, 255, 120, 255};
@@ -3990,7 +3999,7 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
       }
       if (n->scheduled > 0) {
         char v[40];
-        U128_Format(v, sizeof(v), n->scheduled);
+        IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->scheduled);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Scheduled: %s", v);
         tlines[tl] = tipLines[tl];
         tcolors[tl] = (Color){255, 230, 120, 255};
@@ -3998,7 +4007,7 @@ static void IS_JobsOnDraw(GuiScreen *s, void *user) {
       }
       if (n->missing > 0) {
         char v[40];
-        U128_Format(v, sizeof(v), n->missing);
+        IS_FormatJobAmount(v, (int)sizeof(v), n->kind, n->missing);
         snprintf(tipLines[tl], sizeof(tipLines[tl]), "Missing: %s", v);
         tlines[tl] = tipLines[tl];
         tcolors[tl] = (Color){255, 120, 120, 255};
