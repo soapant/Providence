@@ -274,10 +274,10 @@ static bool GadgetUse(Item *item, ItemStack *stack, GameState *game, int button,
       ClipboardClear();
       return true;
     }
-    if (!game->hasTarget)
+    int tx, ty, tz;
+    if (!Region_TargetBlock(game, &tx, &ty, &tz))
       return true;
-    SetAnchor((int)game->targetBlock.x, (int)game->targetBlock.y,
-              (int)game->targetBlock.z);
+    SetAnchor(tx, ty, tz);
     return true;
   }
   if (button == ITEM_USE_LEFT) {

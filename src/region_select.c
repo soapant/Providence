@@ -125,36 +125,38 @@ bool Region_SelectCurrent(BlockRegion *out) {
   return true;
 }
 
-/* Compute the target point for a live selection corner. Uses the
-   snapshotted `clickUseNormal` decision so the corner does not jump when
-   Ctrl is pressed/released during the selection. */
-static void RegionTargetPoint(GameState *game, int *x, int *y, int *z) {
+static void RegionTargetPointAt(const GameState *game, bool useNormal, int *x,
+                                 int *y, int *z) {
   *x = (int)game->targetBlock.x;
   *y = (int)game->targetBlock.y;
   *z = (int)game->targetBlock.z;
-  if (clickUseNormal) {
+  if (useNormal) {
     *x += (int)game->targetNormal.x;
     *y += (int)game->targetNormal.y;
     *z += (int)game->targetNormal.z;
   }
 }
 
+static void RegionTargetPoint(GameState *game, int *x, int *y, int *z) {
+  RegionTargetPointAt(game, clickUseNormal, x, y, z);
+}
+
+bool Region_TargetBlock(const GameState *game, int *x, int *y, int *z) {
+  if (game == NULL || !game->hasTarget || x == NULL || y == NULL || z == NULL)
+    return false;
+  *x = (int)game->targetBlock.x;
+  *y = (int)game->targetBlock.y;
+  *z = (int)game->targetBlock.z;
+  return true;
+}
+
 bool Region_SelectStartAtTarget(GameState *game, RegionSelectFn onDone,
                                 void *user) {
   if (game == NULL || !game->hasTarget)
     return false;
-  /* Decide once whether the normal offset applies. If Ctrl is held, we
-     select the targeted block itself; otherwise we select the adjacent
-     block on the face we are looking at. */
   bool useNormal = !Input_ModDown(INPUT_MOD_CTRL);
-  int x = (int)game->targetBlock.x;
-  int y = (int)game->targetBlock.y;
-  int z = (int)game->targetBlock.z;
-  if (useNormal) {
-    x += (int)game->targetNormal.x;
-    y += (int)game->targetNormal.y;
-    z += (int)game->targetNormal.z;
-  }
+  int x, y, z;
+  RegionTargetPointAt(game, useNormal, &x, &y, &z);
   bool ok = Region_SelectStartClick(onDone, user, x, y, z);
   clickUseNormal = useNormal;
   return ok;

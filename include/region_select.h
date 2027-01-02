@@ -28,6 +28,7 @@ bool Region_SelectStartClick(RegionSelectFn onDone, void *user, int x, int y,
                              int z);
 bool Region_SelectStartAtTarget(struct GameState *game, RegionSelectFn onDone,
                                 void *user);
+bool Region_TargetBlock(const struct GameState *game, int *x, int *y, int *z);
 void Region_SelectCancel(void);
 bool Region_SelectActive(void);
 bool Region_SelectCurrent(BlockRegion *out);
