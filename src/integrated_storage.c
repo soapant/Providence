@@ -416,6 +416,7 @@ typedef struct {
   ISKey anchor;
   bool hasAnchor;
   bool online;
+  bool nodesBorrowed;
 } ISContext;
 
 typedef struct {
@@ -570,7 +571,17 @@ typedef struct {
 
 static ISAnchorCacheEntry *isAnchorCache = NULL;
 
-static void IS_InvalidateTopo(void) { isTopoVersion++; }
+typedef struct {
+  ISKey key;
+  ISNode *nodes;
+  uint32_t version;
+} ISNodeCacheEntry;
+
+static ISNodeCacheEntry *isNodeCache = NULL;
+
+static void IS_InvalidateTopo(void) {
+  isTopoVersion++;
+}
 
 static void IS_NetworkBlockChanged(World *world, int x, int y, int z, BlockId oldId,
                                    BlockId newId) {
@@ -714,10 +725,27 @@ static bool IS_OpenAnchor(ISContext *ctx, World *w, int ax, int ay, int az) {
 }
 
 static bool IS_OpenAnchorCached(ISContext *ctx, World *w, ISKey anchor) {
-  if (IS_OpenAnchor(ctx, w, anchor.x, anchor.y, anchor.z))
-    return true;
-  /* stale cache or missing slot: rebuild from anchor */
-  return false;
+  if (!IS_OpenAnchor(ctx, w, anchor.x, anchor.y, anchor.z))
+    return false;
+  ptrdiff_t nidx = hmgeti(isNodeCache, anchor);
+  if (nidx >= 0 && isNodeCache[nidx].version == isTopoVersion) {
+    ctx->nodes = isNodeCache[nidx].nodes;
+    ctx->nodesBorrowed = true;
+  } else {
+    ISNode *nodes = IS_CollectNodes(w, anchor.x, anchor.y, anchor.z);
+    ptrdiff_t ex = hmgeti(isNodeCache, anchor);
+    if (ex >= 0) {
+      arrfree(isNodeCache[ex].nodes);
+      isNodeCache[ex].nodes = nodes;
+      isNodeCache[ex].version = isTopoVersion;
+    } else {
+      ISNodeCacheEntry ne = {anchor, nodes, isTopoVersion};
+      hmputs(isNodeCache, ne);
+    }
+    ctx->nodes = nodes;
+    ctx->nodesBorrowed = true;
+  }
+  return true;
 }
 
 bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
@@ -779,14 +807,30 @@ bool IS_Open(ISContext *ctx, World *w, int x, int y, int z) {
   arrsetlen(isOtherKeysBuf, 0);
   for (int i = 0; i < arrlen(ctx->nodes); i++)
     IS_AnchorCachePut(IS_MakeKey(ctx->nodes[i].x, ctx->nodes[i].y, ctx->nodes[i].z), anchor);
+  /* cache node list for this anchor */
+  {
+    ptrdiff_t nidx = hmgeti(isNodeCache, anchor);
+    if (nidx >= 0) {
+      arrfree(isNodeCache[nidx].nodes);
+      isNodeCache[nidx].nodes = ctx->nodes;
+      isNodeCache[nidx].version = isTopoVersion;
+    } else {
+      ISNodeCacheEntry ne = {anchor, ctx->nodes, isTopoVersion};
+      hmputs(isNodeCache, ne);
+    }
+  }
+  ctx->nodesBorrowed = true;
   IS_SetContextAnchor(ctx, anchor);
   ctx->online = ctx->net != NULL;
   return ctx->online;
 }
 
 void IS_Close(ISContext *ctx) {
-  arrfree(ctx->nodes);
+  if (ctx == NULL) return;
+  if (!ctx->nodesBorrowed)
+    arrfree(ctx->nodes);
   ctx->nodes = NULL;
+  ctx->nodesBorrowed = false;
 }
 
 U128 IS_StoreFluid(ISContext *ctx, FluidId id) {
@@ -5456,19 +5500,29 @@ static void IS_InterfaceTick(World *w, int x, int y, int z, BlockId id,
   (void)id;
   (void)tickTime;
   BlockState *st = World_GetBlockState(w, x, y, z);
-  if (st == NULL) return;
   bool hasConfig = false;
-  for (int i = 0; i < IS_IF_ITEM_SLOTS && !hasConfig; i++) {
-    char idKey[IS_IF_KEY_MAX]; char amtKey[IS_IF_KEY_MAX];
-    IS_InterfaceItemIdKey(i,idKey,sizeof(idKey)); IS_InterfaceItemAmtKey(i,amtKey,sizeof(amtKey));
-    if (BlockState_GetItem(st,idKey,ITEM_NONE) != ITEM_NONE || BlockState_GetInt(st,amtKey,0) > 0) hasConfig = true;
+  if (st != NULL) {
+    for (int i = 0; i < IS_IF_ITEM_SLOTS && !hasConfig; i++) {
+      char idKey[IS_IF_KEY_MAX]; char amtKey[IS_IF_KEY_MAX];
+      IS_InterfaceItemIdKey(i,idKey,sizeof(idKey)); IS_InterfaceItemAmtKey(i,amtKey,sizeof(amtKey));
+      if (BlockState_GetItem(st,idKey,ITEM_NONE) != ITEM_NONE || BlockState_GetInt(st,amtKey,0) > 0) hasConfig = true;
+    }
+    for (int i = 0; i < IS_IF_FLUID_SLOTS && !hasConfig; i++) {
+      char idKey[IS_IF_KEY_MAX]; char amtKey[IS_IF_KEY_MAX];
+      IS_InterfaceFluidIdKey(i,idKey,sizeof(idKey)); IS_InterfaceFluidAmtKey(i,amtKey,sizeof(amtKey));
+      if (BlockState_GetFluid(st,idKey,FLUID_NONE) != FLUID_NONE || BlockState_GetInt(st,amtKey,0) > 0) hasConfig = true;
+    }
   }
-  for (int i = 0; i < IS_IF_FLUID_SLOTS && !hasConfig; i++) {
-    char idKey[IS_IF_KEY_MAX]; char amtKey[IS_IF_KEY_MAX];
-    IS_InterfaceFluidIdKey(i,idKey,sizeof(idKey)); IS_InterfaceFluidAmtKey(i,amtKey,sizeof(amtKey));
-    if (BlockState_GetFluid(st,idKey,FLUID_NONE) != FLUID_NONE || BlockState_GetInt(st,amtKey,0) > 0) hasConfig = true;
+  bool hasContents = false;
+  for (int i = 0; i < IS_IF_ITEM_SLOTS && !hasContents; i++) {
+    ItemStack cur = {0};
+    if (World_BlockStateGetSlot(w, x, y, z, i, &cur) && cur.count > 0 && cur.id != ITEM_NONE) hasContents = true;
   }
-  if (!hasConfig) return;
+  for (int i = 0; i < IS_IF_FLUID_SLOTS && !hasContents; i++) {
+    FluidStack fs = {0}; U128 cap = 0;
+    if (World_BlockStateGetFluid(w, x, y, z, i, &fs, &cap) && fs.amount > 0 && fs.id != FLUID_NONE) hasContents = true;
+  }
+  if (!hasConfig && !hasContents) return;
   ISContext ctx;
   if (!IS_Open(&ctx, w, x, y, z)) {
     IS_Close(&ctx);
@@ -5597,7 +5651,7 @@ static void IS_RegisterInterface(void) {
   b.tooltip =
       "Stocks configured items and fluids from the Integrated Storage network";
   b.tick = IS_InterfaceTick;
-  b.tickInterval = 4;
+  b.tickInterval = 1;
   b.tickOnPlace = true;
   b.onRemoved = IS_NetworkBlockChanged;
   b.onInteract = MachineInteractDefault;
@@ -5746,7 +5800,7 @@ static void IS_RegisterOutputBus(void) {
   b.tooltip =
       "Outputs items and fluids directly into the Integrated Storage network";
   b.tick = IS_OutputBusTick;
-  b.tickInterval = 4;
+  b.tickInterval = 1;
   b.tickOnPlace = true;
   b.onRemoved = IS_NetworkBlockChanged;
   b.onInteract = MachineInteractDefault;

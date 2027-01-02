@@ -75,8 +75,9 @@ BlockId Machine_RegisterBlock(MachineDef *m, BlockDef *b, const char *iconTex) {
   int machineIndex = Machine_FindIndex(m->id);
   if (machineIndex < 0)
     return BLOCK_AIR;
-  if (m->tickFn != NULL || m->slotCount > 0 || m->fluidTankCount > 0 ||
-      m->energyStorageCount > 0) {
+  if (b->tick == NULL && b->tickDef == NULL &&
+      (m->tickFn != NULL || m->slotCount > 0 || m->fluidTankCount > 0 ||
+       m->energyStorageCount > 0)) {
     b->tickDef = MachineTierTickDef;
     b->tickDefData = (void *)(intptr_t)(machineIndex + 1);
     b->tickInterval = 1;

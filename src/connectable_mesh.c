@@ -13,6 +13,11 @@ bool Block_ConnectsTo(BlockId selfId, BlockId nid) {
   uint32_t selfMask = Block_GetConnectKindMask(selfId);
   if (selfMask == 0)
     selfMask = (1u << CAP_COUNT) - 1u;
+  BlockType *selfBt = Block_GetType(selfId);
+  bool selfIs = selfBt != NULL && Block_HasTag(selfBt, "integrated_storage");
+  bool nbIs = Block_HasTag(bt, "integrated_storage");
+  if (selfIs || nbIs)
+    return selfIs && nbIs && ((selfMask & Block_GetConnectKindMask(nid)) != 0);
   if ((selfMask & Block_GetConnectKindMask(nid)) != 0)
     return true;
   const MachineDef *m = Block_GetMachineDef(nid);
