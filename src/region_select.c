@@ -16,6 +16,7 @@ static bool hasPreview;
 static bool clickMode;
 static bool clickLocked;
 static bool clickIgnoreRight;
+static bool clickUseNormal;
 
 BlockRegion Region_FromCorners(int ax, int ay, int az, int bx, int by, int bz) {
   BlockRegion r = {ax < bx ? ax : bx, ay < by ? ay : by, az < bz ? az : bz,
@@ -77,6 +78,8 @@ bool Region_SelectStart(RegionSelectFn onDone, void *user) {
   dragging = false;
   clickMode = false;
   clickLocked = false;
+  clickIgnoreRight = false;
+  clickUseNormal = false;
   hasCurrent = false;
   doneFn = onDone;
   doneUser = user;
@@ -105,6 +108,8 @@ void Region_SelectCancel(void) {
   dragging = false;
   clickMode = false;
   clickLocked = false;
+  clickIgnoreRight = false;
+  clickUseNormal = false;
   hasCurrent = false;
   doneFn = NULL;
   doneUser = NULL;
@@ -120,11 +125,14 @@ bool Region_SelectCurrent(BlockRegion *out) {
   return true;
 }
 
+/* Compute the target point for a live selection corner. Uses the
+   snapshotted `clickUseNormal` decision so the corner does not jump when
+   Ctrl is pressed/released during the selection. */
 static void RegionTargetPoint(GameState *game, int *x, int *y, int *z) {
   *x = (int)game->targetBlock.x;
   *y = (int)game->targetBlock.y;
   *z = (int)game->targetBlock.z;
-  if (!Input_ModDown(INPUT_MOD_CTRL)) {
+  if (clickUseNormal) {
     *x += (int)game->targetNormal.x;
     *y += (int)game->targetNormal.y;
     *z += (int)game->targetNormal.z;
@@ -135,9 +143,21 @@ bool Region_SelectStartAtTarget(GameState *game, RegionSelectFn onDone,
                                 void *user) {
   if (game == NULL || !game->hasTarget)
     return false;
-  int x, y, z;
-  RegionTargetPoint(game, &x, &y, &z);
-  return Region_SelectStartClick(onDone, user, x, y, z);
+  /* Decide once whether the normal offset applies. If Ctrl is held, we
+     select the targeted block itself; otherwise we select the adjacent
+     block on the face we are looking at. */
+  bool useNormal = !Input_ModDown(INPUT_MOD_CTRL);
+  int x = (int)game->targetBlock.x;
+  int y = (int)game->targetBlock.y;
+  int z = (int)game->targetBlock.z;
+  if (useNormal) {
+    x += (int)game->targetNormal.x;
+    y += (int)game->targetNormal.y;
+    z += (int)game->targetNormal.z;
+  }
+  bool ok = Region_SelectStartClick(onDone, user, x, y, z);
+  clickUseNormal = useNormal;
+  return ok;
 }
 
 void Region_SelectUpdate(GameState *game) {

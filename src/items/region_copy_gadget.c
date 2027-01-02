@@ -127,13 +127,7 @@ static bool GadgetRegionDone(const BlockRegion *region, void *user) {
   if (game == NULL || region == NULL)
     return true;
   CaptureRegion(game, *region);
-  if (game->hasTarget)
-    SetAnchor((int)game->targetBlock.x, (int)game->targetBlock.y,
-              (int)game->targetBlock.z);
-  else {
-    haveAnchor = false;
-    Region_PreviewClear();
-  }
+  SetAnchor(region->minX, region->minY, region->minZ);
   return true;
 }
 
@@ -272,12 +266,12 @@ static bool GadgetUse(Item *item, ItemStack *stack, GameState *game, int button,
   if (button == ITEM_USE_RIGHT) {
     if (holding)
       return true;
-    if (Input_ModDown(INPUT_MOD_CTRL)) {
-      ClipboardClear();
-      return true;
-    }
     if (!clipboard.valid) {
       Region_SelectStartAtTarget(game, GadgetRegionDone, game);
+      return true;
+    }
+    if (Input_ModDown(INPUT_MOD_CTRL)) {
+      ClipboardClear();
       return true;
     }
     if (!game->hasTarget)
